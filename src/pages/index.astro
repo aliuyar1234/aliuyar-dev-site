@@ -4,15 +4,21 @@ import Hero from "../components/Hero.astro";
 import Threads from "../components/bits/Threads";
 import FigureSlot from "../components/FigureSlot.astro";
 import PaperLinks from "../components/PaperLinks.astro";
-import MathLedgerPlate from "../components/MathLedgerPlate.astro";
+import FolkmanPlate from "../components/FolkmanPlate.astro";
 import { SITE, formatDate } from "../lib/site";
 import { figureFor, paperBySlug } from "../lib/papers";
-import { mathSummary, mathPaperBySlug } from "../lib/math";
+import { mathSummary, mathPaperBySlug, prStatus } from "../lib/math";
 import writing from "../content/writing.json";
 
 const essays = ["the-demo-is-not-the-product", "quiet-question-of-personhood", "designing-for-reversibility-in-high-speed-systems"]
   .map((slug) => writing.find((w) => w.slug === slug)!)
   .filter(Boolean);
+
+const folkmanPaper = mathPaperBySlug("edge-folkman-652");
+const ryserPaper = mathPaperBySlug("ryser-conjecture-intersecting");
+const mengerPaper = mathPaperBySlug("aharoni-berger-infinite-menger-lean4");
+const gromovPaper = mathPaperBySlug("gromov-polynomial-growth-lean4");
+const guthKatzPaper = mathPaperBySlug("guth-katz-distinct-distances-lean4");
 
 // Two papers on one fMRI corpus, asked in sequence (see each plate's TRUTH.md).
 const flagship = [
@@ -91,20 +97,96 @@ const profile = {
       "Formal verification",
       "Lean 4",
       "Extremal combinatorics",
-      "Automated theorem proving",
     ],
     sameAs: [SITE.github, "https://lefttosolve.com/a/aliuyar1234"],
   },
 };
-
-const folkmanPaper = mathPaperBySlug("edge-folkman-652");
-const mengerPaper = mathPaperBySlug("aharoni-berger-infinite-menger-lean4");
-const gromovPaper = mathPaperBySlug("gromov-polynomial-growth-lean4");
-const caccettaPaper = mathPaperBySlug("caccetta-haggkvist-all-orders");
 ---
 
 <BaseLayout title={SITE.title} jsonLd={profile}>
   <Hero><Threads slot="field" client:idle /></Hero>
+
+  <section class="wrap index-lines" aria-label="Selected highlights">
+    <ul class="hl-list">
+      <li class="hl-row">
+        <span class="hl-lead num">F<sub>e</sub>(3,3;4) &le; 652</span>
+        <span class="hl-mid">previous bound 786 (2012), plus Ryser r = 6 proved in Lean 4</span>
+        <span class="hl-links small">
+          {folkmanPaper && <a class="link" href={`/math/${folkmanPaper.slug}/`}>paper</a>}
+          {folkmanPaper && <a class="link" href={folkmanPaper.pdfUrl}>PDF</a>}
+          <a class="link" href="/math/">all results</a>
+        </span>
+      </li>
+      <li class="hl-row">
+        <span class="hl-lead num">47 theorems, kernel-checked</span>
+        <span class="hl-mid">Aharoni-Berger, Gromov, Guth-Katz, Alspach (579,924 Lean 4 lines)</span>
+        <span class="hl-links small">
+          <a class="link" href="/math/#formalizations">archive</a>
+          <a class="link" href={mathSummary.compendiumPdfUrl}>compendium</a>
+        </span>
+      </li>
+      <li class="hl-row">
+        <span class="hl-lead">Shared semantic signal</span>
+        <span class="hl-mid">fMRI, 94 listeners, 3 languages across XLM-R and NLLB-200</span>
+        <span class="hl-links small">
+          <a class="link" href="/research/language-neutral-or-language-specific/">paper 1</a>
+          <a class="link" href="/research/inside-the-multilingual-transformer/">paper 2</a>
+        </span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section wrap flagship" aria-labelledby="formal-math">
+    <header class="flag-head">
+      <h2 class="h2" id="formal-math">Formal mathematics and machine-checked proofs</h2>
+      <p class="lede">
+        New bounds in extremal combinatorics and {mathSummary.landmarkTheorems} theorems formalized across{" "}
+        <span class="num">{mathSummary.ltsLeanLines.toLocaleString("en-US")}</span> lines of Lean 4, checked against
+        pinned statements with zero <code>sorry</code>.
+      </p>
+    </header>
+    <div class="flag-body">
+      <ol class="flag-qs">
+        <li class="flag-text">
+          <p class="flag-q"><span class="pn num">1</span><span>How far can exact certificates push open combinatorial bounds?</span></p>
+          <p>
+            On the edge Folkman number F<sub>e</sub>(3,3;4), a 652-vertex K<sub>4</sub>-free graph cuts 134 vertices off
+            the 2012 bound of 786, with K<sub>4</sub>-freeness, edge and triangle counts, and the reduction to seven
+            matrix blocks proved in Lean 4 and the matrix blocks certified in exact integer arithmetic. In pure stdlib
+            Lean 4, the suite also settles the open intersecting Ryser conjecture at r = 6 (tau &le; 5), the
+            non-intersecting case (r, nu) = (4, 3), and an all-orders Caccetta-Haggkvist bound of 1453/4292.
+          </p>
+          <p class="inline-links small">
+            {folkmanPaper && <a class="link" href={`/math/${folkmanPaper.slug}/`}>Folkman 652</a>}
+            {ryserPaper && <a class="link" href={`/math/${ryserPaper.slug}/`}>Ryser r = 6</a>}
+            <a class="link" href={mathSummary.originalRepoUrl} target="_blank" rel="noreferrer">GitHub</a>
+          </p>
+        </li>
+
+        <li class="flag-text">
+          <p class="flag-q"><span class="pn num">2</span><span>What fits inside a machine-checked Lean 4 formalization archive?</span></p>
+          <p>
+            Full journal theorems, including Aharoni and Berger's infinite Menger theorem (<i>Inventiones Mathematicae</i>,
+            2009), Gromov's polynomial growth theorem, Guth and Katz's distinct distances bound (<i>Annals of Mathematics</i>,
+            2015), Alspach's conjecture, and Thomassen's edge-disjoint Hamilton cycles. Across{" "}
+            <span class="num">{prStatus.totalPrs}</span> kernel-checked pull requests (<span class="num">{prStatus.mergedPrs}</span>{" "}
+            merged, <span class="num">{prStatus.pendingPrs}</span> in the upstream merge queue), every proof depends only
+            on Lean's three standard axioms.
+          </p>
+          <p class="inline-links small">
+            {mengerPaper && <a class="link" href={`/math/${mengerPaper.slug}/`}>Aharoni-Berger</a>}
+            {gromovPaper && <a class="link" href={`/math/${gromovPaper.slug}/`}>Gromov</a>}
+            {guthKatzPaper && <a class="link" href={`/math/${guthKatzPaper.slug}/`}>Guth-Katz</a>}
+            <a class="link" href={mathSummary.compendiumPdfUrl}>Compendium (PDF)</a>
+          </p>
+        </li>
+      </ol>
+      <div class="flag-figure">
+        <FolkmanPlate compact />
+      </div>
+    </div>
+    <p class="all"><a class="link" href="/math/">All mathematics results and the Lean 4 formalization archive</a></p>
+  </section>
 
   <section class="section wrap flagship" aria-labelledby="flagship">
     <header class="flag-head">
@@ -126,82 +208,6 @@ const caccettaPaper = mathPaperBySlug("caccetta-haggkvist-all-orders");
         ))}
       </ol>
       <div class="flag-figure"><FigureSlot slug={figureFor(flagship[0].paper)!} label={flagship[0].paper.title} /></div>
-    </div>
-  </section>
-
-  <section class="section wrap flagship math-flagship" aria-labelledby="formal-math">
-    <header class="flag-head">
-      <h2 class="h2" id="formal-math">Formal mathematics and machine-checked proofs</h2>
-      <p class="lede">
-        The same verification discipline applied to pure mathematics: new combinatorial upper bounds and
-        <strong>{mathSummary.landmarkTheorems} landmark theorems</strong> formalized in Lean 4 across{" "}
-        <span class="num">{mathSummary.totalLeanLines.toLocaleString("en-US")}</span> lines, every one archived
-        with its full proof source and a compiled PDF.
-      </p>
-    </header>
-    <div class="flag-body">
-      <ol class="flag-qs">
-        <li class="flag-text">
-          <p class="flag-q"><span class="pn num">1</span><span>Can exact integer certificates push the 14-year Edge Folkman record below 786?</span></p>
-          <p>
-            Down to 652 vertices. A 652-vertex K<sub>4</sub>-free graph with 42,103 edges and 244,429 triangles cuts
-            134 vertices off the published 2012 bound of 786. K<sub>4</sub>-freeness, edge and triangle enumeration,
-            and the reduction to seven explicit integer matrix blocks are proved in Lean 4, with the matrix blocks
-            verified in exact integer arithmetic.
-          </p>
-          <p class="math-inline-links small">
-            {folkmanPaper ? (
-              <>
-                <a class="link" href={`/math/${folkmanPaper.slug}/`}>Read abstract</a>
-                <a class="link" href={folkmanPaper.pdfUrl}>PDF</a>
-                <a class="link" href={folkmanPaper.codeUrl} target="_blank" rel="noreferrer">GitHub</a>
-              </>
-            ) : (
-              <a class="link" href="/math/">View in Formal Math archive</a>
-            )}
-          </p>
-        </li>
-
-        <li class="flag-text">
-          <p class="flag-q"><span class="pn num">2</span><span>How far can modular Lean 4 proof engineering reach on landmark literature?</span></p>
-          <p>
-            All the way to 62-page journal theorems. Across {mathSummary.totalPrs} kernel-verified pull requests
-            (zero <code>sorry</code>, standard axioms only), the archive formalizes Aharoni and Berger's infinite
-            Menger theorem (<i>Inventiones Mathematicae</i>, 2009), Gromov's polynomial growth theorem, Guth and
-            Katz's distinct distances bound, Alspach's conjecture (236,310 lines), and Thomassen's edge-disjoint
-            Hamilton cycles.
-          </p>
-          <p class="math-inline-links small">
-            {mengerPaper && <a class="link" href={`/math/${mengerPaper.slug}/`}>Aharoni-Berger</a>}
-            {gromovPaper && <a class="link" href={`/math/${gromovPaper.slug}/`}>Gromov</a>}
-            <a class="link" href={mathSummary.leftToSolveUrl} target="_blank" rel="noreferrer">Left to Solve</a>
-            <a class="link" href={mathSummary.formalizationsRepoUrl} target="_blank" rel="noreferrer">GitHub archive</a>
-          </p>
-        </li>
-
-        <li class="flag-text">
-          <p class="flag-q"><span class="pn num">3</span><span>What else is machine-checked in the original combinatorics suite?</span></p>
-          <p>
-            Sixteen further manuscripts with kernel-checked bounds and exact classifications: a 1453/4292 all-orders
-            bound for Caccetta-Haggkvist, Ryser's conjecture for 4-partite hypergraphs, Turan density for
-            K<sub>4</sub><sup>(3)-</sup>, Tuza's conjecture for split graphs, Manickam-Miklos-Singhi for 8-element
-            sets, graceful trees up to five leaves, and vertex Folkman verification at 51 and 23.
-          </p>
-          <p class="math-inline-links small">
-            {caccettaPaper && <a class="link" href={`/math/${caccettaPaper.slug}/`}>Caccetta-Haggkvist</a>}
-            <a class="link" href={mathSummary.originalRepoUrl} target="_blank" rel="noreferrer">GitHub: verified-combinatorics</a>
-          </p>
-        </li>
-      </ol>
-      <div class="flag-figure">
-        <MathLedgerPlate />
-      </div>
-    </div>
-    <div class="actions">
-      <a class="btn" href="/math/">Explore all {mathSummary.totalPapers} math papers</a>
-      <a class="link" href={mathSummary.compendiumPdfUrl}>Read 11-page Compendium (PDF)</a>
-      <a class="link" href={mathSummary.leftToSolveUrl} target="_blank" rel="noreferrer">Left to Solve profile</a>
-      <a class="link" href={mathSummary.formalizationsRepoUrl} target="_blank" rel="noreferrer">GitHub: 579k Lean 4 lines</a>
     </div>
   </section>
 
@@ -249,26 +255,46 @@ const caccettaPaper = mathPaperBySlug("caccetta-haggkvist-all-orders");
 </BaseLayout>
 
 <style>
+  /* Three quiet typographic index lines directly below the hero. */
+  .index-lines { padding-top: 8px; }
+  .hl-list { border-top: 1px solid var(--line); }
+  .hl-row {
+    display: grid;
+    grid-template-columns: minmax(14rem, 1.05fr) minmax(0, 1.8fr) auto;
+    gap: 8px clamp(20px, 3vw, 40px);
+    align-items: baseline;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hl-lead {
+    color: var(--strong);
+    font-weight: 560;
+    font-stretch: 104%;
+    letter-spacing: -0.01em;
+  }
+  .hl-mid { color: var(--text); font-size: 0.96rem; }
+  .hl-links { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: flex-end; }
+
   /* On the home page the plate shows as a card only; legend and caption live on the paper page. */
   .flag-figure :global(.iso-legend), .flag-figure :global(.iso-caption) { display: none; }
 
-  .flagship { display: grid; gap: clamp(48px, 7vw, 96px); }
-  .flag-head { display: grid; gap: 24px; max-width: 52rem; }
-  .flag-head .lede { max-width: 52ch; }
+  .flagship { display: grid; gap: clamp(48px, 7vw, 84px); }
+  .flag-head { display: grid; gap: 22px; max-width: 52rem; }
+  .flag-head .lede { max-width: 54ch; }
+  .flag-head code { font-family: var(--mono); font-size: 0.85em; color: var(--strong); }
   .flag-body {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: clamp(32px, 5vw, 72px);
     align-items: start;
   }
-  .flag-qs { display: grid; gap: clamp(48px, 6vw, 72px); }
-  .flag-text { display: grid; gap: 18px; max-width: 44ch; }
+  .flag-qs { display: grid; gap: clamp(44px, 5.5vw, 68px); }
+  .flag-text { display: grid; gap: 16px; max-width: 46ch; }
   .flag-figure { position: sticky; top: 48px; }
   .flag-q { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); color: var(--strong); font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.65rem); font-weight: 560; font-stretch: 106%; letter-spacing: -0.012em; line-height: 1.25; }
   .flag-q .pn { font-size: 1rem; padding-top: 0.32em; }
   .flag-text > p:not(.flag-q), .flag-text > h3, .flag-text > :global(.paper-links) { margin-left: 2.4rem; }
-  .math-inline-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-  .math-flagship code { font-family: var(--mono); font-size: 0.85em; color: var(--strong); }
+  .inline-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
   .flag-title { font-size: 0.9375rem; font-weight: 520; line-height: 1.4; color: var(--muted); }
   .flag-title a { transition: color 0.2s var(--ease); }
   .flag-title a:hover { color: var(--strong); }
@@ -286,7 +312,7 @@ const caccettaPaper = mathPaperBySlug("caccetta-haggkvist-all-orders");
   .q-papers { display: flex; flex-wrap: wrap; gap: 4px 20px; }
   .q-papers a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.22em; transition: color 0.2s var(--ease); }
   .q-papers a:hover { color: var(--strong); }
-  .all { margin-top: 28px; }
+  .all { margin-top: 8px; }
   .pn { color: var(--muted); font-weight: 450; }
 
   .essays { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
@@ -294,6 +320,8 @@ const caccettaPaper = mathPaperBySlug("caccetta-haggkvist-all-orders");
   .essays a:hover { border-top-color: var(--strong); }
 
   @media (max-width: 960px) {
+    .hl-row { grid-template-columns: minmax(0, 1fr); }
+    .hl-links { justify-content: flex-start; }
     .flag-body, .q { grid-template-columns: minmax(0, 1fr); }
     .flag-figure { position: static; order: -1; }
     .essays { grid-template-columns: minmax(0, 1fr); }

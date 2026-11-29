@@ -77,20 +77,29 @@ for (const p of research) {
   jobs.push({ out: `research/${p.slug}.png`, kicker: THEMES[p.theme], title: p.title, foot: "aliuyar.dev/research", figure });
 }
 for (const a of writing) jobs.push({ out: `articles/${a.slug}.png`, kicker: "Writing", title: a.title, foot: "aliuyar.dev/articles", figure: "" });
+const adjImgUrl = pathToFileURL(join(ROOT, "public/figures/folkman-652-adj-dark.png")).href;
+const folkmanCardFig = `<div style="display:grid;place-items:center;border:1px solid #232323;border-radius:4px;padding:10px;background:#131313"><img src="${adjImgUrl}" width="420" height="420" style="width:420px;height:420px;image-rendering:pixelated;display:block" /></div>`;
+
 jobs.push({
   out: "math.png",
-  kicker: "Formal mathematics and Lean 4",
-  title: "Edge Folkman bound 652, 17 original papers, and 47 landmark theorems formalized in Lean 4",
+  kicker: "Mathematics and Lean 4",
+  title: "Edge Folkman 652, Ryser r = 6, and 47 theorems formalized in Lean 4",
   foot: "aliuyar.dev/math",
-  figure: "",
+  figure: folkmanCardFig,
 });
 for (const mp of mathPapers) {
-  const kicker = mp.kind === "original" ? `Original math / ${mp.domain}` : `Lean 4 formalization / ${mp.domain}`;
-  jobs.push({ out: `math/${mp.slug}.png`, kicker, title: mp.title, foot: `aliuyar.dev/math`, figure: "" });
+  const kicker = mp.kind === "original" ? `Mathematics / ${mp.domain}` : `Lean 4 formalization / ${mp.domain}`;
+  const fig = mp.slug === "edge-folkman-652" ? folkmanCardFig : "";
+  jobs.push({ out: `math/${mp.slug}.png`, kicker, title: mp.title, foot: "aliuyar.dev/math", figure: fig });
 }
 
 const onlyMath = process.argv.includes("--math-only");
-const activeJobs = onlyMath ? jobs.filter((j) => j.out === "math.png" || j.out.startsWith("math/")) : jobs;
+const onlyHeroMath = process.argv.includes("--math-hero");
+const activeJobs = onlyHeroMath
+  ? jobs.filter((j) => j.out === "math.png" || j.out === "math/edge-folkman-652.png")
+  : onlyMath
+    ? jobs.filter((j) => j.out === "math.png" || j.out.startsWith("math/"))
+    : jobs;
 const tmp = mkdtempSync(join(tmpdir(), "og-"));
 for (const job of activeJobs) {
   const html = join(tmp, "page.html");

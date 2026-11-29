@@ -1,8 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CopyButton from "../../components/CopyButton.astro";
-import { SITE, formatDate } from "../../lib/site";
-import { mathBibtex, mathPapers, type MathPaper } from "../../lib/math";
+import FolkmanPlate from "../../components/FolkmanPlate.astro";
+import { SITE } from "../../lib/site";
+import {
+  mathBibtex,
+  mathPapers,
+  mathSummary,
+  prByNumber,
+  scopeLabel,
+  type MathPaper,
+} from "../../lib/math";
 
 export function getStaticPaths() {
   return mathPapers.map((paper) => ({ params: { slug: paper.slug }, props: { paper } }));
@@ -12,7 +20,8 @@ const { paper } = Astro.props as { paper: MathPaper };
 const url = `${SITE.url}/math/${paper.slug}/`;
 const pdf = new URL(paper.pdfUrl, SITE.url).toString();
 const bib = mathBibtex(paper);
-const kindLabel = paper.kind === "original" ? "Original Research" : "Landmark Formalization";
+const isOriginal = paper.kind === "original";
+const kindLabel = isOriginal ? "Original Research" : "Formalization Note";
 
 const related = mathPapers
   .filter((p) => p.slug !== paper.slug && (p.domain === paper.domain || p.kind === paper.kind))
@@ -20,23 +29,36 @@ const related = mathPapers
 
 const abstractBlocks = paper.abstract.split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean);
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ScholarlyArticle",
-  "@id": `${url}#paper`,
-  headline: paper.title.length > 110 ? paper.title.slice(0, 107) + "..." : paper.title,
-  name: paper.title,
-  url,
-  abstract: paper.abstract,
-  datePublished: paper.date,
-  author: { "@type": "Person", "@id": SITE.personId, name: SITE.name },
-  publisher: { "@id": SITE.personId },
-  encoding: { "@type": "MediaObject", contentUrl: pdf, encodingFormat: "application/pdf" },
-  isBasedOn: paper.codeUrl,
-  keywords: paper.tags.join(", "),
-  about: paper.domain,
-  isAccessibleForFree: true,
-};
+const jsonLd = isOriginal
+  ? {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "@id": `${url}#paper`,
+      headline: paper.title.length > 110 ? paper.title.slice(0, 107) + "..." : paper.title,
+      name: paper.title,
+      url,
+      abstract: paper.abstract,
+      datePublished: "2026",
+      author: { "@type": "Person", "@id": SITE.personId, name: SITE.name },
+      publisher: { "@id": SITE.personId },
+      encoding: { "@type": "MediaObject", contentUrl: pdf, encodingFormat: "application/pdf" },
+      isBasedOn: paper.codeUrl,
+      keywords: paper.tags.join(", "),
+      about: paper.domain,
+      isAccessibleForFree: true,
+    }
+  : {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "@id": `${url}#note`,
+      headline: paper.title.length > 110 ? paper.title.slice(0, 107) + "..." : paper.title,
+      name: paper.title,
+      url,
+      description: paper.finding,
+      author: { "@type": "Person", "@id": SITE.personId, name: SITE.name },
+      isBasedOn: paper.codeUrl,
+      about: paper.domain,
+    };
 ---
 
 <BaseLayout
@@ -44,32 +66,33 @@ const jsonLd = {
   description={paper.finding}
   jsonLd={jsonLd}
   ogType="article"
-  publishedTime={paper.date}
   ogImage={`/og/math/${paper.slug}.png`}
 >
-  <Fragment slot="head">
-    <meta name="citation_title" content={paper.title} />
-    <meta name="citation_author" content="Uyar, Ali" />
-    <meta name="citation_publication_date" content={paper.date.replaceAll("-", "/")} />
-    <meta name="citation_pdf_url" content={pdf} />
-    <meta name="citation_abstract_html_url" content={url} />
-    <meta name="citation_language" content="en" />
-  </Fragment>
+  {isOriginal && (
+    <Fragment slot="head">
+      <meta name="citation_title" content={paper.title} />
+      <meta name="citation_author" content="Uyar, Ali" />
+      <meta name="citation_publication_date" content="2026" />
+      <meta name="citation_pdf_url" content={pdf} />
+      <meta name="citation_abstract_html_url" content={url} />
+      <meta name="citation_language" content="en" />
+    </Fragment>
+  )}
 
   <article class="wrap paper">
     <header class="paper-head">
       <p class="small">
-        <a class="link" href="/math/">Formal Math</a>
+        <a class="link" href="/math/">Mathematics</a>
         <span class="muted"> / {kindLabel} / {paper.domain}</span>
       </p>
       <h1 class="paper-title">{paper.title}</h1>
       <p class="lede">{paper.contribution}</p>
 
       <dl class="facts small">
-        <div><dt>Date</dt><dd>{formatDate(paper.date)}</dd></div>
         <div><dt>Author</dt><dd>Ali Uyar</dd></div>
-        <div><dt>Verification</dt><dd class="pass-txt">{paper.verificationBadge}</dd></div>
+        <div><dt>Scope</dt><dd>{scopeLabel(paper)}</dd></div>
         {paper.originalTheorem && <div><dt>Original theorem</dt><dd>{paper.originalTheorem}</dd></div>}
+        {!isOriginal && <div><dt>Statement source</dt><dd>FormalConjectures / Left to Solve</dd></div>}
         <div>
           <dt>Source</dt>
           <dd>
@@ -81,41 +104,50 @@ const jsonLd = {
       </dl>
 
       <div class="actions">
-        <a class="btn" href={paper.pdfUrl}>Read the paper (PDF)</a>
-        <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">Inspect Lean 4 proof</a>
+        <a class="btn" href={paper.pdfUrl}>{isOriginal ? "Read the paper (PDF)" : "Read technical note (PDF)"}</a>
+        <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">Inspect Lean 4 source</a>
+        {!isOriginal && <a class="link" href={mathSummary.compendiumPdfUrl}>Full Compendium (PDF)</a>}
       </div>
     </header>
+
+    {paper.slug === "edge-folkman-652" && (
+      <div class="paper-figure">
+        <FolkmanPlate />
+      </div>
+    )}
 
     <div class="paper-grid">
       <div class="paper-body">
         <section>
-          <h2 class="label">Abstract</h2>
+          <h2 class="label">{isOriginal ? "Abstract" : "Summary"}</h2>
           <div class="abstract">
             {abstractBlocks.map((b) => <p>{b}</p>)}
           </div>
         </section>
 
         <section>
-          <h2 class="label">Why it matters</h2>
+          <h2 class="label">Context</h2>
           <p>{paper.whyItMatters}</p>
         </section>
 
         {paper.prs && paper.prs.length > 0 && (
           <section>
-            <h2 class="label">Verified pull request ledger ({paper.prs.length})</h2>
+            <h2 class="label">Pull request ledger ({paper.prs.length})</h2>
             <ul class="pr-list mono">
-              {paper.prs.slice(0, 20).map((pr) => (
-                <li>
-                  <a class="link" href={pr.url} target="_blank" rel="noreferrer">#{pr.number}</a>
-                  <span class="pr-id">{pr.id}</span>
-                  <span class={`pr-st ${pr.status === "merged" ? "is-merged" : "is-ver"}`}>
-                    {pr.status === "merged" ? "merged" : "check passed"}
-                  </span>
-                </li>
-              ))}
+              {paper.prs.slice(0, 20).map((pr) => {
+                const live = prByNumber.get(pr.number);
+                const state = live ? live.state : pr.status === "merged" ? "merged" : "pending";
+                return (
+                  <li>
+                    <a class="link" href={pr.url} target="_blank" rel="noreferrer">#{pr.number}</a>
+                    <span class="pr-id">{pr.id}</span>
+                    <span class="pr-st">{state === "merged" ? "merged" : "kernel-checked"}</span>
+                  </li>
+                );
+              })}
               {paper.prs.length > 20 && (
                 <li class="muted">
-                  + {paper.prs.length - 20} additional pull requests listed in the PDF and GitHub manifest.
+                  + {paper.prs.length - 20} additional PRs recorded in MANIFEST.json on GitHub.
                 </li>
               )}
             </ul>
@@ -133,7 +165,7 @@ const jsonLd = {
 
       <aside class="sheet small" aria-label="Verification data">
         <div class="sheet-block">
-          <h2 class="label">Headline metric</h2>
+          <h2 class="label">Result</h2>
           <p class="strong">{paper.metric}</p>
         </div>
         <div class="sheet-block">
@@ -141,13 +173,13 @@ const jsonLd = {
           <p>{paper.finding}</p>
         </div>
         <div class="sheet-block">
-          <h2 class="label">Verification setup</h2>
+          <h2 class="label">Verification</h2>
           <p>{paper.setup}</p>
         </div>
         <div class="sheet-block">
           <h2 class="label">Lean 4 audit</h2>
           <ul class="chips mono">
-            {paper.leanLines > 0 && <li>{paper.leanLines.toLocaleString("en-US")} lines</li>}
+            {!isOriginal && paper.leanLines > 0 && <li>{paper.leanLines.toLocaleString("en-US")} lines</li>}
             {paper.prCount ? <li>{paper.prCount} PR{paper.prCount === 1 ? "" : "s"}</li> : null}
             <li>0 sorry</li>
             <li>propext / choice / quot</li>
@@ -161,14 +193,14 @@ const jsonLd = {
         ) : null}
         <div class="sheet-block">
           <h2 class="label">Field</h2>
-          <p><a class="link" href="/math/#archive">{paper.domain}</a></p>
+          <p><a class="link" href="/math/">{paper.domain}</a></p>
         </div>
       </aside>
     </div>
 
     {related.length > 0 && (
       <aside class="related" aria-labelledby="related-h">
-        <h2 class="h3" id="related-h">Related mathematics papers</h2>
+        <h2 class="h3" id="related-h">Related mathematics</h2>
         <ul>
           {related.map((p) => (
             <li>
@@ -197,13 +229,14 @@ const jsonLd = {
   .facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0; }
   .facts dt { color: var(--muted); }
   .facts dd { margin: 2px 0 0; color: var(--strong); overflow-wrap: anywhere; }
-  .pass-txt { color: var(--pass) !important; }
+
+  .paper-figure { margin-top: clamp(44px, 6vw, 72px); }
 
   .paper-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 20rem;
     gap: 48px clamp(40px, 6vw, 96px);
-    margin-top: clamp(56px, 7vw, 96px);
+    margin-top: clamp(48px, 6vw, 84px);
     align-items: start;
   }
   .paper-body { display: grid; gap: 48px; max-width: var(--measure); }
@@ -234,7 +267,7 @@ const jsonLd = {
     align-items: baseline;
   }
   .pr-id { color: var(--text); overflow-wrap: anywhere; }
-  .pr-st { color: var(--pass); white-space: nowrap; }
+  .pr-st { color: var(--muted); white-space: nowrap; }
 
   .cite-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
   .bib {

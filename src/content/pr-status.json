@@ -1,0 +1,1550 @@
+{
+  "repo": "lefttosolve2/open-math-agents",
+  "author": "aliuyar1234",
+  "asOf": "2026-11-29T15:12:48Z",
+  "totalPrs": 154,
+  "mergedPrs": 100,
+  "pendingPrs": 54,
+  "prs": [
+    {
+      "number": 27595,
+      "id": "OpenQuantumProblem23.hasSICPOVM_68.R1.H1.R1.H2",
+      "rootId": "OpenQuantumProblem23.hasSICPOVM_68",
+      "state": "merged",
+      "headSha": "bf8c2c4d48b2355d1790e0f0c4a35d9982609bb4",
+      "mergedAt": "2026-11-28T13:44:36Z",
+      "createdAt": "2026-11-28T11:14:54Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/27595"
+    },
+    {
+      "number": 27708,
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R1.H2.R1",
+      "rootId": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable",
+      "state": "merged",
+      "headSha": "0269a7a5cd5c7566e3a333f5a4f91d6f23382d8c",
+      "mergedAt": "2026-11-28T13:48:21Z",
+      "createdAt": "2026-11-28T11:18:19Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/27708"
+    },
+    {
+      "number": 28236,
+      "id": "Arxiv.2605.02731.dean_conjecture.variants.six_le.R1.H1.R1.H1",
+      "rootId": "Arxiv.2605.02731.dean_conjecture.variants.six_le",
+      "state": "merged",
+      "headSha": "2831b18c89813690087e06875ef1a8d9ad5e0dc9",
+      "mergedAt": "2026-11-28T14:21:08Z",
+      "createdAt": "2026-11-28T11:36:38Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/28236"
+    },
+    {
+      "number": 28501,
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1",
+      "rootId": "Erdos1.erdos_1.variants.least_N_9",
+      "state": "merged",
+      "headSha": "25c5bf1aa34b45fe90d973d2e13876feced3c749",
+      "mergedAt": "2026-11-28T14:28:17Z",
+      "createdAt": "2026-11-28T11:48:50Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/28501"
+    },
+    {
+      "number": 28622,
+      "id": "Erdos1162.erdos_1162.variants.roney_dougal_tracey.R1.H2.R2.H1.R1.H1",
+      "rootId": "Erdos1162.erdos_1162.variants.roney_dougal_tracey",
+      "state": "merged",
+      "headSha": "f0cc70cb49148ec97d9fd36685def047e56fb099",
+      "mergedAt": "2026-11-28T14:31:01Z",
+      "createdAt": "2026-11-28T11:54:31Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/28622"
+    },
+    {
+      "number": 29763,
+      "id": "Mills.irrational.R1.H1",
+      "rootId": "Mills.irrational",
+      "state": "merged",
+      "headSha": "bd392933c08fdc5b7be125c03cdee7d5fc749b27",
+      "mergedAt": "2026-11-28T15:48:21Z",
+      "createdAt": "2026-11-28T12:44:34Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/29763"
+    },
+    {
+      "number": 29891,
+      "id": "Mills.irrational.R1.H2",
+      "rootId": "Mills.irrational",
+      "state": "merged",
+      "headSha": "36a16e200f5c39ce869a6af604efb26156e5cbbb",
+      "mergedAt": "2026-11-28T15:52:57Z",
+      "createdAt": "2026-11-28T12:50:10Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/29891"
+    },
+    {
+      "number": 30235,
+      "id": "Erdos413.erdos_413.parts.ii.R1.H1",
+      "rootId": "Erdos413.erdos_413.parts.ii",
+      "state": "merged",
+      "headSha": "e1c002af828edb665ef54a6e6263f1a773e4c67e",
+      "mergedAt": "2026-11-28T16:08:49Z",
+      "createdAt": "2026-11-28T13:05:40Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/30235"
+    },
+    {
+      "number": 30299,
+      "id": "Erdos933.erdos_933.variants.mahler.R1.H1.R1.H1",
+      "rootId": "Erdos933.erdos_933.variants.mahler",
+      "state": "merged",
+      "headSha": "34e6a23b6f2e1197c628f214230e66ece2169dc7",
+      "mergedAt": "2026-11-28T16:14:41Z",
+      "createdAt": "2026-11-28T13:08:18Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/30299"
+    },
+    {
+      "number": 31006,
+      "id": "AuslanderReiten.auslander_reiten.variants.normal",
+      "rootId": "AuslanderReiten.auslander_reiten.variants.normal",
+      "state": "merged",
+      "headSha": "e996a6e54afe31115a2c086717d14cce84651850",
+      "mergedAt": "2026-11-28T16:37:59Z",
+      "createdAt": "2026-11-28T13:37:13Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/31006"
+    },
+    {
+      "number": 35820,
+      "id": "Erdos591.erdos_591",
+      "rootId": "Erdos591.erdos_591",
+      "state": "merged",
+      "headSha": "4ec253f555dd4f9a9053eafd4f424689854ff187",
+      "mergedAt": "2026-11-28T19:25:56Z",
+      "createdAt": "2026-11-28T16:36:22Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/35820"
+    },
+    {
+      "number": 36161,
+      "id": "Arxiv.2607.27197.maxwell_conjecture.variants.three_charges.R1.H1",
+      "rootId": "Arxiv.2607.27197.maxwell_conjecture.variants.three_charges",
+      "state": "merged",
+      "headSha": "91108c6ef4e80ba78e71dc83399c6b6a857d9927",
+      "mergedAt": "2026-11-28T19:33:23Z",
+      "createdAt": "2026-11-28T16:49:57Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/36161"
+    },
+    {
+      "number": 36789,
+      "id": "Erdos118.erdos_118",
+      "rootId": "Erdos118.erdos_118",
+      "state": "merged",
+      "headSha": "46acf240bdfbf038502526f75c6ec34b88187dbf",
+      "mergedAt": "2026-11-28T19:51:24Z",
+      "createdAt": "2026-11-28T17:18:39Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/36789"
+    },
+    {
+      "number": 37022,
+      "id": "Erdos118.erdos_118.variants.larson",
+      "rootId": "Erdos118.erdos_118.variants.larson",
+      "state": "merged",
+      "headSha": "b728f7574cde56eb25faba9ff318bf5aa65d92fe",
+      "mergedAt": "2026-11-28T19:59:25Z",
+      "createdAt": "2026-11-28T17:29:53Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/37022"
+    },
+    {
+      "number": 37257,
+      "id": "Erdos643.erdos_643.variants.exact_t_ge_four",
+      "rootId": "Erdos643.erdos_643.variants.exact_t_ge_four",
+      "state": "merged",
+      "headSha": "141863dab065f84022c1d53c28d14b7a01088e7f",
+      "mergedAt": "2026-11-28T20:06:37Z",
+      "createdAt": "2026-11-28T17:41:07Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/37257"
+    },
+    {
+      "number": 37445,
+      "id": "Erdos525.erdos_525.variants.konyagin_schlag",
+      "rootId": "Erdos525.erdos_525.variants.konyagin_schlag",
+      "state": "merged",
+      "headSha": "72acca05a806c6dff6c4c9141946035db77df42f",
+      "mergedAt": "2026-11-28T20:14:41Z",
+      "createdAt": "2026-11-28T17:49:54Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/37445"
+    },
+    {
+      "number": 38560,
+      "id": "Erdos186.erdos_186.variants.pham_zakharov",
+      "rootId": "Erdos186.erdos_186.variants.pham_zakharov",
+      "state": "merged",
+      "headSha": "5ac793b0f8fcdeba05fa7d26438a1055cc9c5591",
+      "mergedAt": "2026-11-28T20:44:35Z",
+      "createdAt": "2026-11-28T18:40:53Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/38560"
+    },
+    {
+      "number": 38789,
+      "id": "Erdos131.erdos_131.variants.pham_zakharov",
+      "rootId": "Erdos131.erdos_131.variants.pham_zakharov",
+      "state": "merged",
+      "headSha": "87f50d7184c8fd138f1e8867d4f422148e5971c5",
+      "mergedAt": "2026-11-28T20:49:35Z",
+      "createdAt": "2026-11-28T18:53:08Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/38789"
+    },
+    {
+      "number": 39105,
+      "id": "Erdos570.erdos_570",
+      "rootId": "Erdos570.erdos_570",
+      "state": "merged",
+      "headSha": "5fe446922ebedb53dc99743c4cd8a45c92882076",
+      "mergedAt": "2026-11-28T20:55:02Z",
+      "createdAt": "2026-11-28T19:05:43Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/39105"
+    },
+    {
+      "number": 39208,
+      "id": "Arxiv.2605.02731.dean_conjecture.variants.six_le.R1.H2.R1",
+      "rootId": "Arxiv.2605.02731.dean_conjecture.variants.six_le",
+      "state": "merged",
+      "headSha": "8bb0a2ec92199f22f9fcb19c4f5bca7223160e13",
+      "mergedAt": "2026-11-28T20:59:14Z",
+      "createdAt": "2026-11-28T19:08:59Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/39208"
+    },
+    {
+      "number": 39219,
+      "id": "Erdos89.erdos_89.variants.n_dvd_log_n",
+      "rootId": "Erdos89.erdos_89.variants.n_dvd_log_n",
+      "state": "merged",
+      "headSha": "b38eef37cc9a42ab116be45297d124ccd0ab0096",
+      "mergedAt": "2026-11-28T20:59:13Z",
+      "createdAt": "2026-11-28T19:09:23Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/39219"
+    },
+    {
+      "number": 39250,
+      "id": "Erdos100.erdos_100.variants.guth_katz",
+      "rootId": "Erdos100.erdos_100.variants.guth_katz",
+      "state": "merged",
+      "headSha": "c0c5a699e3cd1fada9c3d86d18be9c64c293a447",
+      "mergedAt": "2026-11-28T20:59:51Z",
+      "createdAt": "2026-11-28T19:10:10Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/39250"
+    },
+    {
+      "number": 39458,
+      "id": "Arxiv.2605.02731.dean_conjecture.variants.six_le.R1.H1.R1.H2.R1",
+      "rootId": "Arxiv.2605.02731.dean_conjecture.variants.six_le",
+      "state": "merged",
+      "headSha": "6d4b066c0afaf5ca21f1beb4929e6b02066ab088",
+      "mergedAt": "2026-11-28T21:58:04Z",
+      "createdAt": "2026-11-28T19:17:13Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/39458"
+    },
+    {
+      "number": 40784,
+      "id": "Erdos95.erdos_95.variants.guth_katz",
+      "rootId": "Erdos95.erdos_95.variants.guth_katz",
+      "state": "merged",
+      "headSha": "5c55a042b86290af9ccc667a4104eb816b09f4a3",
+      "mergedAt": "2026-11-28T22:23:37Z",
+      "createdAt": "2026-11-28T19:56:04Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/40784"
+    },
+    {
+      "number": 42928,
+      "id": "PfisterPythagorasNumber.pfister_problem.variants.lower_bound.R1.H1",
+      "rootId": "PfisterPythagorasNumber.pfister_problem.variants.lower_bound",
+      "state": "merged",
+      "headSha": "8e6d333a58419a72533633c956f99fee2f099ec3",
+      "mergedAt": "2026-11-28T23:08:35Z",
+      "createdAt": "2026-11-28T20:58:02Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/42928"
+    },
+    {
+      "number": 43067,
+      "id": "Arxiv.2605.02731.dean_conjecture.variants.six_le.R1.H2.R1.H1",
+      "rootId": "Arxiv.2605.02731.dean_conjecture.variants.six_le",
+      "state": "merged",
+      "headSha": "9dd57edc21477b8aa3e433c7353702204edf8d9d",
+      "mergedAt": "2026-11-28T23:11:24Z",
+      "createdAt": "2026-11-28T21:03:40Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/43067"
+    },
+    {
+      "number": 43070,
+      "id": "Arxiv.2605.02731.dean_conjecture.variants.six_le.R1.H2.R1.H2",
+      "rootId": "Arxiv.2605.02731.dean_conjecture.variants.six_le",
+      "state": "merged",
+      "headSha": "57b6d52e64445d07c4bbaa222fdb1f15e8c1f18d",
+      "mergedAt": "2026-11-28T23:11:24Z",
+      "createdAt": "2026-11-28T21:03:51Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/43070"
+    },
+    {
+      "number": 44232,
+      "id": "Erdos143.erdos_143.parts.i",
+      "rootId": "Erdos143.erdos_143.parts.i",
+      "state": "merged",
+      "headSha": "7261deb3c081e64850091591f1780586ed87a70c",
+      "mergedAt": "2026-11-28T23:41:08Z",
+      "createdAt": "2026-11-28T21:54:15Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/44232"
+    },
+    {
+      "number": 44418,
+      "id": "Arxiv.2605.02731.dean_conjecture.variants.six_le.R1.H1.R1.H2.R1.H1",
+      "rootId": "Arxiv.2605.02731.dean_conjecture.variants.six_le",
+      "state": "merged",
+      "headSha": "72923ebbfca503da585fc9eb7e4eb381924d8d8c",
+      "mergedAt": "2026-11-28T23:45:05Z",
+      "createdAt": "2026-11-28T22:01:33Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/44418"
+    },
+    {
+      "number": 44425,
+      "id": "Arxiv.2605.02731.dean_conjecture.variants.six_le.R1.H1.R1.H2.R1.H2",
+      "rootId": "Arxiv.2605.02731.dean_conjecture.variants.six_le",
+      "state": "merged",
+      "headSha": "af798db0f017ad0df4a8fbb3651e3f713706374c",
+      "mergedAt": "2026-11-28T23:45:33Z",
+      "createdAt": "2026-11-28T22:01:42Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/44425"
+    },
+    {
+      "number": 45153,
+      "id": "GromovPolynomialGrowth.GromovPolynomialGrowthTheorem",
+      "rootId": "GromovPolynomialGrowth.GromovPolynomialGrowthTheorem",
+      "state": "merged",
+      "headSha": "3e11d51335fcfa063ac62e0199115138276b62f8",
+      "mergedAt": "2026-11-29T00:05:23Z",
+      "createdAt": "2026-11-28T22:27:18Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/45153"
+    },
+    {
+      "number": 45676,
+      "id": "Erdos980.erdos_980.R1.H1",
+      "rootId": "Erdos980.erdos_980",
+      "state": "merged",
+      "headSha": "28fc6f3e01eb05b3ef5cb58e60b7c0a15d76c23b",
+      "mergedAt": "2026-11-29T00:18:17Z",
+      "createdAt": "2026-11-28T22:43:20Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/45676"
+    },
+    {
+      "number": 49165,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H2.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "3b82be72f3d1d8f9e87f511172e4b9c4b4c75067",
+      "mergedAt": "2026-11-29T01:53:16Z",
+      "createdAt": "2026-11-29T00:05:12Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/49165"
+    },
+    {
+      "number": 49486,
+      "id": "ChebyshevBias.knapowski_turan_natural_density_false",
+      "rootId": "ChebyshevBias.knapowski_turan_natural_density_false",
+      "state": "merged",
+      "headSha": "7c4f6e93b5484d7dba6504e0676424d0e9bb2570",
+      "mergedAt": "2026-11-29T02:00:27Z",
+      "createdAt": "2026-11-29T00:12:21Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/49486"
+    },
+    {
+      "number": 50510,
+      "id": "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.ii.R1.H1",
+      "rootId": "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.ii",
+      "state": "merged",
+      "headSha": "776deff8a6599b2b12fd68c31d40bd679859eb75",
+      "mergedAt": "2026-11-29T02:20:28Z",
+      "createdAt": "2026-11-29T00:36:52Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/50510"
+    },
+    {
+      "number": 51326,
+      "id": "Erdos1081.erdos_1081",
+      "rootId": "Erdos1081.erdos_1081",
+      "state": "merged",
+      "headSha": "430397c534bc851ecc6ad3e129c17277a1690475",
+      "mergedAt": "2026-11-29T02:38:20Z",
+      "createdAt": "2026-11-29T00:58:28Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/51326"
+    },
+    {
+      "number": 52798,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "baf7dce598db28b079380cd1110f5b48f82fde05",
+      "mergedAt": "2026-11-29T03:12:11Z",
+      "createdAt": "2026-11-29T01:38:31Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/52798"
+    },
+    {
+      "number": 52804,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H2.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "a0d39604b7137a701968985b6cabb49357dfd0ce",
+      "mergedAt": "2026-11-29T03:12:30Z",
+      "createdAt": "2026-11-29T01:38:40Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/52804"
+    },
+    {
+      "number": 53444,
+      "id": "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.ii.R1.H2",
+      "rootId": "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.ii",
+      "state": "merged",
+      "headSha": "4bd7671eec9f7c775c684a34a09e0b940127a9fe",
+      "mergedAt": "2026-11-29T03:31:17Z",
+      "createdAt": "2026-11-29T01:57:40Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/53444"
+    },
+    {
+      "number": 53533,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H2.R1.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "a6c553563109808112d6573244bf0bea634f874c",
+      "mergedAt": "2026-11-29T03:34:12Z",
+      "createdAt": "2026-11-29T02:00:52Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/53533"
+    },
+    {
+      "number": 53540,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H2.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "faf3fd7bb01e57f23ac8b0011b53f2f730d390c8",
+      "mergedAt": "2026-11-29T03:34:56Z",
+      "createdAt": "2026-11-29T02:01:02Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/53540"
+    },
+    {
+      "number": 54401,
+      "id": "AlspachConjecture.alspach_conjecture.variants.long_cycles.R2.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.long_cycles",
+      "state": "merged",
+      "headSha": "435eedf5492180b5f590ffac1aff5990945e142b",
+      "mergedAt": "2026-11-29T03:57:03Z",
+      "createdAt": "2026-11-29T02:19:04Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/54401"
+    },
+    {
+      "number": 54408,
+      "id": "AlspachConjecture.alspach_conjecture.variants.long_cycles.R2.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.long_cycles",
+      "state": "merged",
+      "headSha": "96c752e93874cc363504be3c44ba2a46722cf330",
+      "mergedAt": "2026-11-29T03:57:03Z",
+      "createdAt": "2026-11-29T02:19:14Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/54408"
+    },
+    {
+      "number": 55463,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "6fbec2cda036320f385c6ff0a43ba0304558999f",
+      "mergedAt": "2026-11-29T04:27:08Z",
+      "createdAt": "2026-11-29T02:42:43Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/55463"
+    },
+    {
+      "number": 56342,
+      "id": "Erdos88.erdos_88.variants.kwan_sah_sauermann_sawhney",
+      "rootId": "Erdos88.erdos_88.variants.kwan_sah_sauermann_sawhney",
+      "state": "merged",
+      "headSha": "4acda4b44ffee13f0d9aca3a4f6f2b6de8c90340",
+      "mergedAt": "2026-11-29T04:44:06Z",
+      "createdAt": "2026-11-29T02:59:23Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/56342"
+    },
+    {
+      "number": 57392,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H1.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "be1813805261b7016744fca234aa256d3a40b50c",
+      "mergedAt": "2026-11-29T05:02:39Z",
+      "createdAt": "2026-11-29T03:16:29Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/57392"
+    },
+    {
+      "number": 57403,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H2.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "aca7c1ac16ba8105815e39aa8cd2cc0e43bf12e3",
+      "mergedAt": "2026-11-29T05:02:59Z",
+      "createdAt": "2026-11-29T03:16:38Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/57403"
+    },
+    {
+      "number": 57415,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "dcf3767c2799fdeda9c45152d310075b306316d9",
+      "mergedAt": "2026-11-29T05:03:19Z",
+      "createdAt": "2026-11-29T03:16:48Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/57415"
+    },
+    {
+      "number": 57420,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "f312e9d1968a28545453f52ca8c285a15d60ff41",
+      "mergedAt": "2026-11-29T05:03:26Z",
+      "createdAt": "2026-11-29T03:16:56Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/57420"
+    },
+    {
+      "number": 57622,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H2.R1.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "a21a744553d45b477ea062f482e397cc553cab83",
+      "mergedAt": "2026-11-29T05:07:59Z",
+      "createdAt": "2026-11-29T03:20:18Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/57622"
+    },
+    {
+      "number": 57629,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H2.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "6405a51588239d20378123b8d3de5c6c17b1129b",
+      "mergedAt": "2026-11-29T05:07:59Z",
+      "createdAt": "2026-11-29T03:20:28Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/57629"
+    },
+    {
+      "number": 62002,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H1.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "8872dc058402970af174d4e2f157ce13639c520a",
+      "mergedAt": "2026-11-29T06:49:55Z",
+      "createdAt": "2026-11-29T04:37:19Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/62002"
+    },
+    {
+      "number": 62103,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H2.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "89800b477167836743e6cae6f52b25dfa5a59d3a",
+      "mergedAt": "2026-11-29T06:52:50Z",
+      "createdAt": "2026-11-29T04:39:24Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/62103"
+    },
+    {
+      "number": 62265,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "4b2b090488aaa17b43cd92768587a48a9b7a6066",
+      "mergedAt": "2026-11-29T06:56:21Z",
+      "createdAt": "2026-11-29T04:42:30Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/62265"
+    },
+    {
+      "number": 62401,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "110a4f428de3ae6233fb9818016b9741ecc5e046",
+      "mergedAt": "2026-11-29T06:58:18Z",
+      "createdAt": "2026-11-29T04:44:56Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/62401"
+    },
+    {
+      "number": 63400,
+      "id": "ShelahSpencerZeroOneLaw.zeroOne_rational.R1.H2",
+      "rootId": "ShelahSpencerZeroOneLaw.zeroOne_rational",
+      "state": "merged",
+      "headSha": "d6788e93aec0e2543ed07135d3869a4bdddbade5",
+      "mergedAt": "2026-11-29T07:22:12Z",
+      "createdAt": "2026-11-29T05:02:11Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/63400"
+    },
+    {
+      "number": 63738,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H1.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "4d9b4220cec0587d0bec8a3bceaebaf95d217c40",
+      "mergedAt": "2026-11-29T07:29:13Z",
+      "createdAt": "2026-11-29T05:06:58Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/63738"
+    },
+    {
+      "number": 63751,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H2.R1.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "8a3eb5e8648a8f50a5c1bf5054f3947d02646233",
+      "mergedAt": "2026-11-29T07:29:36Z",
+      "createdAt": "2026-11-29T05:07:06Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/63751"
+    },
+    {
+      "number": 63759,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H2.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "816c76a6aaa75717d5c78a933b1ad31f20029c1e",
+      "mergedAt": "2026-11-29T07:29:36Z",
+      "createdAt": "2026-11-29T05:07:15Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/63759"
+    },
+    {
+      "number": 63781,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H2.R1.H3",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "8e2f4ec4cda82fb0af443e51813eaaf778bc950e",
+      "mergedAt": "2026-11-29T07:29:59Z",
+      "createdAt": "2026-11-29T05:07:24Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/63781"
+    },
+    {
+      "number": 63799,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H2.R1.H4",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "3fa703e7c486dff7bcad92ddbcb9c6e7789c8f05",
+      "mergedAt": "2026-11-29T07:29:58Z",
+      "createdAt": "2026-11-29T05:07:32Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/63799"
+    },
+    {
+      "number": 63805,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "d2afab3d74e30e2a890066812a5ff3f9aa905ebb",
+      "mergedAt": "2026-11-29T07:30:10Z",
+      "createdAt": "2026-11-29T05:07:40Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/63805"
+    },
+    {
+      "number": 63816,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "32d9dc689c87eaccaad1944767a69e85b2e90a48",
+      "mergedAt": "2026-11-29T07:30:11Z",
+      "createdAt": "2026-11-29T05:07:50Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/63816"
+    },
+    {
+      "number": 63826,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "73b72846244bdc50416ad7fdc3df89c10347b692",
+      "mergedAt": "2026-11-29T07:30:24Z",
+      "createdAt": "2026-11-29T05:08:01Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/63826"
+    },
+    {
+      "number": 63838,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "6e52268b522c4aa1c47fd7e7f7c0169ada817c78",
+      "mergedAt": "2026-11-29T07:30:36Z",
+      "createdAt": "2026-11-29T05:08:10Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/63838"
+    },
+    {
+      "number": 63852,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H3",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "5b5a6c2728d018c91dec2da1d8f0b63b47ac6ad0",
+      "mergedAt": "2026-11-29T07:30:49Z",
+      "createdAt": "2026-11-29T05:08:19Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/63852"
+    },
+    {
+      "number": 63862,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "1691465dc722afe376256a1b2dead100f6ca818c",
+      "mergedAt": "2026-11-29T07:30:49Z",
+      "createdAt": "2026-11-29T05:08:27Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/63862"
+    },
+    {
+      "number": 66392,
+      "id": "Erdos448.erdos_448.variants.hall_tenenbaum_upper_bound",
+      "rootId": "Erdos448.erdos_448.variants.hall_tenenbaum_upper_bound",
+      "state": "merged",
+      "headSha": "29d2466aae6d2998cb25b94375dd95807fd39687",
+      "mergedAt": "2026-11-29T08:59:39Z",
+      "createdAt": "2026-11-29T05:57:03Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/66392"
+    },
+    {
+      "number": 66951,
+      "id": "Erdos448.erdos_448.variants.erdos_tenenbaum.R1.H2",
+      "rootId": "Erdos448.erdos_448.variants.erdos_tenenbaum",
+      "state": "merged",
+      "headSha": "4d4823f6c988d07c78ba68dfd538c43ab3191819",
+      "mergedAt": "2026-11-29T09:32:24Z",
+      "createdAt": "2026-11-29T06:07:00Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/66951"
+    },
+    {
+      "number": 67851,
+      "id": "Erdos787.erdos_787.variants.beker",
+      "rootId": "Erdos787.erdos_787.variants.beker",
+      "state": "merged",
+      "headSha": "20ddfb0969ef8c26d90a3da129e9896a628ed338",
+      "mergedAt": "2026-11-29T09:56:14Z",
+      "createdAt": "2026-11-29T06:22:53Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/67851"
+    },
+    {
+      "number": 68715,
+      "id": "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one.R1.H2",
+      "rootId": "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one",
+      "state": "merged",
+      "headSha": "3abafdafb340ce5f39d40886d0b62fa4f6c824a6",
+      "mergedAt": "2026-11-29T10:18:38Z",
+      "createdAt": "2026-11-29T06:39:59Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/68715"
+    },
+    {
+      "number": 69106,
+      "id": "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one.R1.H2",
+      "rootId": "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one",
+      "state": "merged",
+      "headSha": "a7e315da1ab87a5bdee50f1c68655242e27b33b2",
+      "mergedAt": "2026-11-29T10:27:52Z",
+      "createdAt": "2026-11-29T06:48:03Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/69106"
+    },
+    {
+      "number": 69609,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H1.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "45796519d5c01908d825fc419185c2bcf5dc5085",
+      "mergedAt": "2026-11-29T10:44:47Z",
+      "createdAt": "2026-11-29T06:56:52Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/69609"
+    },
+    {
+      "number": 69717,
+      "id": "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one.R1.H1",
+      "rootId": "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one",
+      "state": "merged",
+      "headSha": "0a08b3dad1cb8c296de7a700ed6924d6054f9e78",
+      "mergedAt": "2026-11-29T10:46:51Z",
+      "createdAt": "2026-11-29T06:59:15Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/69717"
+    },
+    {
+      "number": 69738,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H2.R1.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "955cb20d6c31b647231cf9f51fc4bababd6c7522",
+      "mergedAt": "2026-11-29T10:47:56Z",
+      "createdAt": "2026-11-29T06:59:34Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/69738"
+    },
+    {
+      "number": 69749,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H2.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "52f5b34a166d53d9ac161dec290ead34a6b12557",
+      "mergedAt": "2026-11-29T10:48:26Z",
+      "createdAt": "2026-11-29T06:59:44Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/69749"
+    },
+    {
+      "number": 69755,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H2.R1.H3",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "71068546bd6319186e9a5926a9dbb3bb4221a8d2",
+      "mergedAt": "2026-11-29T10:48:29Z",
+      "createdAt": "2026-11-29T06:59:52Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/69755"
+    },
+    {
+      "number": 69762,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H2.R1.H4",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "594450494ae8640f1a50ae9a95801e3d954fb2f4",
+      "mergedAt": "2026-11-29T10:47:40Z",
+      "createdAt": "2026-11-29T06:59:59Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/69762"
+    },
+    {
+      "number": 69773,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "53cfa9fbd7c511e839f57b388958c240d4372198",
+      "mergedAt": "2026-11-29T10:48:46Z",
+      "createdAt": "2026-11-29T07:00:06Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/69773"
+    },
+    {
+      "number": 69778,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "b778ba0a5d3bca0d0085fdc56027a6b872094a13",
+      "mergedAt": "2026-11-29T10:48:47Z",
+      "createdAt": "2026-11-29T07:00:14Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/69778"
+    },
+    {
+      "number": 69994,
+      "id": "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one.R1.H1",
+      "rootId": "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one",
+      "state": "merged",
+      "headSha": "5ed4b259017d66c90760032fd843759610cfbea2",
+      "mergedAt": "2026-11-29T10:55:52Z",
+      "createdAt": "2026-11-29T07:03:09Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/69994"
+    },
+    {
+      "number": 70073,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "9444228cdac3ec9960726c3131ee214a27c5b557",
+      "mergedAt": "2026-11-29T10:59:15Z",
+      "createdAt": "2026-11-29T07:04:48Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/70073"
+    },
+    {
+      "number": 70080,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "aa0a32436ba45cdc2e80db50f76c2605432df6fb",
+      "mergedAt": "2026-11-29T10:59:27Z",
+      "createdAt": "2026-11-29T07:04:57Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/70080"
+    },
+    {
+      "number": 70091,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H3",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "f09d580745564bd994b2a2ab78e1ab21e3c9458f",
+      "mergedAt": "2026-11-29T10:59:26Z",
+      "createdAt": "2026-11-29T07:05:05Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/70091"
+    },
+    {
+      "number": 70095,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "merged",
+      "headSha": "ec59c1d2b0d420a41a8fd8a490c3a07acc602a0b",
+      "mergedAt": "2026-11-29T10:59:26Z",
+      "createdAt": "2026-11-29T07:05:12Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/70095"
+    },
+    {
+      "number": 70194,
+      "id": "Erdos448.erdos_448.variants.hall_tenenbaum_distribution",
+      "rootId": "Erdos448.erdos_448.variants.hall_tenenbaum_distribution",
+      "state": "merged",
+      "headSha": "61f13eebfd4cfffdf1b0e88777a5ec6584d0f6cc",
+      "mergedAt": "2026-11-29T11:01:08Z",
+      "createdAt": "2026-11-29T07:06:48Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/70194"
+    },
+    {
+      "number": 71918,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H1.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "78553ee748e40f3be2deac62cab8991ac3c27dfc",
+      "mergedAt": "2026-11-29T11:47:43Z",
+      "createdAt": "2026-11-29T07:34:09Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/71918"
+    },
+    {
+      "number": 71929,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "b6f556d3b793786b7cfb20b0d72945cc110c2586",
+      "mergedAt": "2026-11-29T11:49:29Z",
+      "createdAt": "2026-11-29T07:34:17Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/71929"
+    },
+    {
+      "number": 71940,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "a8270a307fde17b283420ea8a62a03e41f6b6ab0",
+      "mergedAt": "2026-11-29T11:49:37Z",
+      "createdAt": "2026-11-29T07:34:26Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/71940"
+    },
+    {
+      "number": 71953,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "7ccd89611b5ef94785fc42ddb8f4edfeef758dd6",
+      "mergedAt": "2026-11-29T11:52:02Z",
+      "createdAt": "2026-11-29T07:34:36Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/71953"
+    },
+    {
+      "number": 71974,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "c05895056e5c2c45b982ab3776eadfee73f098b6",
+      "mergedAt": "2026-11-29T11:52:02Z",
+      "createdAt": "2026-11-29T07:34:54Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/71974"
+    },
+    {
+      "number": 71985,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "4b4a03463d11498a3603b08804903e534683f7b6",
+      "mergedAt": "2026-11-29T11:53:07Z",
+      "createdAt": "2026-11-29T07:35:01Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/71985"
+    },
+    {
+      "number": 71995,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "5d7922cc2058bf6bcd1b352e5b25e863300bdcaa",
+      "mergedAt": "2026-11-29T11:53:08Z",
+      "createdAt": "2026-11-29T07:35:08Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/71995"
+    },
+    {
+      "number": 72003,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H1.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "46d5da69b81be1beff63140d874776f2f69eccc6",
+      "mergedAt": "2026-11-29T11:53:07Z",
+      "createdAt": "2026-11-29T07:35:17Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/72003"
+    },
+    {
+      "number": 72012,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "b23a97d448f326b445af0319ccd600719d02166a",
+      "mergedAt": "2026-11-29T11:53:07Z",
+      "createdAt": "2026-11-29T07:35:25Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/72012"
+    },
+    {
+      "number": 72025,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "b02e82e38dc197e5dca1ec7779e59a342c3b3735",
+      "mergedAt": "2026-11-29T11:53:16Z",
+      "createdAt": "2026-11-29T07:35:34Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/72025"
+    },
+    {
+      "number": 72036,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "merged",
+      "headSha": "bae98825c7582af58788aa1b13b54091311dc759",
+      "mergedAt": "2026-11-29T11:53:47Z",
+      "createdAt": "2026-11-29T07:35:42Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/72036"
+    },
+    {
+      "number": 74359,
+      "id": "Erdos360.erdos_360.R1.H4.R1.H4.R1.H1",
+      "rootId": "Erdos360.erdos_360",
+      "state": "merged",
+      "headSha": "f06fa144209c889d13066d291d96e44f7160da9c",
+      "mergedAt": "2026-11-29T13:21:00Z",
+      "createdAt": "2026-11-29T08:17:21Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/74359"
+    },
+    {
+      "number": 75559,
+      "id": "Erdos387.erdos_387.R1.H2",
+      "rootId": "Erdos387.erdos_387",
+      "state": "merged",
+      "headSha": "dd9edd906062bd5b59f204d267113db5397081db",
+      "mergedAt": "2026-11-29T13:51:30Z",
+      "createdAt": "2026-11-29T08:39:44Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/75559"
+    },
+    {
+      "number": 77986,
+      "id": "Erdos114.erdos_114.variants.large_n.R1.H2",
+      "rootId": "Erdos114.erdos_114.variants.large_n",
+      "state": "merged",
+      "headSha": "aad7078a253f3f9f21235491df834b5b973a41d6",
+      "mergedAt": "2026-11-29T14:47:03Z",
+      "createdAt": "2026-11-29T09:26:20Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/77986"
+    },
+    {
+      "number": 79344,
+      "id": "opg-edge-disjoint-hamilton-cycles",
+      "rootId": "opg-edge-disjoint-hamilton-cycles",
+      "state": "pending",
+      "headSha": "8a6c96278239cdba914b6e8c483086838aad1436",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T09:49:28Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/79344"
+    },
+    {
+      "number": 82386,
+      "id": "opg-what-is-the-largest-graph-of-positive-curvature.R2",
+      "rootId": "opg-what-is-the-largest-graph-of-positive-curvature",
+      "state": "pending",
+      "headSha": "4ec78b01fc795ac6e94bb1e5ff59c0934eb59f6c",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T10:38:58Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/82386"
+    },
+    {
+      "number": 83355,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H1.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "pending",
+      "headSha": "01893b745eeec77bf7e1899a692e7d36f599f014",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T10:53:59Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/83355"
+    },
+    {
+      "number": 83364,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H2.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "pending",
+      "headSha": "5bb10688f27cfb005b2e40806962d4843949eaef",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T10:54:02Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/83364"
+    },
+    {
+      "number": 83367,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H3.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "pending",
+      "headSha": "687cf42aab82f5d97c6eb154b2515b4d54109027",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T10:54:04Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/83367"
+    },
+    {
+      "number": 83376,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H4.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "pending",
+      "headSha": "4e88e501b64c0c4514b705f29627fb1df3c6aa16",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T10:54:07Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/83376"
+    },
+    {
+      "number": 83385,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "pending",
+      "headSha": "e92a9444bedc3f583af057a6a6830b8db71482c7",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T10:54:10Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/83385"
+    },
+    {
+      "number": 83387,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H2.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "pending",
+      "headSha": "de6c73d37345ed8d56a3c8508008d0214f9e5e17",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T10:54:12Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/83387"
+    },
+    {
+      "number": 83397,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H3.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "pending",
+      "headSha": "bea5ce03c8720a1d802d3ce9dc0da9b8f632eb84",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T10:54:16Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/83397"
+    },
+    {
+      "number": 83407,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H4.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "pending",
+      "headSha": "767fb6a2f1fc01c323bbcba61c9d6c4b68a15d32",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T10:54:19Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/83407"
+    },
+    {
+      "number": 84054,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H1.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "pending",
+      "headSha": "2172181ad2475d533ad5421b1d67a6bd9a4bbc6b",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:03:40Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/84054"
+    },
+    {
+      "number": 84062,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H2.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "pending",
+      "headSha": "a3579ed07988ec926eb79ce8487af8c58d4c35a6",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:03:44Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/84062"
+    },
+    {
+      "number": 84068,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H1.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "pending",
+      "headSha": "6097a77e51db74bea40a5bc3484f50e3d94da3d7",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:03:47Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/84068"
+    },
+    {
+      "number": 84071,
+      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
+      "state": "pending",
+      "headSha": "7a95cc33fadd436106d08db510683f444aa8f005",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:03:51Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/84071"
+    },
+    {
+      "number": 84925,
+      "id": "Bugeaud32.adamczewski_faverjon.R1.H1",
+      "rootId": "Bugeaud32.adamczewski_faverjon",
+      "state": "pending",
+      "headSha": "2a062f7f0811aa110ef9dd471883243b4614a23c",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:17:46Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/84925"
+    },
+    {
+      "number": 87404,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H1.R1.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "2fb002eefe9a23391092d0d411f059de96a82613",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:51:13Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87404"
+    },
+    {
+      "number": 87407,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H1.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "9be85f529107e504e612e5497de302e6a129e4af",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:51:17Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87407"
+    },
+    {
+      "number": 87412,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H1.R1.H3",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "91d2fc1c480a5e53f556bd3b33549d572851cd7f",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:51:20Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87412"
+    },
+    {
+      "number": 87414,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H1.R1.H4",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "f9de04918d5687cc72dae3b675c1789def561794",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:51:23Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87414"
+    },
+    {
+      "number": 87419,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "371546645afc5fc10c7ca35ed93b9f760358bb5f",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:51:26Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87419"
+    },
+    {
+      "number": 87424,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "f17ae543b3b46ead6d013a4c8a50c9d531c2f670",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:51:29Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87424"
+    },
+    {
+      "number": 87426,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2.R1.H3",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "6bc8d60c4365b90ee44571db402bcb1ab3d122a8",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:51:32Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87426"
+    },
+    {
+      "number": 87429,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2.R1.H4",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "c0908e1af690cf62d8397f812c6a0e28cdcb48ca",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:51:35Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87429"
+    },
+    {
+      "number": 87654,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "2d3d2bfa61de6f102eabefeafdc6d04f97455e37",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:55:14Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87654"
+    },
+    {
+      "number": 87658,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "1bf1b53b5f14ac1351a6389670485fbf8ed16679",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:55:17Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87658"
+    },
+    {
+      "number": 87661,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H3",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "7eeb23f19fc8bc27c13c66bdb5a401be17f5fb8e",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:55:20Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87661"
+    },
+    {
+      "number": 87666,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H4",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "1623639e99fbec51f0a46b03a79b352c6d20476a",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:55:23Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87666"
+    },
+    {
+      "number": 87673,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4.R1.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "a947a53a4d121cad955acafc29f4108b071f5331",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:55:27Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87673"
+    },
+    {
+      "number": 87674,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "92de6ce00df88606934f783b29476a05b9b63bbd",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:55:30Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87674"
+    },
+    {
+      "number": 87675,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4.R1.H3",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "1092b0787931f95a3c7b22c3a9bc217f49f28f8c",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:55:32Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87675"
+    },
+    {
+      "number": 87679,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "4d8a742ead30c9eaf0f545701e5f0213ea5153ea",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:55:34Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87679"
+    },
+    {
+      "number": 87684,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "bed3034c246e7c0c9d808322d39947f2649b5329",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:55:37Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87684"
+    },
+    {
+      "number": 87690,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "2d3a3ddf7d273514c0394abd6e1beae20ed8c83f",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:55:43Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87690"
+    },
+    {
+      "number": 87694,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H4",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "55181f8a3df5bf92c7e82fb606af43f7e8b5bd8f",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:55:45Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87694"
+    },
+    {
+      "number": 87699,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "239d4e1da990cfee3e3031076fa33f97f53ba8e2",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:55:51Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87699"
+    },
+    {
+      "number": 87703,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "c1781777d537ed410fb7eb91d39da0d72d1cfe5d",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:55:55Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87703"
+    },
+    {
+      "number": 87710,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "7ed02ae38390acf60dc646ad6a45a313989d4291",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:56:00Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87710"
+    },
+    {
+      "number": 87713,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H4.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "0e4fe03cd1011f5dab12da7d514c4ebae41b610e",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:56:04Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87713"
+    },
+    {
+      "number": 87715,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "3aff0f0448c47f6fda334ee2cf6f39b420e8c795",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:56:06Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87715"
+    },
+    {
+      "number": 87721,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "aed432c1271df1fe62ca59cc7847dd5955b2f32b",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:56:09Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87721"
+    },
+    {
+      "number": 87728,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H3.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "6dc2f538de201d1c883944a5b80f7da87e06402e",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:56:12Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87728"
+    },
+    {
+      "number": 87733,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "87082cb4c0e878ca1557c175d42d560f6c92dc55",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:56:15Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87733"
+    },
+    {
+      "number": 87736,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H1.R1.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "6e63f2123b2a649c33ebeee12cef1a959b09ea2d",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:56:18Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87736"
+    },
+    {
+      "number": 87739,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H1.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "186eced5880c172252a5e7e1a174fb58dcab55fc",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:56:21Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87739"
+    },
+    {
+      "number": 87740,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H1.R1.H3",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "c04bedadc6eac01b117860659da763a158574656",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:56:24Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87740"
+    },
+    {
+      "number": 87742,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "617a73ff75df3609dcefaa28f49e611b725b4166",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:56:27Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87742"
+    },
+    {
+      "number": 87747,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "d312d5eff0b39a00f03f4e0aff48326abadbf1f2",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:56:33Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87747"
+    },
+    {
+      "number": 87752,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1.H3",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "2c05871f327e56afec0c6421e8e61c0de6e5324d",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:56:36Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87752"
+    },
+    {
+      "number": 87757,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H1",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "31d9ffcedb320985bd18c5db36eb6743d2e334f9",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:56:40Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87757"
+    },
+    {
+      "number": 87761,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H2",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "78e6e337d115e45c0ad4e2b5496feeecfea43f70",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:56:43Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87761"
+    },
+    {
+      "number": 87763,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H3",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "97e41b3a53924771c500419378f9ab2ee7a333b5",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:56:46Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87763"
+    },
+    {
+      "number": 87767,
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H4",
+      "rootId": "AlspachConjecture.alspach_conjecture",
+      "state": "pending",
+      "headSha": "09b55ce6fed41c000fe58e92c3f3022958e6fc27",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T11:56:48Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/87767"
+    },
+    {
+      "number": 88333,
+      "id": "Erdos599.erdos_599",
+      "rootId": "Erdos599.erdos_599",
+      "state": "pending",
+      "headSha": "a5491c08bc523e5ce3eac5467c42c05dee5559ac",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T12:05:19Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/88333"
+    },
+    {
+      "number": 88555,
+      "id": "Erdos599.erdos_599.variants.aharoni_berger",
+      "rootId": "Erdos599.erdos_599.variants.aharoni_berger",
+      "state": "pending",
+      "headSha": "1089904c7b200d4d72847182806b83c0aada7efd",
+      "mergedAt": null,
+      "createdAt": "2026-11-29T12:08:21Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/88555"
+    }
+  ]
+}

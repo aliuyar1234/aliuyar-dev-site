@@ -1,23 +1,51 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import MathArchive from "../../components/MathArchive";
+import FolkmanPlate from "../../components/FolkmanPlate.astro";
+import CopyButton from "../../components/CopyButton.astro";
 import { SITE } from "../../lib/site";
-import { MATH_DOMAINS, mathPapers, mathSummary } from "../../lib/math";
+import {
+  compendiumBibtex,
+  formalizationPapers,
+  furtherOriginals,
+  leadFormalizations,
+  leadOriginals,
+  mathSummary,
+  originalMathPapers,
+  prStatus,
+  scopeLabel,
+} from "../../lib/math";
 
-const title = "Formal Mathematics and Lean 4 Proofs | Ali Uyar";
+const title = "Mathematics and Lean 4 Verification | Ali Uyar";
 const description =
-  "Original combinatorial bounds, including F_e(3,3;4) <= 652, and machine-checked Lean 4 formalizations of 47 landmark theorems across 579,924 verified lines, each with source code and a compiled PDF.";
+  "Original bounds in extremal combinatorics, including F_e(3,3;4) <= 652 and Ryser's conjecture at r = 6, alongside 47 landmark theorems formalized across 579,924 lines of Lean 4.";
+
+const erdos599Lean = `theorem erdos_599.variants.aharoni_berger :
+    ∀ (V : Type) (G : SimpleGraph V) (A B : Set V),
+      ∃ (ι : Type) (a b : ι → V) (p : ∀ i, G.Walk (a i) (b i)) (S : Set V),
+        (∀ i, a i ∈ A) ∧ (∀ i, b i ∈ B) ∧ (∀ i, (p i).IsPath) ∧
+        (Pairwise fun i j => Disjoint {v | v ∈ (p i).support} {v | v ∈ (p j).support}) ∧
+        S ⊆ {v | ∃ i, v ∈ (p i).support} ∧
+        (∀ i, ∃! v, v ∈ S ∧ v ∈ (p i).support) ∧
+        (∀ a' ∈ A, ∀ b' ∈ B, ∀ q : G.Walk a' b', q.IsPath → ∃ v ∈ q.support, v ∈ S)`;
+
+const leadTableMeta: Record<string, { result: string; prior: string }> = {
+  "edge-folkman-652": { result: "F_e(3,3;4) <= 652", prior: "786 (Lange, Radziszowski & Xu, 2012)" },
+  "ryser-conjecture-intersecting": { result: "Intersecting Ryser r = 6 (tau <= 5)", prior: "Open since Tuza (1983, r = 5)" },
+  "ryser-conjecture-4-partite": { result: "Non-intersecting Ryser (4, 3): tau <= 9", prior: "nu <= 2 only (Gyarfas 1977; White 2026)" },
+  "caccetta-haggkvist-all-orders": { result: "Caccetta-Haggkvist <= 1453/4292 (0.338537)", prior: "0.3465 (Hladky, Kral & Norin, 2017)" },
+  "turan-density-k4-minus": { result: "pi(K4^(3)-) <= 0.28694473 (exact rational)", prior: "0.2871 (Baber & Talbot, 2011)" },
+};
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "Formal Mathematics and Machine-Checked Proofs",
+  name: "Mathematics and Lean 4 Verification",
   url: `${SITE.url}/math/`,
   author: { "@id": SITE.personId },
   description,
   mainEntity: {
     "@type": "ItemList",
-    itemListElement: mathPapers.map((p, i) => ({
+    itemListElement: originalMathPapers.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
       url: `${SITE.url}/math/${p.slug}/`,
@@ -28,312 +56,333 @@ const jsonLd = {
 ---
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd} ogImage="/og/math.png">
-  <header class="wrap math-head">
-    <p class="mono math-eyebrow">
-      <span class="math-dot" aria-hidden="true"></span>
-      FORMAL VERIFICATION &amp; COMBINATORICS ARCHIVE
-    </p>
-    <h1 class="h1">Formal Mathematics</h1>
+  <header class="wrap page-head">
+    <h1 class="h1">Mathematics</h1>
     <p class="lede">
-      Original combinatorial bounds and machine-checked Lean 4 formalizations of landmark theorems.
-      Every entry ships with its full proof source, verification scope, and a compiled PDF manuscript.
+      Original combinatorial bounds and a Lean 4 formalization archive covering {mathSummary.landmarkTheorems} landmark
+      theorems. Every result ships with full proof source and a compiled PDF.
     </p>
-
-    <dl class="stat-strip" aria-label="Archive metrics">
-      <div>
-        <dt class="small muted">Edge Folkman record</dt>
-        <dd class="num">F<sub>e</sub>(3,3;4) &le; 652</dd>
-        <span class="small muted">-134 vs published 2012 bound</span>
-      </div>
-      <div>
-        <dt class="small muted">Verified Lean 4</dt>
-        <dd class="num">{mathSummary.totalLeanLines.toLocaleString("en-US")}</dd>
-        <span class="small muted">lines across {mathSummary.totalPrs} PRs &amp; 17 repos</span>
-      </div>
-      <div>
-        <dt class="small muted">Landmark theorems</dt>
-        <dd class="num">{mathSummary.landmarkTheorems}</dd>
-        <span class="small muted">{mathSummary.mergedPrs} merged, {mathSummary.verifiedPendingPrs} verified green</span>
-      </div>
-      <div>
-        <dt class="small muted">Compiled manuscripts</dt>
-        <dd class="num">{mathSummary.totalPapers}</dd>
-        <span class="small muted">{mathSummary.originalPapers} original, {mathSummary.formalizationPapers} Lean 4 reports</span>
-      </div>
-    </dl>
-
-    <div class="actions math-links small">
-      <a class="btn" href="#archive">Browse all {mathSummary.totalPapers} papers</a>
-      <a class="link" href={mathSummary.compendiumPdfUrl}>Master Compendium (11-page PDF)</a>
-      <a class="link" href={mathSummary.originalRepoUrl} target="_blank" rel="noreferrer">
-        GitHub: verified-combinatorics
-      </a>
-      <a class="link" href={mathSummary.formalizationsRepoUrl} target="_blank" rel="noreferrer">
-        GitHub: lean4-landmark-formalizations
-      </a>
-      <a class="link" href={mathSummary.leftToSolveUrl} target="_blank" rel="noreferrer">
-        Left to Solve profile
-      </a>
-    </div>
+    <nav class="subnav small" aria-label="Sections">
+      <a href="#results"><span>Selected results</span><span class="muted num">{leadOriginals.length}</span></a>
+      <a href="#formalizations"><span>Formalizations</span><span class="muted num">{mathSummary.landmarkTheorems}</span></a>
+      <a href="#further"><span>Further papers</span><span class="muted num">{furtherOriginals.length}</span></a>
+      <a href={mathSummary.compendiumPdfUrl}><span>Compendium PDF</span></a>
+      <a href={mathSummary.originalRepoUrl} target="_blank" rel="noreferrer"><span>verified-combinatorics</span></a>
+      <a href={mathSummary.formalizationsRepoUrl} target="_blank" rel="noreferrer"><span>lean4-landmark-formalizations</span></a>
+    </nav>
   </header>
 
-  <section class="wrap math-note" aria-label="Attribution and verification policy">
-    <div class="note-grid small">
-      <div>
-        <h2 class="note-h">Original research ({mathSummary.originalPapers} papers)</h2>
-        <p>
-          New upper bounds, exact classifications, and computational proofs in extremal combinatorics, Ramsey theory,
-          and graph decomposition. Each paper states explicitly what the Lean 4 kernel verifies and where standalone
-          exact integer checkers are used.
-        </p>
-      </div>
-      <div>
-        <h2 class="note-h">Landmark formalizations ({mathSummary.formalizationPapers} papers, {mathSummary.landmarkTheorems} theorems)</h2>
-        <p>
-          Machine-checked Lean 4 formalizations of established theorems from the literature (including Gromov,
-          Guth and Katz, Aharoni and Berger, Bryant, Horsley and Pettersson, Thomassen, and others), archived
-          permanently with companion technical reports, zero <code>sorry</code>, and standard axioms only.
-        </p>
-      </div>
+  <section class="wrap group" id="results" aria-labelledby="results-h">
+    <div class="group-head">
+      <h2 class="h2" id="results-h">Selected results</h2>
+      <p class="muted">
+        Five flagship results in extremal combinatorics, Ramsey theory, and hypergraph covering, verified in pure stdlib
+        Lean 4 (with exact integer matrix certificates where explicitly noted).
+      </p>
+    </div>
+
+    <ol class="lead-table">
+      {leadOriginals.map((p) => {
+        const meta = leadTableMeta[p.slug];
+        return (
+          <li class="lead-row">
+            <div class="lead-main">
+              <p class="small muted">{p.domain} · {p.verificationBadge}</p>
+              <h3 class="row-title"><a href={`/math/${p.slug}/`}>{p.title}</a></h3>
+              <p>{p.finding}</p>
+            </div>
+            <div class="lead-side small">
+              {meta && (
+                <dl class="lead-facts">
+                  <div><dt class="muted">Result</dt><dd class="strong num">{meta.result}</dd></div>
+                  <div><dt class="muted">Prior state</dt><dd>{meta.prior}</dd></div>
+                </dl>
+              )}
+              <p class="row-links">
+                <a class="link" href={p.pdfUrl}>PDF</a>
+                <a class="link" href={`/math/${p.slug}/`}>Abstract</a>
+                <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">Lean 4</a>
+              </p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+
+    <div class="plate-wrap">
+      <FolkmanPlate />
     </div>
   </section>
 
-  <section class="wrap math-archive-sec" id="archive" aria-label="Full mathematics paper index">
-    <MathArchive client:load papers={mathPapers} domains={MATH_DOMAINS} />
+  <section class="wrap group" id="formalizations" aria-labelledby="formalizations-h">
+    <div class="form-intro">
+      <div class="form-copy">
+        <h2 class="h2" id="formalizations-h">Landmark formalizations in Lean 4</h2>
+        <p>
+          {mathSummary.landmarkTheorems} theorems formalized across{" "}
+          <span class="num">{mathSummary.ltsLeanLines.toLocaleString("en-US")}</span> lines of Lean 4 and{" "}
+          <span class="num">{prStatus.totalPrs}</span> kernel-checked pull requests on{" "}
+          <a class="link" href={mathSummary.leftToSolveUrl} target="_blank" rel="noreferrer">Left to Solve</a>{" "}
+          (<span class="num">{prStatus.mergedPrs}</span> merged, <span class="num">{prStatus.pendingPrs}</span> in the
+          upstream merge queue; zero <code>sorry</code>, standard axioms only).
+        </p>
+        <p class="small muted">
+          Proof search and formalization were carried out with AI agents and checked by the Lean 4 kernel against pinned{" "}
+          <code>FormalConjectures</code> and <code>OMAStatements</code> statements. The full archive is documented in a
+          single 11-page compendium with per-theorem technical notes and pinned commit hashes.
+        </p>
+        <div class="actions form-actions small">
+          <a class="btn" href={mathSummary.compendiumPdfUrl}>Read the Compendium (PDF)</a>
+          <a class="link" href={mathSummary.formalizationsRepoUrl} target="_blank" rel="noreferrer">
+            GitHub archive ({mathSummary.ltsLeanLines.toLocaleString("en-US")} lines)
+          </a>
+          <CopyButton text={compendiumBibtex} label="Copy Compendium BibTeX" />
+        </div>
+      </div>
+
+      <figure class="lean-plate">
+        <figcaption class="mono small muted">
+          FormalConjectures/ErdosProblems/599.lean · statement by FormalConjectures
+        </figcaption>
+        <pre class="mono"><code>{erdos599Lean}</code></pre>
+        <p class="small muted">
+          Aharoni and Berger's infinite Menger theorem (<i>Inventiones Mathematicae</i>, 2009), formalized directly in
+          19,512 lines of Lean 4.
+        </p>
+      </figure>
+    </div>
+
+    <div class="subhead">
+      <h3 class="h3">Selected formalizations</h3>
+    </div>
+    <ol class="rows">
+      {leadFormalizations.map((p) => (
+        <li class="row">
+          <div class="row-main">
+            <p class="small muted">
+              {scopeLabel(p)} · {p.domain}{p.originalTheorem ? ` · ${p.originalTheorem}` : ""}
+            </p>
+            <h4 class="row-title"><a href={`/math/${p.slug}/`}>{p.title}</a></h4>
+            <p>{p.finding}</p>
+          </div>
+          <div class="row-meta small">
+            <p class="mono muted num">{p.leanLines.toLocaleString("en-US")} lines</p>
+            <p class="row-links">
+              <a class="link" href={p.pdfUrl}>Note (PDF)</a>
+              <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">Lean 4</a>
+              {p.prs && p.prs[0] && (
+                <a class="link" href={p.prs[0].url} target="_blank" rel="noreferrer">PR #{p.prs[0].number}</a>
+              )}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="subhead ledger-head">
+      <h3 class="h3">Complete formalization ledger</h3>
+      <p class="small muted num">
+        {formalizationPapers.length} entries · {mathSummary.landmarkTheorems} root theorems · {prStatus.totalPrs} kernel-checked PRs ({prStatus.mergedPrs} merged, {prStatus.pendingPrs} in queue)
+      </p>
+    </div>
+
+    <div class="ledger-wrap">
+      <table class="ledger small">
+        <thead>
+          <tr>
+            <th>Theorem / Cluster</th>
+            <th>Original attribution</th>
+            <th>Scope</th>
+            <th class="n">Lines</th>
+            <th>Artifacts</th>
+          </tr>
+        </thead>
+        <tbody>
+          {formalizationPapers.map((p) => (
+            <tr>
+              <td>
+                <a class="strong ledger-link" href={`/math/${p.slug}/`}>{p.short}</a>
+              </td>
+              <td class="muted">{p.originalTheorem ?? p.domain}</td>
+              <td class="mono muted">{scopeLabel(p)}</td>
+              <td class="mono n num muted">{p.leanLines.toLocaleString("en-US")}</td>
+              <td class="ledger-acts">
+                <a class="link" href={p.pdfUrl}>Note</a>
+                <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">Lean</a>
+                {p.prs && p.prs[0] && (
+                  <a class="link" href={p.prs[0].url} target="_blank" rel="noreferrer">#{p.prs[0].number}</a>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap group" id="further" aria-labelledby="further-h">
+    <div class="group-head">
+      <h2 class="h2" id="further-h">Further original papers</h2>
+      <p class="muted">
+        Twelve additional manuscripts with Lean 4 formalizations across Ramsey theory, tree labelings, graph
+        decomposition, pebbling, and Turan-type extremal problems.
+      </p>
+    </div>
+
+    <ol class="rows">
+      {furtherOriginals.map((p) => (
+        <li class="row">
+          <div class="row-main">
+            <p class="small muted">{p.domain} · {p.verificationBadge}</p>
+            <h3 class="row-title"><a href={`/math/${p.slug}/`}>{p.title}</a></h3>
+            <p>{p.finding}</p>
+          </div>
+          <div class="row-meta small">
+            <p class="mono muted">{p.metric}</p>
+            <p class="row-links">
+              <a class="link" href={p.pdfUrl}>PDF</a>
+              <a class="link" href={`/math/${p.slug}/`}>Abstract</a>
+              <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">Lean 4</a>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
   </section>
 </BaseLayout>
 
 <style>
-  .math-head {
+  .page-head {
     display: grid;
     gap: 24px;
     padding-top: clamp(36px, 6vw, 88px);
-    padding-bottom: clamp(44px, 6vw, 72px);
+    padding-bottom: clamp(40px, 5vw, 68px);
     border-bottom: 1px solid var(--line);
   }
-  .math-eyebrow {
+  .page-head .lede { max-width: 58ch; }
+  .subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding-top: 8px;
+  }
+  .subnav a {
     display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    color: var(--pass);
-  }
-  .math-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--pass);
-  }
-  .math-head .lede { max-width: 58ch; }
-  .stat-strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-    margin: 12px 0 4px;
-    padding-block: 24px;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-  .stat-strip div { display: grid; gap: 4px; align-content: start; }
-  .stat-strip dd {
-    margin: 2px 0 0;
-    color: var(--strong);
-    font-size: clamp(1.45rem, 1.1rem + 1.1vw, 2.05rem);
-    font-weight: 630;
-    font-stretch: 108%;
-    letter-spacing: -0.025em;
-    line-height: 1.1;
-  }
-
-  .math-note {
-    padding-block: clamp(28px, 4vw, 44px);
-    border-bottom: 1px solid var(--line);
-  }
-  .note-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px clamp(32px, 5vw, 72px);
-  }
-  .note-grid > div { display: grid; gap: 8px; align-content: start; }
-  .note-h {
-    font-size: 0.9375rem;
-    font-weight: 580;
-    color: var(--strong);
-  }
-  .note-grid code {
-    font-family: var(--mono);
-    font-size: 0.8em;
-    color: var(--strong);
-  }
-
-  .math-archive-sec { padding-top: clamp(36px, 5vw, 60px); }
-
-  /* Interactive archive component styles */
-  :global(.ma-root) { display: grid; gap: 20px; }
-  :global(.ma-controls) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px 24px;
-  }
-  :global(.ma-tabs) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  :global(.ma-tab) {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    background: transparent;
-    color: var(--text);
-    font: inherit;
-    font-size: 0.9rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
-  }
-  :global(.ma-tab:hover) { border-color: var(--line-strong); color: var(--strong); }
-  :global(.ma-tab.is-active) {
-    background: var(--strong);
-    color: var(--bg);
-    border-color: var(--strong);
-  }
-  :global(.ma-tab.is-active .ma-count) { color: var(--bg); opacity: 0.78; }
-  :global(.ma-count) { font-size: 0.8rem; color: var(--muted); }
-
-  :global(.ma-search) { flex: 1 1 260px; max-width: 360px; }
-  :global(.ma-search input) {
-    width: 100%;
-    padding: 9px 14px;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    background: var(--surface);
-    color: var(--strong);
-    font: inherit;
-    font-size: 0.9rem;
-    transition: border-color 0.2s var(--ease);
-  }
-  :global(.ma-search input::placeholder) { color: var(--muted); }
-  :global(.ma-search input:focus) { outline: none; border-color: var(--strong); }
-
-  :global(.ma-domains) { display: flex; flex-wrap: wrap; gap: 6px; }
-  :global(.ma-chip) {
-    padding: 5px 11px;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    background: transparent;
-    color: var(--muted);
-    font: inherit;
-    font-size: 0.8125rem;
-    cursor: pointer;
-    transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
-  }
-  :global(.ma-chip:hover) { color: var(--strong); border-color: var(--line-strong); }
-  :global(.ma-chip.is-active) {
-    color: var(--strong);
-    border-color: var(--strong);
-    background: var(--surface);
-  }
-
-  :global(.ma-rows) { border-bottom: 1px solid var(--line); }
-  :global(.ma-row) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 16px clamp(24px, 4vw, 56px);
-    padding-block: 24px;
-    border-top: 1px solid var(--line);
-    align-items: start;
-  }
-  :global(.ma-main) { display: grid; gap: 10px; max-width: 68ch; }
-  :global(.ma-kicker) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
-  :global(.ma-badge) {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 2px 8px;
-    border: 1px solid var(--line-strong);
-    border-radius: 3px;
-    color: var(--strong);
-    font-size: 0.75rem;
-    font-weight: 520;
-  }
-  :global(.ma-badge.is-original) { border-color: var(--pass); color: var(--pass); }
-  :global(.ma-dot) { width: 6px; height: 6px; border-radius: 50%; background: var(--pass); }
-  :global(.ma-title) {
-    font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
-    font-weight: 580;
-    font-stretch: 104%;
-    line-height: 1.28;
-    letter-spacing: -0.01em;
-  }
-  :global(.ma-title a) { transition: opacity 0.2s var(--ease); }
-  :global(.ma-title a:hover) { text-decoration: underline; text-underline-offset: 0.2em; }
-  :global(.ma-finding) { color: var(--text); font-size: 0.96rem; line-height: 1.55; }
-  :global(.ma-meta-line) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 18px;
-    color: var(--muted);
-    font-size: 0.78rem;
-  }
-  :global(.ma-actions) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 14px;
-    justify-content: flex-end;
-    padding-top: 2px;
-  }
-  :global(.ma-act-primary) {
-    padding: 5px 12px;
-    border-radius: 3px;
-    background: var(--strong);
-    color: var(--bg);
-    font-weight: 560;
-    transition: opacity 0.2s var(--ease);
-  }
-  :global(.ma-act-primary:hover) { opacity: 0.85; }
-  :global(.ma-act) {
+    align-items: baseline;
+    gap: 7px;
     color: var(--strong);
     text-decoration: underline;
     text-decoration-color: var(--line-strong);
     text-underline-offset: 0.22em;
     transition: text-decoration-color 0.2s var(--ease);
   }
-  :global(.ma-act:hover) { text-decoration-color: currentColor; }
+  .subnav a:hover { text-decoration-color: currentColor; }
 
-  :global(.ma-empty) {
-    padding: 40px 24px;
+  .group {
+    padding-top: clamp(56px, 8vw, 104px);
+    display: grid;
+    gap: clamp(28px, 4vw, 44px);
+  }
+  .group-head { display: grid; gap: 12px; max-width: 56ch; }
+  .group-head code, .form-copy code { font-family: var(--mono); font-size: 0.84em; color: var(--strong); }
+
+  /* Selected results rows */
+  .lead-table { border-bottom: 1px solid var(--line); }
+  .lead-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(16rem, 0.9fr);
+    gap: 18px clamp(28px, 5vw, 64px);
+    padding-block: 26px;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .lead-main { display: grid; gap: 8px; max-width: 62ch; }
+  .lead-side { display: grid; gap: 14px; align-content: start; }
+  .lead-facts { display: grid; gap: 8px; margin: 0; }
+  .lead-facts dd { margin: 2px 0 0; }
+
+  .plate-wrap { margin-top: 8px; }
+
+  /* Formalizations 2-col intro */
+  .form-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 28px clamp(28px, 5vw, 64px);
+    align-items: start;
+  }
+  .form-copy { display: grid; gap: 16px; max-width: 56ch; }
+  .form-actions { margin-top: 4px; }
+  .lean-plate {
+    margin: 0;
+    padding: 18px 20px;
+    background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 4px;
     display: grid;
     gap: 12px;
-    justify-items: start;
   }
-  :global(.ma-reset) {
-    padding: 7px 14px;
-    border: 1px solid var(--strong);
-    border-radius: 3px;
-    background: transparent;
+  .lean-plate pre {
+    margin: 0;
+    overflow-x: auto;
     color: var(--strong);
-    font: inherit;
-    font-size: 0.875rem;
-    cursor: pointer;
+    font-size: 0.76rem;
+    line-height: 1.55;
   }
 
-  @media (max-width: 960px) {
-    .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .note-grid { grid-template-columns: minmax(0, 1fr); }
-    :global(.ma-row) { grid-template-columns: minmax(0, 1fr); }
-    :global(.ma-actions) { justify-content: flex-start; }
+  .subhead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-top: 12px;
   }
-  @media (max-width: 520px) {
-    .stat-strip { grid-template-columns: minmax(0, 1fr); }
+  .ledger-head { padding-top: 24px; }
+
+  /* Standard /research/-style rows */
+  .rows { border-bottom: 1px solid var(--line); }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, auto);
+    gap: 14px clamp(24px, 4vw, 56px);
+    padding-block: 22px;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .row-main { display: grid; gap: 8px; max-width: 66ch; }
+  .row-title {
+    font-size: clamp(1.08rem, 1rem + 0.3vw, 1.25rem);
+    font-weight: 570;
+    font-stretch: 104%;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .row-title a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  .row-meta { display: grid; gap: 8px; justify-items: end; text-align: right; }
+  .row-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+
+  /* Compact ledger table */
+  .ledger-wrap { overflow-x: auto; }
+  .ledger { width: 100%; border-collapse: collapse; }
+  .ledger th {
+    text-align: left;
+    font-weight: 520;
+    color: var(--muted);
+    padding: 10px 14px 10px 0;
+    border-bottom: 1px solid var(--line-strong);
+    white-space: nowrap;
+  }
+  .ledger td {
+    padding: 10px 14px 10px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: baseline;
+  }
+  .ledger th.n, .ledger td.n { text-align: right; padding-right: 18px; }
+  .ledger-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  .ledger-acts { display: flex; gap: 12px; white-space: nowrap; }
+
+  @media (max-width: 960px) {
+    .lead-row, .form-intro, .row { grid-template-columns: minmax(0, 1fr); }
+    .row-meta { justify-items: start; text-align: left; }
   }
 </style>
