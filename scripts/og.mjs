@@ -83,7 +83,7 @@ const folkmanCardFig = `<div style="display:grid;place-items:center;border:1px s
 jobs.push({
   out: "math.png",
   kicker: "Mathematics and Lean 4",
-  title: "Edge Folkman 652, Ryser r = 6, and 47 theorems formalized in Lean 4",
+  title: "Edge Folkman 652, Ryser r\u00a0=\u00a06, and 47 Lean 4 formalizations",
   foot: "aliuyar.dev/math",
   figure: folkmanCardFig,
 });
