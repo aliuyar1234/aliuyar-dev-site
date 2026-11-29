@@ -1,0 +1,270 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CopyButton from "../../components/CopyButton.astro";
+import { SITE, formatDate } from "../../lib/site";
+import { mathBibtex, mathPapers, type MathPaper } from "../../lib/math";
+
+export function getStaticPaths() {
+  return mathPapers.map((paper) => ({ params: { slug: paper.slug }, props: { paper } }));
+}
+
+const { paper } = Astro.props as { paper: MathPaper };
+const url = `${SITE.url}/math/${paper.slug}/`;
+const pdf = new URL(paper.pdfUrl, SITE.url).toString();
+const bib = mathBibtex(paper);
+const kindLabel = paper.kind === "original" ? "Original Research" : "Landmark Formalization";
+
+const related = mathPapers
+  .filter((p) => p.slug !== paper.slug && (p.domain === paper.domain || p.kind === paper.kind))
+  .slice(0, 3);
+
+const abstractBlocks = paper.abstract.split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": `${url}#paper`,
+  headline: paper.title.length > 110 ? paper.title.slice(0, 107) + "..." : paper.title,
+  name: paper.title,
+  url,
+  abstract: paper.abstract,
+  datePublished: paper.date,
+  author: { "@type": "Person", "@id": SITE.personId, name: SITE.name },
+  publisher: { "@id": SITE.personId },
+  encoding: { "@type": "MediaObject", contentUrl: pdf, encodingFormat: "application/pdf" },
+  isBasedOn: paper.codeUrl,
+  keywords: paper.tags.join(", "),
+  about: paper.domain,
+  isAccessibleForFree: true,
+};
+---
+
+<BaseLayout
+  title={`${paper.title} | Ali Uyar`}
+  description={paper.finding}
+  jsonLd={jsonLd}
+  ogType="article"
+  publishedTime={paper.date}
+  ogImage={`/og/math/${paper.slug}.png`}
+>
+  <Fragment slot="head">
+    <meta name="citation_title" content={paper.title} />
+    <meta name="citation_author" content="Uyar, Ali" />
+    <meta name="citation_publication_date" content={paper.date.replaceAll("-", "/")} />
+    <meta name="citation_pdf_url" content={pdf} />
+    <meta name="citation_abstract_html_url" content={url} />
+    <meta name="citation_language" content="en" />
+  </Fragment>
+
+  <article class="wrap paper">
+    <header class="paper-head">
+      <p class="small">
+        <a class="link" href="/math/">Formal Math</a>
+        <span class="muted"> / {kindLabel} / {paper.domain}</span>
+      </p>
+      <h1 class="paper-title">{paper.title}</h1>
+      <p class="lede">{paper.contribution}</p>
+
+      <dl class="facts small">
+        <div><dt>Date</dt><dd>{formatDate(paper.date)}</dd></div>
+        <div><dt>Author</dt><dd>Ali Uyar</dd></div>
+        <div><dt>Verification</dt><dd class="pass-txt">{paper.verificationBadge}</dd></div>
+        {paper.originalTheorem && <div><dt>Original theorem</dt><dd>{paper.originalTheorem}</dd></div>}
+        <div>
+          <dt>Source</dt>
+          <dd>
+            <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">
+              {paper.codeUrl.replace("https://github.com/", "github.com/")}
+            </a>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="actions">
+        <a class="btn" href={paper.pdfUrl}>Read the paper (PDF)</a>
+        <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">Inspect Lean 4 proof</a>
+      </div>
+    </header>
+
+    <div class="paper-grid">
+      <div class="paper-body">
+        <section>
+          <h2 class="label">Abstract</h2>
+          <div class="abstract">
+            {abstractBlocks.map((b) => <p>{b}</p>)}
+          </div>
+        </section>
+
+        <section>
+          <h2 class="label">Why it matters</h2>
+          <p>{paper.whyItMatters}</p>
+        </section>
+
+        {paper.prs && paper.prs.length > 0 && (
+          <section>
+            <h2 class="label">Verified pull request ledger ({paper.prs.length})</h2>
+            <ul class="pr-list mono">
+              {paper.prs.slice(0, 20).map((pr) => (
+                <li>
+                  <a class="link" href={pr.url} target="_blank" rel="noreferrer">#{pr.number}</a>
+                  <span class="pr-id">{pr.id}</span>
+                  <span class={`pr-st ${pr.status === "merged" ? "is-merged" : "is-ver"}`}>
+                    {pr.status === "merged" ? "merged" : "check passed"}
+                  </span>
+                </li>
+              ))}
+              {paper.prs.length > 20 && (
+                <li class="muted">
+                  + {paper.prs.length - 20} additional pull requests listed in the PDF and GitHub manifest.
+                </li>
+              )}
+            </ul>
+          </section>
+        )}
+
+        <section>
+          <div class="cite-head">
+            <h2 class="label">Cite</h2>
+            <CopyButton text={bib} label="Copy BibTeX" />
+          </div>
+          <pre class="bib mono"><code>{bib}</code></pre>
+        </section>
+      </div>
+
+      <aside class="sheet small" aria-label="Verification data">
+        <div class="sheet-block">
+          <h2 class="label">Headline metric</h2>
+          <p class="strong">{paper.metric}</p>
+        </div>
+        <div class="sheet-block">
+          <h2 class="label">Finding</h2>
+          <p>{paper.finding}</p>
+        </div>
+        <div class="sheet-block">
+          <h2 class="label">Verification setup</h2>
+          <p>{paper.setup}</p>
+        </div>
+        <div class="sheet-block">
+          <h2 class="label">Lean 4 audit</h2>
+          <ul class="chips mono">
+            {paper.leanLines > 0 && <li>{paper.leanLines.toLocaleString("en-US")} lines</li>}
+            {paper.prCount ? <li>{paper.prCount} PR{paper.prCount === 1 ? "" : "s"}</li> : null}
+            <li>0 sorry</li>
+            <li>propext / choice / quot</li>
+          </ul>
+        </div>
+        {paper.methods?.length ? (
+          <div class="sheet-block">
+            <h2 class="label">Methods</h2>
+            <ul class="chips">{paper.methods.map((m) => <li>{m}</li>)}</ul>
+          </div>
+        ) : null}
+        <div class="sheet-block">
+          <h2 class="label">Field</h2>
+          <p><a class="link" href="/math/#archive">{paper.domain}</a></p>
+        </div>
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <aside class="related" aria-labelledby="related-h">
+        <h2 class="h3" id="related-h">Related mathematics papers</h2>
+        <ul>
+          {related.map((p) => (
+            <li>
+              <a href={`/math/${p.slug}/`}>
+                <span class="strong">{p.title}</span>
+                <span>{p.finding}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .paper-head { display: grid; gap: 26px; padding-top: clamp(36px, 6vw, 88px); max-width: 60rem; }
+  .paper-title {
+    font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.1rem);
+    font-weight: 610;
+    font-stretch: 106%;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+  .paper-head .lede { max-width: 56ch; }
+  .facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 2px 0 0; color: var(--strong); overflow-wrap: anywhere; }
+  .pass-txt { color: var(--pass) !important; }
+
+  .paper-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: 48px clamp(40px, 6vw, 96px);
+    margin-top: clamp(56px, 7vw, 96px);
+    align-items: start;
+  }
+  .paper-body { display: grid; gap: 48px; max-width: var(--measure); }
+  .sheet { display: grid; gap: 0; border-top: 1px solid var(--line); position: sticky; top: 24px; }
+  .sheet-block { display: grid; gap: 8px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+  .sheet .label { font-size: 0.8125rem; color: var(--muted); font-weight: 500; }
+  .sheet .strong { font-size: 0.9375rem; line-height: 1.5; font-weight: 520; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips li { padding: 3px 9px; border: 1px solid var(--line); border-radius: 3px; color: var(--strong); }
+  .chips.mono li { font-family: var(--mono); font-size: 0.75rem; }
+  .paper-body section { display: grid; gap: 14px; }
+  .label { font-size: 0.9375rem; font-weight: 560; color: var(--strong); letter-spacing: 0; }
+  .abstract { display: grid; gap: 1em; font-size: 1.1rem; line-height: 1.7; }
+
+  .pr-list {
+    display: grid;
+    gap: 8px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 0.78rem;
+  }
+  .pr-list li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: baseline;
+  }
+  .pr-id { color: var(--text); overflow-wrap: anywhere; }
+  .pr-st { color: var(--pass); white-space: nowrap; }
+
+  .cite-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .bib {
+    margin: 0;
+    padding: 18px 20px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .related { margin-top: var(--section); display: grid; gap: 24px; }
+  .related ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+  .related a {
+    display: grid;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    transition: border-color 0.25s var(--ease);
+  }
+  .related a:hover { border-top-color: var(--strong); }
+  .related .strong { font-weight: 560; line-height: 1.35; }
+  .related a span:last-child { color: var(--muted); font-size: 0.9375rem; }
+
+  @media (max-width: 960px) {
+    .paper-grid { grid-template-columns: minmax(0, 1fr); }
+    .sheet { position: static; order: -1; }
+  }
+  @media (max-width: 860px) { .related ul { grid-template-columns: minmax(0, 1fr); } }
+</style>

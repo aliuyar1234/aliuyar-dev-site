@@ -1,0 +1,183 @@
+---
+import { mathArchive, mathPaperBySlug } from "../lib/math";
+
+const { summary } = mathArchive;
+
+const bars = [
+  { label: "Alspach Conjecture", slug: "alspach-conjecture-lean4", lines: 236310, tag: "100 PRs" },
+  { label: "Artin Primitive Roots (GRH)", slug: "artin-primitive-roots-lean4", lines: 63163, tag: "6 PRs" },
+  { label: "Dean Conjecture (k >= 6)", slug: "dean-conjecture-lean4", lines: 31636, tag: "7 PRs" },
+  { label: "Ordinal Ramsey (#118, #591)", slug: "ordinal-ramsey-erdos-118-591-lean4", lines: 27628, tag: "3 direct" },
+  { label: "Mills Constant Irrationality", slug: "mills-constant-irrationality-lean4", lines: 19823, tag: "2 PRs" },
+  { label: "Aharoni-Berger (Inv. Math. 2009)", slug: "aharoni-berger-infinite-menger-lean4", lines: 19512, tag: "2 direct" },
+  { label: "Guth-Katz Distinct Distances", slug: "guth-katz-distinct-distances-lean4", lines: 15461, tag: "3 direct" },
+  { label: "Shelah-Spencer Zero-One Law", slug: "shelah-spencer-zero-one-law-lean4", lines: 12282, tag: "1 PR" },
+  { label: "Thomassen Hamilton Cycles", slug: "thomassen-hamilton-cycles-lean4", lines: 5698, tag: "direct" },
+  { label: "Gromov Polynomial Growth", slug: "gromov-polynomial-growth-lean4", lines: 4565, tag: "direct" },
+].map((b) => ({
+  ...b,
+  href: mathPaperBySlug(b.slug) ? `/math/${b.slug}/` : "/math/",
+  pct: Math.max(8, Math.round((Math.log10(b.lines) / Math.log10(240000)) * 100)),
+}));
+---
+
+<aside class="ledger-plate" aria-label="Lean 4 verification ledger">
+  <div class="lp-head">
+    <span class="mono lp-kicker">VERIFICATION LEDGER</span>
+    <span class="mono lp-pass"><span class="lp-dot" aria-hidden="true"></span>0 SORRY · STANDARD AXIOMS</span>
+  </div>
+
+  <div class="lp-spotlight">
+    <div class="lp-spot-top">
+      <span class="mono lp-tag">NEW UPPER BOUND</span>
+      <span class="mono muted">14-YEAR RECORD IMPROVED BY 134</span>
+    </div>
+    <p class="lp-spot-val num">F<sub>e</sub>(3,3;4) &le; 652</p>
+    <p class="small lp-spot-sub">
+      Previous published bound: 786 vertices (2012). K<sub>4</sub>-freeness, 42,103 edges, 244,429 triangles,
+      and apex reduction proved in Lean 4; seven integer matrix blocks certified externally.
+    </p>
+  </div>
+
+  <div class="lp-bars">
+    <div class="lp-bars-head mono">
+      <span>LANDMARK FORMALIZATIONS (LOG SCALE)</span>
+      <span>LEAN 4 LINES</span>
+    </div>
+    <ul>
+      {bars.map((b) => (
+        <li>
+          <a href={b.href} class="lp-bar-row">
+            <span class="lp-bar-name">{b.label}</span>
+            <span class="lp-bar-track" aria-hidden="true">
+              <span class="lp-bar-fill" style={`width: ${b.pct}%`} />
+            </span>
+            <span class="lp-bar-num mono num">{b.lines.toLocaleString("en-US")}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="lp-foot mono">
+    <span>{summary.totalPapers} PDFs</span>
+    <span>{summary.totalPrs} PRs</span>
+    <span>{summary.totalLeanLines.toLocaleString("en-US")} total Lean lines</span>
+  </div>
+</aside>
+
+<style>
+  .ledger-plate {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: clamp(20px, 2.5vw, 28px);
+    display: grid;
+    gap: 22px;
+  }
+  .lp-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+  }
+  .lp-kicker { color: var(--muted); }
+  .lp-pass {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--pass);
+  }
+  .lp-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pass);
+  }
+  .lp-spotlight {
+    display: grid;
+    gap: 8px;
+    padding: 16px 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    background: var(--bg);
+  }
+  .lp-spot-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 12px;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+  }
+  .lp-tag { color: var(--pass); }
+  .lp-spot-val {
+    color: var(--strong);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-weight: 640;
+    font-stretch: 108%;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .lp-spot-sub { color: var(--text); line-height: 1.5; }
+  .lp-bars { display: grid; gap: 10px; }
+  .lp-bars-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .lp-bars ul { display: grid; gap: 6px; }
+  .lp-bar-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(60px, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 0;
+    transition: color 0.2s var(--ease);
+  }
+  .lp-bar-row:hover .lp-bar-name { color: var(--strong); }
+  .lp-bar-row:hover .lp-bar-fill { background: var(--pass); }
+  .lp-bar-name {
+    font-size: 0.84rem;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lp-bar-track {
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .lp-bar-fill {
+    display: block;
+    height: 100%;
+    background: var(--strong);
+    border-radius: 2px;
+    transition: background 0.2s var(--ease);
+  }
+  .lp-bar-num {
+    font-size: 0.75rem;
+    color: var(--muted);
+    min-width: 6.5ch;
+    text-align: right;
+  }
+  .lp-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+</style>

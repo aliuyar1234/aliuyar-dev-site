@@ -15,6 +15,8 @@ const ISO_CSS = readFileSync(join(ROOT, "src/figures/kit/iso.css"), "utf8");
 
 const research = JSON.parse(readFileSync(join(ROOT, "src/content/research.json"), "utf8"));
 const writing = JSON.parse(readFileSync(join(ROOT, "src/content/writing.json"), "utf8"));
+const math = JSON.parse(readFileSync(join(ROOT, "src/content/math.json"), "utf8"));
+const mathPapers = math.papers || [];
 const THEMES = { evaluation: "Evaluation and verification", agents: "Agent safety and security", repair: "Repairing frozen models", interpretability: "Inside the model", beyond: "Cell biology" };
 const FOLDERS = { "criterion-fidelity-in-llm-judges": "criterion-fidelity", "selective-revocation-and-replay": "selective-revocation" };
 
@@ -75,9 +77,22 @@ for (const p of research) {
   jobs.push({ out: `research/${p.slug}.png`, kicker: THEMES[p.theme], title: p.title, foot: "aliuyar.dev/research", figure });
 }
 for (const a of writing) jobs.push({ out: `articles/${a.slug}.png`, kicker: "Writing", title: a.title, foot: "aliuyar.dev/articles", figure: "" });
+jobs.push({
+  out: "math.png",
+  kicker: "Formal mathematics and Lean 4",
+  title: "Edge Folkman bound 652, 17 original papers, and 47 landmark theorems formalized in Lean 4",
+  foot: "aliuyar.dev/math",
+  figure: "",
+});
+for (const mp of mathPapers) {
+  const kicker = mp.kind === "original" ? `Original math / ${mp.domain}` : `Lean 4 formalization / ${mp.domain}`;
+  jobs.push({ out: `math/${mp.slug}.png`, kicker, title: mp.title, foot: `aliuyar.dev/math`, figure: "" });
+}
 
+const onlyMath = process.argv.includes("--math-only");
+const activeJobs = onlyMath ? jobs.filter((j) => j.out === "math.png" || j.out.startsWith("math/")) : jobs;
 const tmp = mkdtempSync(join(tmpdir(), "og-"));
-for (const job of jobs) {
+for (const job of activeJobs) {
   const html = join(tmp, "page.html");
   writeFileSync(html, page({ ...job, size: fit(job.title, job.figure) }));
   const out = join(OUT, job.out);
