@@ -5,8 +5,8 @@
     "formalizationPapers": 33,
     "landmarkTheorems": 47,
     "totalPrs": 154,
-    "mergedPrs": 100,
-    "verifiedPendingPrs": 54,
+    "mergedPrs": 101,
+    "verifiedPendingPrs": 53,
     "ltsLeanLines": 579924,
     "originalLeanLines": 2360494,
     "totalLeanLines": 2940418,
@@ -49,7 +49,7 @@
       "leanFiles": 26,
       "leanLines": 2525,
       "pdfUrl": "/papers/math/edge-folkman-652.pdf",
-      "codeUrl": "https://github.com/aliuyar1234/verified-combinatorics/tree/main/46-folkman-fe334",
+      "codeUrl": "https://github.com/aliuyar1234/edge-folkman-652",
       "prs": [],
       "scope": "original",
       "rankTier": "lead"
@@ -1583,14 +1583,14 @@
       ],
       "leanLines": 5698,
       "prCount": 1,
-      "mergedCount": 0,
-      "verifiedPendingCount": 1,
+      "mergedCount": 1,
+      "verifiedPendingCount": 0,
       "prs": [
         {
           "number": 79344,
           "id": "opg-edge-disjoint-hamilton-cycles",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/79344",
-          "status": "verified_pending_merge"
+          "status": "merged"
         }
       ],
       "rootIds": [

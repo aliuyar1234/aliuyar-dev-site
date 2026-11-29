@@ -1,10 +1,10 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-11-29T15:12:48Z",
+  "asOf": "2026-11-29T15:29:44Z",
   "totalPrs": 154,
-  "mergedPrs": 100,
-  "pendingPrs": 54,
+  "mergedPrs": 101,
+  "pendingPrs": 53,
   "prs": [
     {
       "number": 27595,
@@ -1010,9 +1010,9 @@
       "number": 79344,
       "id": "opg-edge-disjoint-hamilton-cycles",
       "rootId": "opg-edge-disjoint-hamilton-cycles",
-      "state": "pending",
+      "state": "merged",
       "headSha": "8a6c96278239cdba914b6e8c483086838aad1436",
-      "mergedAt": null,
+      "mergedAt": "2026-11-29T15:13:29Z",
       "createdAt": "2026-11-29T09:49:28Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/79344"
     },

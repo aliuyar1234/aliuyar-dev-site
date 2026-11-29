@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -125,7 +125,32 @@ function main() {
   const mergedPrs = prs.filter((p) => p.state === "merged").length;
   const pendingPrs = prs.filter((p) => p.state === "pending").length;
   const totalPrs = prs.length;
-  const asOf = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+  const force = process.argv.includes("--force");
+
+  let prevSnapshot = null;
+  if (existsSync(PR_STATUS_PATH)) {
+    try {
+      prevSnapshot = JSON.parse(readFileSync(PR_STATUS_PATH, "utf8").replace(/^\uFEFF/, ""));
+    } catch {
+      prevSnapshot = null;
+    }
+  }
+
+  const semanticNext = JSON.stringify({ repo: REPO, author: AUTHOR, totalPrs, mergedPrs, pendingPrs, prs });
+  const semanticPrev = prevSnapshot
+    ? JSON.stringify({
+        repo: prevSnapshot.repo,
+        author: prevSnapshot.author,
+        totalPrs: prevSnapshot.totalPrs,
+        mergedPrs: prevSnapshot.mergedPrs,
+        pendingPrs: prevSnapshot.pendingPrs,
+        prs: prevSnapshot.prs,
+      })
+    : null;
+  const prDataChanged = semanticNext !== semanticPrev;
+  const asOf = prDataChanged || force || !prevSnapshot?.asOf
+    ? new Date().toISOString().replace(/\.\d{3}Z$/, "Z")
+    : prevSnapshot.asOf;
 
   const snapshot = {
     repo: REPO,
@@ -137,7 +162,9 @@ function main() {
     prs,
   };
 
-  writeFileSync(PR_STATUS_PATH, `${JSON.stringify(snapshot, null, 2)}\n`, "utf8");
+  if (prDataChanged || force) {
+    writeFileSync(PR_STATUS_PATH, `${JSON.stringify(snapshot, null, 2)}\n`, "utf8");
+  }
 
   const mathRaw = readFileSync(MATH_JSON_PATH, "utf8").replace(/^\uFEFF/, "");
   const mathData = JSON.parse(mathRaw);
@@ -174,10 +201,14 @@ function main() {
     }
   }
 
-  writeFileSync(MATH_JSON_PATH, `${JSON.stringify(mathData, null, 2)}\n`, "utf8");
+  const nextMathRaw = `${JSON.stringify(mathData, null, 2)}\n`;
+  const mathChanged = nextMathRaw !== mathRaw;
+  if (mathChanged || force) {
+    writeFileSync(MATH_JSON_PATH, nextMathRaw, "utf8");
+  }
 
   console.log(
-    `Synced ${REPO} (${AUTHOR}) as of ${asOf}: ${totalPrs} active PRs (${mergedPrs} merged, ${pendingPrs} pending; ${skippedOpen} rejected/non-green open skipped). Updated ${updatedPrEntries} PR status entries in math.json.`
+    `Synced ${REPO} (${AUTHOR}) as of ${asOf}: ${totalPrs} active PRs (${mergedPrs} merged, ${pendingPrs} pending; ${skippedOpen} rejected/non-green open skipped). pr-status changed=${prDataChanged}, math.json changed=${mathChanged} (${updatedPrEntries} PR entries updated).`
   );
 }
 
