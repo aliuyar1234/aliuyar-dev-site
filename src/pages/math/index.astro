@@ -17,7 +17,7 @@ import {
 
 const title = "Mathematics and Lean 4 Verification | Ali Uyar";
 const description =
-  "Original bounds in extremal combinatorics, including F_e(3,3;4) <= 652 and Ryser's conjecture at r = 6, alongside 47 landmark theorems formalized across 579,924 lines of Lean 4.";
+  `Original bounds in extremal combinatorics, including F_e(3,3;4) <= 652 and Ryser's conjecture at r = 6, alongside 47 landmark theorems formalized across ${mathSummary.ltsLeanLines.toLocaleString("en-US")} lines of Lean 4.`;
 
 const erdos599Lean = `theorem erdos_599.variants.aharoni_berger :
     ∀ (V : Type) (G : SimpleGraph V) (A B : Set V),
@@ -121,7 +121,7 @@ const jsonLd = {
         <p>
           {mathSummary.landmarkTheorems} theorems formalized across{" "}
           <span class="num">{mathSummary.ltsLeanLines.toLocaleString("en-US")}</span> lines of Lean 4 and{" "}
-          <span class="num">{prStatus.totalPrs}</span> kernel-checked pull requests on{" "}
+          <span class="num">{prStatus.totalPrs}</span> pull requests on{" "}
           <a class="link" href={mathSummary.leftToSolveUrl} target="_blank" rel="noreferrer">Left to Solve</a>{" "}
           (<span class="num">{prStatus.mergedPrs}</span> merged, <span class="num">{prStatus.pendingPrs}</span> in the
           upstream merge queue; zero <code>sorry</code>, standard axioms only).
@@ -182,7 +182,7 @@ const jsonLd = {
     <div class="subhead ledger-head">
       <h3 class="h3">Complete formalization ledger</h3>
       <p class="small muted num">
-        {formalizationPapers.length} entries · {mathSummary.landmarkTheorems} root theorems · {prStatus.totalPrs} kernel-checked PRs ({prStatus.mergedPrs} merged, {prStatus.pendingPrs} in queue)
+        {formalizationPapers.length} entries · {mathSummary.landmarkTheorems} root theorems · {prStatus.totalPrs} PRs ({prStatus.mergedPrs} merged, {prStatus.pendingPrs} in queue)
       </p>
     </div>
 

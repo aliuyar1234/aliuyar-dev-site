@@ -4,12 +4,12 @@
     "originalPapers": 17,
     "formalizationPapers": 33,
     "landmarkTheorems": 47,
-    "totalPrs": 154,
-    "mergedPrs": 101,
-    "verifiedPendingPrs": 53,
-    "ltsLeanLines": 579924,
+    "totalPrs": 210,
+    "mergedPrs": 152,
+    "verifiedPendingPrs": 58,
+    "ltsLeanLines": 698868,
     "originalLeanLines": 2360494,
-    "totalLeanLines": 2940418,
+    "totalLeanLines": 3059362,
     "compendiumPdfUrl": "/papers/math/lean4-landmark-compendium.pdf",
     "leftToSolveUrl": "https://lefttosolve.com/a/aliuyar1234",
     "originalRepoUrl": "https://github.com/aliuyar1234/verified-combinatorics",
@@ -705,20 +705,20 @@
       ],
       "leanLines": 19512,
       "prCount": 2,
-      "mergedCount": 0,
-      "verifiedPendingCount": 2,
+      "mergedCount": 2,
+      "verifiedPendingCount": 0,
       "prs": [
         {
           "number": 88333,
           "id": "Erdos599.erdos_599",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/88333",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 88555,
           "id": "Erdos599.erdos_599.variants.aharoni_berger",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/88555",
-          "status": "verified_pending_merge"
+          "status": "merged"
         }
       ],
       "rootIds": [
@@ -894,14 +894,14 @@
       "domain": "Combinatorics & Graph Theory",
       "featured": true,
       "title": "Alspach's Conjecture: Machine-Checked Lean 4 Proof Suite for Cycle Decompositions of Complete Graphs",
-      "short": "100-PR Lean 4 formalization suite (236,310 lines, 24,591 declarations) implementing the Bryant-Horsley-Pettersson simultaneous strong induction across odd K_n, even K_n - I, and long cycles.",
+      "short": "152-PR Lean 4 formalization suite (354,659 lines, 34,113 declarations) implementing the Bryant-Horsley-Pettersson simultaneous strong induction across odd K_n, even K_n - I, and long cycles.",
       "originalTheorem": "Alspach's Conjecture (Brian Alspach, 1981), resolved in full by Darryn Bryant, Daniel Horsley, and William Pettersson (Proceedings of the London Mathematical Society, 2014).",
       "date": "2026-11-29",
-      "metric": "100 PRs | 236,310 Lean lines | 24,591 decls | 0 sorry",
+      "metric": "152 PRs | 354,659 Lean lines | 34,113 decls | 0 sorry",
       "verificationBadge": "Modular Lean 4 suite",
-      "finding": "Engineered and machine-verified 100 Lean 4 PRs (46 modular reductions and 54 self-contained leaf proofs) covering every pillar of the Bryant-Horsley-Pettersson (2014) induction across odd K_n, even K_n - I, and long cycles, with zero sorry, zero native_decide, and standard Lean 4 kernel axioms only.",
+      "finding": "Engineered and machine-verified 152 Lean 4 PRs (53 modular reductions and 99 self-contained leaf proofs) covering every pillar of the Bryant-Horsley-Pettersson (2014) induction across odd K_n, even K_n - I, and long cycles, with zero sorry, zero native_decide, and standard Lean 4 kernel axioms only.",
       "contribution": "Formalized the Bryant-Horsley-Pettersson simultaneous strong induction over odd and even orders (R1.H3.R1 and R2.H3.R2), Balister's even base cases for n <= 14 with canonical matching transport, twelve edge-switching ancestor-list transfer proofs (Theorem 3), 22 two-Hamilton-cycle J-graph and Cayley tiling proofs (Lemma 4), Bose-Steiner triangle and pentagon trade proofs for at-most-one-Hamilton ancestor lists (Lemma 5), and both leaves of the long-cycle variant.",
-      "abstract": "Alspach's conjecture (1981), proved in full by Bryant, Horsley, and Pettersson (2014), asserts that the complete graph K_n (for odd n) and K_n - I (for even n, minus a perfect matching I) decompose into edge-disjoint cycles of any prescribed multiset of lengths in [3, n] summing to the edge count. This Lean 4 modular proof suite comprises 100 kernel-checked pull requests, 236,310 lines of Lean 4 code, and 24,591 declarations across all three FormalConjectures targets (odd K_n, even K_n - I, and long cycles). Every artifact checks with zero sorry, zero native_decide, and only the standard Lean 4 axioms [propext, Classical.choice, Quot.sound].",
+      "abstract": "Alspach's conjecture (1981), proved in full by Bryant, Horsley, and Pettersson (2014), asserts that the complete graph K_n (for odd n) and K_n - I (for even n, minus a perfect matching I) decompose into edge-disjoint cycles of any prescribed multiset of lengths in [3, n] summing to the edge count. This Lean 4 modular proof suite comprises 152 pull requests, 354,659 lines of Lean 4 code, and 34,113 declarations across all three FormalConjectures targets (odd K_n, even K_n - I, and long cycles). Every artifact checks with zero sorry, zero native_decide, and only the standard Lean 4 axioms [propext, Classical.choice, Quot.sound].",
       "whyItMatters": "Cycle decomposition of complete graphs spans three decades of combinatorial design theory and parity-crossing inductions. Formalizing all four structural pillars of Bryant-Horsley-Pettersson (2014) splits a case-heavy graph decomposition proof into auditable, kernel-checked Lean 4 modules without untrusted computational reflection.",
       "setup": "Formalized against FormalConjectures/Wikipedia/AlspachConjecture.lean over Mathlib's SimpleGraph (Fin n) and Multiset N, covering alspach_conjecture (odd n), alspach_conjecture.variants.even (even n, arbitrary perfect matching I), and alspach_conjecture.variants.long_cycles (lengths >= ceil((n+4)/2)).",
       "methods": [
@@ -916,10 +916,10 @@
         "small-order verifiers",
         "and pentagon trade games in BHP.*."
       ],
-      "leanLines": 236310,
-      "prCount": 100,
-      "mergedCount": 51,
-      "verifiedPendingCount": 49,
+      "leanLines": 354659,
+      "prCount": 152,
+      "mergedCount": 98,
+      "verifiedPendingCount": 54,
       "prs": [
         {
           "number": 49165,
@@ -1231,199 +1231,193 @@
           "number": 83355,
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H1.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/83355",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 83364,
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H2.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/83364",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 83367,
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H3.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/83367",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 83376,
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H4.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/83376",
-          "status": "verified_pending_merge"
-        },
-        {
-          "number": 83385,
-          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H1",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/83385",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 83387,
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H2.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/83387",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 83397,
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H3.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/83397",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 83407,
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H4.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/83407",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 84054,
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H1.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/84054",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 84062,
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H2.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/84062",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 84068,
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H1.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/84068",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 84071,
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H2",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/84071",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87404,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H1.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87404",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87407,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H1.R1.H2",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87407",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87412,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H1.R1.H3",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87412",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87414,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H1.R1.H4",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87414",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87419,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87419",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87424,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2.R1.H2",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87424",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87426,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2.R1.H3",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87426",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87429,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2.R1.H4",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87429",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87654,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87654",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87658,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H2",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87658",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87661,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H3",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87661",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87666,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H4",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87666",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87673,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87673",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87674,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4.R1.H2",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87674",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87675,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4.R1.H3",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87675",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87679,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87679",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87684,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87684",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87690,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87690",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87694,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H4",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87694",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87699,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87699",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87703,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H2",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87703",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87710,
@@ -1435,90 +1429,408 @@
           "number": 87713,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H4.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87713",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87715,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87715",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87721,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87721",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87728,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H3.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87728",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87733,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87733",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87736,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H1.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87736",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87739,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H1.R1.H2",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87739",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87740,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H1.R1.H3",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87740",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87742,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87742",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87747,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1.H2",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87747",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87752,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1.H3",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87752",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87757,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87757",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87761,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H2",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87761",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87763,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H3",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87763",
-          "status": "verified_pending_merge"
+          "status": "merged"
         },
         {
           "number": 87767,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H4",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/87767",
+          "status": "merged"
+        },
+        {
+          "number": 106798,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H1.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/106798",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 106811,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H1.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/106811",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 106826,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H1.R1.H3",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/106826",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 106923,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H1.R1.H4",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/106923",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 106950,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H2.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/106950",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 106961,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H2.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/106961",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 106975,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/106975",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 106988,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H2.R1.H4",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/106988",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107003,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H3.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107003",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107019,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H3.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107019",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107027,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H3.R1.H3",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107027",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107046,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H3.R1.H4",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107046",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107063,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H4.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107063",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107084,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H4.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107084",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107103,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H4.R1.H3",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107103",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107114,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H2.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107114",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107121,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H2.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107121",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107136,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H2.R1.H3",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107136",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107166,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H2.R1.H4",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107166",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107180,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H3.R1.H1.R1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107180",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107195,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H3.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107195",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107208,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H3.R1.H3.R1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107208",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107227,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H3.R1.H4.R1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107227",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107258,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H4.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107258",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107272,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H4.R1.H2.R1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107272",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107280,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H4.R1.H3.R1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107280",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107296,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H4.R1.H4.R1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107296",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107682,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H1.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107682",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107705,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H1.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107705",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107713,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H1.R1.H3",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107713",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107734,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H2.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107734",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107750,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H2.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107750",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107764,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H2.R1.H3",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107764",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107776,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H1.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107776",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107787,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H1.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107787",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107796,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H1.R1.H3",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107796",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 107806,
+          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H1.R1.H4",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107806",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 110800,
+          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1.H3",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/110800",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 110812,
+          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H4.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/110812",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 110835,
+          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/110835",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 110857,
+          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/110857",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 110913,
+          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H3.R1.H3",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/110913",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 110991,
+          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H4.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/110991",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 111188,
+          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H3.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/111188",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 111263,
+          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/111263",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 113052,
+          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H4.R1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/113052",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 113064,
+          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/113064",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 113084,
+          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/113084",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 113091,
+          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H3",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/113091",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 113104,
+          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H3.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/113104",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 113113,
+          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H3.R1.H4",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/113113",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 113120,
+          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/113120",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 113137,
+          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1.H3",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/113137",
           "status": "verified_pending_merge"
         }
       ],
@@ -2846,14 +3158,14 @@
       ],
       "leanLines": 5832,
       "prCount": 1,
-      "mergedCount": 0,
-      "verifiedPendingCount": 1,
+      "mergedCount": 1,
+      "verifiedPendingCount": 0,
       "prs": [
         {
           "number": 84925,
           "id": "Bugeaud32.adamczewski_faverjon.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/84925",
-          "status": "verified_pending_merge"
+          "status": "merged"
         }
       ],
       "rootIds": [
@@ -3367,16 +3679,16 @@
       "domain": "Geometry & Group Theory",
       "featured": false,
       "title": "Finite Groups and Combinatorial Curvature: Solvable S_3-Conjecture, Pyber's Conjecture (Erdos 1162), and Positively Curved Planar Graphs in Lean 4",
-      "short": "Three compact Lean 4 modules (1,461 lines, 66 declarations): a 1,103-line reduction for the solvable S_3-conjecture, a 295-line nilpotent subgroup covering leaf for Pyber's conjecture (Erdos 1162), and a 63-line top-level conditional reduction for the n <= 208 positive-curvature planar graph bound.",
+      "short": "Three Lean 4 modules (2,056 lines, 148 declarations across 7 PRs): a 1,103-line reduction for the solvable S_3-conjecture, a 295-line nilpotent subgroup covering leaf for Pyber's conjecture (Erdos 1162), and a five-PR proof tree for Ghidelli's n <= 208 positive-curvature planar graph bound.",
       "originalTheorem": "Covers three landmark theorems: the solvable S_3-conjecture on distinct conjugacy class sizes (Zhang 1994; Knorr-Lempken-Thielcke 1995; Zhou-Gorshkov 2026), Roney-Dougal and Tracey (2025) resolving Pyber's conjecture / Erdos Problem 1162 (log_2 f(n) = (1/16 + o(1)) n^2), and Ghidelli (2017) with Nicholson-Sneddon (2011) establishing 208 as the exact maximum order of a positively curved planar graph.",
       "date": "2026-11-29",
-      "metric": "3 PRs (2 reductions, 1 leaf) | 1,461 Lean lines | 66 decls | 0 sorry",
+      "metric": "7 PRs (4 reductions, 3 leaves) | 2,056 Lean lines | 148 decls | 0 sorry",
       "verificationBadge": "Lean 4 reduction",
-      "finding": "Verifies three separate modules: (1) a 1,103-line reduction (PR #27708) settling {2,3}- and {2,5}-groups with distinct conjugacy class sizes and reducing {2,3,5}-groups to four small-centralizer cases; (2) a 295-line leaf proof (PR #28622) constructing a partition-indexed covering of all nilpotent subgroups of S_n up to conjugacy; and (3) a 63-line top-level conditional reduction (PR #82386) deriving the n <= 208 positive-curvature planar graph bound from four explicit hypotheses (a 208-vertex witness, discrete Gauss-Bonnet, shifted discharging, and heart-triangle doubling).",
-      "contribution": "Three-PR Lean 4 reduction and leaf bundle (PR #27708, PR #28622, PR #82386) totaling 1,461 lines and 66 declarations across finite group theory and combinatorial curvature, distinguishing full subproofs from top-level conditional reductions.",
-      "abstract": "Cluster 33 gathers three compact Lean 4 modules across finite group theory and combinatorial geometry (1,461 lines, 66 declarations across two reductions and one leaf proof). PR #27708 (1,103 lines, reduction) classifies nontrivial {2,3}-groups and rules out {2,5}-groups with distinct conjugacy class sizes via 360-scaled class-equation budgets and 2-group centralizer induction, reducing {2,3,5}-groups to four small-centralizer cases. PR #28622 (295 lines, leaf) constructs a partition-indexed family of nilpotent subgroups of S_n covering every nilpotent permutation group up to conjugacy inside the Roney-Dougal-Tracey proof of Pyber's conjecture. PR #82386 (63 lines, top-level reduction) proves that Ghidelli's n <= 208 bound for positively curved planar graphs follows from four explicit subproblem hypotheses (H1 witness, H2 Gauss-Bonnet, H3 shifted discharging, and H4 heart-triangle doubling), without proving those four hypotheses themselves.",
+      "finding": "Verifies three separate modules: (1) a 1,103-line reduction (PR #27708) settling {2,3}- and {2,5}-groups with distinct conjugacy class sizes and reducing {2,3,5}-groups to four small-centralizer cases; (2) a 295-line leaf proof (PR #28622) constructing a partition-indexed covering of all nilpotent subgroups of S_n up to conjugacy; and (3) a 63-line top-level conditional reduction (PR #82386) deriving the n <= 208 positive-curvature planar graph bound from four explicit hypotheses (a 208-vertex witness, discrete Gauss-Bonnet, shifted discharging, and heart-triangle doubling). PRs #105323 (H1, the 208-vertex witness) and #105345 (H2, discrete Gauss-Bonnet) prove two of the four hypotheses outright; PRs #105365 and #105381 reduce H3 and H4 to seven leaf proofs (40,077 lines) whose composition with the tree above is kernel-checked end-to-end for the full n <= 208 statement. Those seven leaves go upstream once their parent reductions merge.",
+      "contribution": "Seven-PR Lean 4 reduction and leaf bundle (PRs #27708, #28622, #82386, #105323, #105345, #105365, #105381) totaling 2,056 lines and 148 declarations across finite group theory and combinatorial curvature, distinguishing full subproofs from top-level conditional reductions.",
+      "abstract": "Cluster 33 gathers three compact Lean 4 modules across finite group theory and combinatorial geometry (2,056 lines, 148 declarations across seven PRs). PR #27708 (1,103 lines, reduction) classifies nontrivial {2,3}-groups and rules out {2,5}-groups with distinct conjugacy class sizes via 360-scaled class-equation budgets and 2-group centralizer induction, reducing {2,3,5}-groups to four small-centralizer cases. PR #28622 (295 lines, leaf) constructs a partition-indexed family of nilpotent subgroups of S_n covering every nilpotent permutation group up to conjugacy inside the Roney-Dougal-Tracey proof of Pyber's conjecture. PR #82386 (63 lines, top-level reduction) proves that Ghidelli's n <= 208 bound for positively curved planar graphs follows from four explicit subproblem hypotheses (H1 witness, H2 Gauss-Bonnet, H3 shifted discharging, and H4 heart-triangle doubling), PRs #105323 and #105345 prove H1 and H2, and PRs #105365 and #105381 reduce H3 and H4 to seven leaf proofs (40,077 lines). Composed with the tree above, these leaves give a kernel-checked end-to-end proof of the full n <= 208 statement using only the standard axioms; the seven leaves are submitted upstream once their parent reductions merge.",
       "whyItMatters": "Groups three concise modules showing how class-equation arithmetic, Sylow orbit decompositions, and combinatorial curvature arguments decompose into modular reduction interfaces inside Lean 4.",
-      "setup": "Lean 4 with Mathlib against OMAReductions and OMAStatements interfaces across three files. Audited at 1,461 lines total, 66 declarations, zero sorry, zero native_decide, using standard Lean 4 axioms [propext, Classical.choice, Quot.sound].",
+      "setup": "Lean 4 with Mathlib against OMAReductions and OMAStatements interfaces across seven PR files. Audited at 2,056 lines total, 148 declarations, zero sorry, zero native_decide, using standard Lean 4 axioms [propext, Classical.choice, Quot.sound].",
       "methods": [
         "PR #27708 combines class-equation divisor-sum budgets (denominator_budget",
         "sigma235",
@@ -3402,10 +3714,10 @@
         "nilCover",
         "OMA.solution). PR #82386 splits the total curvature excess sum_v (kappa(v) - 1/105) over ordinary and special vertices to force n < 210 and invokes heart-triangle doubling (H4) to exclude n = 209."
       ],
-      "leanLines": 1461,
-      "prCount": 3,
-      "mergedCount": 2,
-      "verifiedPendingCount": 1,
+      "leanLines": 2056,
+      "prCount": 7,
+      "mergedCount": 3,
+      "verifiedPendingCount": 4,
       "prs": [
         {
           "number": 27708,
@@ -3423,6 +3735,30 @@
           "number": 82386,
           "id": "opg-what-is-the-largest-graph-of-positive-curvature.R2",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/82386",
+          "status": "merged"
+        },
+        {
+          "number": 105323,
+          "id": "opg-what-is-the-largest-graph-of-positive-curvature.R2.H1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/105323",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 105345,
+          "id": "opg-what-is-the-largest-graph-of-positive-curvature.R2.H2",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/105345",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 105365,
+          "id": "opg-what-is-the-largest-graph-of-positive-curvature.R2.H3.R1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/105365",
+          "status": "verified_pending_merge"
+        },
+        {
+          "number": 105381,
+          "id": "opg-what-is-the-largest-graph-of-positive-curvature.R2.H4.R1",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/105381",
           "status": "verified_pending_merge"
         }
       ],

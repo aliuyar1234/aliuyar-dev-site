@@ -152,5 +152,5 @@ export const compendiumBibtex = `@misc{uyar2026_lean4_landmark_formalizations,
   title  = {Half a Million Lines of Verified Mathematics: Machine-Checked Lean 4 Formalizations of 47 Landmark Theorems},
   year   = {2026},
   url    = {${SITE.url}/math/},
-  note   = {Compendium PDF and 579,924 lines of Lean 4 source code: ${mathSummary.formalizationsRepoUrl}}
+  note   = {Compendium PDF and ${mathSummary.ltsLeanLines.toLocaleString("en-US")} lines of Lean 4 source code: ${mathSummary.formalizationsRepoUrl}}
 }`;

@@ -119,7 +119,7 @@ const profile = {
       </li>
       <li class="hl-row">
         <span class="hl-lead num">47 theorems, kernel-checked</span>
-        <span class="hl-mid">Aharoni-Berger, Gromov, Guth-Katz, Alspach (579,924 Lean 4 lines)</span>
+        <span class="hl-mid">Aharoni-Berger, Gromov, Guth-Katz, Alspach ({mathSummary.ltsLeanLines.toLocaleString("en-US")} Lean 4 lines)</span>
         <span class="hl-links small">
           <a class="link" href="/math/#formalizations">archive</a>
           <a class="link" href={mathSummary.compendiumPdfUrl}>compendium</a>
@@ -169,7 +169,7 @@ const profile = {
             Full journal theorems, including Aharoni and Berger's infinite Menger theorem (<i>Inventiones Mathematicae</i>,
             2009), Gromov's polynomial growth theorem, Guth and Katz's distinct distances bound (<i>Annals of Mathematics</i>,
             2015), Alspach's conjecture, and Thomassen's edge-disjoint Hamilton cycles. Across{" "}
-            <span class="num">{prStatus.totalPrs}</span> kernel-checked pull requests (<span class="num">{prStatus.mergedPrs}</span>{" "}
+            <span class="num">{prStatus.totalPrs}</span> pull requests (<span class="num">{prStatus.mergedPrs}</span>{" "}
             merged, <span class="num">{prStatus.pendingPrs}</span> in the upstream merge queue), every proof depends only
             on Lean's three standard axioms.
           </p>

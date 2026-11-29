@@ -141,7 +141,7 @@ const jsonLd = isOriginal
                   <li>
                     <a class="link" href={pr.url} target="_blank" rel="noreferrer">#{pr.number}</a>
                     <span class="pr-id">{pr.id}</span>
-                    <span class="pr-st">{state === "merged" ? "merged" : "kernel-checked"}</span>
+                    <span class="pr-st">{state === "merged" ? "merged" : "in queue"}</span>
                   </li>
                 );
               })}

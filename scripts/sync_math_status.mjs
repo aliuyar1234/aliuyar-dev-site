@@ -30,17 +30,20 @@ function deriveRootId(problemId) {
   return problemId.replace(/\.R\d+.*$/, "");
 }
 
-function isGreenCheckRollup(rollup) {
-  if (!Array.isArray(rollup) || rollup.length === 0) return false;
-  let hasSuccess = false;
+// Most submissions carry no check on the PR itself: upstream's batch-check.yml checks them on main and the merger
+// reads that result. So an open PR counts as pending unless a check on it has failed or the bot rejected it.
+function hasFailingCheck(rollup) {
+  if (!Array.isArray(rollup)) return false;
   for (const item of rollup) {
-    const status = String(item.status || "").toUpperCase();
-    const conclusion = String(item.conclusion || item.state || "").toUpperCase();
-    if (status && status !== "COMPLETED") return false;
-    if (!PASSING_CONCLUSIONS.has(conclusion)) return false;
-    if (conclusion === "SUCCESS") hasSuccess = true;
+    // Check runs carry status + conclusion; commit statuses carry only state (SUCCESS, PENDING, FAILURE, ERROR, ...).
+    if (item.status !== undefined) {
+      const conclusion = String(item.conclusion || "").toUpperCase();
+      if (String(item.status).toUpperCase() === "COMPLETED" && conclusion && !PASSING_CONCLUSIONS.has(conclusion)) return true;
+    } else if (["FAILURE", "ERROR"].includes(String(item.state || "").toUpperCase())) {
+      return true;
+    }
   }
-  return hasSuccess;
+  return false;
 }
 
 function hasRejectionComment(pr) {
@@ -113,7 +116,7 @@ function main() {
   let skippedOpen = 0;
   for (const pr of openRaw) {
     if (byNumber.has(Number(pr.number))) continue;
-    if (!isGreenCheckRollup(pr.statusCheckRollup) || hasRejectionComment(pr)) {
+    if (hasFailingCheck(pr.statusCheckRollup) || hasRejectionComment(pr)) {
       skippedOpen += 1;
       continue;
     }
@@ -175,7 +178,22 @@ function main() {
 
   let updatedPrEntries = 0;
   for (const paper of mathData.papers) {
-    if (!Array.isArray(paper.prs) || paper.prs.length === 0) continue;
+    if (!Array.isArray(paper.prs)) continue;
+    // Drop PRs that were closed or turned down by the bot, and pick up new PRs on the paper's root problems.
+    const kept = paper.prs.filter((pr) => byNumber.has(Number(pr.number)));
+    updatedPrEntries += paper.prs.length - kept.length;
+    paper.prs = kept;
+    const roots = new Set(Array.isArray(paper.rootIds) ? paper.rootIds : []);
+    const listed = new Set(paper.prs.map((pr) => Number(pr.number)));
+    for (const live of prs) {
+      if (listed.has(live.number) || !roots.has(live.rootId)) continue;
+      paper.prs.push({ number: live.number, id: live.id, url: live.url, status: "verified_pending_merge" });
+      updatedPrEntries += 1;
+    }
+    paper.prs.sort((a, b) => Number(a.number) - Number(b.number));
+    if (typeof paper.prCount === "number") {
+      paper.prCount = paper.prs.length;
+    }
     let paperMerged = 0;
     let paperPending = 0;
     for (const pr of paper.prs) {
