@@ -14,7 +14,8 @@
     "formalizationsRepoUrl": "https://github.com/aliuyar1234/lean4-landmark-formalizations",
     "openProblemPapers": 21,
     "notesPapers": 2,
-    "openPrs": 39
+    "openPrs": 39,
+    "compendiumDoi": "10.5281/zenodo.24765189"
   },
   "papers": [
     {
@@ -59,7 +60,8 @@
       ],
       "credits": "Base graph: the circulant L(785,53) from Lu's family (L. Lu, SIAM J. Discrete Math. 2008). The 786-vertex graph and its 60-vertex apex neighborhood are due to Lange, Radziszowski and Xu (arXiv:1207.3750). The edge-graph MAX-CUT arrowing criterion is due to Dudek and Rödl (2008). No third-party Lean code was adapted, and there are no third-party contributions. The Lean proofs, searches and checkers were produced with AI coding agents operated by the author; the agent and model were not recorded.",
       "statusNote": "Lean 4 proves K₄-freeness, orbit counts, and the reduction from RoundTwo.MatrixBound; positivity of the seven 3,235 × 3,235 Fourier blocks is certified in exact integer arithmetic by certify_puncture.py.",
-      "leanChecked": false
+      "leanChecked": false,
+      "doi": "10.5281/zenodo.24765044"
     },
     {
       "slug": "caccetta-haggkvist-all-orders",
@@ -101,7 +103,8 @@
         "lean 4"
       ],
       "credits": "Method follows Hladký, Král' and Norin (Combinatorica 2017): exact out-regularization and their inductive neighbourhood inequality (Lemma 4.4), within Razborov's flag algebras. Six-vertex computations and products of neighbourhood bounds with squares appear in the work of de Joannis de Verclos, Sereni and Volec (0.3388, reported by HKN; 0.3386 on Volec's slides; 1/2.9534 attributed by Seymour and Spirkl to Sereni and Volec). No Lean code was adapted from other projects. The certificates, scripts and Lean proof were produced with AI coding agents operated by the author; the agent and model were not recorded.",
-      "statusNote": ""
+      "statusNote": "",
+      "doi": "10.5281/zenodo.24765052"
     },
     {
       "slug": "turan-density-k4-minus",
@@ -143,7 +146,8 @@
         "lean 4"
       ],
       "credits": "Builds on the flag-algebra method of Razborov and on the published certificate and seven-vertex class list of Falgas-Ravry and Vaughan (2013); the 2/7 construction is due to Frankl and Füredi (1984). No third-party Lean code was adapted (Lean core only). The certificates, verifiers and Lean proof were produced with AI coding agents operated by the author; the agent and model were not recorded for this project.",
-      "statusNote": "Seven-vertex bound machine-checked in Lean 4; the 0.28671 program-limit obstruction is certified in exact arithmetic."
+      "statusNote": "Seven-vertex bound machine-checked in Lean 4; the 0.28671 program-limit obstruction is certified in exact arithmetic.",
+      "doi": "10.5281/zenodo.24765056"
     },
     {
       "slug": "ryser-conjecture-intersecting",
@@ -185,7 +189,8 @@
         "lean 4"
       ],
       "credits": "Conjecture: Ryser (via Henderson 1971); duality and r ≤ 4: Gyárfás; r = 5: Tuza; linear case: Francetić, Herke, McKay, Wanless; projected-matching signatures: DeBiasio, Kamel, McCourt, Sheats. Lean proofs, generators and C++ checkers produced with AI coding agents operated by the author (agent and model not recorded). No adapted third-party Lean code; no external Lean library.",
-      "statusNote": ""
+      "statusNote": "",
+      "doi": "10.5281/zenodo.24765058"
     },
     {
       "slug": "ryser-conjecture-4-partite",
@@ -227,7 +232,8 @@
         "lean 4"
       ],
       "credits": "The (4,2) theorem, projection lemma and projection-descent lemma are Patrick White's (arXiv:2609.14281); the Lean versions follow his argument. The (5,1) case is due to Tuza and the (4,1) case to Gyárfás. The q = 3 two-plane core used in MixedCore.lean is the construction of Bishnoi and Pepe (SIAM J. Discrete Math. 2020). Forcing, mask-replay and domain-checker code was ported from the author's own 32-ryser-conjecture project; no third-party Lean code was adapted. The Lean proofs and search programs were produced with AI coding agents operated by the author (agent and model not recorded).",
-      "statusNote": ""
+      "statusNote": "",
+      "doi": "10.5281/zenodo.24765062"
     },
     {
       "slug": "vertex-folkman-lean4",
@@ -268,7 +274,8 @@
         "lean 4"
       ],
       "credits": "Witness graphs of orders 14, 51 and 23 are from Xu–Liang–Radziszowski (graph G_a, DMGT 2019), Hassan–Radziszowski–Van Overberghe (House of Graphs 54024, arXiv:2605.16542) and Xu–Luo–Shao (EJC 2010). F_v(3,3;4) = 14 is due to Nenov and Piwakowski–Radziszowski–Urbański. The Lean code and searches were produced with AI coding agents operated by the author (agent and model not recorded); no Lean code was adapted from other projects.",
-      "statusNote": "All four upper-bound witnesses kernel-verified in Lean 4; order-61 circulant minimality is established by exhaustive search."
+      "statusNote": "All four upper-bound witnesses kernel-verified in Lean 4; order-61 circulant minimality is established by exhaustive search.",
+      "doi": "10.5281/zenodo.24765067"
     },
     {
       "slug": "ramsey-multiplicity-lean4",
@@ -310,7 +317,8 @@
         "lean 4"
       ],
       "credits": "K₅ construction: nütz (@cybergenesis621), a 512-class balanced sign lift of Ricardo Pinho's 256-class binary Cayley graphon; FiniteModel.lean and Lift.lean are adapted from nütz's pure-Init Lean proof at commit a790712, as their file headers state, and Four.lean specializes its averaging argument. K₄ 192-class construction, and an earlier Lean proof (with Mathlib) of the same bound: Luke Van Seters and Madhan Jothimani. K₄ 7,680-class witness refined here: Emirhan İnan (Zenodo, CC BY 4.0). 2025 templates and bounds: Parczyk, Pokutta, Spiegel and Szabó. The Lean proofs, C++ counters and Python code were produced with AI coding agents operated by the author; the agent and model were not recorded.",
-      "statusNote": "c₅ ≤ 0.0016487794343 and the Van Seters–Jothimani c₄ bound are machine-checked in Lean 4; the refined c₄ ≤ 0.0301388365 is certified by exact C++ recount."
+      "statusNote": "c₅ ≤ 0.0016487794343 and the Van Seters–Jothimani c₄ bound are machine-checked in Lean 4; the refined c₄ ≤ 0.0301388365 is certified by exact C++ recount.",
+      "doi": "10.5281/zenodo.24765069"
     },
     {
       "slug": "erdos-gyarfas-cycles",
@@ -351,7 +359,8 @@
         "lean 4"
       ],
       "credits": "Known results re-proved in Lean: P₈-free (Y. Gao and S. Shan), P₁₀-free (Z. Hu and C. Shen), P₁₃-free (A. S. Hegde, R. B. Sandeep and P. Shashank), diameter 2 (A. Carr), claw-free δ ≥ 4 (S. E. Shauger), cubic claw-free triangle contraction (P. S. Nowbandegani, H. Esfandiari, M. H. Shirdareh Haghighi and K. Bibak). The diameter-3, δ ≥ 4 proof claim is by M. C. Temeller. Lean code and search programs were produced with AI coding agents operated by the author (agent and model not recorded); no third-party Lean code was adapted.",
-      "statusNote": ""
+      "statusNote": "",
+      "doi": "10.5281/zenodo.24765073"
     },
     {
       "slug": "manickam-miklos-singhi",
@@ -393,7 +402,8 @@
         "lean 4"
       ],
       "credits": "The double-interval framework of the linear bound follows Pokrovskiy (JCTA 2015); the divisible case is due to Manickam and Singhi (1988) and the extension step is attributed to Manickam and Miklós; k ≤ 7 is due to Hartke and Stolee (2014) and is re-proved here. No third-party Lean code was adapted. The Lean proofs and certificate searches were produced with AI coding agents operated by the author; the agent and model were not recorded.",
-      "statusNote": ""
+      "statusNote": "",
+      "doi": "10.5281/zenodo.24765076"
     },
     {
       "slug": "aharoni-berger-rainbow",
@@ -435,7 +445,8 @@
         "lean 4"
       ],
       "credits": "Conjecture: R. Aharoni and E. Berger (2009). Drisko's theorem: A. A. Drisko (1998), bipartite form by Aharoni–Berger (2009). Rectangular bound: Barát, Gyárfás and Sárközy (2017). Reserve-sampling principle: Munhá Correia, Pokrovskiy and Sudakov (2023). The n = 3 case can be deduced from Aharoni–Haxell (2000) and Stein's rectangle theorem. The Lean proofs of these known results are formalizations. No third-party Lean code was adapted. The Lean development, certificate generators and searches were produced with AI coding agents operated by the author; the agent and model were not recorded.",
-      "statusNote": ""
+      "statusNote": "",
+      "doi": "10.5281/zenodo.24765080"
     },
     {
       "slug": "graceful-five-leaf-trees",
@@ -477,7 +488,8 @@
         "lean 4"
       ],
       "credits": "Four-leaf theorem: Huang, Kotzig, and Rosa (1982). Five-legged spiders: A. Panpa, S. Imnang, and T. Wasuanankul (2025, doi:10.1155/jama/5826777). Diameter-four theorem: S.-L. Zhao (1989). Subdivision theorem: Burzio and Ferrarese (1998). The Lean proofs of these known results are formalizations. No third-party Lean code was adapted. The Lean development and scripts were produced with AI coding agents operated by the author; the agent and model were not recorded.",
-      "statusNote": ""
+      "statusNote": "",
+      "doi": "10.5281/zenodo.24765082"
     },
     {
       "slug": "gyarfas-lehel-tree-packing",
@@ -519,7 +531,8 @@
         "lean 4"
       ],
       "credits": "Conjecture: A. Gyárfás (1976). Prior results re-proved or used: Gyárfás–Lehel (paths and stars), Hobbs (stars and double stars), Fishburn (n ≤ 9 and half-complete hosts H_k), Guichard–Massman (n ≤ 11, computer). Kwaczyński (n = 12, public computation, github.com/pawelkwaczynski/erdos743). The Lean proofs, search tools and first manuscript draft were produced with AI coding agents operated by the author: t3-code delegating to Codex, model gpt-6.2-astra, according to local agent logs. No Lean code was adapted from other projects.",
-      "statusNote": ""
+      "statusNote": "",
+      "doi": "10.5281/zenodo.24765084"
     },
     {
       "slug": "tuza-conjecture-split-graphs",
@@ -561,7 +574,8 @@
         "lean 4"
       ],
       "credits": "Prior results: Botler, Fernandes and Gutiérrez (K8-free chordal graphs, Discrete Math. 2021); Bonamy et al. (threshold graphs, DMTCS 2022); Zeng (|K| = 8, two neighborhood types, and exact split-graph reductions, Preprints.org 2026); Huang et al. (|K| = 8, three types, Épi report arXiv:2610.24944). Uses the Erdős–Goodman–Pósa decomposition and König's theorem, re-proved in Lean. No third-party Lean code adapted. Lean proofs and certificate generators produced with AI coding agents operated by the author.",
-      "statusNote": ""
+      "statusNote": "",
+      "doi": "10.5281/zenodo.24765086"
     },
     {
       "slug": "graham-pebbling-lemke",
@@ -602,7 +616,8 @@
         "lean 4"
       ],
       "credits": "Prior bounds: Kenter, Skipper and Wilson (85, numerical), Flocco, Pulaj and Yerger (96, certified). Graph labels and Lemke edge lists follow the published code of Pulaj, Wood and Yerger; the order-8 Lemke graphs agree with the enumeration of Cusack, Green, Bekmetjev and Powers; graph list from McKay's catalogue. Some Python certificates use published product theorems (Chung; Herscovici; Gao and Yin; Feng and Kim). Lean proofs, search code and certificates were produced with AI coding agents operated by the author (agent and model not recorded); no Lean code was adapted from other projects.",
-      "statusNote": "Structural bounds machine-checked in Lean 4; the 27-root exact table and census are exact computations."
+      "statusNote": "Structural bounds machine-checked in Lean 4; the 27-root exact table and census are exact computations.",
+      "doi": "10.5281/zenodo.24765088"
     },
     {
       "slug": "antimagic-edge-graceful-trees",
@@ -644,7 +659,8 @@
         "lean 4"
       ],
       "credits": "Conjectures: N. Hartsfield and G. Ringel (1990); S.-M. Lee (1989). At most one degree-two vertex: G. Kaplan, A. Lev and Y. Roditty (2009), gap fixed and extended by Y.-C. Liang, T.-L. Wong and X. Zhu (2014). At most two (odd order): L. Meng (arXiv:2608.23881); exactly three (odd order): Z. Zeng (SSRN, doi:10.2139/ssrn.7387319); the Lean proofs of these cases are formalizations. The method builds on Kaplan–Lev–Roditty's zero-sum partitions and Meng's Langford packings. PackingCertificates.lean is generated from the packing witnesses in the ancillary files of Meng's preprint, and UniformPacking.lean compiles Meng's branch plans; no other third-party Lean code was adapted. The Lean development, certificate generators and searches were produced with AI coding agents operated by the author; the agent and model were not recorded.",
-      "statusNote": ""
+      "statusNote": "",
+      "doi": "10.5281/zenodo.24765090"
     },
     {
       "slug": "linear-arboricity-delta7",
@@ -686,7 +702,8 @@
         "lean 4"
       ],
       "credits": "Conjecture: Akiyama, Exoo and Harary. Published girth thresholds compared against: Alon (1988), Guldan (1991), Berke (2008 thesis). Haxell's independent transversal theorem and König's edge-coloring theorem are formalized known results; the girth-45/23 paper refinements use the full rainbow-matching theorem of Aharoni, Berger and Meshulam (2005), as stated in Wdowinski's 2024 thesis. The 2-degenerate Lean result is within published work of Basavaraju, Bishnu, Francis and Pattanayak. Lean proofs, SAT scripts and the first draft of the paper were produced with AI coding agents operated by the author (agent and model not recorded); no third-party Lean code was adapted (core library only).",
-      "statusNote": "Girth-50 and girth-25 bounds machine-checked in Lean 4; girth-45/23 refinements are paper proofs."
+      "statusNote": "Girth-50 and girth-25 bounds machine-checked in Lean 4; girth-45/23 refinements are paper proofs.",
+      "doi": "10.5281/zenodo.24765094"
     },
     {
       "slug": "parametric-rado-numbers",
@@ -728,7 +745,8 @@
         "lean 4"
       ],
       "credits": "Conjectures 1.1 and 1.2, the lower bound of Conjecture 1.1, and the SAT-computed values (including the six exact values with a ∈ {3, 5}): T. Ahmed, L. Zaman and C. Bright (arXiv:2505.12085). The b = 1 value a³ + 5a² + 7a + 1 follows from Chang, De Loera and Wesley (ISSAC 2022, doi:10.1145/3476446.3535494). The progression lemma for Conjecture 1.2 is a Lean proof of the argument of Harborth and Maasberg (Discrete Math. 197/198, 1999, Lemmas 5 and 8). No third-party Lean code was adapted. The Lean development and scripts were produced with AI coding agents operated by the author; the agent and model were not recorded.",
-      "statusNote": ""
+      "statusNote": "",
+      "doi": "10.5281/zenodo.24765097"
     },
     {
       "slug": "aharoni-berger-infinite-menger-lean4",
@@ -788,7 +806,8 @@
       "statusNote": "",
       "prCount": 2,
       "mergedCount": 2,
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765099"
     },
     {
       "slug": "gromov-polynomial-growth-lean4",
@@ -842,7 +861,8 @@
       "statusNote": "",
       "prCount": 1,
       "mergedCount": 1,
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765101"
     },
     {
       "slug": "guth-katz-distinct-distances-lean4",
@@ -914,7 +934,8 @@
       "statusNote": "",
       "prCount": 3,
       "mergedCount": 3,
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765103"
     },
     {
       "slug": "alspach-conjecture-lean4",
@@ -1970,7 +1991,8 @@
       "statusNote": "",
       "prCount": 1,
       "mergedCount": 1,
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765105"
     },
     {
       "slug": "artin-primitive-roots-lean4",
@@ -2057,7 +2079,8 @@
       ],
       "credits": "Mathematics: Emil Artin (conjecture), Christopher Hooley (GRH-conditional proof), Lenstra-Moree-Stevenhagen (form of the correction factors). R1 reductions and LTS root solutions: pyaf (parts.ii, modeq_one) and steveDOTdigital (not_modeq_one); aliuyar1234 is recorded as contributor. Adapted Lean code, per the file headers: Wiener-Ikehara from Alex Kontorovich, Terence Tao and the PrimeNumberTheoremAnd contributors (Lean 4.33.1 adaptation credited to @marcusbuffett, based on the Erdos 981 port); prime-ideal Euler product, lattice counting and logarithmic derivative from Chris Birkbeck's AINTLIB; Mathlib proofs by Xavier Roblot, Michael Stoll and David Loeffler; consecutive-pattern subtraction from @Ciphore; Kummer tower and odd-prime descent from @senamakel (parts.i.R1.H3, R1.H4); finite sieve from @amp2600 (parts.ii.R1.H1.R1.H2), applied following @marcusbuffett's parts.ii.R1.H1.R1 reduction of @pyaf's parts.ii.R1, which credits Steve Digital (#4044); Dedekind zeta machinery from AxiomMath/DedekindZetaZeroFree (The FLT Project, Imperial College London) and LeanPool/lean-pool; disk estimates from ChebyshevBias, based on @nil-commits, Arithmetica4, via @marcusbuffett (OMA PR 5370); Selberg sieve and Brun-Titchmarsh from @senamakel (Artin parts.i.R1.H2), PrimeNumberTheoremAnd and artin-grh; dyadic prime estimates from the OMA Artin parts.i.R1 development. The splitting-density proof reuses the author's own Erdos 980 R1.H1 proof (#45676). Proofs produced with AI coding agents operated by the author (PR bodies: agent t3-code, model gpt-6.2-astra).",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765107"
     },
     {
       "slug": "erdos-88-ksss-ramsey-lean4",
@@ -2111,7 +2134,8 @@
       ],
       "credits": "Mathematics: Matthew Kwan, Ashwin Sah, Lisa Sauermann, and Mehtaab Sawhney (KSSS Theorem 1.1), building on Alon, Krivelevich, and Sudakov (2003); both are credited in the Lean file header. Target statement: FormalConjectures. The Lean proof was produced with AI coding agents operated by the author (PR body: agent t3-code, model gpt-6.2-astra). The file header and PR body record no adapted third-party Lean code and no third-party contributors. A separate Lean proof of the main erdos_88 declaration by another author is linked from FormalConjectures (plby/lean-proofs). Left to Solve also lists a reduction R1 of this root by picasso250 (PR #21750), which this proof does not use.",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765109"
     },
     {
       "slug": "pham-zakharov-non-averaging-lean4",
@@ -2175,7 +2199,8 @@
       "statusNote": "",
       "prCount": 2,
       "mergedCount": 2,
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765112"
     },
     {
       "slug": "chebyshev-bias-knapowski-turan-lean4",
@@ -2232,7 +2257,8 @@
       "statusNote": "",
       "prCount": 1,
       "mergedCount": 1,
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765114"
     },
     {
       "slug": "sic-povm-dimension-68-lean4",
@@ -2288,7 +2314,8 @@
       "statusNote": "",
       "prCount": 1,
       "mergedCount": 1,
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765117"
     },
     {
       "slug": "auslander-reiten-normal-lean4",
@@ -2343,7 +2370,8 @@
       "statusNote": "",
       "prCount": 1,
       "mergedCount": 1,
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765119"
     },
     {
       "slug": "dean-conjecture-lean4",
@@ -2433,7 +2461,8 @@
       ],
       "credits": "Mathematics: Luo, Ma and Zhao (arXiv:2601.13552), Chiba, Ota and Yamashita (J. Graph Theory 103, 2023), Chen and Saito (JCTB 60, 1994). Upstream Left to Solve reductions: minimumnz (R1, connected graphs and parity split; the root solution is recorded under this handle with contributors aliuyar1234 and gmarisi) and gmarisi (R1.H1.R1, k = 6 vs even k >= 8; its PR body outlines the max-cut route to k = 6). Adapted code: in PR #28236 the file says 'The proof of the Chen-Saito theorem below adapts Pedro Bessa's formalization for Left to Solve'; this is the merged k = 3 proof, PR #4983 by GitHub user nijv (Pedro Bessa). Lean proofs produced with AI coding agents operated by the author (t3-code, model gpt-6.2-astra, per the PR bodies).",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765121"
     },
     {
       "slug": "ordinal-ramsey-erdos-118-591-lean4",
@@ -2503,7 +2532,8 @@
       ],
       "credits": "Mathematics: Rene Schipperus and Carl Darby (omega^(omega^2) -> (omega^(omega^2), 3)^2; negative answer to Erdos 118), Jean A. Larson (omega^(omega^2) -/-> (omega^(omega^2), 5)^2). Lean: 467 lines of Nash-Williams machinery in the Erdos 591 file (StrictSorted, Accepts, StronglyAccepts, Rejects, Decides, nash_williams) are taken from TheWaler's merged Left to Solve proof of Erdos590.erdos_590.variants.finite_cardinal (PR #4775); the file comment reads 'Nash-Williams on thin families, from the finite-cardinal Erdos 590 proof'. The PR bodies credit no other third party. Proofs produced with AI coding agents operated by the author (t3-code, model gpt-6.2-astra, per the PR bodies).",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765123"
     },
     {
       "slug": "mills-constant-irrationality-lean4",
@@ -2567,7 +2597,8 @@
       ],
       "credits": "Mathematics: K. Saito (2024), W. H. Mills, A. E. Ingham, K. Mahler, K. F. Roth, D. Ridout. Reduction Mills.irrational.R1: justusklocke-cloud (Left to Solve credits the root solution to justusklocke-cloud, contributor aliuyar1234). Adapted Lean code, as stated in the file headers: R1.H1 'Adapted from proofs/Mills.exists-prime.R1.H1.lean by @ptc-prover-bot (Ingham 1937).' and 'Nested intervals, adapted from proofs/Mills.exists-prime.R1.H2.lean by @caa1982.'; R1.H2 'Adapted from rwst/Subspace-Theorems (commit 7af6b45d...), Copyright (c) 2026 Ralf Stephan, Apache-2.0 license. The Roth-Ridout theorem below follows the open-math-agents Erdős 240 proof by @marcusbuffett.' and Meta Platforms' facebookresearch/atlas-lean RothAuxiliary.lean (Apache-2.0). Lean proofs produced with AI coding agents operated by the author (t3-code, model gpt-6.2-astra, per the PR bodies).",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765127"
     },
     {
       "slug": "shelah-spencer-zero-one-law-lean4",
@@ -2624,7 +2655,8 @@
       "statusNote": "",
       "prCount": 1,
       "mergedCount": 1,
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765129"
     },
     {
       "slug": "erdos-787-beker-lean4",
@@ -2678,7 +2710,8 @@
       ],
       "credits": "Mathematics: A. Beker (arXiv:2501.10203), building on T. Sanders (2021), Kelley-Meka and Filmus-Hatami-Hosseini-Kelman. Adapted Lean code (per the file header): 'The integer model, ordered slices, peeling, Ruzsa model, valuation pruning, BSG, and extraction estimates adapt Apache-2.0 Open Math Agents references Erdos787.erdos_787.variants.sanders.lean and Erdos787.erdos_787.variants.integers.lean. Bohr regularity, sampling and local spectrum helpers adapt the Apache-2.0 Erdos3.erdos_3.variants.kelley_meka.lean.' That Kelley-Meka proof ports plby/lean-proofs (commit 8822f7dd) and incorporates YaelDillies/LeanAPAP and AddCombi. Left to Solve credits these reference proofs to gdyan2022 (sanders, PR #27049), Genbox (integers) and adammcarter (kelley_meka). Lean proof produced with AI coding agents operated by the author (t3-code, model gpt-6.2-astra, as recorded in the PR body); the PR body lists no other contributors.",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765131"
     },
     {
       "slug": "erdos-643-hypergraph-turan-lean4",
@@ -2735,7 +2768,8 @@
       ],
       "credits": "Mathematics: Huang, Ma, Yang (arXiv:2609.37744); construction and conjecture: Füredi (1984); star-deficit crude bound uses a specialization of Zhang's charge method (arXiv:2610.34038). Lean code, per the file header: 'Lean formalization assembled from open-math-agents (Apache-2.0). The exact reduction, star-deficit bounds, off-star count and stability reduction are by @justusklocke-cloud. The local starification, common-center stability and logarithmic-deficit adaptation are by @peyton-thalman (PRs 17305, 19724 and 16483). This file integrates the two reductions, sharing their common incidence estimates.' On Left to Solve, reduction R1 is by @justusklocke-cloud, who also closed R1.H2 and R1.H3 (PRs #14895, #14920); R1.H1 was closed later by @Dolcruz (PR #99185). Proof produced with AI coding agents operated by the author (PR body: agent t3-code, model gpt-6.2-astra).",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765133"
     },
     {
       "slug": "erdos-114-lemniscate-length-lean4",
@@ -2790,7 +2824,8 @@
       ],
       "credits": "Mathematics: Erdos, Herzog and Piranian (conjecture, 1958); Terence Tao (proof for all large n, arXiv:2512.12455), using a result of Eremenko and Hayman (1999) for existence of normalized maximizers and building on Fryntov and Nazarov (2009). Left to Solve: reduction R1 and root solution credit luciusacarr (PR #17811); step R1.H1 proved by mattdorman (PR #30199). Adapted Lean code, per the file header: 'Adapted from refs/Erdos114.erdos_114.R1.H1.lean, Lemma 4 component, by the Erdos 114 Prize Squad (prover-b). Licensed under Apache-2.0 ... Only the circle integral bridge is included.' (that proof of Erdos114.erdos_114.R1.H1 is credited on Left to Solve to TheWaler, PR #7306). Proof produced with AI coding agents operated by the author (PR body: agent t3-code, model gpt-6.2-astra).",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765135"
     },
     {
       "slug": "erdos-143-dilated-sets-lean4",
@@ -2845,7 +2880,8 @@
       ],
       "credits": "Mathematics: D. Koukoulopoulos, Y. Lamzouri, J. D. Lichtman (arXiv:2502.09539) and F. Behrend (1935). Adapted Lean code, as recorded in the file: 'The following Behrend estimate is from TheWaler, open-math-agents PR #6319.' (proof of step R1.H1, lines 19–404) and 'This and the following two floor-counting lemmas are from the R1 reduction by Need17Bread.' (PR #5654). The 9,989-line total includes this adapted code. Lean proof produced with AI coding agents operated by the author (t3-code, model gpt-6.2-astra); the PR body names no other contributors.",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765137"
     },
     {
       "slug": "hall-tenenbaum-erdos-448-lean4",
@@ -2915,7 +2951,8 @@
       ],
       "credits": "Mathematics: Hall and Tenenbaum (Divisors, 1988) and Erdos and Tenenbaum (1981). Left to Solve: deepqntm wrote the reduction R1 of the erdos_tenenbaum root and proved its lower-bound step R1.H1 (PR #17654); the root's solution is recorded under deepqntm with contributors aliuyar1234 and deepqntm. Adapted code, as stated in the file headers: 'The powerful decomposition is adapted from the Apache-2.0 open-math-agents proof Erdos448.erdos_448.variants.erdos_tenenbaum.R1.H2.R1.H3.lean' (Left to Solve lists amp2600 as its solver, PR #19993); 'The density monotonicity and the coprime factor argument are adapted from its Apache-2.0 reduction ... R1.H2.R1.lean (credited there to @marcusbuffett)'; 'The Mertens estimates in this file are from the staged Apache-2.0 proof ... R1.H1.lean (credit @deepqntm, with the estimates taken there from the Romanoff proof)'; in the distribution file, 'Periodic counting adapted from the Erdos470 reduction in open-math-agents, credited there to @marcusbuffett (Erdos697.density_exists).' Lean proofs produced with AI coding agents operated by the author (t3-code, model gpt-6.2-astra, per the PR bodies).",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765141"
     },
     {
       "slug": "erdos-980-elliott-nonresidues-lean4",
@@ -2972,7 +3009,8 @@
       "statusNote": "",
       "prCount": 1,
       "mergedCount": 1,
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765145"
     },
     {
       "slug": "maxwell-conjecture-three-charges-lean4",
@@ -3030,7 +3068,8 @@
       ],
       "credits": "Conjecture: J. C. Maxwell (1873), formulated by A. Gabrielov, D. Novikov and B. Shapiro (2007); prior results by Gabrielov-Novikov-Shapiro (bound 12) and Y.-L. Tsai (equal magnitudes); n = 5 counterexample by P. Arathoon, G. Ball and M. D. Kvalheim. Reduction R1: senamakel (Left to Solve credits the root solution to senamakel, contributors aliuyar1234 and LiJiaHua1024). Collinear step R1.H2: LiJiaHua1024 (PR #18743; proof file 'Credit: @LiJiaHua1024'). Adapted code, as stated in the Lean file: 'The differentiation argument follows @harshshah1618's Open Math Agents PR 289.' (coulomb_hasGradient; the same lemma and credit appear in the R1 reduction file). Lean proof produced with AI coding agents operated by the author (PR body: 'Agent: t3-code / Model: gpt-6.2-astra').",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765149"
     },
     {
       "slug": "erdos-387-binomial-divisors-lean4",
@@ -3084,7 +3123,8 @@
       ],
       "credits": "Mathematics: H. M. Bui, S. Naprienko, K. Pratt and A. Zaharescu (arXiv:2605.21221); question of Erdos and Graham. Reduction R1 (H1 + H2 -> root): physbuzz (PR #14762). Step R1.H1: mattdorman (PR #35689). Left to Solve credits the root solution to physbuzz's reduction, with contributors aliuyar1234 and mattdorman. Adapted Lean code, per the file header: 'Beta sieve adapted from louie-zhang, open-math-agents, Erdos387.erdos_387.variants.guy.R1.H2. Rational Weil and Kloosterman bounds from plby/lean-proofs (Boris Alexeev, Codex and GPT-5.6 Sol, revision 8822f7d), via Pantelis Papageorgiou, open-math-agents Erdos445. CRT and squarefree Kloosterman estimates from the same plby revision. Interval Fourier estimates from frenzymath/FormalPantheon (ffbb65c). Mertens estimates adapted from Sebastian Bachmaier, open-math-agents PR 1431. Rough-divisor, reciprocal-energy, bilinear-moment and comparable-prime estimates are adapted from the Apache-2.0 Erdos387 modules in the same plby revision. The progression and quantitative sieve conclusion are adapted here.' (Left to Solve records the guy.R1.H2 step under the handle louie-zhang-ai.) Lean proof produced with AI coding agents operated by the author (t3-code, model gpt-6.2-astra, as recorded in the PR body); the PR body lists no other contributors.",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765151"
     },
     {
       "slug": "erdos-933-mahler-smooth-lean4",
@@ -3140,7 +3180,8 @@
       ],
       "credits": "Mathematics: Mahler's bound (as attributed at erdosproblems.com/933), K. F. Roth (1955), D. Ridout (1957). Reduction tree on Left to Solve: R1 by @marcusbuffett (PR #6582), R1.H2 proved by @ivillar (PR #7096), R1.H1.R1 by @rgoldman73-dev (PR #9416), R1.H1.R1.H2 proved by @JamesSlash (PR #11047); the root solution is credited to marcusbuffett with contributors ivillar and rgoldman73-dev, and the author is a listed contributor on R1.H1. Adapted Lean code, as stated in the file headers: 'The auxiliary theorem is adapted from the proof of Mahler's 1957 theorem (Mills.irrational.R1.H2). Adapted from rwst/Subspace-Theorems (commit 7af6b45ddfee564bba0974b66c9f3e37fa686943), Copyright (c) 2026 Ralf Stephan, Apache-2.0 license. The Roth-Ridout theorem below follows the open-math-agents Erdős 240 proof by @marcusbuffett.' and 'The Roth auxiliary-polynomial development below is adapted for Lean 4.33.1 from facebookresearch/atlas-lean, MathlibExt/NumberTheory/RothAuxiliary.lean, at 0de4903166523d1f84d55dd2b2dd25b1303da049' (Copyright Meta Platforms, Inc. and affiliates, Apache-2.0). Lines 10-6212 match @marcusbuffett's proofs/Erdos240.erdos_240.variants.finite.lean (PR #2285) except three trivial tactic edits. The header line 'Reduction step credited to @aliuyar1234 in the original template' does not mean the reductions are the author's. Lean proof produced with AI coding agents operated by the author (t3-code, model gpt-6.2-astra, as recorded in the PR body); the PR body lists no other contributors.",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765153"
     },
     {
       "slug": "adamczewski-faverjon-mahler-lean4",
@@ -3198,7 +3239,8 @@
       "statusNote": "",
       "prCount": 1,
       "mergedCount": 1,
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765158"
     },
     {
       "slug": "erdos-570-cycle-ramsey-lean4",
@@ -3255,7 +3297,8 @@
       ],
       "credits": "Mathematics: Erdos, Faudree, Rousseau and Schelp (question; even k), Goddard and Kleitman and Sidorenko (k = 3), Jayawardene (k = 5), Cambie, Freschi, Morawski, Petrova and Pokrovskiy (odd k >= 7; induction followed for odd k), Burr, Erdos, Faudree, Rousseau and Schelp and Fan and Lin (sparse connected case). Lean proof produced with AI coding agents operated by the author (PR body: agent t3-code, model gpt-6.2-astra). The Lean file has no credit lines for adapted code, and a comparison with other participants' Erdos 570 files merged before the PR found no overlap. The PR body records no other contributors.",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765160"
     },
     {
       "slug": "erdos-1081-two-squares-lean4",
@@ -3312,7 +3355,8 @@
       ],
       "credits": "Theorem due to R. W. K. Odoni (1981); problem posed by Erdős (1976). The Lean proof was produced with AI coding agents operated by the author (PR body: agent t3-code, model gpt-6.2-astra). The file header records no adapted third-party code and the PR body lists no other contributors; the proof builds on Mathlib and the formal-conjectures statement. A separate Left to Solve reduction by JaviSoto (PR #13642; step H2 proved by ahmeterdempmk, PR #16514; step H1 open) is not used.",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765162"
     },
     {
       "slug": "erdos-360-totient-partition-lean4",
@@ -3368,7 +3412,8 @@
       ],
       "credits": "Mathematics: Erdos and Graham (problem); Conlon, Fox and Pham (order of growth of f(n)); Deshouillers and Freiman (2.04 small-doubling structure theorem in Z/nZ); Lev (Z x F inverse theorem, restricted case formalized). Reduction tree on Left to Solve: green-notes (R1, R1.H4.R1), steveDOTdigital (R1.H4.R1.H3.R1), KevinBigham (R1.H4.R1.H4.R1, which states this leaf); other leaves by OrangeHeadz, green-notes, KevinBigham, marcusbuffett, smurali12, steveDOTdigital and LordMike. Root solution credited to green-notes (contributors OrangeHeadz, green-notes). Adapted Lean code: Kneser module, header 'Copyright (c) 2023 Mantas Baksys, Yael Dillies ... Adapted from YaelDillies/misc-yd at f2f1d413b681dfd7a0f0e8481aee3ab7e0bae7ba', Apache-2.0. PR body: 'Formalizes Lev's product inverse theorem (ProductInverse, doubling < 2.4 in Z x F), Freiman's integer 3k - 4 theorem, Kneser's theorem (with Apache 2.0 attribution to Baksys & Dillies), and the small-doubling cyclic-group reduction to H1.' ProductInverse is only the restricted case, and the submitted file contains no standalone Freiman 3k-4 theorem. No other contributors recorded.",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765164"
     },
     {
       "slug": "pfister-pythagoras-number-lean4",
@@ -3423,7 +3468,8 @@
       "statusNote": "",
       "prCount": 1,
       "mergedCount": 1,
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765166"
     },
     {
       "slug": "erdos-525-konyagin-schlag-lean4",
@@ -3480,7 +3526,8 @@
       "statusNote": "",
       "prCount": 1,
       "mergedCount": 1,
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765169"
     },
     {
       "slug": "erdos-413-barriers-lean4",
@@ -3536,7 +3583,8 @@
       "statusNote": "",
       "prCount": 1,
       "mergedCount": 1,
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765171"
     },
     {
       "slug": "erdos-1-sum-distinct-n9-lean4",
@@ -3593,7 +3641,8 @@
       ],
       "credits": "Lines 11-132 (second-moment and subset-sum-total lemmas) are adapted from the R2 reduction by ysanatomic, as the file's comment states (\"The second-moment and total-span arguments are from the R2 reduction by @ysanatomic.\"). The target R1.H2 comes from luciusacarr's R1 reduction. f(9) = 161 and the optimal Conway-Guy set are due to Conway-Guy, Lunnon and J. P. Grossman (per OEIS A276661). The author's local notes attribute the observation that the down-set recurrence gives max A >= 148 and b >= 143 for max A <= 160 to an earlier participant, jared-jasinski (no public source located). Proof produced with AI coding agents operated by the author (PR body: Agent t3-code, Model gpt-6.2-astra); the PR body names no other contributors.",
       "statusNote": "",
-      "openCount": 0
+      "openCount": 0,
+      "doi": "10.5281/zenodo.24765174"
     },
     {
       "slug": "finite-groups-and-curvature-lean4",
@@ -3902,7 +3951,8 @@
         "lean 4"
       ],
       "credits": "Conjecture and constructions for deg p ≤ 2: M. Bizzarri, M. Lávička, J. R. Sendra and J. Vršek (arXiv:2501.11976). Hyperboloid chart: their eq. (9), the real counterpart of R. Peretz's parametrization of the sphere (Illinois J. Math. 1996). Lean statement: GitHub user romechenko, PR #125642 ('Agent: codex, Model: gpt-6'). No third-party Lean code was adapted. A separate proof of the same target by GitHub user kent234535 is in open PR #183006; it was not used. The Lean proof was produced with AI coding agents operated by the author in t3-code. An Antigravity agent (model gemini-4-neon-xhigh) coordinated the work and assembled the file. Codex agents (model gpt-6.2-astra) wrote the blueprint and the four proof modules. The unposted PR body records 'Agent: antigravity, Model: gpt-6.2-astra'.",
-      "statusNote": ""
+      "statusNote": "",
+      "doi": "10.5281/zenodo.24765176"
     },
     {
       "slug": "borodin-hyperelliptic-n301-counterexample",
@@ -3947,7 +3997,8 @@
         "Finite Fields"
       ],
       "credits": "Rule N.3.0.1: Matvey Borodin and Liam May (arXiv:2508.16885, Table 1). Lean statement: marcusbuffett (statement header 'Credit: @marcusbuffett'; PR #123474, merged 2026-12-02). Earlier disproofs of the same statement, both open at the time of writing: PR #123496 by marcusbuffett, whose body reads 'Disproves the proposed obstruction N.3.0.1. The smooth genus-three curve y² = x⁸ + 1 has 8, 92 and 344 points over F₇, F₄₉ and F₃₄₃ respectively.'; and batch PR #183459 by NOELOO6 ('Agent: Antigravity-Swarm', 'Model: gemini-4-neon-high'), whose file uses 'the separable degree-7 polynomial f = X^7 + X + 2' over ZMod 3 with e = 6. No priority is claimed. The Lean proof was produced with AI coding agents operated by the author; the agent and model were not recorded. No adapted third-party Lean code is credited in the file.",
-      "statusNote": ""
+      "statusNote": "",
+      "doi": "10.5281/zenodo.24765178"
     },
     {
       "slug": "bruin-fokkink-ostrowski-records-lean4",
@@ -4793,7 +4844,8 @@
         "partial result"
       ],
       "credits": "Conjecture: M. Lejeune, M. Rigo and M. Rosenfeld (2020), as stated by L. Vivion (2026). Binary case: M. Rigo and P. Salimov (2015); the Lean proof of it is a formalization of a known result. Conjugacy step for square roots overlaps G. Paquin's work on epichristoffel words (2009). Arnoux–Rauzy words: P. Arnoux and G. Rauzy (1991). No third-party Lean code was adapted; Mathlib is used as a library. The Lean development, Rust experiments and notes were produced with AI coding agents operated by the author; the agent and model were not recorded.",
-      "statusNote": ""
+      "statusNote": "",
+      "doi": "10.5281/zenodo.24765180"
     },
     {
       "slug": "gaetz-dual-towers-lean4",
@@ -4949,7 +5001,8 @@
         "lean 4"
       ],
       "credits": "Conjectures: Woodall; Reed; Pippenger–Golumbic (inducibility); Erdős–Nešetřil and Brualdi–Quinn Massey; Erdős–Lovász; Kotzig; Vizing and Bollobás–Harris; Gallai. Formalized known results are due to their authors: Brooks and Lovász (Reed section); Brown–Jung, Stiebitz, Kawarabayashi–Pedersen–Toft and Longbrake–Tariq (Tihany); Cranston (Erdős–Nešetřil triangle case); Alon–Tarsi and Jafari's signed-count method (list edge-coloring); Kotzig, Anderson, Pike and Maciosowski (perfect 1-factorizations); Anto–Basavaraju (triangle move); Kielak (P4 lower construction); the replayed nine-vertex certificate is Lidický and Volec's. Lean proofs, generators and search programs were produced with AI coding agents operated by the author (agent and model not recorded); no third-party Lean code was adapted.",
-      "statusNote": "32,248 lines of machine-checked Lean 4 across eight classical graph conjectures, paired with paper refinements marked per section."
+      "statusNote": "32,248 lines of machine-checked Lean 4 across eight classical graph conjectures, paired with paper refinements marked per section.",
+      "doi": "10.5281/zenodo.24765185"
     },
     {
       "slug": "lts-desk-notes-partial-results",
@@ -4995,7 +5048,8 @@
       ],
       "credits": "Problem statements and Lean targets are from the Left to Solve catalogue; several Lean statements and reductions were written by other participants, credited in the sections (among them @mucoucah for the Erdős 23 reduction, @JaviSoto and @YOHSUKE-TAKAHASHI for the Erdős 827 reductions, pmaster for the pseudoline and rank-two Chern reductions, @mwiederrecht for the Gaussian-binomial reduction). The case 1 < t ≤ 2 of the chordal toughness conjecture is @mattk7's argument; the reflection-determinant formulation for the Morley tetrahedron is from @kenja-b's handoff note; the refutation of Malkoun's conjecture is Eickhoff's; the te-interlace classification is Choi and Vallée's; the n = 9 clique-game certificate is by NOELOO6; Grinsztajn's Borsuk verifier and the Potočnik–Spiga–Verret census data were reused. All arguments, scripts and Lean files were produced with AI coding agents operated by the author; the agent and model were not recorded.",
       "statusNote": "59 open problems: three Lean 4 sections, an interval-certified counterexample, exact computations, and paper proofs, labeled per section.",
-      "leanChecked": false
+      "leanChecked": false,
+      "doi": "10.5281/zenodo.24765187"
     }
   ]
 }

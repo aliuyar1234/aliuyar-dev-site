@@ -43,6 +43,7 @@ export interface MathPaper {
   cluster?: string;
   pdfUrl: string;
   codeUrl: string;
+  doi?: string;
   tags: string[];
   credits?: string;
   statusNote?: string;
@@ -99,6 +100,7 @@ export interface MathArchiveData {
     originalLeanLines: number;
     totalLeanLines: number;
     compendiumPdfUrl: string;
+    compendiumDoi?: string;
     leftToSolveUrl: string;
     originalRepoUrl: string;
     formalizationsRepoUrl: string;
@@ -203,27 +205,41 @@ export function scopeLabel(p: MathPaper): string {
   return "Lean 4";
 }
 
+export const mathDoiUrl = (doi?: string) => (doi ? `https://doi.org/${doi}` : "");
+
 export function mathBibtex(p: MathPaper): string {
   const year = "2026";
   const key = `uyar${year}_${p.slug.replace(/[^a-z0-9]/gi, "_")}`;
-  const url = `${SITE.url}/math/${p.slug}/`;
+  const url = p.doi ? mathDoiUrl(p.doi) : `${SITE.url}/math/${p.slug}/`;
   const note =
     p.kind === "original"
       ? `${p.verificationBadge}. Code: ${p.codeUrl}`
       : `Lean 4 formalization technical note (${p.originalTheorem ?? "FormalConjectures"}). Code: ${p.codeUrl}`;
-  return `@misc{${key},
-  author = {Uyar, Ali},
-  title  = {${p.title}},
-  year   = {${year}},
-  url    = {${url}},
-  note   = {${note}}
-}`;
+  return [
+    `@misc{${key},`,
+    `  author    = {Uyar, Ali},`,
+    `  title     = {${p.title}},`,
+    `  year      = {${year}},`,
+    p.doi ? `  publisher = {Zenodo},` : "",
+    p.doi ? `  doi       = {${p.doi}},` : "",
+    `  url       = {${url}},`,
+    `  note      = {${note}}`,
+    `}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
-export const compendiumBibtex = `@misc{uyar2026_lean4_landmark_formalizations,
-  author = {Uyar, Ali},
-  title  = {Lean 4 Proofs on Left to Solve: Root Proofs, Reduction Steps and Open-Problem Submissions},
-  year   = {2026},
-  url    = {${SITE.url}/math/},
-  note   = {Compendium PDF and ${mathSummary.ltsLeanLines.toLocaleString("en-US")} lines of Lean 4 source code: ${mathSummary.formalizationsRepoUrl}}
-}`;
+export const compendiumBibtex = [
+  `@misc{uyar2026_lean4_landmark_formalizations,`,
+  `  author    = {Uyar, Ali},`,
+  `  title     = {Lean 4 Proofs on Left to Solve: Root Proofs, Reduction Steps and Open-Problem Submissions},`,
+  `  year      = {2026},`,
+  mathSummary.compendiumDoi ? `  publisher = {Zenodo},` : "",
+  mathSummary.compendiumDoi ? `  doi       = {${mathSummary.compendiumDoi}},` : "",
+  `  url       = {${mathSummary.compendiumDoi ? mathDoiUrl(mathSummary.compendiumDoi) : `${SITE.url}/math/`}},`,
+  `  note      = {Compendium PDF and ${mathSummary.ltsLeanLines.toLocaleString("en-US")} lines of Lean 4 source code: ${mathSummary.formalizationsRepoUrl}}`,
+  `}`,
+]
+  .filter(Boolean)
+  .join("\n");

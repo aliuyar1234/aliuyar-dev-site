@@ -9,6 +9,7 @@ import {
   furtherOriginals,
   leadFormalizations,
   leadOriginals,
+  mathDoiUrl,
   mathSummary,
   notesPapers,
   openProblemPapers,
@@ -142,6 +143,11 @@ const jsonLd = {
         </p>
         <div class="actions form-actions small">
           <a class="btn" href={mathSummary.compendiumPdfUrl}>Read the Compendium (PDF)</a>
+          {mathSummary.compendiumDoi && (
+            <a class="link" href={mathDoiUrl(mathSummary.compendiumDoi)} target="_blank" rel="noreferrer">
+              DOI: {mathSummary.compendiumDoi}
+            </a>
+          )}
           <a class="link" href={mathSummary.formalizationsRepoUrl} target="_blank" rel="noreferrer">
             GitHub archive ({mathSummary.ltsLeanLines.toLocaleString("en-US")} lines)
           </a>

@@ -5,6 +5,7 @@ import FolkmanPlate from "../../components/FolkmanPlate.astro";
 import { SITE } from "../../lib/site";
 import {
   mathBibtex,
+  mathDoiUrl,
   mathPapers,
   mathSummary,
   paperStatus,
@@ -63,7 +64,8 @@ const jsonLd = isOriginal
       abstract: paper.abstract,
       datePublished: "2026",
       author: { "@type": "Person", "@id": SITE.personId, name: SITE.name },
-      publisher: { "@id": SITE.personId },
+      publisher: paper.doi ? { "@type": "Organization", name: "Zenodo" } : { "@id": SITE.personId },
+      ...(paper.doi ? { identifier: { "@type": "PropertyValue", propertyID: "DOI", value: paper.doi }, sameAs: mathDoiUrl(paper.doi) } : {}),
       encoding: { "@type": "MediaObject", contentUrl: pdf, encodingFormat: "application/pdf" },
       isBasedOn: paper.codeUrl,
       keywords: paper.tags.join(", "),
@@ -79,6 +81,7 @@ const jsonLd = isOriginal
       url,
       description: paper.finding,
       author: { "@type": "Person", "@id": SITE.personId, name: SITE.name },
+      ...(paper.doi ? { publisher: { "@type": "Organization", name: "Zenodo" }, identifier: { "@type": "PropertyValue", propertyID: "DOI", value: paper.doi }, sameAs: mathDoiUrl(paper.doi) } : {}),
       isBasedOn: paper.codeUrl,
       about: paper.domain,
     };
@@ -91,11 +94,13 @@ const jsonLd = isOriginal
   ogType="article"
   ogImage={`/og/math/${paper.slug}.png`}
 >
-  {isOriginal && (
+  {(isOriginal || paper.doi) && (
     <Fragment slot="head">
       <meta name="citation_title" content={paper.title} />
       <meta name="citation_author" content="Uyar, Ali" />
       <meta name="citation_publication_date" content="2026" />
+      {paper.doi && <meta name="citation_doi" content={paper.doi} />}
+      {paper.doi && <meta name="citation_publisher" content="Zenodo" />}
       <meta name="citation_pdf_url" content={pdf} />
       <meta name="citation_abstract_html_url" content={url} />
       <meta name="citation_language" content="en" />
@@ -113,6 +118,14 @@ const jsonLd = isOriginal
 
       <dl class="facts small">
         <div><dt>Author</dt><dd>Ali Uyar</dd></div>
+        {paper.doi && (
+          <div>
+            <dt>DOI</dt>
+            <dd>
+              <a class="link" href={mathDoiUrl(paper.doi)} target="_blank" rel="noreferrer">{paper.doi}</a>
+            </dd>
+          </div>
+        )}
         <div><dt>Scope</dt><dd>{scopeLabel(paper)}</dd></div>
         <div><dt>Status</dt><dd>{statusLabel}</dd></div>
         {paper.originalTheorem && <div><dt>Original theorem</dt><dd>{paper.originalTheorem}</dd></div>}
