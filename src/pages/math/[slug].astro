@@ -7,7 +7,12 @@ import {
   mathBibtex,
   mathPapers,
   mathSummary,
+  paperStatus,
+  paperStatusLabel,
   prByNumber,
+  prStatus,
+  prStateLabel,
+  rootById,
   scopeLabel,
   type MathPaper,
 } from "../../lib/math";
@@ -21,7 +26,25 @@ const url = `${SITE.url}/math/${paper.slug}/`;
 const pdf = new URL(paper.pdfUrl, SITE.url).toString();
 const bib = mathBibtex(paper);
 const isOriginal = paper.kind === "original";
-const kindLabel = isOriginal ? "Original Research" : "Formalization Note";
+const status = paperStatus(paper);
+const statusLabel = paperStatusLabel(paper);
+const kindLabel =
+  paper.scope === "notes"
+    ? "Research Notes"
+    : paper.scope === "open-problem"
+      ? "Open-Problem Submission"
+      : isOriginal
+        ? "Original Research"
+        : "Formalization Note";
+const roots = (paper.rootIds ?? []).map((id) => ({ id, r: rootById.get(id) }));
+const hasLean = paper.leanLines > 0;
+function rootLine(r: ReturnType<typeof rootById.get>): string {
+  if (!r || !r.found) return "status not available from Left to Solve";
+  if (!r.solved) return `not closed on Left to Solve${r.stepsTotal ? ` (${r.stepsSolved}/${r.stepsTotal} steps solved)` : ""}`;
+  if (r.userIsSolver) return "closed; Left to Solve credits the solution to aliuyar1234";
+  const by = r.solvedBy ? `@${r.solvedBy}` : "another contributor";
+  return r.userIsContributor ? `closed; credited to ${by}, with aliuyar1234 as contributor` : `closed by ${by}`;
+}
 
 const related = mathPapers
   .filter((p) => p.slug !== paper.slug && (p.domain === paper.domain || p.kind === paper.kind))
@@ -91,8 +114,9 @@ const jsonLd = isOriginal
       <dl class="facts small">
         <div><dt>Author</dt><dd>Ali Uyar</dd></div>
         <div><dt>Scope</dt><dd>{scopeLabel(paper)}</dd></div>
+        <div><dt>Status</dt><dd>{statusLabel}</dd></div>
         {paper.originalTheorem && <div><dt>Original theorem</dt><dd>{paper.originalTheorem}</dd></div>}
-        {!isOriginal && <div><dt>Statement source</dt><dd>FormalConjectures / Left to Solve</dd></div>}
+        {paper.rootIds && paper.rootIds.length > 0 && <div><dt>Statement source</dt><dd>Left to Solve (FormalConjectures / OMA statements)</dd></div>}
         <div>
           <dt>Source</dt>
           <dd>
@@ -105,9 +129,20 @@ const jsonLd = isOriginal
 
       <div class="actions">
         <a class="btn" href={paper.pdfUrl}>{isOriginal ? "Read the paper (PDF)" : "Read technical note (PDF)"}</a>
-        <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">Inspect Lean 4 source</a>
+        <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">{hasLean ? "Inspect Lean 4 source" : "Source"}</a>
         {!isOriginal && <a class="link" href={mathSummary.compendiumPdfUrl}>Full Compendium (PDF)</a>}
       </div>
+
+      <p class={`status-line small ${status}`}>
+        {hasLean && paper.leanChecked !== false && <span class="badge">Machine-checked in Lean 4 ✓</span>}
+        <span class="muted">
+          {status === "merged" && " Accepted and merged on Left to Solve."}
+          {status === "partial" && " Partly merged on Left to Solve; the open pull requests are awaiting its checker."}
+          {status === "submitted" && " Submitted to Left to Solve, awaiting its checker."}
+          {(status === "partial" || status === "submitted") && ` Synced daily (${prStatus.asOf.slice(0, 10)}).`}
+          {status === "local" && paper.statusNote && ` ${paper.statusNote}`}
+        </span>
+      </p>
     </header>
 
     {paper.slug === "edge-folkman-652" && (
@@ -130,18 +165,40 @@ const jsonLd = isOriginal
           <p>{paper.whyItMatters}</p>
         </section>
 
+        {roots.length > 0 && (
+          <section>
+            <h2 class="label">Root problems on Left to Solve</h2>
+            <ul class="pr-list mono">
+              {roots.map(({ id, r }) => (
+                <li>
+                  <a class="link" href={`https://lefttosolve.com/p/${encodeURIComponent(id)}`} target="_blank" rel="noreferrer">LTS</a>
+                  <span class="pr-id">{id}</span>
+                  <span class="pr-st">{rootLine(r)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {paper.credits && (
+          <section>
+            <h2 class="label">Credits</h2>
+            <p>{paper.credits}</p>
+          </section>
+        )}
+
         {paper.prs && paper.prs.length > 0 && (
           <section>
             <h2 class="label">Pull request ledger ({paper.prs.length})</h2>
             <ul class="pr-list mono">
               {paper.prs.slice(0, 20).map((pr) => {
                 const live = prByNumber.get(pr.number);
-                const state = live ? live.state : pr.status === "merged" ? "merged" : "pending";
+                const state = live ? live.state : pr.status === "merged" ? "merged" : "open";
                 return (
                   <li>
                     <a class="link" href={pr.url} target="_blank" rel="noreferrer">#{pr.number}</a>
                     <span class="pr-id">{pr.id}</span>
-                    <span class="pr-st">{state === "merged" ? "merged" : "in queue"}</span>
+                    <span class="pr-st">{prStateLabel(state)}</span>
                   </li>
                 );
               })}
@@ -179,11 +236,12 @@ const jsonLd = isOriginal
         <div class="sheet-block">
           <h2 class="label">Lean 4 audit</h2>
           <ul class="chips mono">
-            {!isOriginal && paper.leanLines > 0 && <li>{paper.leanLines.toLocaleString("en-US")} lines</li>}
-            {paper.prCount ? <li>{paper.prCount} PR{paper.prCount === 1 ? "" : "s"}</li> : null}
-            <li>0 sorry</li>
-            <li>propext / choice / quot</li>
+            {paper.leanLines > 0 && <li>{paper.leanLines.toLocaleString("en-US")} lines</li>}
+            {paper.prs && paper.prs.length > 0 ? <li>{paper.prs.length} PR{paper.prs.length === 1 ? "" : "s"}</li> : null}
+            {hasLean ? <li>no sorry</li> : <li>no Lean proof</li>}
+            {hasLean && <li>propext / choice / quot</li>}
           </ul>
+          <p class="muted">{hasLean ? (status === "local" ? "Machine-checked in Lean 4 (zero sorry, standard axioms only)." : status === "merged" ? "Machine-checked in Lean 4 and merged on Left to Solve." : "Machine-checked in Lean 4; submitted to Left to Solve for CI verification.") : "Paper-level proofs and certified computations."}</p>
         </div>
         {paper.methods?.length ? (
           <div class="sheet-block">
@@ -267,7 +325,17 @@ const jsonLd = isOriginal
     align-items: baseline;
   }
   .pr-id { color: var(--text); overflow-wrap: anywhere; }
-  .pr-st { color: var(--muted); white-space: nowrap; }
+  .pr-st { color: var(--muted); }
+  .status-line { max-width: 64ch; }
+  .status-line .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--strong);
+    font-weight: 540;
+  }
+  .status-line.merged .badge { border-color: var(--strong); }
 
   .cite-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
   .bib {

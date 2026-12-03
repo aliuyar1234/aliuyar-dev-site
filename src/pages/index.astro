@@ -7,7 +7,7 @@ import PaperLinks from "../components/PaperLinks.astro";
 import FolkmanPlate from "../components/FolkmanPlate.astro";
 import { SITE, formatDate } from "../lib/site";
 import { figureFor, paperBySlug } from "../lib/papers";
-import { mathSummary, mathPaperBySlug, prStatus } from "../lib/math";
+import { mathSummary, mathPaperBySlug, prStatus, rootCounts } from "../lib/math";
 import writing from "../content/writing.json";
 
 const essays = ["the-demo-is-not-the-product", "quiet-question-of-personhood", "designing-for-reversibility-in-high-speed-systems"]
@@ -110,7 +110,7 @@ const profile = {
     <ul class="hl-list">
       <li class="hl-row">
         <span class="hl-lead num">F<sub>e</sub>(3,3;4) &le; 652</span>
-        <span class="hl-mid">previous bound 786 (2012), plus Ryser r = 6 proved in Lean 4</span>
+        <span class="hl-mid">134 vertices below the 2012 bound of 786, via a Lean 4 reduction and an exact integer certificate</span>
         <span class="hl-links small">
           {folkmanPaper && <a class="link" href={`/math/${folkmanPaper.slug}/`}>paper</a>}
           {folkmanPaper && <a class="link" href={folkmanPaper.pdfUrl}>PDF</a>}
@@ -118,8 +118,8 @@ const profile = {
         </span>
       </li>
       <li class="hl-row">
-        <span class="hl-lead num">47 theorems, kernel-checked</span>
-        <span class="hl-mid">Aharoni-Berger, Gromov, Guth-Katz, Alspach ({mathSummary.ltsLeanLines.toLocaleString("en-US")} Lean 4 lines)</span>
+        <span class="hl-lead num">{prStatus.mergedPrs} Lean proofs merged</span>
+        <span class="hl-mid">on Left to Solve, incl. direct proofs of Aharoni-Berger (infinite Menger), Gromov's polynomial growth and Guth-Katz</span>
         <span class="hl-links small">
           <a class="link" href="/math/#formalizations">archive</a>
           <a class="link" href={mathSummary.compendiumPdfUrl}>compendium</a>
@@ -140,9 +140,9 @@ const profile = {
     <header class="flag-head">
       <h2 class="h2" id="formal-math">Formal mathematics and machine-checked proofs</h2>
       <p class="lede">
-        New bounds in extremal combinatorics and {mathSummary.landmarkTheorems} theorems formalized across{" "}
-        <span class="num">{mathSummary.ltsLeanLines.toLocaleString("en-US")}</span> lines of Lean 4, checked against
-        pinned statements with zero <code>sorry</code>.
+        Original bounds in extremal combinatorics machine-checked in Lean 4, alongside{" "}
+        <span class="num">{prStatus.mergedPrs}</span> merged Lean 4 proofs and{" "}
+        <span class="num">{prStatus.openPrs}</span> open submissions on Left to Solve.
       </p>
     </header>
     <div class="flag-body">
@@ -150,11 +150,11 @@ const profile = {
         <li class="flag-text">
           <p class="flag-q"><span class="pn num">1</span><span>How far can exact certificates push open combinatorial bounds?</span></p>
           <p>
-            On the edge Folkman number F<sub>e</sub>(3,3;4), a 652-vertex K<sub>4</sub>-free graph cuts 134 vertices off
-            the 2012 bound of 786, with K<sub>4</sub>-freeness, edge and triangle counts, and the reduction to seven
-            matrix blocks proved in Lean 4 and the matrix blocks certified in exact integer arithmetic. In pure stdlib
-            Lean 4, the suite also settles the open intersecting Ryser conjecture at r = 6 (tau &le; 5), the
-            non-intersecting case (r, nu) = (4, 3), and an all-orders Caccetta-Haggkvist bound of 1453/4292.
+            On the edge Folkman number F<sub>e</sub>(3,3;4), an explicit 652-vertex K<sub>4</sub>-free graph cuts 134
+            vertices off the 2012 bound of 786. Lean 4 proves K<sub>4</sub>-freeness, the edge and triangle counts, and
+            the reduction to one matrix inequality certified in exact integer arithmetic. Machine-checked Lean 4 proofs
+            also establish the intersecting Ryser bound at r = 6 (tau &le; 5), the sharp non-intersecting case (r, nu) = (4, 3),
+            and a triangle-case Caccetta-Häggkvist bound of 1453/4292.
           </p>
           <p class="inline-links small">
             {folkmanPaper && <a class="link" href={`/math/${folkmanPaper.slug}/`}>Folkman 652</a>}
@@ -166,12 +166,12 @@ const profile = {
         <li class="flag-text">
           <p class="flag-q"><span class="pn num">2</span><span>What fits inside a machine-checked Lean 4 formalization archive?</span></p>
           <p>
-            Full journal theorems, including Aharoni and Berger's infinite Menger theorem (<i>Inventiones Mathematicae</i>,
-            2009), Gromov's polynomial growth theorem, Guth and Katz's distinct distances bound (<i>Annals of Mathematics</i>,
-            2015), Alspach's conjecture, and Thomassen's edge-disjoint Hamilton cycles. Across{" "}
-            <span class="num">{prStatus.totalPrs}</span> pull requests (<span class="num">{prStatus.mergedPrs}</span>{" "}
-            merged, <span class="num">{prStatus.pendingPrs}</span> in the upstream merge queue), every proof depends only
-            on Lean's three standard axioms.
+            Direct Lean 4 proofs of major published theorems—including Aharoni and Berger's infinite Menger theorem
+            (<i>Inventiones Mathematicae</i>, 2009), Gromov's polynomial growth theorem, and the Guth-Katz distinct
+            distances bound (<i>Annals of Mathematics</i>, 2015)—alongside modular suites and reduction steps in larger
+            proof trees such as Alspach's theorem. Left to Solve credits <span class="num">{rootCounts.bySelf}</span>{" "}
+            solved root problems to aliuyar1234; every proof uses only Lean's three standard axioms, with external code
+            contributions credited per entry.
           </p>
           <p class="inline-links small">
             {mengerPaper && <a class="link" href={`/math/${mengerPaper.slug}/`}>Aharoni-Berger</a>}

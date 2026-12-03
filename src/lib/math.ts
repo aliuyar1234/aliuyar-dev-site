@@ -3,7 +3,7 @@ import prStatusData from "../content/pr-status.json";
 import { SITE } from "./site";
 
 export type MathKind = "original" | "formalization";
-export type MathScope = "original" | "direct" | "modular" | "reduction";
+export type MathScope = "original" | "direct" | "modular" | "reduction" | "open-problem" | "notes";
 export type MathRankTier = "lead" | "archive";
 
 export interface MathPR {
@@ -36,7 +36,7 @@ export interface MathPaper {
   originalTheorem?: string;
   prCount?: number;
   mergedCount?: number;
-  verifiedPendingCount?: number;
+  openCount?: number;
   prs?: MathPR[];
   rootIds?: string[];
   folder?: string;
@@ -44,13 +44,18 @@ export interface MathPaper {
   pdfUrl: string;
   codeUrl: string;
   tags: string[];
+  credits?: string;
+  statusNote?: string;
+  /** false when a Lean file exists but no successful build is on record */
+  leanChecked?: boolean;
 }
 
 export interface PrStatusRecord {
   number: number;
   id: string;
   rootId: string;
-  state: "merged" | "pending";
+  rootIds?: string[];
+  state: "merged" | "open";
   headSha: string;
   mergedAt: string | null;
   createdAt: string;
@@ -63,8 +68,23 @@ export interface PrStatusLedger {
   author: string;
   totalPrs: number;
   mergedPrs: number;
-  pendingPrs: number;
+  openPrs: number;
   prs: PrStatusRecord[];
+  roots?: RootStatusRecord[];
+}
+
+export interface RootStatusRecord {
+  id: string;
+  found: boolean;
+  title?: string;
+  kind?: string | null;
+  solved?: boolean;
+  solvedBy?: string | null;
+  contributors?: string[];
+  userIsSolver?: boolean;
+  userIsContributor?: boolean;
+  stepsTotal?: number;
+  stepsSolved?: number;
 }
 
 export interface MathArchiveData {
@@ -72,10 +92,9 @@ export interface MathArchiveData {
     totalPapers: number;
     originalPapers: number;
     formalizationPapers: number;
-    landmarkTheorems: number;
     totalPrs: number;
     mergedPrs: number;
-    verifiedPendingPrs: number;
+    openPrs: number;
     ltsLeanLines: number;
     originalLeanLines: number;
     totalLeanLines: number;
@@ -92,8 +111,14 @@ export const prStatus = prStatusData as PrStatusLedger;
 export const mathPapers = mathArchive.papers;
 export const mathSummary = mathArchive.summary;
 
-export const originalMathPapers = mathPapers.filter((p) => p.kind === "original");
-export const formalizationPapers = mathPapers.filter((p) => p.kind === "formalization");
+export const notesPapers = mathPapers.filter((p) => p.scope === "notes");
+export const originalMathPapers = mathPapers.filter(
+  (p) => p.kind === "original" && p.scope !== "notes" && p.scope !== "open-problem",
+);
+export const openProblemPapers = mathPapers.filter((p) => p.scope === "open-problem");
+export const formalizationPapers = mathPapers.filter(
+  (p) => p.kind === "formalization" && p.scope !== "open-problem" && p.scope !== "notes",
+);
 
 export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug === slug);
 
@@ -121,11 +146,59 @@ export const leadFormalizations = LEAD_FORMALIZATION_SLUGS.map(mathPaperBySlug).
 );
 
 export const prByNumber = new Map(prStatus.prs.map((r) => [r.number, r]));
+export const rootById = new Map((prStatus.roots ?? []).map((r) => [r.id, r]));
+
+/** Live state of a paper's Left to Solve submissions, read from the daily-synced PR ledger. */
+export type PaperStatus = "merged" | "partial" | "submitted" | "local";
+
+export function paperStatus(p: MathPaper): PaperStatus {
+  const prs = p.prs ?? [];
+  if (prs.length === 0) return "local";
+  const merged = prs.filter((pr) => (prByNumber.get(pr.number)?.state ?? pr.status) === "merged").length;
+  if (merged === prs.length) return "merged";
+  return merged > 0 ? "partial" : "submitted";
+}
+
+export function paperStatusLabel(p: MathPaper): string {
+  switch (paperStatus(p)) {
+    case "merged":
+      return "Merged on Left to Solve";
+    case "partial":
+      return "Partly merged on Left to Solve";
+    case "submitted":
+      return "Submitted to Left to Solve";
+    default:
+      return "Standalone result";
+  }
+}
+
+export function prStateLabel(state: string): string {
+  return state === "merged" ? "merged" : "open";
+}
+
+/** Root problems touched by the site's papers, split by who closed them on Left to Solve. */
+export const rootCounts = (() => {
+  const ids = new Set(mathPapers.flatMap((p) => p.rootIds ?? []));
+  let bySelf = 0;
+  let withSelf = 0;
+  let byOthers = 0;
+  let open = 0;
+  for (const id of ids) {
+    const r = rootById.get(id);
+    if (!r || !r.found || !r.solved) open += 1;
+    else if (r.userIsSolver) bySelf += 1;
+    else if (r.userIsContributor) withSelf += 1;
+    else byOthers += 1;
+  }
+  return { touched: ids.size, bySelf, withSelf, byOthers, open };
+})();
 
 export function scopeLabel(p: MathPaper): string {
   if (p.scope === "direct") return "Direct proof";
   if (p.scope === "modular") return "Modular suite";
   if (p.scope === "reduction") return "Reduction";
+  if (p.scope === "open-problem") return "Open problem";
+  if (p.scope === "notes") return "Notes";
   if (p.kind === "original") return p.verificationBadge;
   return "Lean 4";
 }
@@ -149,7 +222,7 @@ export function mathBibtex(p: MathPaper): string {
 
 export const compendiumBibtex = `@misc{uyar2026_lean4_landmark_formalizations,
   author = {Uyar, Ali},
-  title  = {Half a Million Lines of Verified Mathematics: Machine-Checked Lean 4 Formalizations of 47 Landmark Theorems},
+  title  = {Lean 4 Proofs on Left to Solve: Root Proofs, Reduction Steps and Open-Problem Submissions},
   year   = {2026},
   url    = {${SITE.url}/math/},
   note   = {Compendium PDF and ${mathSummary.ltsLeanLines.toLocaleString("en-US")} lines of Lean 4 source code: ${mathSummary.formalizationsRepoUrl}}

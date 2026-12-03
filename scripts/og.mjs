@@ -83,12 +83,12 @@ const folkmanCardFig = `<div style="display:grid;place-items:center;border:1px s
 jobs.push({
   out: "math.png",
   kicker: "Mathematics and Lean 4",
-  title: "Edge Folkman 652, Ryser r\u00a0=\u00a06, and 47 Lean 4 formalizations",
+  title: "Combinatorial bounds, Lean 4 proofs on Left to Solve, and research notes",
   foot: "aliuyar.dev/math",
   figure: folkmanCardFig,
 });
 for (const mp of mathPapers) {
-  const kicker = mp.kind === "original" ? `Mathematics / ${mp.domain}` : `Lean 4 formalization / ${mp.domain}`;
+  const kicker = mp.scope === "notes" ? `Notes / ${mp.domain}` : mp.scope === "open-problem" ? `Open-problem submission / ${mp.domain}` : mp.kind === "original" ? `Mathematics / ${mp.domain}` : `Lean 4 formalization / ${mp.domain}`;
   const fig = mp.slug === "edge-folkman-652" ? folkmanCardFig : "";
   jobs.push({ out: `math/${mp.slug}.png`, kicker, title: mp.title, foot: "aliuyar.dev/math", figure: fig });
 }

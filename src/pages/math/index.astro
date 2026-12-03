@@ -10,14 +10,18 @@ import {
   leadFormalizations,
   leadOriginals,
   mathSummary,
+  notesPapers,
+  openProblemPapers,
   originalMathPapers,
+  paperStatusLabel,
   prStatus,
+  rootCounts,
   scopeLabel,
 } from "../../lib/math";
 
 const title = "Mathematics and Lean 4 Verification | Ali Uyar";
 const description =
-  `Original bounds in extremal combinatorics, including F_e(3,3;4) <= 652 and Ryser's conjecture at r = 6, alongside 47 landmark theorems formalized across ${mathSummary.ltsLeanLines.toLocaleString("en-US")} lines of Lean 4.`;
+  "Original combinatorial bounds machine-checked in Lean 4, formalizations and open-problem proofs on Left to Solve, and research notes.";
 
 const erdos599Lean = `theorem erdos_599.variants.aharoni_berger :
     ∀ (V : Type) (G : SimpleGraph V) (A B : Set V),
@@ -30,10 +34,10 @@ const erdos599Lean = `theorem erdos_599.variants.aharoni_berger :
 
 const leadTableMeta: Record<string, { result: string; prior: string }> = {
   "edge-folkman-652": { result: "F_e(3,3;4) <= 652", prior: "786 (Lange, Radziszowski & Xu, 2012)" },
-  "ryser-conjecture-intersecting": { result: "Intersecting Ryser r = 6 (tau <= 5)", prior: "Open since Tuza (1983, r = 5)" },
-  "ryser-conjecture-4-partite": { result: "Non-intersecting Ryser (4, 3): tau <= 9", prior: "nu <= 2 only (Gyarfas 1977; White 2026)" },
-  "caccetta-haggkvist-all-orders": { result: "Caccetta-Haggkvist <= 1453/4292 (0.338537)", prior: "0.3465 (Hladky, Kral & Norin, 2017)" },
-  "turan-density-k4-minus": { result: "pi(K4^(3)-) <= 0.28694473 (exact rational)", prior: "0.2871 (Baber & Talbot, 2011)" },
+  "ryser-conjecture-intersecting": { result: "Intersecting Ryser at r = 6: tau <= 5", prior: "Smallest open rank; r <= 5 by Tuza (1983)" },
+  "ryser-conjecture-4-partite": { result: "Ryser (r, nu) = (4, 3): tau <= 9, sharp", prior: "tau <= 10 via White's (4, 2) theorem (2026)" },
+  "caccetta-haggkvist-all-orders": { result: "Directed triangle at out-degree 0.338537n (1453/4292)", prior: "0.3465 (Hladky, Kral' & Norin, 2017)" },
+  "turan-density-k4-minus": { result: "pi(K4^(3)-) <= 0.286799357", prior: "0.2868885 (Falgas-Ravry & Vaughan, 2013); best known 0.286504 (Lidicky & Volec, 2026)" },
 };
 
 const jsonLd = {
@@ -59,13 +63,15 @@ const jsonLd = {
   <header class="wrap page-head">
     <h1 class="h1">Mathematics</h1>
     <p class="lede">
-      Original combinatorial bounds and a Lean 4 formalization archive covering {mathSummary.landmarkTheorems} landmark
-      theorems. Every result ships with full proof source and a compiled PDF.
+      Original combinatorial bounds, Lean 4 proofs submitted to Left to Solve, and research notes. Every entry has a
+      PDF and its source, and says exactly what was checked and by whom.
     </p>
     <nav class="subnav small" aria-label="Sections">
       <a href="#results"><span>Selected results</span><span class="muted num">{leadOriginals.length}</span></a>
-      <a href="#formalizations"><span>Formalizations</span><span class="muted num">{mathSummary.landmarkTheorems}</span></a>
+      <a href="#formalizations"><span>Formalizations</span><span class="muted num">{formalizationPapers.length}</span></a>
+      <a href="#open-problems"><span>Open problems</span><span class="muted num">{openProblemPapers.length}</span></a>
       <a href="#further"><span>Further papers</span><span class="muted num">{furtherOriginals.length}</span></a>
+      <a href="#notes"><span>Notes</span><span class="muted num">{notesPapers.length}</span></a>
       <a href={mathSummary.compendiumPdfUrl}><span>Compendium PDF</span></a>
       <a href={mathSummary.originalRepoUrl} target="_blank" rel="noreferrer"><span>verified-combinatorics</span></a>
       <a href={mathSummary.formalizationsRepoUrl} target="_blank" rel="noreferrer"><span>lean4-landmark-formalizations</span></a>
@@ -76,8 +82,9 @@ const jsonLd = {
     <div class="group-head">
       <h2 class="h2" id="results-h">Selected results</h2>
       <p class="muted">
-        Five flagship results in extremal combinatorics, Ramsey theory, and hypergraph covering, verified in pure stdlib
-        Lean 4 (with exact integer matrix certificates where explicitly noted).
+        Five flagship results in extremal combinatorics, Ramsey theory, and hypergraph covering—machine-checked in
+        Lean 4 using standard axioms only; Folkman 652 combines a Lean 4 reduction with an exact integer spectral
+        certificate.
       </p>
     </div>
 
@@ -117,19 +124,21 @@ const jsonLd = {
   <section class="wrap group" id="formalizations" aria-labelledby="formalizations-h">
     <div class="form-intro">
       <div class="form-copy">
-        <h2 class="h2" id="formalizations-h">Landmark formalizations in Lean 4</h2>
+        <h2 class="h2" id="formalizations-h">Formalizations on Left to Solve</h2>
         <p>
-          {mathSummary.landmarkTheorems} theorems formalized across{" "}
-          <span class="num">{mathSummary.ltsLeanLines.toLocaleString("en-US")}</span> lines of Lean 4 and{" "}
           <span class="num">{prStatus.totalPrs}</span> pull requests on{" "}
-          <a class="link" href={mathSummary.leftToSolveUrl} target="_blank" rel="noreferrer">Left to Solve</a>{" "}
-          (<span class="num">{prStatus.mergedPrs}</span> merged, <span class="num">{prStatus.pendingPrs}</span> in the
-          upstream merge queue; zero <code>sorry</code>, standard axioms only).
+          <a class="link" href={mathSummary.leftToSolveUrl} target="_blank" rel="noreferrer">Left to Solve</a>:{" "}
+          <span class="num">{prStatus.mergedPrs}</span> accepted by its Lean checker and merged,{" "}
+          <span class="num">{prStatus.openPrs}</span> open and awaiting the checker. Of the{" "}
+          <span class="num">{rootCounts.touched}</span> root problems the papers below touch, Left to Solve credits{" "}
+          <span class="num">{rootCounts.bySelf}</span> to aliuyar1234; <span class="num">{rootCounts.withSelf}</span>{" "}
+          were closed with aliuyar1234 as a contributor, <span class="num">{rootCounts.byOthers}</span> by others,
+          and <span class="num">{rootCounts.open}</span> are not closed.
         </p>
         <p class="small muted">
-          Proof search and formalization were carried out with AI agents and checked by the Lean 4 kernel against pinned{" "}
-          <code>FormalConjectures</code> and <code>OMAStatements</code> statements. The full archive is documented in a
-          single 11-page compendium with per-theorem technical notes and pinned commit hashes.
+          Entries range from direct Lean 4 proofs of major published theorems to modular suites and reduction steps
+          inside larger proof trees; each note specifies its exact scope and credits any adapted code. Status syncs
+          daily (as of {prStatus.asOf.slice(0, 10)}).
         </p>
         <div class="actions form-actions small">
           <a class="btn" href={mathSummary.compendiumPdfUrl}>Read the Compendium (PDF)</a>
@@ -146,8 +155,8 @@ const jsonLd = {
         </figcaption>
         <pre class="mono"><code>{erdos599Lean}</code></pre>
         <p class="small muted">
-          Aharoni and Berger's infinite Menger theorem (<i>Inventiones Mathematicae</i>, 2009), formalized directly in
-          19,512 lines of Lean 4.
+          Aharoni and Berger's infinite Menger theorem (<i>Inventiones Mathematicae</i>, 2009); the Lean proof of this
+          statement was merged on Left to Solve.
         </p>
       </figure>
     </div>
@@ -182,7 +191,7 @@ const jsonLd = {
     <div class="subhead ledger-head">
       <h3 class="h3">Complete formalization ledger</h3>
       <p class="small muted num">
-        {formalizationPapers.length} entries · {mathSummary.landmarkTheorems} root theorems · {prStatus.totalPrs} PRs ({prStatus.mergedPrs} merged, {prStatus.pendingPrs} in queue)
+        {formalizationPapers.length} entries · {rootCounts.touched} root problems touched · {prStatus.totalPrs} PRs in total ({prStatus.mergedPrs} merged, {prStatus.openPrs} open)
       </p>
     </div>
 
@@ -193,6 +202,7 @@ const jsonLd = {
             <th>Theorem / Cluster</th>
             <th>Original attribution</th>
             <th>Scope</th>
+            <th>Status</th>
             <th class="n">Lines</th>
             <th>Artifacts</th>
           </tr>
@@ -205,6 +215,7 @@ const jsonLd = {
               </td>
               <td class="muted">{p.originalTheorem ?? p.domain}</td>
               <td class="mono muted">{scopeLabel(p)}</td>
+              <td class="muted">{paperStatusLabel(p)}</td>
               <td class="mono n num muted">{p.leanLines.toLocaleString("en-US")}</td>
               <td class="ledger-acts">
                 <a class="link" href={p.pdfUrl}>Note</a>
@@ -220,12 +231,41 @@ const jsonLd = {
     </div>
   </section>
 
+  <section class="wrap group" id="open-problems" aria-labelledby="open-h">
+    <div class="group-head">
+      <h2 class="h2" id="open-h">Open-problem proofs &amp; disproofs</h2>
+      <p class="muted">
+        Machine-checked Lean 4 proofs and counterexamples for conjectures listed as open on Left to Solve, including
+        standalone Lean 4 developments. Each note states exact scope, verification status, and relation to prior work.
+      </p>
+    </div>
+
+    <ol class="rows">
+      {openProblemPapers.map((p) => (
+        <li class="row">
+          <div class="row-main">
+            <p class="small muted">{p.domain} · {paperStatusLabel(p)}</p>
+            <h3 class="row-title"><a href={`/math/${p.slug}/`}>{p.title}</a></h3>
+            <p>{p.finding}</p>
+          </div>
+          <div class="row-meta small">
+            <p class="mono muted">{p.metric}</p>
+            <p class="row-links">
+              <a class="link" href={p.pdfUrl}>Note (PDF)</a>
+              <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">{p.prs && p.prs.length ? "PR" : "Source"}</a>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
   <section class="wrap group" id="further" aria-labelledby="further-h">
     <div class="group-head">
       <h2 class="h2" id="further-h">Further original papers</h2>
       <p class="muted">
-        Twelve additional manuscripts with Lean 4 formalizations across Ramsey theory, tree labelings, graph
-        decomposition, pebbling, and Turan-type extremal problems.
+        {furtherOriginals.length} additional papers across Ramsey theory, tree labelings, graph decomposition,
+        pebbling, Turán-type problems, and combinatorics on words, machine-checked in Lean 4.
       </p>
     </div>
 
@@ -243,6 +283,32 @@ const jsonLd = {
               <a class="link" href={p.pdfUrl}>PDF</a>
               <a class="link" href={`/math/${p.slug}/`}>Abstract</a>
               <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">Lean 4</a>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="wrap group" id="notes" aria-labelledby="notes-h">
+    <div class="group-head">
+      <h2 class="h2" id="notes-h">Notes</h2>
+      <p class="muted">
+        Collected partial results, special cases, and certified computations across combinatorics, algebra, and number
+        theory. Each section specifies its exact verification status.
+      </p>
+    </div>
+    <ol class="rows">
+      {notesPapers.map((p) => (
+        <li class="row">
+          <div class="row-main">
+            <p class="small muted">{p.domain} · {p.metric}</p>
+            <h3 class="row-title"><a href={`/math/${p.slug}/`}>{p.title}</a></h3>
+            <p>{p.finding}</p>
+          </div>
+          <div class="row-meta small">
+            <p class="row-links">
+              <a class="link" href={p.pdfUrl}>PDF</a>
+              <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">Source</a>
             </p>
           </div>
         </li>
