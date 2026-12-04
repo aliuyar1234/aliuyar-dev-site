@@ -1,10 +1,10 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-03T07:11:05Z",
-  "totalPrs": 232,
-  "mergedPrs": 193,
-  "openPrs": 39,
+  "asOf": "2026-12-04T14:47:31Z",
+  "totalPrs": 231,
+  "mergedPrs": 194,
+  "openPrs": 37,
   "prs": [
     {
       "number": 27595,
@@ -2041,9 +2041,9 @@
       "rootIds": [
         "opg-what-is-the-largest-graph-of-positive-curvature"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "b6b9121d79c3849123095207ee5a728df64c2bae",
-      "mergedAt": null,
+      "mergedAt": "2026-12-04T11:04:08Z",
       "createdAt": "2026-11-29T16:12:16Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/105381"
     },
@@ -2527,19 +2527,6 @@
       "mergedAt": null,
       "createdAt": "2026-11-29T16:36:51Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/107806"
-    },
-    {
-      "number": 110800,
-      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1.H3",
-      "rootId": "AlspachConjecture.alspach_conjecture",
-      "rootIds": [
-        "AlspachConjecture.alspach_conjecture"
-      ],
-      "state": "open",
-      "headSha": "c5fe0ae9b84b1b4bba5dcf149178328ca163bdfe",
-      "mergedAt": null,
-      "createdAt": "2026-11-29T17:43:52Z",
-      "url": "https://github.com/lefttosolve2/open-math-agents/pull/110800"
     },
     {
       "number": 110812,
@@ -3038,7 +3025,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 80,
-      "stepsSolved": 26
+      "stepsSolved": 27
     },
     {
       "id": "AlspachConjecture.alspach_conjecture.variants.even",
@@ -3156,7 +3143,7 @@
       "userIsSolver": true,
       "userIsContributor": false,
       "stepsTotal": 2,
-      "stepsSolved": 0
+      "stepsSolved": 1
     },
     {
       "id": "Bugeaud32.adamczewski_faverjon",
@@ -3199,7 +3186,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 18,
-      "stepsSolved": 9
+      "stepsSolved": 11
     },
     {
       "id": "Constant14.c14_ge_5",
@@ -3211,7 +3198,7 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 7,
+      "stepsTotal": 11,
       "stepsSolved": 5
     },
     {
@@ -3224,8 +3211,8 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 349,
-      "stepsSolved": 177
+      "stepsTotal": 353,
+      "stepsSolved": 185
     },
     {
       "id": "Erdos100.erdos_100.variants.guth_katz",
@@ -3358,13 +3345,13 @@
       "solved": true,
       "solvedBy": "green-notes",
       "contributors": [
-        "OrangeHeadz",
-        "green-notes"
+        "green-notes",
+        "OrangeHeadz"
       ],
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 12,
-      "stepsSolved": 9
+      "stepsSolved": 12
     },
     {
       "id": "Erdos387.erdos_387",
@@ -3493,7 +3480,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 8,
-      "stepsSolved": 5
+      "stepsSolved": 6
     },
     {
       "id": "Erdos599.erdos_599.variants.aharoni_berger",
@@ -3519,7 +3506,7 @@
       "userIsSolver": true,
       "userIsContributor": false,
       "stepsTotal": 5,
-      "stepsSolved": 3
+      "stepsSolved": 4
     },
     {
       "id": "Erdos787.erdos_787.variants.beker",
