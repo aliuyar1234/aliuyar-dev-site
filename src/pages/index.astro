@@ -114,7 +114,7 @@ const profile = {
     <ul class="hl-list">
       <li class="hl-row">
         <span class="hl-lead num">K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024</span>
-        <span class="hl-mid">Refutes Haagerup's 1987 conjecture (1.4045759) in exact arithmetic, paired with a Lean 4 analytic reduction (K<sub>G</sub><sup>ℂ</sup> &le; 1.40457 modulo one Taylor bound)</span>
+        <span class="hl-mid">Unconditionally disproves Haagerup's 1987 conjecture in Lean 4 (K<sub>G</sub><sup>ℂ</sup> &le; 1.40457 &lt; 1.4045759, zero hypotheses, leanchecker exit 0), sharpened to 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024 in exact arithmetic</span>
         <span class="hl-links small">
           {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>paper</a>}
           {haagerupPaper && <a class="link" href={haagerupPaper.pdfUrl}>PDF</a>}
@@ -162,13 +162,15 @@ const profile = {
         <li class="flag-text">
           <p class="flag-q"><span class="pn num">1</span><span>Can exact certificates and Lean 4 settle decades-old open bounds?</span></p>
           <p>
-            On the complex Grothendieck constant, exact integer and outward rational certificates establish{" "}
-            1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024, strictly below Haagerup's 1987 conjectured value
-            1.4045759, paired with a Lean 4 + Mathlib analytic reduction (K<sub>G</sub><sup>ℂ</sup> &le; 140457/100000
-            modulo one Taylor-gain inequality). Exact certificates also push Tuza below 2.70, Vizing to 0.6985,
-            Marton/PFR below 5, and Erdős's minimum covering modulus to 13,224; end-to-end Lean 4 proofs establish
-            edge Folkman F<sub>e</sub>(3,3;4) &le; 652 (pure core Lean 4, zero Mathlib), Hadwiger illumination
-            H<sub>4</sub> &le; 92, the ambidextrous moving sofa bound 1.652, and intersecting Ryser at r = 6.
+            On the complex Grothendieck constant, an unconditional Lean 4 + Mathlib proof
+            (<code>Grothendieck.haagerup_conjecture_disproof</code>, zero extra hypotheses, 1,361 modules,
+            <code>leanchecker</code> exit 0) refutes Haagerup's 1987 conjecture (K<sub>G</sub><sup>ℂ</sup> &le;
+            140457/100000 &lt; 1.4045759), while exact integer and outward rational certificates sharpen the
+            two-sided enclosure to 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024. Exact certificates also push
+            Tuza below 2.70, Vizing to 0.6985, and Erdős's minimum covering modulus to 13,224; end-to-end Lean 4 proofs
+            establish Marton/PFR below 5, edge Folkman F<sub>e</sub>(3,3;4) &le; 652 (pure core Lean 4, zero Mathlib),
+            Hadwiger illumination H<sub>4</sub> &le; 92, the ambidextrous moving sofa bound 1.652, and intersecting
+            Ryser at r = 6.
           </p>
           <p class="inline-links small">
             {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>Haagerup disproof</a>}

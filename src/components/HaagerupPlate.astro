@@ -11,9 +11,10 @@ const { compact = false } = Astro.props;
 // This work (Dec 2026):
 //   R1 upper: 1.404686634
 //   R2 upper: 1.404592370, lower: 1.40078
-//   6-row witness (Lean-reduced): 1.4045650141
-//   96-bin harmonic witness: 1.4045524011
-//   R3 upper: 1.404502384, lower: 1.40095
+//   Lean 4 unconditional disproof (96-bin harmonic): ≤ 140457/100000 = 1.404570
+//   6-row cell witness (exact Python/C++): < 1.4045650141
+//   96-bin harmonic witness (exact Python/C++/GMP): < 1.4045524011
+//   R3 upper: < 1.404502384, lower: > 1.40095
 
 const haagerupConj = 1.4045759347;
 
@@ -28,7 +29,7 @@ const stages = [
   { key: "hjm", x: 178, val: 1.4048986, label: "Sep '26", sub: "HJM", fmt: "1.404899", pass: false },
   { key: "r1", x: 262, val: 1.4046866, label: "R1", sub: "Dec '26", fmt: "1.404687", pass: false },
   { key: "r2", x: 342, val: 1.4045924, label: "R2", sub: "Dec '26", fmt: "1.404593", pass: false },
-  { key: "w6", x: 412, val: 1.4045650, label: "6-row", sub: "Lean red.", fmt: "1.4045651", pass: true },
+  { key: "lean", x: 412, val: 1.4045700, label: "Lean 4", sub: "uncond.", fmt: "1.4045700", pass: true },
   { key: "r3", x: 474, val: 1.4045024, label: "R3", sub: "Dec '26", fmt: "1.4045024", pass: true },
 ];
 
@@ -55,7 +56,7 @@ const zx = (v: number) =>
 
 const witnesses = [
   {
-    name: "Full R3 certificate",
+    name: "Full R3 certificate (Python/GMP)",
     file: "verify_r3.py",
     val: 1.404502384,
     fmt: "1.4045024",
@@ -64,7 +65,7 @@ const witnesses = [
     lead: true,
   },
   {
-    name: "96-bin harmonic",
+    name: "96-bin harmonic (Python/GMP)",
     file: "verify_harmonic_witness.py",
     val: 1.404552401,
     fmt: "1.4045525",
@@ -73,11 +74,11 @@ const witnesses = [
     lead: false,
   },
   {
-    name: "6-row Lean-reduced",
-    file: "verify_short_witness.py",
-    val: 1.404565014,
-    fmt: "1.4045651",
-    delta: "-1.09 × 10⁻⁵",
+    name: "Lean 4 unconditional (96-bin)",
+    file: "Disproof.lean",
+    val: 1.4045700,
+    fmt: "1.4045700",
+    delta: "-5.93 × 10⁻⁶",
     y: 178,
     lead: false,
   },
@@ -163,9 +164,9 @@ const conjX = zx(haagerupConj);
           {stages.map((s) => {
             const y = py(s.val);
             const isRightAnchor = s.key === "r1" || s.key === "r2";
-            const tx = s.key === "r3" ? s.x - 10 : s.key === "w6" ? s.x - 10 : isRightAnchor ? s.x + 8 : s.x;
-            const ty = s.key === "r3" ? y + 4 : s.key === "w6" ? y + 16 : isRightAnchor ? y - 6 : y - 10;
-            const anchor = s.key === "r3" || s.key === "w6" ? "end" : isRightAnchor ? "start" : "middle";
+            const tx = s.key === "r3" ? s.x - 10 : s.key === "lean" ? s.x - 10 : isRightAnchor ? s.x + 8 : s.x;
+            const ty = s.key === "r3" ? y + 4 : s.key === "lean" ? y + 16 : isRightAnchor ? y - 6 : y - 10;
+            const anchor = s.key === "r3" || s.key === "lean" ? "end" : isRightAnchor ? "start" : "middle";
             return (
               <g>
                 <line class="hp-tick-mark" x1={s.x} y1={P.y1} x2={s.x} y2={P.y1 + 4} />
@@ -219,7 +220,7 @@ const conjX = zx(haagerupConj);
           class="hp-svg"
           viewBox="0 0 444 226"
           role="img"
-          aria-label="Comparison of three independent certified upper bounds strictly below Haagerup's 1.404575935 conjecture: full R3 certificate 1.4045024, 96-bin harmonic witness 1.4045524, and 6-row Lean-reduced witness 1.4045650."
+          aria-label="Comparison of three certified upper bounds strictly below Haagerup's 1.404575935 conjecture: full R3 certificate 1.4045024, 96-bin harmonic witness 1.4045525, and unconditional Lean 4 disproof 1.4045700."
         >
           {/* Shaded strictly-below-conjecture half-plane */}
           <rect class="hp-disproof-band" x={Z.x0} y={24} width={conjX - Z.x0} height={178} />
@@ -273,25 +274,27 @@ const conjX = zx(haagerupConj);
       <dl class="hp-ledger small mono">
         <div>
           <dt class="muted">Lean 4.34.0</dt>
-          <dd class="strong">22 modules · 2,565 lines · 49 theorems · leanchecker exit 0</dd>
+          <dd class="strong">haagerup_conjecture_disproof · K_G^ℂ ≤ 140457/100000 &lt; γ†⁻¹ · 0 hypotheses</dd>
+        </div>
+        <div>
+          <dt class="muted">Kernel audit</dt>
+          <dd>1,361 modules · 30,562 lines · 369,448 declarations · leanchecker exit 0 (2h 57m)</dd>
         </div>
         <div>
           <dt class="muted">Exact certs</dt>
-          <dd>verify_r3.py · verify_short_witness.py · verify_harmonic_witness.py (Python + C++/GMP)</dd>
-        </div>
-        <div>
-          <dt class="muted">Open boundary</dt>
-          <dd>1 contracted Taylor-gain inequality (hpay) certified outside Lean</dd>
+          <dd>1.40095 &lt; K_G^ℂ &lt; 1.404502384 (verify_r3.py · Python + C++17/GMP, outside Lean)</dd>
         </div>
       </dl>
     </div>
   </div>
 
   <figcaption class="hp-foot small">
-    Lean 4.34.0 + Mathlib verifies Haagerup's integral constant γ†⁻¹ ∈ (1.4045758, 1.4045760) and the full analytic,
-    measure-theoretic, and closed-disk reduction to K<sub>G</sub><sup>ℂ</sup> ≤ 140457/100000 modulo one concrete
-    Taylor-gain inequality (<code>hpay</code>). The two-sided bounds 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt;
-    1.4045024 and compact witnesses are certified outside Lean in exact integer and outward rational arithmetic.
+    Unconditional Lean 4.34.0 + Mathlib disproof: <code>Grothendieck.haagerup_conjecture_disproof</code> (zero extra
+    hypotheses) proves K<sub>G</sub><sup>ℂ</sup> ≤ 140457/100000 = 1.404570 &lt; γ<sub>†</sub><sup>−1</sup> and
+    γ<sub>†</sub><sup>−1</sup> ∈ (1.4045758, 1.4045760) across 1,361 modules and 369,448 audited declarations
+    (<code>leanchecker</code> exit 0, standard axioms only). Separately, exact integer and outward rational arithmetic
+    (Python + C++17/GMP) certifies the sharper two-sided enclosure 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt;
+    1.404502384 and compact witnesses.
   </figcaption>
 </figure>
 

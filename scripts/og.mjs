@@ -105,7 +105,7 @@ const haagerupCardFig = `<div style="border:1px solid #232323;border-radius:4px;
   </svg>
   <div style="display:flex;justify-content:space-between;border-top:1px solid #232323;padding-top:10px;margin-top:8px;font-size:12px;color:#a6a6a6">
     <span>Margin: <strong style="color:#52c48c">&gt; 7.35 &times; 10<sup>&minus;5</sup></strong></span>
-    <span>Lean 4 reduction + exact GMP</span>
+    <span>Lean 4 disproof + exact GMP</span>
   </div>
 </div>`;
 

@@ -55,14 +55,16 @@ const related = mathPapers
 
 const abstractBlocks = paper.abstract.split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean);
 
-const haagerupLeanSnippet = `noncomputable def contractedGain : ℝ :=
-  ‖contractedCoefficient 0‖ - ∑' k : ℕ, ‖contractedCoefficient (k + 1)‖
+const haagerupLeanSnippet = `-- candidate : ℚ := 140457 / 100000  (1.404570)
+-- haagerupGamma := ∫ t in (0 : ℝ)..(Real.pi / 2), Real.cos t ^ 2 / Real.sqrt (1 + Real.sin t ^ 2)
 
-/-- The remaining estimate is a single lower bound on the gain of specified Taylor
-coefficients. The complex-disk expansion and its absolute convergence are proved here. -/
-theorem comparison_of_contracted_gain (hpay : 1 ≤ (candidate : ℝ) * contractedGain) :
-    IsGrothendieckBound (candidate : ℝ) ∧ complexGrothendieckConstant ≤ candidate ∧
-      complexGrothendieckConstant < haagerupGamma⁻¹`;
+theorem Grothendieck.haagerup_conjecture_disproof :
+    Grothendieck.IsGrothendieckBound (Grothendieck.candidate : ℝ) ∧
+    Grothendieck.complexGrothendieckConstant ≤ Grothendieck.candidate ∧
+    Grothendieck.complexGrothendieckConstant < Grothendieck.haagerupGamma⁻¹ :=
+  Harmonic.Data.comparison_of_angular_rows Harmonic.Data.physicalInput
+    Harmonic.Data.fitted21 Harmonic.Data.fitted22 Harmonic.Data.fitted23
+    Harmonic.Data.fitted25 Harmonic.Data.fitted26`;
 
 const folkmanLeanSnippet = `/-- Upper bound \`F_e(3, 3; 4) ≤ n\`: there exists an \`n\`-vertex \`K₄\`-free graph that arrows
 triangles in 2 edge colors. -/
@@ -215,24 +217,24 @@ const jsonLd = isOriginal
     {paper.slug === "haagerup-complex-grothendieck-disproof" && (
       <section class="theorem-banner" aria-label="Main result and verification boundary">
         <p class="theorem-eq num">
-          1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.404502384 &lt; γ<sub>†</sub><sup>−1</sup> = 1.404575935…
+          1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.404502384 &lt; 140457/100000 &lt; γ<sub>†</sub><sup>−1</sup> = 1.404575935…
         </p>
         <dl class="theorem-split mono small">
           <div>
             <dt class="muted">Lean 4.34.0 + Mathlib</dt>
             <dd class="strong">
-              γ<sub>†</sub><sup>−1</sup> ∈ (1.4045758, 1.4045760) and K<sub>G</sub><sup>ℂ</sup> ≤ 140457/100000 &lt; γ<sub>†</sub><sup>−1</sup> modulo <code>hpay</code> (22 modules, 49 theorems, leanchecker exit 0)
+              <code>Grothendieck.haagerup_conjecture_disproof</code>: K<sub>G</sub><sup>ℂ</sup> ≤ 140457/100000 &lt; γ<sub>†</sub><sup>−1</sup> unconditionally (0 hypotheses, 1,361 modules, 369,448 declarations, leanchecker exit 0, standard axioms)
             </dd>
           </div>
           <div>
             <dt class="muted">Exact arithmetic</dt>
             <dd>
-              Full R3 two-sided enclosure 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.404502384, 96-bin harmonic (&lt; 1.4045525), 6-row witness (&lt; 1.4045651) in Python + C++/GMP
+              Sharper two-sided enclosure 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.404502384, 96-bin harmonic (&lt; 1.4045525), 6-row witness (&lt; 1.4045651) in Python + C++17/GMP
             </dd>
           </div>
           <div>
             <dt class="muted">Review status</dt>
-            <dd>All verifiers and Lean builds executed locally; independent peer review open</dd>
+            <dd>Unconditional Lean 4 proof and exact verifiers executed locally; independent peer review open</dd>
           </div>
         </dl>
       </section>
@@ -261,10 +263,10 @@ const jsonLd = isOriginal
 
         {paper.slug === "haagerup-complex-grothendieck-disproof" && (
           <section>
-            <h2 class="label">Lean 4 reduction theorem</h2>
+            <h2 class="label">Lean 4 disproof theorem</h2>
             <figure class="lean-snippet">
               <figcaption class="mono small muted">
-                142-complex-grothendieck/lean/Grothendieck/WitnessSeries.lean · lines 73–80
+                142-complex-grothendieck/lean/Grothendieck/Disproof.lean · lines 10–16 · Lean 4.34.0 + Mathlib v4.34.0 · 1,361 modules · 30,562 lines · 369,448 audited declarations · leanchecker exit 0 · standard axioms only
               </figcaption>
               <pre class="mono"><code>{haagerupLeanSnippet}</code></pre>
             </figure>
