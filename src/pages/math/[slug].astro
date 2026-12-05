@@ -82,7 +82,7 @@ theorem discrete_lower_bound
     {n : ℕ} (hn : 0 < n) (A : Finset ℕ) (hA : A ⊆ Finset.Icc 1 (2 * n)) (hcard : A.card = n) :
     ∃ k : ℤ, ((380635951724713 : ℝ) / 10^15) * n ≤
       ((A.filter (fun (a : ℕ) =>
-        (a : ℤ) + k ∈ (Finset.Icc 1 (2 * n) \ A).image (fun b : ℕ => (b : ℤ)))).card : ℝ)`;
+        (a : ℤ) + k ∈ (Finset.Icc 1 (2 * n) \\ A).image (fun b : ℕ => (b : ℤ)))).card : ℝ)`;
 
 const jsonLd = isOriginal
   ? {
