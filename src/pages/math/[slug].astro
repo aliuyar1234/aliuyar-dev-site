@@ -64,6 +64,14 @@ theorem comparison_of_contracted_gain (hpay : 1 ≤ (candidate : ℝ) * contract
     IsGrothendieckBound (candidate : ℝ) ∧ complexGrothendieckConstant ≤ candidate ∧
       complexGrothendieckConstant < haagerupGamma⁻¹`;
 
+const folkmanLeanSnippet = `/-- Upper bound \`F_e(3, 3; 4) ≤ n\`: there exists an \`n\`-vertex \`K₄\`-free graph that arrows
+triangles in 2 edge colors. -/
+def FolkmanUpper (n : Nat) : Prop :=
+  ∃ G : SimpleGraph n, K4Free G ∧ ArrowsTriangles G
+
+/-- The 652-vertex witness arrows triangles in every symmetric edge coloring. -/
+theorem fe334_record : FolkmanUpper 652 := RoundTwo.Record.certified_upper`;
+
 const jsonLd = isOriginal
   ? {
       "@context": "https://schema.org",
@@ -228,6 +236,18 @@ const jsonLd = isOriginal
                 142-complex-grothendieck/lean/Grothendieck/WitnessSeries.lean · lines 73–80
               </figcaption>
               <pre class="mono"><code>{haagerupLeanSnippet}</code></pre>
+            </figure>
+          </section>
+        )}
+
+        {paper.slug === "edge-folkman-652" && (
+          <section>
+            <h2 class="label">Lean 4 theorem statement</h2>
+            <figure class="lean-snippet">
+              <figcaption class="mono small muted">
+                Folkman/Defs.lean (lines 27–30) &amp; Folkman/Solution.lean (lines 38–39) · pure core Lean 4.34.0 (zero Mathlib) · 61,999 audited declarations · leanchecker exit 0
+              </figcaption>
+              <pre class="mono"><code>{folkmanLeanSnippet}</code></pre>
             </figure>
           </section>
         )}
