@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import FolkmanPlate from "../../components/FolkmanPlate.astro";
+import HaagerupPlate from "../../components/HaagerupPlate.astro";
 import CopyButton from "../../components/CopyButton.astro";
 import { SITE } from "../../lib/site";
 import {
@@ -22,7 +23,7 @@ import {
 
 const title = "Mathematics and Lean 4 Verification | Ali Uyar";
 const description =
-  "Original combinatorial bounds machine-checked in Lean 4, formalizations and open-problem proofs on Left to Solve, and research notes.";
+  "Original mathematical bounds and disproofs across functional analysis, spectral PDEs, convex geometry, number theory, and combinatorics—paired with exact certificates and Lean 4 proofs.";
 
 const erdos599Lean = `theorem erdos_599.variants.aharoni_berger :
     ∀ (V : Type) (G : SimpleGraph V) (A B : Set V),
@@ -34,11 +35,54 @@ const erdos599Lean = `theorem erdos_599.variants.aharoni_berger :
         (∀ a' ∈ A, ∀ b' ∈ B, ∀ q : G.Walk a' b', q.IsPath → ∃ v ∈ q.support, v ∈ S)`;
 
 const leadTableMeta: Record<string, { result: string; prior: string }> = {
-  "edge-folkman-652": { result: "F_e(3,3;4) <= 652", prior: "786 (Lange, Radziszowski & Xu, 2012)" },
-  "ryser-conjecture-intersecting": { result: "Intersecting Ryser at r = 6: tau <= 5", prior: "Smallest open rank; r <= 5 by Tuza (1983)" },
-  "ryser-conjecture-4-partite": { result: "Ryser (r, nu) = (4, 3): tau <= 9, sharp", prior: "tau <= 10 via White's (4, 2) theorem (2026)" },
-  "caccetta-haggkvist-all-orders": { result: "Directed triangle at out-degree 0.338537n (1453/4292)", prior: "0.3465 (Hladky, Kral' & Norin, 2017)" },
-  "turan-density-k4-minus": { result: "pi(K4^(3)-) <= 0.286799357", prior: "0.2868885 (Falgas-Ravry & Vaughan, 2013); best known 0.286504 (Lidicky & Volec, 2026)" },
+  "haagerup-complex-grothendieck-disproof": {
+    result: "1.40095 < K_G^C < 1.404502384",
+    prior: "Haagerup (1987) conjecture 1.404575935; upper 1.40489855 (HJM, 2026)",
+  },
+  "edge-folkman-652": {
+    result: "F_e(3,3;4) <= 652",
+    prior: "786 (Lange, Radziszowski & Xu, 2012)",
+  },
+  "tuza-conjecture-below-27-10": {
+    result: "tau(G) <= 2.6999612 nu(G) < 2.70 nu(G)",
+    prior: "66/23 = 2.8696 (Haxell, 1999); 81/29 = 2.7931 (Hughes, 2026)",
+  },
+  "vizing-conjecture-domination-product": {
+    result: "gamma(G □ H) >= 1397/2000 = 0.6985 gamma(G)gamma(H)",
+    prior: "1/2 (Clark & Suen, 2000); 2/3 (Aliabadi & Krop, 2026)",
+  },
+  "marton-pfr-exponent-below-5": {
+    result: "C_18 <= 4.9980864 < 5 (c_KL < 4)",
+    prior: "11 (GGMT, 2023); 5.2868 (Song & Yue, 2025)",
+  },
+  "covering-systems-minimum-modulus-13224": {
+    result: "min modulus m <= 13,224",
+    prior: "615,999 (BBMST, 2022); 13,999 / 13,278 (Dai-Li-Li-Yi, 2026)",
+  },
+  "ambidextrous-moving-sofa-1652": {
+    result: "C_41b <= 413/250 = 1.652 (Lean 4)",
+    prior: "1.80 (Kallus & Romik, 2018); 1.7117 (Baek, 2025)",
+  },
+  "hadwiger-illumination-dimensions-4-to-8": {
+    result: "H_4 <= 92 (Lean 4), plus 8 records in d = 5..8",
+    prior: "H_4 <= 96 (Prymak & Shepelska, 2020)",
+  },
+  "polya-dirichlet-eigenvalue-bounds": {
+    result: "lambda_k >= 0.72532285 W_2 (k/A) in 2D; n = 2..10",
+    prior: "0.725089 (2D) & Li-Yau / Berezin-Li-Yau in higher dimensions",
+  },
+  "fractional-chromatic-triangle-free-deg4": {
+    result: "chi_f(G) <= 8018/2323 = 3.4516 < 7/2 (Lean 4)",
+    prior: "7/2 for Delta <= 4 (Pirot & Sereni, 2021; 24-year open threshold)",
+  },
+  "ryser-conjecture-intersecting": {
+    result: "Intersecting Ryser at r = 6: tau <= 5 (Lean 4)",
+    prior: "Smallest open rank; r <= 5 by Tuza (1983)",
+  },
+  "caccetta-haggkvist-all-orders": {
+    result: "Directed triangle at out-degree 1453/4292 = 0.338537n",
+    prior: "0.3465 (Hladky, Kral' & Norin, 2017)",
+  },
 };
 
 const jsonLd = {
@@ -64,8 +108,10 @@ const jsonLd = {
   <header class="wrap page-head">
     <h1 class="h1">Mathematics</h1>
     <p class="lede">
-      Original combinatorial bounds, Lean 4 proofs submitted to Left to Solve, and research notes. Every entry has a
-      PDF and its source, and says exactly what was checked and by whom.
+      {originalMathPapers.length} original manuscripts across functional analysis, spectral PDEs, convex geometry,
+      number theory, and combinatorics, alongside Lean 4 proofs on Left to Solve and research notes. Every entry
+      ships its PDF, persistent Zenodo DOI, and verification source, stating explicitly what the Lean kernel checks
+      versus what is certified in exact external arithmetic.
     </p>
     <nav class="subnav small" aria-label="Sections">
       <a href="#results"><span>Selected results</span><span class="muted num">{leadOriginals.length}</span></a>
@@ -74,6 +120,9 @@ const jsonLd = {
       <a href="#further"><span>Further papers</span><span class="muted num">{furtherOriginals.length}</span></a>
       <a href="#notes"><span>Notes</span><span class="muted num">{notesPapers.length}</span></a>
       <a href={mathSummary.compendiumPdfUrl}><span>Compendium PDF</span></a>
+      {mathSummary.boundsRepoUrl && (
+        <a href={mathSummary.boundsRepoUrl} target="_blank" rel="noreferrer"><span>verified-math-bounds</span></a>
+      )}
       <a href={mathSummary.originalRepoUrl} target="_blank" rel="noreferrer"><span>verified-combinatorics</span></a>
       <a href={mathSummary.formalizationsRepoUrl} target="_blank" rel="noreferrer"><span>lean4-landmark-formalizations</span></a>
     </nav>
@@ -83,9 +132,10 @@ const jsonLd = {
     <div class="group-head">
       <h2 class="h2" id="results-h">Selected results</h2>
       <p class="muted">
-        Five flagship results in extremal combinatorics, Ramsey theory, and hypergraph covering—machine-checked in
-        Lean 4 using standard axioms only; Folkman 652 combines a Lean 4 reduction with an exact integer spectral
-        certificate.
+        Twelve lead results spanning the disproof of Haagerup's 1987 conjecture on the complex Grothendieck constant,
+        Tuza's and Vizing's conjectures, Marton/PFR over F<sub>2</sub><sup>n</sup>, Erdős's minimum modulus problem,
+        Hadwiger illumination, Pólya eigenvalues, the ambidextrous moving sofa, edge Folkman 652, and Ryser r = 6.
+        Each entry states its exact verification boundary.
       </p>
     </div>
 
@@ -109,7 +159,10 @@ const jsonLd = {
               <p class="row-links">
                 <a class="link" href={p.pdfUrl}>PDF</a>
                 <a class="link" href={`/math/${p.slug}/`}>Abstract</a>
-                <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">Lean 4</a>
+                <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">{p.leanLines > 0 ? "Lean 4" : "Code"}</a>
+                {p.doi && (
+                  <a class="link" href={mathDoiUrl(p.doi)} target="_blank" rel="noreferrer">DOI</a>
+                )}
               </p>
             </div>
           </li>
@@ -118,6 +171,7 @@ const jsonLd = {
     </ol>
 
     <div class="plate-wrap">
+      <HaagerupPlate />
       <FolkmanPlate />
     </div>
   </section>
@@ -270,8 +324,9 @@ const jsonLd = {
     <div class="group-head">
       <h2 class="h2" id="further-h">Further original papers</h2>
       <p class="muted">
-        {furtherOriginals.length} additional papers across Ramsey theory, tree labelings, graph decomposition,
-        pebbling, Turán-type problems, and combinatorics on words, machine-checked in Lean 4.
+        {furtherOriginals.length} additional papers across complex and functional analysis, spectral PDEs, convex
+        geometry, number theory, discrepancy, crossing numbers, graph coloring, Ramsey theory, and combinatorics—with
+        Lean 4 developments and standalone exact certificates.
       </p>
     </div>
 
@@ -288,7 +343,10 @@ const jsonLd = {
             <p class="row-links">
               <a class="link" href={p.pdfUrl}>PDF</a>
               <a class="link" href={`/math/${p.slug}/`}>Abstract</a>
-              <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">Lean 4</a>
+              <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">{p.leanLines > 0 ? "Lean 4" : "Code"}</a>
+              {p.doi && (
+                <a class="link" href={mathDoiUrl(p.doi)} target="_blank" rel="noreferrer">DOI</a>
+              )}
             </p>
           </div>
         </li>
@@ -373,7 +431,7 @@ const jsonLd = {
   .lead-facts { display: grid; gap: 8px; margin: 0; }
   .lead-facts dd { margin: 2px 0 0; }
 
-  .plate-wrap { margin-top: 8px; }
+  .plate-wrap { margin-top: 8px; display: grid; gap: clamp(24px, 3.5vw, 36px); }
 
   /* Formalizations 2-col intro */
   .form-intro {

@@ -79,24 +79,58 @@ for (const p of research) {
 for (const a of writing) jobs.push({ out: `articles/${a.slug}.png`, kicker: "Writing", title: a.title, foot: "aliuyar.dev/articles", figure: "" });
 const adjImgUrl = pathToFileURL(join(ROOT, "public/figures/folkman-652-adj-dark.png")).href;
 const folkmanCardFig = `<div style="display:grid;place-items:center;border:1px solid #232323;border-radius:4px;padding:10px;background:#131313"><img src="${adjImgUrl}" width="420" height="420" style="width:420px;height:420px;image-rendering:pixelated;display:block" /></div>`;
+const haagerupCardFig = `<div style="border:1px solid #232323;border-radius:4px;padding:20px 22px;background:#131313;width:460px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">
+  <div style="font-size:12px;letter-spacing:0.08em;color:#8a8a8a;margin-bottom:10px">COMPLEX GROTHENDIECK CONSTANT K_G^C</div>
+  <svg viewBox="0 0 416 270" width="416" height="270" style="display:block">
+    <rect x="44" y="168" width="356" height="68" fill="#52c48c" opacity="0.09" />
+    <line x1="44" y1="24" x2="44" y2="236" stroke="#333" stroke-width="1" />
+    <line x1="44" y1="236" x2="400" y2="236" stroke="#333" stroke-width="1" />
+    <line x1="44" y1="168" x2="400" y2="168" stroke="#d49c46" stroke-width="1.5" stroke-dasharray="5 4" />
+    <text x="50" y="160" fill="#d49c46" font-size="10.5" font-weight="600">HAAGERUP (1987) · 1.4045759</text>
+    <path d="M 70 42 L 154 47 L 234 128 L 298 162" fill="none" stroke="#ededed" stroke-width="2" />
+    <path d="M 298 162 L 342 174 L 382 214" fill="none" stroke="#52c48c" stroke-width="2.8" />
+    <circle cx="70" cy="42" r="4" fill="#ededed" />
+    <text x="70" y="30" fill="#ededed" font-size="11" text-anchor="middle">1.404909</text>
+    <text x="70" y="254" fill="#8a8a8a" font-size="11" text-anchor="middle">1987</text>
+    <circle cx="154" cy="47" r="4" fill="#ededed" />
+    <text x="154" y="34" fill="#a6a6a6" font-size="11" text-anchor="middle">1.404899</text>
+    <text x="154" y="254" fill="#8a8a8a" font-size="11" text-anchor="middle">Sep '26</text>
+    <circle cx="234" cy="128" r="3.5" fill="#ededed" />
+    <circle cx="298" cy="162" r="3.5" fill="#ededed" />
+    <circle cx="342" cy="174" r="3.8" fill="#52c48c" />
+    <circle cx="382" cy="214" r="8" fill="none" stroke="#52c48c" stroke-width="1.2" opacity="0.5" />
+    <circle cx="382" cy="214" r="4.5" fill="#52c48c" />
+    <text x="372" y="220" fill="#52c48c" font-size="12" font-weight="700" text-anchor="end">1.4045024</text>
+    <text x="382" y="254" fill="#52c48c" font-size="11" font-weight="600" text-anchor="middle">Dec '26</text>
+  </svg>
+  <div style="display:flex;justify-content:space-between;border-top:1px solid #232323;padding-top:10px;margin-top:8px;font-size:12px;color:#a6a6a6">
+    <span>Margin: <strong style="color:#52c48c">&gt; 7.35 &times; 10<sup>&minus;5</sup></strong></span>
+    <span>Lean 4 reduction + exact GMP</span>
+  </div>
+</div>`;
 
 jobs.push({
   out: "math.png",
   kicker: "Mathematics and Lean 4",
-  title: "Combinatorial bounds, Lean 4 proofs on Left to Solve, and research notes",
+  title: "Disproofs, exact bounds, and Lean 4 proofs across analysis, number theory, and combinatorics",
   foot: "aliuyar.dev/math",
-  figure: folkmanCardFig,
+  figure: haagerupCardFig,
 });
 for (const mp of mathPapers) {
   const kicker = mp.scope === "notes" ? `Notes / ${mp.domain}` : mp.scope === "open-problem" ? `Open-problem submission / ${mp.domain}` : mp.kind === "original" ? `Mathematics / ${mp.domain}` : `Lean 4 formalization / ${mp.domain}`;
-  const fig = mp.slug === "edge-folkman-652" ? folkmanCardFig : "";
+  const fig =
+    mp.slug === "haagerup-complex-grothendieck-disproof"
+      ? haagerupCardFig
+      : mp.slug === "edge-folkman-652"
+        ? folkmanCardFig
+        : "";
   jobs.push({ out: `math/${mp.slug}.png`, kicker, title: mp.title, foot: "aliuyar.dev/math", figure: fig });
 }
 
 const onlyMath = process.argv.includes("--math-only");
 const onlyHeroMath = process.argv.includes("--math-hero");
 const activeJobs = onlyHeroMath
-  ? jobs.filter((j) => j.out === "math.png" || j.out === "math/edge-folkman-652.png")
+  ? jobs.filter((j) => j.out === "math.png" || j.out === "math/haagerup-complex-grothendieck-disproof.png" || j.out === "math/edge-folkman-652.png")
   : onlyMath
     ? jobs.filter((j) => j.out === "math.png" || j.out.startsWith("math/"))
     : jobs;

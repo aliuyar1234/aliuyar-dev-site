@@ -103,6 +103,7 @@ export interface MathArchiveData {
     compendiumDoi?: string;
     leftToSolveUrl: string;
     originalRepoUrl: string;
+    boundsRepoUrl?: string;
     formalizationsRepoUrl: string;
   };
   papers: MathPaper[];
@@ -125,11 +126,18 @@ export const formalizationPapers = mathPapers.filter(
 export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug === slug);
 
 export const LEAD_ORIGINAL_SLUGS = [
+  "haagerup-complex-grothendieck-disproof",
   "edge-folkman-652",
+  "tuza-conjecture-below-27-10",
+  "vizing-conjecture-domination-product",
+  "marton-pfr-exponent-below-5",
+  "covering-systems-minimum-modulus-13224",
+  "ambidextrous-moving-sofa-1652",
+  "hadwiger-illumination-dimensions-4-to-8",
+  "polya-dirichlet-eigenvalue-bounds",
+  "fractional-chromatic-triangle-free-deg4",
   "ryser-conjecture-intersecting",
-  "ryser-conjecture-4-partite",
   "caccetta-haggkvist-all-orders",
-  "turan-density-k4-minus",
 ];
 
 export const LEAD_FORMALIZATION_SLUGS = [

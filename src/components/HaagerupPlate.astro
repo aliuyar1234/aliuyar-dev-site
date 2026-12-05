@@ -1,0 +1,542 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+
+// Verified K_G^C bounds (from 142-complex-grothendieck/PAPER.tex & R3_REPORT.md):
+// Haagerup (1987): upper 1.4049091327, conjecture γ†⁻¹ = 1.4045759347
+// Heilman-Jones-Malavolta (Sept 2026): lower 4000/2857 = 1.4000700035, upper 1.4048985547
+// This work (Dec 2026):
+//   R1 upper: 1.404686634
+//   R2 upper: 1.404592370, lower: 1.40078
+//   6-row witness (Lean-reduced): 1.4045650141
+//   96-bin harmonic witness: 1.4045524011
+//   R3 upper: 1.404502384, lower: 1.40095
+
+const haagerupConj = 1.4045759347;
+
+// Panel A: Zoomed upper-bound progression (1.40445 to 1.40496) across stages
+const P = { x0: 66, x1: 516, y0: 28, y1: 368, minY: 1.40446, maxY: 1.40496 };
+const py = (v: number) =>
+  +(P.y1 - ((v - P.minY) / (P.maxY - P.minY)) * (P.y1 - P.y0)).toFixed(1);
+
+// 6 evenly spaced x-positions for milestones
+const stages = [
+  { key: "h87", x: 92, val: 1.4049091, label: "1987", sub: "Haagerup", fmt: "1.404909", pass: false },
+  { key: "hjm", x: 184, val: 1.4048986, label: "Sep '26", sub: "HJM", fmt: "1.404899", pass: false },
+  { key: "r1", x: 274, val: 1.4046866, label: "R1", sub: "Dec '26", fmt: "1.404687", pass: false },
+  { key: "r2", x: 356, val: 1.4045924, label: "R2", sub: "Dec '26", fmt: "1.404592", pass: false },
+  { key: "w6", x: 430, val: 1.4045650, label: "6-row", sub: "Lean red.", fmt: "1.404565", pass: true },
+  { key: "r3", x: 496, val: 1.4045024, label: "R3", sub: "Dec '26", fmt: "1.404502", pass: true },
+];
+
+const prePath = stages
+  .slice(0, 4)
+  .map((s, i) => `${i === 0 ? "M" : "L"} ${s.x} ${py(s.val)}`)
+  .join(" ");
+
+const crossPath = [
+  `M ${stages[3].x} ${py(stages[3].val)}`,
+  `L ${stages[4].x} ${py(stages[4].val)}`,
+  `L ${stages[5].x} ${py(stages[5].val)}`,
+].join(" ");
+
+const conjY = py(haagerupConj);
+const r3Y = py(1.4045024);
+
+const yTicks = [1.40495, 1.40485, 1.40475, 1.40465, 1.40455, 1.40446];
+
+// Panel B: Exact zoomed horizontal scale (1.404495 to 1.404595) showing clearance below Haagerup
+const Z = { x0: 20, x1: 424, minX: 1.404490, maxX: 1.404595 };
+const zx = (v: number) =>
+  +(Z.x0 + ((v - Z.minX) / (Z.maxX - Z.minX)) * (Z.x1 - Z.x0)).toFixed(1);
+
+const witnesses = [
+  {
+    name: "Full R3 certificate",
+    file: "verify_r3.py",
+    val: 1.404502384,
+    fmt: "1.4045024",
+    delta: "-7.36 × 10⁻⁵",
+    y: 78,
+    lead: true,
+  },
+  {
+    name: "96-bin harmonic",
+    file: "verify_harmonic_witness.py",
+    val: 1.404552401,
+    fmt: "1.4045524",
+    delta: "-2.35 × 10⁻⁵",
+    y: 128,
+    lead: false,
+  },
+  {
+    name: "6-row Lean-reduced",
+    file: "verify_short_witness.py",
+    val: 1.404565014,
+    fmt: "1.4045650",
+    delta: "-1.09 × 10⁻⁵",
+    y: 178,
+    lead: false,
+  },
+];
+const conjX = zx(haagerupConj);
+---
+
+<figure
+  class:list={["hp", { "hp-compact": compact }]}
+  aria-label="Complex Grothendieck constant upper-bound progression crossing strictly below Haagerup's 1987 conjectured value"
+>
+  <header class="hp-head mono">
+    <span class="hp-title">PLATE · COMPLEX GROTHENDIECK CONSTANT K<sub>G</sub><sup>ℂ</sup></span>
+    <span class="hp-status">
+      <span class="hp-dot" aria-hidden="true"></span>
+      <span class="num">1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024</span>
+      <span class="hp-delta num">(HAAGERUP 1987 DISPROVED)</span>
+    </span>
+  </header>
+
+  <div class="hp-grid">
+    <div class="hp-panel hp-panel-chart">
+      <div class="hp-subhead mono">
+        <span>A · UPPER-BOUND PROGRESSION</span>
+        <span class="muted">1987 TO DEC 2026</span>
+      </div>
+
+      <div class="hp-chart-wrap">
+        <svg
+          class="hp-svg"
+          viewBox="0 0 540 404"
+          role="img"
+          aria-label="Plot of K_G^C upper bounds dropping from Haagerup (1987) 1.404909 and Heilman-Jones-Malavolta (Sept 2026) 1.404899 through Haagerup's conjectured value 1.404576 down to 1.404502 (Dec 2026)."
+        >
+          {/* Shaded disproof region strictly below Haagerup's 1987 conjecture */}
+          <rect
+            class="hp-disproof-band"
+            x={P.x0}
+            y={conjY}
+            width={P.x1 - P.x0}
+            height={P.y1 - conjY}
+          />
+
+          {/* Horizontal gridlines */}
+          {yTicks.map((val) => {
+            const y = py(val);
+            return (
+              <g>
+                <line class="hp-gridline" x1={P.x0} y1={y} x2={P.x1} y2={y} />
+                <text class="hp-tick" x={P.x0 - 8} y={y + 3.5} text-anchor="end">
+                  {val.toFixed(5)}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Axes */}
+          <line class="hp-axis" x1={P.x0} y1={P.y0} x2={P.x0} y2={P.y1} />
+          <line class="hp-axis" x1={P.x0} y1={P.y1} x2={P.x1} y2={P.y1} />
+          <text class="hp-axis-cap" x={P.x0} y={14}>
+            CERTIFIED UPPER BOUND ON K_G^C
+          </text>
+
+          {/* Haagerup 1987 Conjecture threshold line */}
+          <line class="hp-conj-line" x1={P.x0} y1={conjY} x2={P.x1} y2={conjY} />
+          <text class="hp-conj-label" x={P.x0 + 8} y={conjY - 6}>
+            HAAGERUP (1987) · γ†⁻¹ = 1.4045759
+          </text>
+
+          {/* Trajectory lines */}
+          <path class="hp-line" d={prePath} />
+          <path class="hp-line-pass" d={crossPath} />
+
+          {/* Clearance bracket at R3 */}
+          <line class="hp-margin-bar" x1={stages[5].x + 12} y1={conjY} x2={stages[5].x + 12} y2={r3Y} />
+          <text class="hp-margin-txt" x={stages[5].x + 8} y={(conjY + r3Y) / 2 + 3} text-anchor="end">
+            -7.36×10⁻⁵
+          </text>
+
+          {/* Nodes & labels */}
+          {stages.map((s) => {
+            const y = py(s.val);
+            const labelAbove = s.key === "h87" || s.key === "hjm" || s.key === "r1" || s.key === "r2";
+            const ly = labelAbove ? y - 10 : y + 17;
+            return (
+              <g>
+                <line class="hp-tick-mark" x1={s.x} y1={P.y1} x2={s.x} y2={P.y1 + 4} />
+                <text
+                  class:list={["hp-tick", { "hp-tick-pass": s.pass }]}
+                  x={s.x}
+                  y={P.y1 + 17}
+                  text-anchor="middle"
+                >
+                  {s.label}
+                </text>
+                <text class="hp-sub-tick" x={s.x} y={P.y1 + 29} text-anchor="middle">
+                  {s.sub}
+                </text>
+
+                {s.key === "r3" && <circle class="hp-node-ring" cx={s.x} cy={y} r="6.5" />}
+                <circle
+                  class={s.pass ? "hp-node-pass" : "hp-node"}
+                  cx={s.x}
+                  cy={y}
+                  r={s.key === "r3" ? 3.8 : 3}
+                />
+                <text
+                  class={s.pass ? "hp-val-pass" : "hp-val-strong"}
+                  x={s.key === "r3" ? s.x - 8 : s.x}
+                  y={s.key === "w6" ? y + 15 : ly}
+                  text-anchor={s.key === "r3" ? "end" : "middle"}
+                >
+                  {s.fmt}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      <p class="hp-panel-note small">
+        Lower bound also sharpened from Davie (1984) 1.33807 and Heilman–Jones–Malavolta (Sept. 2026) 4000/2857
+        (1.40007) to <span class="strong num">1.40095</span> via a 6-term complex Hermite game.
+      </p>
+    </div>
+
+    <div class="hp-panel hp-panel-witness">
+      <div class="hp-subhead mono">
+        <span>B · THREE INDEPENDENT WITNESSES BELOW γ†⁻¹</span>
+        <span class="muted">ZOOMED SCALE</span>
+      </div>
+
+      <div class="hp-witness-wrap">
+        <svg
+          class="hp-svg"
+          viewBox="0 0 444 226"
+          role="img"
+          aria-label="Comparison of three independent certified upper bounds strictly below Haagerup's 1.404575935 conjecture: full R3 certificate 1.4045024, 96-bin harmonic witness 1.4045524, and 6-row Lean-reduced witness 1.4045650."
+        >
+          {/* Shaded strictly-below-conjecture half-plane */}
+          <rect class="hp-disproof-band" x={Z.x0} y={24} width={conjX - Z.x0} height={178} />
+
+          {/* Vertical axis ticks */}
+          {[1.40450, 1.40454, 1.40458].map((v) => {
+            const x = zx(v);
+            return (
+              <g>
+                <line class="hp-gridline" x1={x} y1={24} x2={x} y2={202} />
+                <text class="hp-tick-sm" x={x} y={216} text-anchor="middle">
+                  {v.toFixed(5)}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Haagerup vertical dashed line */}
+          <line class="hp-conj-line" x1={conjX} y1={24} x2={conjX} y2={202} />
+          <text class="hp-conj-label" x={conjX - 4} y={16} text-anchor="end">
+            γ†⁻¹ = 1.4045759
+          </text>
+
+          {/* Witness clearance bars */}
+          {witnesses.map((w) => {
+            const wx = zx(w.val);
+            return (
+              <g>
+                <text class="hp-w-name" x={Z.x0 + 4} y={w.y - 16}>
+                  {w.name}
+                </text>
+                <text class="hp-w-delta" x={conjX - 6} y={w.y - 16} text-anchor="end">
+                  {w.fmt} ({w.delta})
+                </text>
+                <line class="hp-bar-track" x1={Z.x0} y1={w.y} x2={conjX} y2={w.y} />
+                <line
+                  class={w.lead ? "hp-bar-lead" : "hp-bar-pass"}
+                  x1={wx}
+                  y1={w.y}
+                  x2={conjX}
+                  y2={w.y}
+                />
+                {w.lead && <circle class="hp-node-ring" cx={wx} cy={w.y} r="6" />}
+                <circle class="hp-node-pass" cx={wx} cy={w.y} r={w.lead ? 3.8 : 3.2} />
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      <dl class="hp-ledger small mono">
+        <div>
+          <dt class="muted">Lean 4.34.0</dt>
+          <dd class="strong">22 modules · 2,565 lines · 49 theorems · leanchecker exit 0</dd>
+        </div>
+        <div>
+          <dt class="muted">Cross-checks</dt>
+          <dd>14-digit Gauss–Legendre · 30D tensor-Gaussian Monte Carlo</dd>
+        </div>
+        <div>
+          <dt class="muted">Open boundary</dt>
+          <dd>1 contracted Taylor-gain inequality certified outside Lean</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <figcaption class="hp-foot small">
+    Lean 4.34.0 + Mathlib verifies Haagerup's elliptic-integral constant γ†⁻¹ ∈ (1.4045758, 1.4045760) and the full
+    measure-theoretic, holomorphic, and closed-disk series reduction for the contracted 6-row kernel, leaving one
+    numerical Taylor-coefficient enclosure certified in exact arithmetic by three independent Python/GMP verifiers.
+  </figcaption>
+</figure>
+
+<style>
+  .hp {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .hp-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 13px clamp(16px, 2.4vw, 24px);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+  .hp-title { color: var(--muted); }
+  .hp-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--strong);
+  }
+  .hp-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pass);
+    flex: none;
+  }
+  .hp-delta { color: var(--pass); }
+
+  .hp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.92fr);
+  }
+  .hp-compact .hp-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.92fr);
+  }
+
+  .hp-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(16px, 2.4vw, 24px);
+    min-width: 0;
+  }
+  .hp-compact .hp-panel {
+    padding: 16px;
+    gap: 11px;
+  }
+  .hp-panel-chart {
+    border-right: 1px solid var(--line);
+  }
+
+  .hp-subhead {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 12px;
+    font-size: 0.69rem;
+    letter-spacing: 0.06em;
+    color: var(--text);
+  }
+
+  .hp-chart-wrap,
+  .hp-witness-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .hp-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hp-disproof-band {
+    fill: var(--pass);
+    opacity: 0.065;
+  }
+  .hp-gridline {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .hp-axis,
+  .hp-tick-mark {
+    stroke: var(--line-strong);
+    stroke-width: 1;
+  }
+  .hp-tick {
+    fill: var(--muted);
+    font-size: 9.5px;
+  }
+  .hp-tick-sm {
+    fill: var(--muted);
+    font-size: 8.6px;
+  }
+  .hp-sub-tick {
+    fill: var(--muted);
+    font-size: 8.2px;
+    font-family: var(--font);
+  }
+  .hp-tick-pass {
+    fill: var(--pass);
+    font-weight: 600;
+  }
+  .hp-axis-cap {
+    fill: var(--muted);
+    font-size: 8.6px;
+    letter-spacing: 0.06em;
+  }
+
+  .hp-conj-line {
+    stroke: var(--hold);
+    stroke-width: 1.25;
+    stroke-dasharray: 4 3;
+    opacity: 0.9;
+  }
+  .hp-conj-label {
+    fill: var(--hold);
+    font-size: 8.6px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .hp-line {
+    fill: none;
+    stroke: var(--strong);
+    stroke-width: 1.6;
+  }
+  .hp-line-pass {
+    fill: none;
+    stroke: var(--pass);
+    stroke-width: 2.1;
+  }
+  .hp-margin-bar {
+    stroke: var(--pass);
+    stroke-width: 1.2;
+    stroke-dasharray: 2 2;
+  }
+  .hp-margin-txt {
+    fill: var(--pass);
+    font-size: 8.6px;
+    font-weight: 600;
+  }
+
+  .hp-node { fill: var(--strong); }
+  .hp-node-pass { fill: var(--pass); }
+  .hp-node-ring {
+    fill: none;
+    stroke: var(--pass);
+    stroke-width: 1;
+    opacity: 0.45;
+  }
+
+  .hp-val-strong {
+    fill: var(--strong);
+    font-size: 9.4px;
+    font-weight: 600;
+  }
+  .hp-val-pass {
+    fill: var(--pass);
+    font-size: 9.6px;
+    font-weight: 650;
+  }
+
+  .hp-w-name {
+    fill: var(--strong);
+    font-size: 9.5px;
+    font-family: var(--font);
+    font-weight: 560;
+  }
+  .hp-w-delta {
+    fill: var(--pass);
+    font-size: 8.8px;
+    font-weight: 600;
+  }
+  .hp-bar-track {
+    stroke: var(--line-strong);
+    stroke-width: 1;
+  }
+  .hp-bar-pass {
+    stroke: var(--pass);
+    stroke-width: 2.2;
+  }
+  .hp-bar-lead {
+    stroke: var(--pass);
+    stroke-width: 3;
+  }
+
+  .hp-ledger {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+  .hp-ledger > div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 8px;
+  }
+  .hp-ledger dt { margin: 0; }
+  .hp-ledger dd { margin: 0; color: var(--text); }
+  .hp-ledger dd.strong { color: var(--strong); }
+
+  .hp-panel-note {
+    color: var(--muted);
+    line-height: 1.48;
+    font-size: 0.8125rem;
+  }
+
+  .hp-foot {
+    padding: 12px clamp(16px, 2.4vw, 24px);
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .hp-compact .hp-foot {
+    padding: 10px 16px;
+  }
+
+  @media (max-width: 860px) {
+    .hp-grid,
+    .hp-compact .hp-grid {
+      grid-template-columns: 1fr;
+    }
+    .hp-panel-chart {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .hp-ledger > div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+</style>

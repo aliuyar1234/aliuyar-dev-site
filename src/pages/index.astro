@@ -4,17 +4,19 @@ import Hero from "../components/Hero.astro";
 import Threads from "../components/bits/Threads";
 import FigureSlot from "../components/FigureSlot.astro";
 import PaperLinks from "../components/PaperLinks.astro";
-import FolkmanPlate from "../components/FolkmanPlate.astro";
+import HaagerupPlate from "../components/HaagerupPlate.astro";
 import { SITE, formatDate } from "../lib/site";
 import { figureFor, paperBySlug } from "../lib/papers";
-import { mathSummary, mathPaperBySlug, prStatus, rootCounts } from "../lib/math";
+import { mathSummary, mathPaperBySlug, originalMathPapers, prStatus, rootCounts } from "../lib/math";
 import writing from "../content/writing.json";
 
 const essays = ["the-demo-is-not-the-product", "quiet-question-of-personhood", "designing-for-reversibility-in-high-speed-systems"]
   .map((slug) => writing.find((w) => w.slug === slug)!)
   .filter(Boolean);
 
+const haagerupPaper = mathPaperBySlug("haagerup-complex-grothendieck-disproof");
 const folkmanPaper = mathPaperBySlug("edge-folkman-652");
+const tuzaPaper = mathPaperBySlug("tuza-conjecture-below-27-10");
 const ryserPaper = mathPaperBySlug("ryser-conjecture-intersecting");
 const mengerPaper = mathPaperBySlug("aharoni-berger-infinite-menger-lean4");
 const gromovPaper = mathPaperBySlug("gromov-polynomial-growth-lean4");
@@ -96,6 +98,8 @@ const profile = {
       "LLM judges",
       "Formal verification",
       "Lean 4",
+      "Functional analysis",
+      "Number theory",
       "Extremal combinatorics",
     ],
     sameAs: [SITE.github, "https://lefttosolve.com/a/aliuyar1234"],
@@ -109,12 +113,21 @@ const profile = {
   <section class="wrap index-lines" aria-label="Selected highlights">
     <ul class="hl-list">
       <li class="hl-row">
-        <span class="hl-lead num">F<sub>e</sub>(3,3;4) &le; 652</span>
-        <span class="hl-mid">134 vertices below the 2012 bound of 786, via a Lean 4 reduction and an exact integer certificate</span>
+        <span class="hl-lead num">K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024</span>
+        <span class="hl-mid">Disproves Haagerup's 1987 conjecture (1.4045759) on the complex Grothendieck constant via exact certificates and a Lean 4 reduction</span>
         <span class="hl-links small">
-          {folkmanPaper && <a class="link" href={`/math/${folkmanPaper.slug}/`}>paper</a>}
-          {folkmanPaper && <a class="link" href={folkmanPaper.pdfUrl}>PDF</a>}
-          <a class="link" href="/math/">all results</a>
+          {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>paper</a>}
+          {haagerupPaper && <a class="link" href={haagerupPaper.pdfUrl}>PDF</a>}
+          <a class="link" href="/math/">all {originalMathPapers.length} papers</a>
+        </span>
+      </li>
+      <li class="hl-row">
+        <span class="hl-lead num">F<sub>e</sub>(3,3;4) &le; 652</span>
+        <span class="hl-mid">134 vertices below the 2012 bound of 786, alongside new bounds on Tuza (&lt; 2.70), Vizing (&ge; 0.6985), Marton/PFR (&lt; 5) and Erdős covering systems (&le; 13,224)</span>
+        <span class="hl-links small">
+          {folkmanPaper && <a class="link" href={`/math/${folkmanPaper.slug}/`}>Folkman 652</a>}
+          {tuzaPaper && <a class="link" href={`/math/${tuzaPaper.slug}/`}>Tuza</a>}
+          <a class="link" href="/math/">results</a>
         </span>
       </li>
       <li class="hl-row">
@@ -140,7 +153,9 @@ const profile = {
     <header class="flag-head">
       <h2 class="h2" id="formal-math">Formal mathematics and machine-checked proofs</h2>
       <p class="lede">
-        Original bounds in extremal combinatorics machine-checked in Lean 4, alongside{" "}
+        <span class="num">{originalMathPapers.length}</span> original manuscripts across functional analysis, spectral
+        geometry, number theory, and combinatorics—with exact certificates and{" "}
+        <span class="num">{(mathSummary.originalLeanLines / 1e6).toFixed(2)}M</span> lines of Lean 4—alongside{" "}
         <span class="num">{prStatus.mergedPrs}</span> merged Lean 4 proofs and{" "}
         <span class="num">{prStatus.openPrs}</span> open submissions on Left to Solve.
       </p>
@@ -148,18 +163,26 @@ const profile = {
     <div class="flag-body">
       <ol class="flag-qs">
         <li class="flag-text">
-          <p class="flag-q"><span class="pn num">1</span><span>How far can exact certificates push open combinatorial bounds?</span></p>
+          <p class="flag-q"><span class="pn num">1</span><span>Can exact certificates and Lean 4 settle decades-old open bounds?</span></p>
           <p>
-            On the edge Folkman number F<sub>e</sub>(3,3;4), an explicit 652-vertex K<sub>4</sub>-free graph cuts 134
-            vertices off the 2012 bound of 786. Lean 4 proves K<sub>4</sub>-freeness, the edge and triangle counts, and
-            the reduction to one matrix inequality certified in exact integer arithmetic. Machine-checked Lean 4 proofs
-            also establish the intersecting Ryser bound at r = 6 (tau &le; 5), the sharp non-intersecting case (r, nu) = (4, 3),
-            and a triangle-case Caccetta-Häggkvist bound of 1453/4292.
+            On the complex Grothendieck constant, exact rational/integer certificates establish{" "}
+            <span class="num">1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.404502384</span>, strictly below Haagerup's
+            1987 conjectured value <span class="num">1.404575935</span>, paired with a Lean 4 + Mathlib analytic
+            reduction modulo one concrete Taylor-coefficient bound. Across 44 further manuscripts, exact certificates
+            and machine-checked Lean 4 proofs push Tuza below <span class="num">2.70</span>, Vizing to{" "}
+            <span class="num">0.6985</span>, Marton/PFR below <span class="num">5</span>, Erdős's minimum covering
+            modulus to <span class="num">13,224</span>, Hadwiger illumination <span class="num">H<sub>4</sub> &le; 92</span>,
+            ambidextrous moving sofa to <span class="num">1.652</span>, edge Folkman{" "}
+            <span class="num">F<sub>e</sub>(3,3;4) &le; 652</span>, and intersecting Ryser at <span class="num">r = 6</span>.
           </p>
           <p class="inline-links small">
+            {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>Haagerup disproof</a>}
             {folkmanPaper && <a class="link" href={`/math/${folkmanPaper.slug}/`}>Folkman 652</a>}
             {ryserPaper && <a class="link" href={`/math/${ryserPaper.slug}/`}>Ryser r = 6</a>}
-            <a class="link" href={mathSummary.originalRepoUrl} target="_blank" rel="noreferrer">GitHub</a>
+            {mathSummary.boundsRepoUrl && (
+              <a class="link" href={mathSummary.boundsRepoUrl} target="_blank" rel="noreferrer">verified-math-bounds</a>
+            )}
+            <a class="link" href={mathSummary.originalRepoUrl} target="_blank" rel="noreferrer">verified-combinatorics</a>
           </p>
         </li>
 
@@ -182,7 +205,7 @@ const profile = {
         </li>
       </ol>
       <div class="flag-figure">
-        <FolkmanPlate compact />
+        <HaagerupPlate compact />
       </div>
     </div>
     <p class="all"><a class="link" href="/math/">All mathematics results and the Lean 4 formalization archive</a></p>

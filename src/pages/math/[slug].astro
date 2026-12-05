@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CopyButton from "../../components/CopyButton.astro";
 import FolkmanPlate from "../../components/FolkmanPlate.astro";
+import HaagerupPlate from "../../components/HaagerupPlate.astro";
 import { SITE } from "../../lib/site";
 import {
   mathBibtex,
@@ -142,12 +143,16 @@ const jsonLd = isOriginal
 
       <div class="actions">
         <a class="btn" href={paper.pdfUrl}>{isOriginal ? "Read the paper (PDF)" : "Read technical note (PDF)"}</a>
-        <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">{hasLean ? "Inspect Lean 4 source" : "Source"}</a>
+        <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">{hasLean ? "Inspect Lean 4 source" : "Inspect source & verifiers"}</a>
         {!isOriginal && <a class="link" href={mathSummary.compendiumPdfUrl}>Full Compendium (PDF)</a>}
       </div>
 
       <p class={`status-line small ${status}`}>
-        {hasLean && paper.leanChecked !== false && <span class="badge">Machine-checked in Lean 4 ✓</span>}
+        {hasLean && paper.leanChecked !== false ? (
+          <span class="badge">{isOriginal ? `${paper.verificationBadge} ✓` : "Machine-checked in Lean 4 ✓"}</span>
+        ) : isOriginal ? (
+          <span class="badge">{paper.verificationBadge}</span>
+        ) : null}
         <span class="muted">
           {status === "merged" && " Accepted and merged on Left to Solve."}
           {status === "partial" && " Partly merged on Left to Solve; the open pull requests are awaiting its checker."}
@@ -157,6 +162,12 @@ const jsonLd = isOriginal
         </span>
       </p>
     </header>
+
+    {paper.slug === "haagerup-complex-grothendieck-disproof" && (
+      <div class="paper-figure">
+        <HaagerupPlate />
+      </div>
+    )}
 
     {paper.slug === "edge-folkman-652" && (
       <div class="paper-figure">
@@ -247,14 +258,26 @@ const jsonLd = isOriginal
           <p>{paper.setup}</p>
         </div>
         <div class="sheet-block">
-          <h2 class="label">Lean 4 audit</h2>
+          <h2 class="label">{hasLean ? "Lean 4 audit" : "Certificate audit"}</h2>
           <ul class="chips mono">
-            {paper.leanLines > 0 && <li>{paper.leanLines.toLocaleString("en-US")} lines</li>}
+            {hasLean && <li>{paper.leanLines.toLocaleString("en-US")} lines</li>}
+            {hasLean && paper.leanFiles ? <li>{paper.leanFiles.toLocaleString("en-US")} files</li> : null}
             {paper.prs && paper.prs.length > 0 ? <li>{paper.prs.length} PR{paper.prs.length === 1 ? "" : "s"}</li> : null}
-            {hasLean ? <li>no sorry</li> : <li>no Lean proof</li>}
-            {hasLean && <li>propext / choice / quot</li>}
+            {hasLean ? <li>no sorry</li> : <li>exact arithmetic</li>}
+            {hasLean ? <li>propext / choice / quot</li> : <li>standalone verifier</li>}
+            {hasLean && paper.leanChecked === false && <li>hybrid / reduction</li>}
           </ul>
-          <p class="muted">{hasLean ? (status === "local" ? "Machine-checked in Lean 4 (zero sorry, standard axioms only)." : status === "merged" ? "Machine-checked in Lean 4 and merged on Left to Solve." : "Machine-checked in Lean 4; submitted to Left to Solve for CI verification.") : "Paper-level proofs and certified computations."}</p>
+          <p class="muted">
+            {hasLean && paper.leanChecked === false
+              ? "Lean 4 modules checked locally (zero sorry, standard axioms only); paired with exact external arithmetic certificates."
+              : hasLean
+                ? (status === "local"
+                    ? "Machine-checked in Lean 4 (zero sorry, standard axioms only)."
+                    : status === "merged"
+                      ? "Machine-checked in Lean 4 and merged on Left to Solve."
+                      : "Machine-checked in Lean 4; submitted to Left to Solve for CI verification.")
+                : "Exact rational/integer certificates and standalone verifiers checked locally."}
+          </p>
         </div>
         {paper.methods?.length ? (
           <div class="sheet-block">
