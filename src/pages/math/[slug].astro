@@ -5,6 +5,7 @@ import FolkmanPlate from "../../components/FolkmanPlate.astro";
 import HaagerupPlate from "../../components/HaagerupPlate.astro";
 import { SITE } from "../../lib/site";
 import {
+  briefSummary,
   mathBibtex,
   mathDoiUrl,
   mathPapers,
@@ -53,6 +54,15 @@ const related = mathPapers
   .slice(0, 3);
 
 const abstractBlocks = paper.abstract.split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean);
+
+const haagerupLeanSnippet = `noncomputable def contractedGain : ℝ :=
+  ‖contractedCoefficient 0‖ - ∑' k : ℕ, ‖contractedCoefficient (k + 1)‖
+
+/-- The remaining estimate is a single lower bound on the gain of specified Taylor
+coefficients. The complex-disk expansion and its absolute convergence are proved here. -/
+theorem comparison_of_contracted_gain (hpay : 1 ≤ (candidate : ℝ) * contractedGain) :
+    IsGrothendieckBound (candidate : ℝ) ∧ complexGrothendieckConstant ≤ candidate ∧
+      complexGrothendieckConstant < haagerupGamma⁻¹`;
 
 const jsonLd = isOriginal
   ? {
@@ -164,6 +174,32 @@ const jsonLd = isOriginal
     </header>
 
     {paper.slug === "haagerup-complex-grothendieck-disproof" && (
+      <section class="theorem-banner" aria-label="Main result and verification boundary">
+        <p class="theorem-eq num">
+          1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.404502384 &lt; γ<sub>†</sub><sup>−1</sup> = 1.404575935…
+        </p>
+        <dl class="theorem-split mono small">
+          <div>
+            <dt class="muted">Lean 4.34.0 + Mathlib</dt>
+            <dd class="strong">
+              γ<sub>†</sub><sup>−1</sup> ∈ (1.4045758, 1.4045760) and K<sub>G</sub><sup>ℂ</sup> ≤ 140457/100000 &lt; γ<sub>†</sub><sup>−1</sup> modulo <code>hpay</code> (22 modules, 49 theorems, leanchecker exit 0)
+            </dd>
+          </div>
+          <div>
+            <dt class="muted">Exact arithmetic</dt>
+            <dd>
+              Full R3 two-sided enclosure 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.404502384, 96-bin harmonic (&lt; 1.4045525), 6-row witness (&lt; 1.4045651) in Python + C++/GMP
+            </dd>
+          </div>
+          <div>
+            <dt class="muted">Review status</dt>
+            <dd>All verifiers and Lean builds executed locally; independent peer review open</dd>
+          </div>
+        </dl>
+      </section>
+    )}
+
+    {paper.slug === "haagerup-complex-grothendieck-disproof" && (
       <div class="paper-figure">
         <HaagerupPlate />
       </div>
@@ -183,6 +219,18 @@ const jsonLd = isOriginal
             {abstractBlocks.map((b) => <p>{b}</p>)}
           </div>
         </section>
+
+        {paper.slug === "haagerup-complex-grothendieck-disproof" && (
+          <section>
+            <h2 class="label">Lean 4 reduction theorem</h2>
+            <figure class="lean-snippet">
+              <figcaption class="mono small muted">
+                142-complex-grothendieck/lean/Grothendieck/WitnessSeries.lean · lines 73–80
+              </figcaption>
+              <pre class="mono"><code>{haagerupLeanSnippet}</code></pre>
+            </figure>
+          </section>
+        )}
 
         <section>
           <h2 class="label">Context</h2>
@@ -300,7 +348,7 @@ const jsonLd = isOriginal
             <li>
               <a href={`/math/${p.slug}/`}>
                 <span class="strong">{p.title}</span>
-                <span>{p.finding}</span>
+                <span>{briefSummary(p, 140)}</span>
               </a>
             </li>
           ))}
@@ -324,7 +372,63 @@ const jsonLd = isOriginal
   .facts dt { color: var(--muted); }
   .facts dd { margin: 2px 0 0; color: var(--strong); overflow-wrap: anywhere; }
 
-  .paper-figure { margin-top: clamp(44px, 6vw, 72px); }
+  .paper-figure { margin-top: clamp(32px, 5vw, 56px); }
+
+  .theorem-banner {
+    margin-top: clamp(36px, 5vw, 60px);
+    padding: clamp(20px, 3vw, 32px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    display: grid;
+    gap: 20px;
+  }
+  .theorem-eq {
+    color: var(--strong);
+    font-size: clamp(1.2rem, 0.9rem + 1.25vw, 1.9rem);
+    font-weight: 600;
+    font-stretch: 105%;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .theorem-split {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+  .theorem-split > div {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    gap: 6px 20px;
+    align-items: baseline;
+  }
+  .theorem-split dt, .theorem-split dd { margin: 0; overflow-wrap: anywhere; }
+  .theorem-split dd { color: var(--text); }
+  .theorem-split dd.strong { color: var(--strong); }
+  .theorem-split code { color: var(--pass); font-family: var(--mono); }
+
+  .lean-snippet {
+    margin: 0;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+  .lean-snippet pre {
+    margin: 0;
+    overflow-x: auto;
+    color: var(--strong);
+    font-size: 0.78rem;
+    line-height: 1.58;
+  }
 
   .paper-grid {
     display: grid;
@@ -333,15 +437,17 @@ const jsonLd = isOriginal
     margin-top: clamp(48px, 6vw, 84px);
     align-items: start;
   }
-  .paper-body { display: grid; gap: 48px; max-width: var(--measure); }
-  .sheet { display: grid; gap: 0; border-top: 1px solid var(--line); position: sticky; top: 24px; }
-  .sheet-block { display: grid; gap: 8px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+  .paper-grid > * { min-width: 0; }
+  .paper-body { display: grid; gap: 48px; max-width: var(--measure); min-width: 0; }
+  .paper-body section { display: grid; gap: 14px; min-width: 0; }
+  .sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); position: sticky; top: 24px; min-width: 0; }
+  .sheet-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 18px; border-bottom: 1px solid var(--line); min-width: 0; }
+  .sheet p, .sheet li { overflow-wrap: anywhere; word-break: break-word; }
   .sheet .label { font-size: 0.8125rem; color: var(--muted); font-weight: 500; }
   .sheet .strong { font-size: 0.9375rem; line-height: 1.5; font-weight: 520; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chips li { padding: 3px 9px; border: 1px solid var(--line); border-radius: 3px; color: var(--strong); }
   .chips.mono li { font-family: var(--mono); font-size: 0.75rem; }
-  .paper-body section { display: grid; gap: 14px; }
   .label { font-size: 0.9375rem; font-weight: 560; color: var(--strong); letter-spacing: 0; }
   .abstract { display: grid; gap: 1em; font-size: 1.1rem; line-height: 1.7; }
 
@@ -402,6 +508,7 @@ const jsonLd = isOriginal
   @media (max-width: 960px) {
     .paper-grid { grid-template-columns: minmax(0, 1fr); }
     .sheet { position: static; order: -1; }
+    .theorem-split > div { grid-template-columns: 1fr; gap: 2px; }
   }
   @media (max-width: 860px) { .related ul { grid-template-columns: minmax(0, 1fr); } }
 </style>

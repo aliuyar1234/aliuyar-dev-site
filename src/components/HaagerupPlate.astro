@@ -22,14 +22,14 @@ const P = { x0: 66, x1: 548, y0: 28, y1: 368, minY: 1.40446, maxY: 1.40496 };
 const py = (v: number) =>
   +(P.y1 - ((v - P.minY) / (P.maxY - P.minY)) * (P.y1 - P.y0)).toFixed(1);
 
-// 6 evenly spaced x-positions for milestones (leaving clean right room for -7.36×10⁻⁵ clearance callout)
+// 6 evenly spaced x-positions for milestones (outward-rounded upper bounds, strictly valid)
 const stages = [
-  { key: "h87", x: 92, val: 1.4049091, label: "1987", sub: "Haagerup", fmt: "1.404909", pass: false },
+  { key: "h87", x: 92, val: 1.4049091, label: "1987", sub: "Haagerup", fmt: "1.404910", pass: false },
   { key: "hjm", x: 178, val: 1.4048986, label: "Sep '26", sub: "HJM", fmt: "1.404899", pass: false },
   { key: "r1", x: 262, val: 1.4046866, label: "R1", sub: "Dec '26", fmt: "1.404687", pass: false },
-  { key: "r2", x: 342, val: 1.4045924, label: "R2", sub: "Dec '26", fmt: "1.404592", pass: false },
-  { key: "w6", x: 412, val: 1.4045650, label: "6-row", sub: "Lean red.", fmt: "1.404565", pass: true },
-  { key: "r3", x: 474, val: 1.4045024, label: "R3", sub: "Dec '26", fmt: "1.404502", pass: true },
+  { key: "r2", x: 342, val: 1.4045924, label: "R2", sub: "Dec '26", fmt: "1.404593", pass: false },
+  { key: "w6", x: 412, val: 1.4045650, label: "6-row", sub: "Lean red.", fmt: "1.4045651", pass: true },
+  { key: "r3", x: 474, val: 1.4045024, label: "R3", sub: "Dec '26", fmt: "1.4045024", pass: true },
 ];
 
 const prePath = stages
@@ -59,7 +59,7 @@ const witnesses = [
     file: "verify_r3.py",
     val: 1.404502384,
     fmt: "1.4045024",
-    delta: "-7.36 × 10⁻⁵",
+    delta: "-7.35 × 10⁻⁵",
     y: 78,
     lead: true,
   },
@@ -67,7 +67,7 @@ const witnesses = [
     name: "96-bin harmonic",
     file: "verify_harmonic_witness.py",
     val: 1.404552401,
-    fmt: "1.4045524",
+    fmt: "1.4045525",
     delta: "-2.35 × 10⁻⁵",
     y: 128,
     lead: false,
@@ -76,7 +76,7 @@ const witnesses = [
     name: "6-row Lean-reduced",
     file: "verify_short_witness.py",
     val: 1.404565014,
-    fmt: "1.4045650",
+    fmt: "1.4045651",
     delta: "-1.09 × 10⁻⁵",
     y: 178,
     lead: false,
@@ -156,14 +156,16 @@ const conjX = zx(haagerupConj);
           <line class="hp-margin-bar" x1={stages[5].x + 8} y1={conjY} x2={stages[5].x + 16} y2={conjY} />
           <line class="hp-margin-bar" x1={stages[5].x + 8} y1={r3Y} x2={stages[5].x + 16} y2={r3Y} />
           <text class="hp-margin-txt" x={stages[5].x + 19} y={(conjY + r3Y) / 2 + 3} text-anchor="start">
-            -7.36×10⁻⁵
+            -7.35×10⁻⁵
           </text>
 
           {/* Nodes & labels */}
           {stages.map((s) => {
             const y = py(s.val);
-            const labelAbove = s.key === "h87" || s.key === "hjm" || s.key === "r1" || s.key === "r2";
-            const ly = labelAbove ? y - 10 : y + 17;
+            const isRightAnchor = s.key === "r1" || s.key === "r2";
+            const tx = s.key === "r3" ? s.x - 10 : s.key === "w6" ? s.x - 10 : isRightAnchor ? s.x + 8 : s.x;
+            const ty = s.key === "r3" ? y + 4 : s.key === "w6" ? y + 16 : isRightAnchor ? y - 6 : y - 10;
+            const anchor = s.key === "r3" || s.key === "w6" ? "end" : isRightAnchor ? "start" : "middle";
             return (
               <g>
                 <line class="hp-tick-mark" x1={s.x} y1={P.y1} x2={s.x} y2={P.y1 + 4} />
@@ -188,9 +190,9 @@ const conjX = zx(haagerupConj);
                 />
                 <text
                   class={s.pass ? "hp-val-pass" : "hp-val-strong"}
-                  x={s.key === "r3" ? s.x - 10 : s.key === "w6" ? s.x - 9 : s.x}
-                  y={s.key === "r3" ? y + 4 : s.key === "w6" ? y + 16 : ly}
-                  text-anchor={s.key === "r3" || s.key === "w6" ? "end" : "middle"}
+                  x={tx}
+                  y={ty}
+                  text-anchor={anchor}
                 >
                   {s.fmt}
                 </text>
@@ -274,21 +276,22 @@ const conjX = zx(haagerupConj);
           <dd class="strong">22 modules · 2,565 lines · 49 theorems · leanchecker exit 0</dd>
         </div>
         <div>
-          <dt class="muted">Cross-checks</dt>
-          <dd>14-digit Gauss–Legendre · 30D tensor-Gaussian Monte Carlo</dd>
+          <dt class="muted">Exact certs</dt>
+          <dd>verify_r3.py · verify_short_witness.py · verify_harmonic_witness.py (Python + C++/GMP)</dd>
         </div>
         <div>
           <dt class="muted">Open boundary</dt>
-          <dd>1 contracted Taylor-gain inequality certified outside Lean</dd>
+          <dd>1 contracted Taylor-gain inequality (hpay) certified outside Lean</dd>
         </div>
       </dl>
     </div>
   </div>
 
   <figcaption class="hp-foot small">
-    Lean 4.34.0 + Mathlib verifies Haagerup's elliptic-integral constant γ†⁻¹ ∈ (1.4045758, 1.4045760) and the full
-    measure-theoretic, holomorphic, and closed-disk series reduction for the contracted 6-row kernel, leaving one
-    numerical Taylor-coefficient enclosure certified in exact arithmetic by three independent Python/GMP verifiers.
+    Lean 4.34.0 + Mathlib verifies Haagerup's integral constant γ†⁻¹ ∈ (1.4045758, 1.4045760) and the full analytic,
+    measure-theoretic, and closed-disk reduction to K<sub>G</sub><sup>ℂ</sup> ≤ 140457/100000 modulo one concrete
+    Taylor-gain inequality (<code>hpay</code>). The two-sided bounds 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt;
+    1.4045024 and compact witnesses are certified outside Lean in exact integer and outward rational arithmetic.
   </figcaption>
 </figure>
 
@@ -544,6 +547,11 @@ const conjX = zx(haagerupConj);
     .hp-ledger > div {
       grid-template-columns: 1fr;
       gap: 2px;
+    }
+  }
+  @media (max-width: 640px) {
+    .hp-panel-chart {
+      display: none;
     }
   }
 </style>

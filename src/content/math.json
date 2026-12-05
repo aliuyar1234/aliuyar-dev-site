@@ -75,7 +75,7 @@
       "title": "A Universal Triangle-Cover Bound Below 27/10 for Tuza's Conjecture",
       "short": "Universal Tuza bound τ(G) ≤ 2.699962 ν(G)",
       "date": "2026-12-05",
-      "metric": "τ(G)/ν(G) ≤ 2.69996122 (< 27/10) vs. 81/29 ≈ 2.79310345 (Hughes, Nov 2026)",
+      "metric": "τ(G)/ν(G) ≤ 2.69996123 (< 27/10) vs. 81/29 ≈ 2.79310345 (Hughes, Nov 2026)",
       "verificationBadge": "Exact integer certificate + written graph proofs",
       "finding": "Every finite simple graph satisfies 4,047,556,046,005,029,645,126,619 τ(G) ≤ 10,928,244,366,737,908,115,816,011 ν(G), giving τ(G)/ν(G) ≤ 2.699961221667... — strictly below 27/10 and improving Hughes's 81/29 by 0.093142. The 62-row, 88-variable Farkas certificate, matching primitive primal ray, independent row reconstruction, and exhaustive finite obstruction backtrackers (120 all-blue shapes and 92 two-spare shapes) are verified in exact integer arithmetic by standard-library Python scripts; the underlying graph-exchange arguments are human-readable proofs without a Lean 4 formalization.",
       "contribution": "Lowers the universal upper bound for Tuza's conjecture below 27/10 to 2.69996122..., improving the November 2026 benchmark of 81/29 by more than 0.093 via three-page residual reordering, preferred-spoke biased covers, and an exact all-blue clean-rich obstruction theorem.",

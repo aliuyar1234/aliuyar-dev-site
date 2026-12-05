@@ -213,6 +213,36 @@ export function scopeLabel(p: MathPaper): string {
   return "Lean 4";
 }
 
+/** Normalized 4-tier verification class for scannable index views. */
+export function verificationTier(p: MathPaper): string {
+  if (p.kind !== "original") return scopeLabel(p);
+  if (p.leanLines > 0) {
+    if (
+      p.leanChecked !== false &&
+      !/exact|certificate|partial|reduction|computation|recount|exhaustive|refinement|parametric|explicit|base/i.test(
+        p.verificationBadge,
+      )
+    ) {
+      return "Lean 4 · end-to-end";
+    }
+    return "Lean 4 + exact certificate";
+  }
+  if (/written|paper/i.test(p.verificationBadge)) return "Exact certificate + written proof";
+  return "Exact certificate";
+}
+
+/** Concise 1–2 sentence index summary (keeps full finding & abstract on each paper page). */
+export function briefSummary(p: MathPaper, maxChars = 230): string {
+  const src = (p.contribution || p.finding || "").replace(/\s+/g, " ").trim();
+  if (src.length <= maxChars) return src;
+  const firstSent = src.match(/^.+?[.!?](?:\s|$)/);
+  if (firstSent && firstSent[0].trim().length <= maxChars + 30 && firstSent[0].trim().length >= 60) {
+    return firstSent[0].trim();
+  }
+  const cut = src.slice(0, maxChars).replace(/\s+\S*$/, "");
+  return cut.endsWith(".") ? cut : `${cut}…`;
+}
+
 export const mathDoiUrl = (doi?: string) => (doi ? `https://doi.org/${doi}` : "");
 
 export function mathBibtex(p: MathPaper): string {

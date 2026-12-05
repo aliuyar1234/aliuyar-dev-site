@@ -114,7 +114,7 @@ const profile = {
     <ul class="hl-list">
       <li class="hl-row">
         <span class="hl-lead num">K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024</span>
-        <span class="hl-mid">Disproves Haagerup's 1987 conjecture (1.4045759) on the complex Grothendieck constant via exact certificates and a Lean 4 reduction</span>
+        <span class="hl-mid">Refutes Haagerup's 1987 conjecture (1.4045759) in exact arithmetic, paired with a Lean 4 analytic reduction (K<sub>G</sub><sup>ℂ</sup> &le; 1.40457 modulo one Taylor bound)</span>
         <span class="hl-links small">
           {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>paper</a>}
           {haagerupPaper && <a class="link" href={haagerupPaper.pdfUrl}>PDF</a>}
@@ -127,12 +127,11 @@ const profile = {
         <span class="hl-links small">
           {folkmanPaper && <a class="link" href={`/math/${folkmanPaper.slug}/`}>Folkman 652</a>}
           {tuzaPaper && <a class="link" href={`/math/${tuzaPaper.slug}/`}>Tuza</a>}
-          <a class="link" href="/math/">results</a>
         </span>
       </li>
       <li class="hl-row">
-        <span class="hl-lead num">{prStatus.mergedPrs} Lean proofs merged</span>
-        <span class="hl-mid">on Left to Solve, incl. direct proofs of Aharoni-Berger (infinite Menger), Gromov's polynomial growth and Guth-Katz</span>
+        <span class="hl-lead num">{prStatus.mergedPrs} merged Lean 4 PRs</span>
+        <span class="hl-mid">{rootCounts.bySelf} root problems credited on Left to Solve, incl. direct proofs of Aharoni-Berger (infinite Menger), Gromov's polynomial growth and Guth-Katz</span>
         <span class="hl-links small">
           <a class="link" href="/math/#formalizations">archive</a>
           <a class="link" href={mathSummary.compendiumPdfUrl}>compendium</a>
@@ -153,11 +152,9 @@ const profile = {
     <header class="flag-head">
       <h2 class="h2" id="formal-math">Formal mathematics and machine-checked proofs</h2>
       <p class="lede">
-        <span class="num">{originalMathPapers.length}</span> original manuscripts across functional analysis, spectral
-        geometry, number theory, and combinatorics—with exact certificates and{" "}
-        <span class="num">{(mathSummary.originalLeanLines / 1e6).toFixed(2)}M</span> lines of Lean 4—alongside{" "}
-        <span class="num">{prStatus.mergedPrs}</span> merged Lean 4 proofs and{" "}
-        <span class="num">{prStatus.openPrs}</span> open submissions on Left to Solve.
+        {originalMathPapers.length} original manuscripts across functional analysis, spectral geometry, number theory,
+        and combinatorics—with exact certificates and {(mathSummary.originalLeanLines / 1e6).toFixed(2)}M lines of
+        Lean 4—alongside {prStatus.mergedPrs} merged Lean 4 PRs ({rootCounts.bySelf} root problems credited) on Left to Solve.
       </p>
     </header>
     <div class="flag-body">
@@ -165,15 +162,13 @@ const profile = {
         <li class="flag-text">
           <p class="flag-q"><span class="pn num">1</span><span>Can exact certificates and Lean 4 settle decades-old open bounds?</span></p>
           <p>
-            On the complex Grothendieck constant, exact rational/integer certificates establish{" "}
-            <span class="num">1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.404502384</span>, strictly below Haagerup's
-            1987 conjectured value <span class="num">1.404575935</span>, paired with a Lean 4 + Mathlib analytic
-            reduction modulo one concrete Taylor-coefficient bound. Across 44 further manuscripts, exact certificates
-            and machine-checked Lean 4 proofs push Tuza below <span class="num">2.70</span>, Vizing to{" "}
-            <span class="num">0.6985</span>, Marton/PFR below <span class="num">5</span>, Erdős's minimum covering
-            modulus to <span class="num">13,224</span>, Hadwiger illumination <span class="num">H<sub>4</sub> &le; 92</span>,
-            ambidextrous moving sofa to <span class="num">1.652</span>, edge Folkman{" "}
-            <span class="num">F<sub>e</sub>(3,3;4) &le; 652</span>, and intersecting Ryser at <span class="num">r = 6</span>.
+            On the complex Grothendieck constant, exact integer and outward rational certificates establish{" "}
+            1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024, strictly below Haagerup's 1987 conjectured value
+            1.4045759, paired with a Lean 4 + Mathlib analytic reduction (K<sub>G</sub><sup>ℂ</sup> &le; 140457/100000
+            modulo one Taylor-gain inequality). Exact certificates also push Tuza below 2.70, Vizing to 0.6985,
+            Marton/PFR below 5, and Erdős's minimum covering modulus to 13,224; end-to-end Lean 4 proofs establish
+            Hadwiger illumination H<sub>4</sub> &le; 92, the ambidextrous moving sofa bound 1.652, intersecting Ryser
+            at r = 6, and the reduction for edge Folkman F<sub>e</sub>(3,3;4) &le; 652.
           </p>
           <p class="inline-links small">
             {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>Haagerup disproof</a>}

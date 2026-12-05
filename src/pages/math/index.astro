@@ -5,6 +5,7 @@ import HaagerupPlate from "../../components/HaagerupPlate.astro";
 import CopyButton from "../../components/CopyButton.astro";
 import { SITE } from "../../lib/site";
 import {
+  briefSummary,
   compendiumBibtex,
   formalizationPapers,
   furtherOriginals,
@@ -19,6 +20,7 @@ import {
   prStatus,
   rootCounts,
   scopeLabel,
+  verificationTier,
 } from "../../lib/math";
 
 const title = "Mathematics and Lean 4 Verification | Ali Uyar";
@@ -36,51 +38,51 @@ const erdos599Lean = `theorem erdos_599.variants.aharoni_berger :
 
 const leadTableMeta: Record<string, { result: string; prior: string }> = {
   "haagerup-complex-grothendieck-disproof": {
-    result: "1.40095 < K_G(ℂ) < 1.404502384",
-    prior: "Haagerup (1987) conjecture 1.404575935; upper 1.40489855 (HJM, 2026)",
+    result: "1.40095 < K_G^ℂ < 1.4045024",
+    prior: "Haagerup (1987) conjecture 1.4045759; upper 1.4048986 (HJM, 2026)",
   },
   "edge-folkman-652": {
     result: "Fₑ(3,3;4) ≤ 652",
     prior: "786 (Lange, Radziszowski & Xu, 2012)",
   },
   "tuza-conjecture-below-27-10": {
-    result: "τ(G) ≤ 2.6999612 ν(G) < 2.70 ν(G)",
-    prior: "66/23 = 2.8696 (Haxell, 1999); 81/29 = 2.7931 (Hughes, 2026)",
+    result: "τ(G) ≤ 2.6999613 ν(G) < 2.70 ν(G)",
+    prior: "66/23 ≈ 2.8696 (Haxell, 1999); 81/29 ≈ 2.7931 (Hughes, Nov. 2026)",
   },
   "vizing-conjecture-domination-product": {
     result: "γ(G □ H) ≥ 1397/2000 = 0.6985 γ(G)γ(H)",
     prior: "1/2 (Clark & Suen, 2000); 2/3 (Aliabadi & Krop, 2026)",
   },
   "marton-pfr-exponent-below-5": {
-    result: "C₁₈ ≤ 4.9980864 < 5 (c_KL < 4)",
-    prior: "11 (GGMT, 2023); 5.2868 (Song & Yue, 2025)",
+    result: "C₁₈ < 4.9980864 < 5 (c_KL < 4)",
+    prior: "12 (GGMT, 2025); 9 (Liao, 2024); 5.2868 (Song & Yue, 2026)",
   },
   "covering-systems-minimum-modulus-13224": {
     result: "min modulus m ≤ 13,224",
-    prior: "615,999 (BBMST, 2022); 13,999 / 13,278 (Dai–Li–Li–Yi, 2026)",
+    prior: "615,999 (BBMST, 2022); 13,999 / 13,278 (Dai–Li–Li–Yi, Nov. 2026)",
   },
   "ambidextrous-moving-sofa-1652": {
     result: "C₄₁b ≤ 413/250 = 1.652 (Lean 4)",
-    prior: "1.80 (Kallus & Romik, 2018); 1.7117 (Baek, 2025)",
+    prior: "2.2195 (Baek); 1.732 (Kirschenman, 2026); Romik lower 1.644955",
   },
   "hadwiger-illumination-dimensions-4-to-8": {
-    result: "H₄ ≤ 92 (Lean 4), plus 8 records in d = 5..8",
+    result: "H₄ ≤ 92 (Lean 4); 8 records in d = 5..8",
     prior: "H₄ ≤ 96 (Prymak & Shepelska, 2020)",
   },
   "polya-dirichlet-eigenvalue-bounds": {
-    result: "λ_k ≥ 0.72532285 W₂(k/A) in 2D; n = 2..10",
-    prior: "0.725089 (2D) & Li–Yau / Berezin–Li–Yau in higher dimensions",
+    result: "c₂ ≥ 0.72532285 (2D); improved in n = 2..10",
+    prior: "2/3 (Speciel, Oct. 2026); 0.681188 (Wang & Xie, Nov. 2026)",
   },
   "fractional-chromatic-triangle-free-deg4": {
-    result: "χ_f(G) ≤ 8018/2323 = 3.4516 < 7/2 (Lean 4)",
-    prior: "7/2 for Δ ≤ 4 (Pirot & Sereni, 2021; 24-year open threshold)",
+    result: "χ_f(G) ≤ 8018/2323 < 7/2 (Lean 4)",
+    prior: "7/2 for Δ ≤ 4 (Molloy–Reed; Pirot & Sereni, 2021)",
   },
   "ryser-conjecture-intersecting": {
     result: "Intersecting Ryser at r = 6: τ ≤ 5 (Lean 4)",
     prior: "Smallest open rank; r ≤ 5 by Tuza (1983)",
   },
   "caccetta-haggkvist-all-orders": {
-    result: "Directed triangle at out-degree 1453/4292 = 0.338537n",
+    result: "Directed triangle at out-degree 1453/4292 ≈ 0.338537n",
     prior: "0.3465 (Hladký, Král' & Norin, 2017)",
   },
 };
@@ -139,15 +141,19 @@ const jsonLd = {
       </p>
     </div>
 
+    <div class="plate-wrap">
+      <HaagerupPlate />
+    </div>
+
     <ol class="lead-table">
       {leadOriginals.map((p) => {
         const meta = leadTableMeta[p.slug];
         return (
           <li class="lead-row">
             <div class="lead-main">
-              <p class="small muted">{p.domain} · {p.verificationBadge}</p>
+              <p class="small muted">{p.domain} · {verificationTier(p)}</p>
               <h3 class="row-title"><a href={`/math/${p.slug}/`}>{p.title}</a></h3>
-              <p>{p.finding}</p>
+              <p>{briefSummary(p, 240)}</p>
             </div>
             <div class="lead-side small">
               {meta && (
@@ -171,7 +177,6 @@ const jsonLd = {
     </ol>
 
     <div class="plate-wrap">
-      <HaagerupPlate />
       <FolkmanPlate />
     </div>
   </section>
@@ -277,12 +282,14 @@ const jsonLd = {
               <td class="mono muted">{scopeLabel(p)}</td>
               <td class="muted">{paperStatusLabel(p)}</td>
               <td class="mono n num muted">{p.leanLines.toLocaleString("en-US")}</td>
-              <td class="ledger-acts">
-                <a class="link" href={p.pdfUrl}>Note</a>
-                <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">Lean</a>
-                {p.prs && p.prs[0] && (
-                  <a class="link" href={p.prs[0].url} target="_blank" rel="noreferrer">#{p.prs[0].number}</a>
-                )}
+              <td>
+                <span class="ledger-acts">
+                  <a class="link" href={p.pdfUrl}>Note</a>
+                  <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">Lean</a>
+                  {p.prs && p.prs[0] && (
+                    <a class="link" href={p.prs[0].url} target="_blank" rel="noreferrer">#{p.prs[0].number}</a>
+                  )}
+                </span>
               </td>
             </tr>
           ))}
@@ -306,12 +313,13 @@ const jsonLd = {
           <div class="row-main">
             <p class="small muted">{p.domain} · {paperStatusLabel(p)}</p>
             <h3 class="row-title"><a href={`/math/${p.slug}/`}>{p.title}</a></h3>
-            <p>{p.finding}</p>
+            <p class="row-metric mono small">{p.metric}</p>
+            <p>{briefSummary(p, 210)}</p>
           </div>
           <div class="row-meta small">
-            <p class="mono muted">{p.metric}</p>
             <p class="row-links">
               <a class="link" href={p.pdfUrl}>Note (PDF)</a>
+              <a class="link" href={`/math/${p.slug}/`}>Abstract</a>
               <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">{p.prs && p.prs.length ? "PR" : "Source"}</a>
             </p>
           </div>
@@ -334,12 +342,12 @@ const jsonLd = {
       {furtherOriginals.map((p) => (
         <li class="row">
           <div class="row-main">
-            <p class="small muted">{p.domain} · {p.verificationBadge}</p>
+            <p class="small muted">{p.domain} · {verificationTier(p)}</p>
             <h3 class="row-title"><a href={`/math/${p.slug}/`}>{p.title}</a></h3>
-            <p>{p.finding}</p>
+            <p class="row-metric mono small">{p.metric}</p>
+            <p>{briefSummary(p, 210)}</p>
           </div>
           <div class="row-meta small">
-            <p class="mono muted">{p.metric}</p>
             <p class="row-links">
               <a class="link" href={p.pdfUrl}>PDF</a>
               <a class="link" href={`/math/${p.slug}/`}>Abstract</a>
@@ -473,23 +481,24 @@ const jsonLd = {
   .rows { border-bottom: 1px solid var(--line); }
   .row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(13rem, auto);
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 14px clamp(24px, 4vw, 56px);
-    padding-block: 22px;
+    padding-block: 20px;
     border-top: 1px solid var(--line);
     align-items: start;
   }
-  .row-main { display: grid; gap: 8px; max-width: 66ch; }
+  .row-main { display: grid; gap: 7px; max-width: 68ch; min-width: 0; }
+  .row-metric { color: var(--strong); overflow-wrap: anywhere; }
   .row-title {
-    font-size: clamp(1.08rem, 1rem + 0.3vw, 1.25rem);
+    font-size: clamp(1.06rem, 1rem + 0.25vw, 1.22rem);
     font-weight: 570;
     font-stretch: 104%;
     line-height: 1.3;
     letter-spacing: -0.01em;
   }
   .row-title a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-  .row-meta { display: grid; gap: 8px; justify-items: end; text-align: right; }
-  .row-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .row-meta { display: grid; gap: 8px; justify-items: end; text-align: right; white-space: nowrap; }
+  .row-links { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: flex-end; }
 
   /* Compact ledger table */
   .ledger-wrap { overflow-x: auto; }
@@ -509,10 +518,11 @@ const jsonLd = {
   }
   .ledger th.n, .ledger td.n { text-align: right; padding-right: 18px; }
   .ledger-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-  .ledger-acts { display: flex; gap: 12px; white-space: nowrap; }
+  .ledger-acts { display: inline-flex; gap: 12px; white-space: nowrap; }
 
   @media (max-width: 960px) {
     .lead-row, .form-intro, .row { grid-template-columns: minmax(0, 1fr); }
-    .row-meta { justify-items: start; text-align: left; }
+    .row-meta { justify-items: start; text-align: left; white-space: normal; }
+    .row-links { justify-content: flex-start; }
   }
 </style>
