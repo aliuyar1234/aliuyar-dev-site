@@ -84,6 +84,25 @@ theorem discrete_lower_bound
       ((A.filter (fun (a : ℕ) =>
         (a : ℤ) + k ∈ (Finset.Icc 1 (2 * n) \\ A).image (fun b : ℕ => (b : ℤ)))).card : ℝ)`;
 
+const martonPfrLeanSnippet = `-- klExponent = 249880397 / 62500000 = 3.998086352 < 4
+-- coveringExponent = 312380397 / 62500000 = 4.998086352 < 5
+
+theorem marton_kl_below_four
+    {G : Type} [Fintype G] [AddCommGroup G] [Module (ZMod 2) G] :
+    KLSubgroupBound G klExponent
+
+theorem marton_covering_below_five
+    (n : ℕ) (A : Finset (Fin n → ZMod 2)) (hA : A.Nonempty) :
+    ∃ (H : AddSubgroup (Fin n → ZMod 2)) (T : Finset (Fin n → ZMod 2)),
+      Nat.card H ≤ A.card ∧ A ⊆ T + points H ∧
+        (T.card : ℝ) ≤ 2 * (((A + A).card : ℝ) / A.card) ^ coveringExponent
+
+theorem marton_covering_strict_exponent
+    (n : ℕ) (A : Finset (Fin n → ZMod 2)) (hA : A.Nonempty) :
+    coveringExponent < 5 ∧ ∃ (H : AddSubgroup (Fin n → ZMod 2)) (T : Finset (Fin n → ZMod 2)),
+      Nat.card H ≤ A.card ∧ A ⊆ T + points H ∧
+        (T.card : ℝ) ≤ 2 * (((A + A).card : ℝ) / A.card) ^ coveringExponent`;
+
 const jsonLd = isOriginal
   ? {
       "@context": "https://schema.org",
@@ -272,6 +291,18 @@ const jsonLd = isOriginal
                 124-erdos-minimum-overlap/lean/MinimumOverlap/Record.lean (lines 57–69) · Lean 4.34.0 + Mathlib v4.34.0 · 760 modules · 58,183 lines · leanchecker exit 0 · standard axioms only
               </figcaption>
               <pre class="mono"><code>{minimumOverlapLeanSnippet}</code></pre>
+            </figure>
+          </section>
+        )}
+
+        {paper.slug === "marton-pfr-exponent-below-5" && (
+          <section>
+            <h2 class="label">Lean 4 theorem statements</h2>
+            <figure class="lean-snippet">
+              <figcaption class="mono small muted">
+                131-marton-pfr-exponent/lean/MartonPFR/Record.lean (lines 28–42) · Lean 4.34.0 + Mathlib v4.34.0 · 1,562 modules · 282,394 lines · 62,024 audited declarations · leanchecker exit 0 · standard axioms only
+              </figcaption>
+              <pre class="mono"><code>{martonPfrLeanSnippet}</code></pre>
             </figure>
           </section>
         )}
