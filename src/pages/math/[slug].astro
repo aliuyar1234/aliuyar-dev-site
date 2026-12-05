@@ -72,6 +72,18 @@ def FolkmanUpper (n : Nat) : Prop :=
 /-- The 652-vertex witness arrows triangles in every symmetric edge coloring. -/
 theorem fe334_record : FolkmanUpper 652 := RoundTwo.Record.certified_upper`;
 
+const minimumOverlapLeanSnippet = `theorem continuous_lower_bound
+    (f : ℝ → ℝ) (hf : Measurable f) (hsupp : Function.support f ⊆ Set.Icc (0 : ℝ) 2)
+    (hrange : ∀ x, 0 ≤ f x ∧ f x ≤ 1) (hmass : (∫ x, f x) = 1)
+    (M : ℝ) (hM : ∀ t : ℝ, (∫ x, f x * (Set.Icc (0 : ℝ) 2).indicator (fun y => 1 - f y) (x + t)) ≤ M) :
+    (380635951724713 : ℝ) / 10^15 ≤ M
+
+theorem discrete_lower_bound
+    {n : ℕ} (hn : 0 < n) (A : Finset ℕ) (hA : A ⊆ Finset.Icc 1 (2 * n)) (hcard : A.card = n) :
+    ∃ k : ℤ, ((380635951724713 : ℝ) / 10^15) * n ≤
+      ((A.filter (fun (a : ℕ) =>
+        (a : ℤ) + k ∈ (Finset.Icc 1 (2 * n) \ A).image (fun b : ℕ => (b : ℤ)))).card : ℝ)`;
+
 const jsonLd = isOriginal
   ? {
       "@context": "https://schema.org",
@@ -248,6 +260,18 @@ const jsonLd = isOriginal
                 Folkman/Defs.lean (lines 27–30) &amp; Folkman/Solution.lean (lines 38–39) · pure core Lean 4.34.0 (zero Mathlib) · 61,999 audited declarations · leanchecker exit 0
               </figcaption>
               <pre class="mono"><code>{folkmanLeanSnippet}</code></pre>
+            </figure>
+          </section>
+        )}
+
+        {paper.slug === "erdos-minimum-overlap-bound" && (
+          <section>
+            <h2 class="label">Lean 4 theorem statements</h2>
+            <figure class="lean-snippet">
+              <figcaption class="mono small muted">
+                124-erdos-minimum-overlap/lean/MinimumOverlap/Record.lean (lines 57–69) · Lean 4.34.0 + Mathlib v4.34.0 · 760 modules · 58,183 lines · leanchecker exit 0 · standard axioms only
+              </figcaption>
+              <pre class="mono"><code>{minimumOverlapLeanSnippet}</code></pre>
             </figure>
           </section>
         )}

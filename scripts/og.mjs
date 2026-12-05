@@ -129,11 +129,14 @@ for (const mp of mathPapers) {
 
 const onlyMath = process.argv.includes("--math-only");
 const onlyHeroMath = process.argv.includes("--math-hero");
-const activeJobs = onlyHeroMath
-  ? jobs.filter((j) => j.out === "math.png" || j.out === "math/haagerup-complex-grothendieck-disproof.png" || j.out === "math/edge-folkman-652.png")
-  : onlyMath
-    ? jobs.filter((j) => j.out === "math.png" || j.out.startsWith("math/"))
-    : jobs;
+const slugArg = process.argv.find((a) => a.startsWith("--slug="))?.slice("--slug=".length);
+const activeJobs = slugArg
+  ? jobs.filter((j) => j.out.endsWith(`/${slugArg}.png`))
+  : onlyHeroMath
+    ? jobs.filter((j) => j.out === "math.png" || j.out === "math/haagerup-complex-grothendieck-disproof.png" || j.out === "math/edge-folkman-652.png")
+    : onlyMath
+      ? jobs.filter((j) => j.out === "math.png" || j.out.startsWith("math/"))
+      : jobs;
 const tmp = mkdtempSync(join(tmpdir(), "og-"));
 for (const job of activeJobs) {
   const html = join(tmp, "page.html");
