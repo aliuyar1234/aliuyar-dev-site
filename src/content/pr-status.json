@@ -1,10 +1,10 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-04T14:47:31Z",
+  "asOf": "2026-12-05T15:35:17Z",
   "totalPrs": 231,
-  "mergedPrs": 194,
-  "openPrs": 37,
+  "mergedPrs": 200,
+  "openPrs": 31,
   "prs": [
     {
       "number": 27595,
@@ -2028,9 +2028,9 @@
       "rootIds": [
         "opg-what-is-the-largest-graph-of-positive-curvature"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "6ef47e68492325fc872fd82da9ae7df7c2c2593f",
-      "mergedAt": null,
+      "mergedAt": "2026-12-04T19:01:42Z",
       "createdAt": "2026-11-29T16:12:10Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/105365"
     },
@@ -2730,9 +2730,9 @@
       "rootIds": [
         "AlspachConjecture.alspach_conjecture"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "f88f09fc38a1f26bd7a61b78f38456dea53cac54",
-      "mergedAt": null,
+      "mergedAt": "2026-12-04T17:47:41Z",
       "createdAt": "2026-11-30T13:24:07Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/155783"
     },
@@ -2769,9 +2769,9 @@
       "rootIds": [
         "Constant14.c14_ge_5"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "887e7114aeaf6832a99b20e409d29944c6ee370d",
-      "mergedAt": null,
+      "mergedAt": "2026-12-04T19:05:27Z",
       "createdAt": "2026-11-30T14:00:11Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/156804"
     },
@@ -2782,9 +2782,9 @@
       "rootIds": [
         "AlspachConjecture.alspach_conjecture"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "c1018f95bb555fafc5e741381d75ef7cac2febd9",
-      "mergedAt": null,
+      "mergedAt": "2026-12-05T02:50:08Z",
       "createdAt": "2026-12-01T19:48:11Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/173329"
     },
@@ -2795,9 +2795,9 @@
       "rootIds": [
         "AlspachConjecture.alspach_conjecture"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "680261bbff9e89005bb8eaf1a2a84a54ffac987b",
-      "mergedAt": null,
+      "mergedAt": "2026-12-05T02:57:53Z",
       "createdAt": "2026-12-01T19:48:38Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/173333"
     },
@@ -2808,9 +2808,9 @@
       "rootIds": [
         "AlspachConjecture.alspach_conjecture"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "327a214e001d1b726a407cca1f717a2bcbb30b13",
-      "mergedAt": null,
+      "mergedAt": "2026-12-05T02:50:09Z",
       "createdAt": "2026-12-01T19:49:09Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/173335"
     },
@@ -3025,7 +3025,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 80,
-      "stepsSolved": 27
+      "stepsSolved": 32
     },
     {
       "id": "AlspachConjecture.alspach_conjecture.variants.even",
@@ -3038,7 +3038,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 45,
-      "stepsSolved": 17
+      "stepsSolved": 19
     },
     {
       "id": "AlspachConjecture.alspach_conjecture.variants.long_cycles",
@@ -3053,7 +3053,7 @@
       "userIsSolver": false,
       "userIsContributor": true,
       "stepsTotal": 6,
-      "stepsSolved": 3
+      "stepsSolved": 4
     },
     {
       "id": "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.ii",
@@ -3130,7 +3130,7 @@
       "userIsSolver": false,
       "userIsContributor": true,
       "stepsTotal": 4,
-      "stepsSolved": 2
+      "stepsSolved": 3
     },
     {
       "id": "AuslanderReiten.auslander_reiten.variants.normal",
@@ -3185,21 +3185,25 @@
       ],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 18,
-      "stepsSolved": 11
+      "stepsTotal": 24,
+      "stepsSolved": 14
     },
     {
       "id": "Constant14.c14_ge_5",
       "found": true,
       "title": "Tao's Optimization Constant 14 / Smallest $n$ for which the value of $BB(n)$ is undecidable — c14 ge 5",
       "kind": "known",
-      "solved": false,
-      "solvedBy": null,
-      "contributors": [],
+      "solved": true,
+      "solvedBy": "Iraeeee",
+      "contributors": [
+        "aliuyar1234",
+        "KevinBigham",
+        "Narden91"
+      ],
       "userIsSolver": false,
-      "userIsContributor": false,
+      "userIsContributor": true,
       "stepsTotal": 11,
-      "stepsSolved": 5
+      "stepsSolved": 6
     },
     {
       "id": "Erdos1.erdos_1.variants.least_N_9",
@@ -3211,8 +3215,8 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 353,
-      "stepsSolved": 185
+      "stepsTotal": 357,
+      "stepsSolved": 214
     },
     {
       "id": "Erdos100.erdos_100.variants.guth_katz",
@@ -3266,7 +3270,7 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 22,
+      "stepsTotal": 24,
       "stepsSolved": 11
     },
     {
@@ -3367,7 +3371,7 @@
       "userIsSolver": false,
       "userIsContributor": true,
       "stepsTotal": 10,
-      "stepsSolved": 1
+      "stepsSolved": 2
     },
     {
       "id": "Erdos413.erdos_413.parts.ii",
@@ -3412,7 +3416,7 @@
       "userIsSolver": true,
       "userIsContributor": false,
       "stepsTotal": 2,
-      "stepsSolved": 1
+      "stepsSolved": 2
     },
     {
       "id": "Erdos448.erdos_448.variants.hall_tenenbaum_upper_bound",
@@ -3664,7 +3668,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 3,
-      "stepsSolved": 0
+      "stepsSolved": 1
     },
     {
       "id": "arxiv-1803.11168",
@@ -3879,8 +3883,8 @@
       "found": true,
       "title": "Diameter bounds for complexes that are close to flag or close to normal",
       "kind": "open",
-      "solved": false,
-      "solvedBy": null,
+      "solved": true,
+      "solvedBy": "rterzini",
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,

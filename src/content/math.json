@@ -4,7 +4,7 @@
     "originalPapers": 45,
     "formalizationPapers": 33,
     "totalPrs": 231,
-    "mergedPrs": 194,
+    "mergedPrs": 200,
     "ltsLeanLines": 392084,
     "originalLeanLines": 3110542,
     "totalLeanLines": 3502626,
@@ -14,7 +14,7 @@
     "formalizationsRepoUrl": "https://github.com/aliuyar1234/lean4-landmark-formalizations",
     "openProblemPapers": 21,
     "notesPapers": 2,
-    "openPrs": 37,
+    "openPrs": 31,
     "compendiumDoi": "10.5281/zenodo.24765189",
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds"
   },
@@ -3112,7 +3112,7 @@
           "number": 155783,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H2",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/155783",
-          "status": "open"
+          "status": "merged"
         },
         {
           "number": 155795,
@@ -3130,19 +3130,19 @@
           "number": 173329,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H4.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/173329",
-          "status": "open"
+          "status": "merged"
         },
         {
           "number": 173333,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H4.R1.H2",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/173333",
-          "status": "open"
+          "status": "merged"
         },
         {
           "number": 173335,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H4.R1.H3",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/173335",
-          "status": "open"
+          "status": "merged"
         }
       ],
       "cluster": "01-alspach-conjecture",
@@ -3159,8 +3159,8 @@
       "credits": "Mathematics: B. Alspach (conjecture), P. Balister (n <= 14), D. Bryant and D. Horsley (ancestor-list reduction, long cycles), D. Bryant, D. Horsley and W. Pettersson (proof). Left to Solve tree contributors as recorded by Left to Solve: TheWaler (odd top-level reduction R1), Deldor14 (odd R1.H1, PR #4844), sturdy4days (even top-level reduction R2; long-cycle reduction R2, PR #20586, recorded as the long-cycle solution with aliuyar1234 as contributor), linche89 (even R2.H1, PR #24327), b-ionut-r (odd base orders, PRs #63648 and #69340), fullstackzach (PRs #71825 and #83146), tharunekam (PR #133884), abjiang22 (PR #135899), MattGaiser (PR #95184). Four of the author's PRs (#63729, #69598, #71967, #83385) were closed because those contributors' proofs of the same nodes merged first. Adapted code: the even base-order files state 'The hex-encoded cycle verifier, bitmap packing, subset-sum bitset splitting, and screened library verification architecture are adapted from @Deldor14's odd-order proof (AlspachConjecture.alspach_conjecture.R1.H1)'; the transport lemmas iso_decomposition, matching_iso and matchings_complements_iso are taken from sturdy4days's variants.even.R2 reduction module (not recorded in the file headers). Lean proofs produced with AI coding agents operated by the author (PR bodies: t3-code, Antigravity + Codex, codex + claude-code; model gpt-6.2-astra).",
       "statusNote": "",
       "prCount": 157,
-      "mergedCount": 137,
-      "openCount": 20
+      "mergedCount": 141,
+      "openCount": 16
     },
     {
       "slug": "thomassen-hamilton-cycles-lean4",
@@ -4900,8 +4900,8 @@
       "leanLines": 2056,
       "leanFiles": 7,
       "prCount": 7,
-      "mergedCount": 6,
-      "openCount": 1,
+      "mergedCount": 7,
+      "openCount": 0,
       "prs": [
         {
           "number": 27708,
@@ -4937,7 +4937,7 @@
           "number": 105365,
           "id": "opg-what-is-the-largest-graph-of-positive-curvature.R2.H3.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/105365",
-          "status": "open"
+          "status": "merged"
         },
         {
           "number": 105381,
@@ -5318,7 +5318,7 @@
           "number": 156804,
           "id": "Constant14.c14_ge_5.R1.H3",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/156804",
-          "status": "open"
+          "status": "merged"
         }
       ],
       "cluster": "50-busy-beaver-c14-zfc",
@@ -5337,8 +5337,8 @@
       "credits": "Mathematics: Brady (Math. Comp. 1983) for the four-state classification, with Rado (1962) and Lin-Rado (1965) for the Busy Beaver framework. The constant C14 is from Tao's optimization-constants list. Reduction R1 and the step statement are by Left to Solve participant Iraeeee (PR #8457). The sibling steps were solved by Narden91 (H1, via a sub-reduction) and KevinBigham (H2, PR #20674). Adapted code, quoted from the Lean file header: '-- The completeness and model-invariant proofs below are adapted from Constant14.c14_ge_4.R1.H2.' '-- Credit: @KevinBigham' '-- Credit: @steveDOTdigital (BeaverBound finite-automata BB(3) decider tree from proofs/BusyBeaver.BB_3.lean)'. A later comment in the file reads: 'The guarded-period criterion is adapted from @hyprspacecoyote's BB4.R2 checker.' Lines 1-6,634 agree almost verbatim with KevinBigham's Constant14.c14_ge_4.R1.H2 proof (PR #21031). The Lean proof was produced with AI coding agents operated by the author. The PR body records 'Agent: codex + claude-code' and 'Model: gpt-6.2-astra', and the final commit carries a Claude Opus 5.5 co-author trailer. The PR body names no other contributors.",
       "statusNote": "",
       "prCount": 1,
-      "mergedCount": 0,
-      "openCount": 1
+      "mergedCount": 1,
+      "openCount": 0
     },
     {
       "slug": "concurrent-normals-polytopes-lean4",
