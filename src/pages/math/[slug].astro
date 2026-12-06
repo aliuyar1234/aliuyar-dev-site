@@ -105,6 +105,13 @@ theorem marton_covering_strict_exponent
       Nat.card H ≤ A.card ∧ A ⊆ T + points H ∧
         (T.card : ℝ) ≤ 2 * (((A + A).card : ℝ) / A.card) ^ coveringExponent`;
 
+const coveringSystemsLeanSnippet = `theorem CoveringSystems.erdos_minimum_modulus_le_13224
+    (S : List (Nat × Int))
+    (hmod : ∀ p ∈ S, 1 < p.1)
+    (hdist : (S.map Prod.fst).Nodup)
+    (hcov : ∀ n : Int, ∃ p ∈ S, (p.1 : Int) ∣ (n - p.2)) :
+    ∃ p ∈ S, p.1 ≤ 13224`;
+
 const jsonLd = isOriginal
   ? {
       "@context": "https://schema.org",
@@ -305,6 +312,18 @@ const jsonLd = isOriginal
                 131-marton-pfr-exponent/lean/MartonPFR/Record.lean (lines 28–42) · Lean 4.34.0 + Mathlib v4.34.0 · 1,562 modules · 282,394 lines · 62,024 audited declarations · leanchecker exit 0 · standard axioms only
               </figcaption>
               <pre class="mono"><code>{martonPfrLeanSnippet}</code></pre>
+            </figure>
+          </section>
+        )}
+
+        {paper.slug === "covering-systems-minimum-modulus-13224" && (
+          <section>
+            <h2 class="label">Lean 4 theorem statement</h2>
+            <figure class="lean-snippet">
+              <figcaption class="mono small muted">
+                160-covering-systems-min-modulus/lean/CoveringSystems/MinimumModulus.lean (lines 7–12) · pure core Lean 4.34.0 (zero Mathlib) · 12,392 modules · 2,539,703 lines · 1,117,546 audited declarations · leanchecker exit 0 · standard axioms only
+              </figcaption>
+              <pre class="mono"><code>{coveringSystemsLeanSnippet}</code></pre>
             </figure>
           </section>
         )}

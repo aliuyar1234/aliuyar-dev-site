@@ -16,6 +16,7 @@ const essays = ["the-demo-is-not-the-product", "quiet-question-of-personhood", "
 
 const haagerupPaper = mathPaperBySlug("haagerup-complex-grothendieck-disproof");
 const folkmanPaper = mathPaperBySlug("edge-folkman-652");
+const coveringPaper = mathPaperBySlug("covering-systems-minimum-modulus-13224");
 const tuzaPaper = mathPaperBySlug("tuza-conjecture-below-27-10");
 const ryserPaper = mathPaperBySlug("ryser-conjecture-intersecting");
 const mengerPaper = mathPaperBySlug("aharoni-berger-infinite-menger-lean4");
@@ -167,13 +168,15 @@ const profile = {
             <code>leanchecker</code> exit 0) refutes Haagerup's 1987 conjecture (K<sub>G</sub><sup>ℂ</sup> &le;
             140457/100000 &lt; 1.4045759), while exact integer and outward rational certificates sharpen the
             two-sided enclosure to 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024. Exact certificates also push
-            Tuza below 2.70, Vizing to 0.6985, and Erdős's minimum covering modulus to 13,224; end-to-end Lean 4 proofs
-            establish Marton/PFR below 5, edge Folkman F<sub>e</sub>(3,3;4) &le; 652 (pure core Lean 4, zero Mathlib),
+            Tuza below 2.70 and Vizing to 0.6985; end-to-end Lean 4 proofs establish Erdős's minimum covering modulus
+            m &le; 13,224 (pure core Lean 4, zero Mathlib, 12,392 modules), Marton/PFR below 5, edge Folkman
+            F<sub>e</sub>(3,3;4) &le; 652 (pure core Lean 4, zero Mathlib), Erdős's minimum overlap bound 0.38063595,
             Hadwiger illumination H<sub>4</sub> &le; 92, the ambidextrous moving sofa bound 1.652, and intersecting
             Ryser at r = 6.
           </p>
           <p class="inline-links small">
             {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>Haagerup disproof</a>}
+            {coveringPaper && <a class="link" href={`/math/${coveringPaper.slug}/`}>Covering systems</a>}
             {folkmanPaper && <a class="link" href={`/math/${folkmanPaper.slug}/`}>Folkman 652</a>}
             {ryserPaper && <a class="link" href={`/math/${ryserPaper.slug}/`}>Ryser r = 6</a>}
             {mathSummary.boundsRepoUrl && (
