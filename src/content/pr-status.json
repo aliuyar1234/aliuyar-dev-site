@@ -1,10 +1,10 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-05T15:35:17Z",
+  "asOf": "2026-12-06T15:37:52Z",
   "totalPrs": 231,
-  "mergedPrs": 200,
-  "openPrs": 31,
+  "mergedPrs": 201,
+  "openPrs": 30,
   "prs": [
     {
       "number": 27595,
@@ -2980,9 +2980,9 @@
       "rootIds": [
         "arxiv-2410.08038"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "9e5469ed3b300d1c981334e3f062d3b04e994e78",
-      "mergedAt": null,
+      "mergedAt": "2026-12-05T17:43:36Z",
       "createdAt": "2026-12-02T16:50:39Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/184693"
     },
@@ -3024,8 +3024,8 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 80,
-      "stepsSolved": 32
+      "stepsTotal": 92,
+      "stepsSolved": 65
     },
     {
       "id": "AlspachConjecture.alspach_conjecture.variants.even",
@@ -3037,8 +3037,8 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 45,
-      "stepsSolved": 19
+      "stepsTotal": 60,
+      "stepsSolved": 22
     },
     {
       "id": "AlspachConjecture.alspach_conjecture.variants.long_cycles",
@@ -3215,8 +3215,8 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 357,
-      "stepsSolved": 214
+      "stepsTotal": 365,
+      "stepsSolved": 228
     },
     {
       "id": "Erdos100.erdos_100.variants.guth_katz",
@@ -3403,7 +3403,7 @@
       "userIsSolver": false,
       "userIsContributor": true,
       "stepsTotal": 5,
-      "stepsSolved": 4
+      "stepsSolved": 5
     },
     {
       "id": "Erdos448.erdos_448.variants.hall_tenenbaum_distribution",
@@ -3429,7 +3429,7 @@
       "userIsSolver": true,
       "userIsContributor": false,
       "stepsTotal": 2,
-      "stepsSolved": 0
+      "stepsSolved": 1
     },
     {
       "id": "Erdos525.erdos_525.variants.konyagin_schlag",
@@ -3455,7 +3455,7 @@
       "userIsSolver": true,
       "userIsContributor": false,
       "stepsTotal": 8,
-      "stepsSolved": 6
+      "stepsSolved": 8
     },
     {
       "id": "Erdos591.erdos_591",
@@ -3714,10 +3714,10 @@
       "found": true,
       "title": "Double orthodontia formulas and Lascoux positivity",
       "kind": "open",
-      "solved": false,
-      "solvedBy": null,
+      "solved": true,
+      "solvedBy": "aliuyar1234",
       "contributors": [],
-      "userIsSolver": false,
+      "userIsSolver": true,
       "userIsContributor": false,
       "stepsTotal": 0,
       "stepsSolved": 0
@@ -3792,8 +3792,8 @@
       "found": true,
       "title": "Hyperelliptic Jacobians in Isogeny Classes of Abelian Threefolds Over Finite Fields",
       "kind": "open",
-      "solved": false,
-      "solvedBy": null,
+      "solved": true,
+      "solvedBy": "kent234535",
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,

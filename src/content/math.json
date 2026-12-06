@@ -4,7 +4,7 @@
     "originalPapers": 45,
     "formalizationPapers": 33,
     "totalPrs": 231,
-    "mergedPrs": 200,
+    "mergedPrs": 201,
     "ltsLeanLines": 392084,
     "originalLeanLines": 3138539,
     "totalLeanLines": 3530623,
@@ -14,7 +14,7 @@
     "formalizationsRepoUrl": "https://github.com/aliuyar1234/lean4-landmark-formalizations",
     "openProblemPapers": 21,
     "notesPapers": 2,
-    "openPrs": 31,
+    "openPrs": 30,
     "compendiumDoi": "10.5281/zenodo.24765189",
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds"
   },
@@ -5895,7 +5895,7 @@
           "number": 184693,
           "id": "arxiv-2410.08038",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/184693",
-          "status": "open"
+          "status": "merged"
         }
       ],
       "cluster": "48-setiabrata-st-dizier-conjecture",
@@ -5913,8 +5913,8 @@
       "credits": "Conjecture: Linus Setiabrata and Avery St. Dizier (arXiv:2410.08038, Conjecture 1.5). Prior proof: Avery St. Dizier, Linus Setiabrata and Tianyi Yu (FPSAC 2026, Sem. Lothar. Combin. 95B, Article #83, Theorem 1.4); the working notes behind the Lean proof cite it, and the Lean argument follows its strategy. Lean statement: Left to Solve. Lean proof produced with AI coding agents operated by the author (codex, model gpt-6.2-astra, as recorded in the PR body). The PR body states: 'Conjecture 1.5 was proved mathematically by St. Dizier, Setiabrata, and Yu (FPSAC 2026, Theorem 1.4).' The file header credits @aliuyar1234 and records no adapted code; the file builds only on Mathlib. The PR body records no other contributors. Supplementary exact computations (8,418 products for n <= 6) are computed only, not machine-checked and not reviewed.",
       "statusNote": "",
       "prCount": 1,
-      "mergedCount": 0,
-      "openCount": 1
+      "mergedCount": 1,
+      "openCount": 0
     },
     {
       "slug": "turatti-ventura-singular-span-lean4",
