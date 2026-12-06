@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import mathData from "../content/math.json";
 import prStatusData from "../content/pr-status.json";
 import { SITE } from "./site";
@@ -109,7 +112,32 @@ export interface MathArchiveData {
   papers: MathPaper[];
 }
 
-export const mathArchive = mathData as MathArchiveData;
+const publicDir = join(process.cwd(), "public");
+const assetVersionCache = new Map<string, string>();
+
+function versionedPublicAsset(url: string): string {
+  if (!url.startsWith("/") || url.includes("?")) return url;
+  const cached = assetVersionCache.get(url);
+  if (cached) return cached;
+  const filePath = join(publicDir, url.slice(1));
+  if (!existsSync(filePath)) return url;
+  const hash = createHash("sha256").update(readFileSync(filePath)).digest("hex").slice(0, 8);
+  const versioned = `${url}?v=${hash}`;
+  assetVersionCache.set(url, versioned);
+  return versioned;
+}
+
+const rawArchive = mathData as MathArchiveData;
+export const mathArchive: MathArchiveData = {
+  summary: {
+    ...rawArchive.summary,
+    compendiumPdfUrl: versionedPublicAsset(rawArchive.summary.compendiumPdfUrl),
+  },
+  papers: rawArchive.papers.map((paper) => ({
+    ...paper,
+    pdfUrl: versionedPublicAsset(paper.pdfUrl),
+  })),
+};
 export const prStatus = prStatusData as PrStatusLedger;
 export const mathPapers = mathArchive.papers;
 export const mathSummary = mathArchive.summary;
