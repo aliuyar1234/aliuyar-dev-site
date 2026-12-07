@@ -44,53 +44,63 @@ const erdos599Lean = `theorem erdos_599.variants.aharoni_berger :
         (∀ i, ∃! v, v ∈ S ∧ v ∈ (p i).support) ∧
         (∀ a' ∈ A, ∀ b' ∈ B, ∀ q : G.Walk a' b', q.IsPath → ∃ v ∈ q.support, v ∈ S)`;
 
-const leadTableMeta: Record<string, { result: string; prior: string }> = {
+const leadTableMeta: Record<string, { result: string; prior: string; summary?: string }> = {
   "haagerup-complex-grothendieck-disproof": {
-    result: "K_G^ℂ ≤ 1.404570 < γ†⁻¹ (Lean 4) · 1.40095 < K_G^ℂ < 1.4045024",
+    result: "K<sub>G</sub><sup>ℂ</sup> &le; 1.404570 &lt; &gamma;<sup>&dagger;&minus;1</sup> (Lean 4) &middot; 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024",
     prior: "Haagerup (1987) conjecture 1.4045759; upper 1.4048986 (HJM, 2026)",
+    summary:
+      "Unconditionally disproves Haagerup's 1987 conjecture in Lean&nbsp;4.34.0 (zero extra hypotheses, 1,361 modules, leanchecker exit&nbsp;0) and certifies the sharper two-sided enclosure 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024 in exact arithmetic.",
   },
   "covering-systems-minimum-modulus-13224": {
-    result: "min modulus m ≤ 13,224 (pure Lean 4, 0 Mathlib · JAR submitted)",
+    result: "min modulus m &le; 13,224 (pure Lean 4, 0 Mathlib &middot; JAR submitted)",
     prior: "615,999 (BBMST, 2022); 13,999 / 13,278 (Dai–Li–Li–Yi, Nov. 2026)",
+    summary:
+      "Proves unconditionally in pure core Lean&nbsp;4.34.0 (zero Mathlib, 12,392 modules, leanchecker exit&nbsp;0) that every finite distinct covering system of the integers has minimum modulus at most 13,224. Submitted to <i>Journal of Automated Reasoning</i>.",
   },
   "marton-pfr-exponent-below-5": {
-    result: "C₁₈ ≤ 4.9980864 < 5 · c_KL < 4 (Lean 4)",
+    result: "C<sub>18</sub> &le; 4.9980864 &lt; 5 &middot; c<sub>KL</sub> &lt; 4 (Lean 4)",
     prior: "12 (GGMT, 2025); 9 (Liao, 2024); 5.2868 (Song & Yue, 2026)",
+    summary:
+      "Formalizes and machine-checks end-to-end in Lean&nbsp;4.34.0 (1,562 modules, leanchecker exit&nbsp;0) the sub-five Marton covering exponent C<sub>18</sub> &le; 4.998086352 &lt; 5 and universal KL constant c<sub>KL</sub> &lt; 4 over 𝔽<sub>2</sub><sup>n</sup>.",
   },
   "erdos-minimum-overlap-bound": {
-    result: "μ ≥ 0.380635951724713, continuous & all finite N (Lean 4)",
+    result: "&mu; &ge; 0.380635951724713, continuous &amp; all finite N (Lean 4)",
     prior: "0.379005 (White, 2022); 0.380876 upper (Haugland)",
+    summary:
+      "Formalizes and machine-checks end-to-end in Lean&nbsp;4.34.0 (760 modules, leanchecker exit&nbsp;0) both the continuous lower bound &mu; &ge; 380635951724713/10<sup>15</sup> and the uniform all-N finite discrete inequality.",
   },
   "edge-folkman-652": {
-    result: "Fₑ(3,3;4) ≤ 652 (pure Lean 4, 0 Mathlib)",
+    result: "F<sub>e</sub>(3,3;4) &le; 652 (pure Lean 4, 0 Mathlib)",
     prior: "786 published (LRX, 2012); 483 preprint (Dhir, Nov. 2026); v1 checked by EPAD #582",
+    summary:
+      "Constructs a 652-vertex K<sub>4</sub>-free graph whose every 2-edge-coloring contains a monochromatic triangle, verified end-to-end in pure core Lean&nbsp;4.34.0 (zero Mathlib, 456 modules, leanchecker exit&nbsp;0).",
   },
   "tuza-conjecture-below-27-10": {
-    result: "τ(G) ≤ 2.6999613 ν(G) < 2.70 ν(G)",
-    prior: "66/23 ≈ 2.8696 (Haxell, 1999); 81/29 ≈ 2.7931 (Hughes, Nov. 2026)",
+    result: "&tau;(G) &le; 2.6999613 &nu;(G) &lt; 2.70 &nu;(G)",
+    prior: "66/23 &approx; 2.8696 (Haxell, 1999); 81/29 &approx; 2.7931 (Hughes, Nov. 2026)",
   },
   "vizing-conjecture-domination-product": {
-    result: "γ(G □ H) ≥ 1397/2000 = 0.6985 γ(G)γ(H)",
+    result: "&gamma;(G &#9633; H) &ge; 1397/2000 = 0.6985 &gamma;(G)&gamma;(H)",
     prior: "1/2 (Clark & Suen, 2000); 2/3 (Aliabadi & Krop, 2026)",
   },
   "ambidextrous-moving-sofa-1652": {
-    result: "C₄₁b ≤ 413/250 = 1.652 (Lean 4)",
+    result: "C<sub>41b</sub> &le; 413/250 = 1.652 (Lean 4)",
     prior: "2.2195 (Baek); 1.732 (Kirschenman, 2026); Romik lower 1.644955",
   },
   "hadwiger-illumination-dimensions-4-to-8": {
-    result: "H₄ ≤ 92 (Lean 4); 8 records in d = 5..8",
-    prior: "H₄ ≤ 96 (Prymak & Shepelska, 2020)",
+    result: "H<sub>4</sub> &le; 92 (Lean 4); 8 records in d = 5..8",
+    prior: "H<sub>4</sub> &le; 96 (Prymak & Shepelska, 2020)",
   },
   "ryser-conjecture-intersecting": {
-    result: "Intersecting Ryser at r = 6: τ ≤ 5 (Lean 4)",
-    prior: "Smallest open rank; r ≤ 5 by Tuza (1983)",
+    result: "Intersecting Ryser at r = 6: &tau; &le; 5 (Lean 4)",
+    prior: "Smallest open rank; r &le; 5 by Tuza (1983)",
   },
   "fractional-chromatic-triangle-free-deg4": {
-    result: "χ_f(G) ≤ 8018/2323 < 7/2 (Lean 4)",
-    prior: "7/2 for Δ ≤ 4 (Molloy–Reed; Pirot & Sereni, 2021)",
+    result: "&chi;<sub>f</sub>(G) &le; 8018/2323 &lt; 7/2 (Lean 4)",
+    prior: "7/2 for &Delta; &le; 4 (Molloy–Reed; Pirot & Sereni, 2021)",
   },
   "caccetta-haggkvist-all-orders": {
-    result: "Directed triangle at out-degree 1453/4292 ≈ 0.338537n (Lean 4)",
+    result: "Directed triangle at out-degree 1453/4292 &approx; 0.338537n (Lean 4)",
     prior: "0.3465 (Hladký, Král' & Norin, 2017)",
   },
 };
@@ -120,63 +130,50 @@ const jsonLd = {
   <header class="wrap page-head">
     <h1 class="h1">Mathematics</h1>
     <p class="lede">
-      Five flagship open bounds and disproofs unconditionally machine-checked end-to-end in Lean 4.34.0 with
-      <code>leanchecker</code> exit 0—including Haagerup's 1987 complex Grothendieck conjecture and two zero-Mathlib
-      pure-core proofs—alongside machine-checked proofs of landmark published theorems and exact certificates. Every
-      entry ships its PDF, persistent Zenodo DOI, and exact verification boundary.
+      Five flagship open bounds and disproofs machine-checked end-to-end in Lean&nbsp;4.34.0 (<code>leanchecker</code>
+      exit&nbsp;0), alongside landmark theorem formalizations and exact certificates. Every entry ships a PDF, DOI, and
+      verification boundary.
     </p>
     <dl class="proof-strip" aria-label="Verification summary">
       <div>
         <dt class="small muted">Flagship Lean 4 proofs</dt>
         <dd class="strong num">5 · leanchecker exit 0</dd>
-        <p class="small muted">Standard axioms only; 2 zero-Mathlib pure core</p>
+        <p class="small muted">Standard axioms · 2 zero-Mathlib</p>
       </div>
       <div>
         <dt class="small muted">Original Lean 4 corpus</dt>
         <dd class="strong num">{(mathSummary.originalLeanLines / 1e6).toFixed(2)}M lines</dd>
-        <p class="small muted">Incl. 12,392-module covering proof (84.6 MiB zstd)</p>
+        <p class="small muted">Incl. 12,392-module covering proof</p>
       </div>
       <div>
         <dt class="small muted">Landmark formalizations</dt>
         <dd class="strong">External statements</dd>
-        <p class="small muted">Aharoni–Berger, Gromov &amp; Guth–Katz (FormalConjectures)</p>
+        <p class="small muted">Aharoni–Berger, Gromov &amp; Guth–Katz</p>
       </div>
       <div>
         <dt class="small muted">External review &amp; checks</dt>
         <dd class="strong">JAR submitted · EPAD</dd>
-        <p class="small muted">Covering m ≤ 13,224 at JAR; EPAD #582 v1 verified</p>
+        <p class="small muted">m ≤ 13,224 at JAR · #582 v1 checked</p>
       </div>
     </dl>
     <nav class="subnav small" aria-label="Sections">
-      <a href="#results"><span>Flagship proofs</span><span class="muted num">{flagshipOriginals.length}</span></a>
-      <a href="#more-lead"><span>More selected</span><span class="muted num">{secondaryLeadOriginals.length}</span></a>
+      <a href="#results"><span>Flagships</span><span class="muted num">{flagshipOriginals.length}</span></a>
+      <a href="#more-lead"><span>Selected</span><span class="muted num">{secondaryLeadOriginals.length}</span></a>
       <a href="#formalizations"><span>Formalizations</span><span class="muted num">{formalizationPapers.length}</span></a>
       <a href="#open-problems"><span>Open problems</span><span class="muted num">{openProblemPapers.length}</span></a>
-      <a href="#further"><span>Further papers</span><span class="muted num">{furtherOriginals.length}</span></a>
+      <a href="#further"><span>Further</span><span class="muted num">{furtherOriginals.length}</span></a>
       <a href="#notes"><span>Notes</span><span class="muted num">{notesPapers.length}</span></a>
       <a href={mathSummary.compendiumPdfUrl}><span>Compendium PDF</span></a>
-      {mathSummary.boundsRepoUrl && (
-        <a href={mathSummary.boundsRepoUrl} target="_blank" rel="noreferrer"><span>verified-math-bounds</span></a>
-      )}
-      <a href={mathSummary.originalRepoUrl} target="_blank" rel="noreferrer"><span>verified-combinatorics</span></a>
-      <a href={mathSummary.formalizationsRepoUrl} target="_blank" rel="noreferrer"><span>lean4-landmark-formalizations</span></a>
     </nav>
   </header>
 
   <section class="wrap group" id="results" aria-labelledby="results-h">
     <div class="group-head">
-      <h2 class="h2" id="results-h">Unconditional Lean 4 flagship proofs</h2>
+      <h2 class="h2" id="results-h">Unconditional Lean&nbsp;4 proofs</h2>
       <p class="muted">
-        Five end-to-end Lean 4.34.0 theorems independently replayed by <code>leanchecker</code> (exit 0, axioms
-        strictly <code>[propext, Classical.choice, Quot.sound]</code>, zero forbidden tokens): Haagerup's 1987
-        complex Grothendieck conjecture, Erdős #2 covering systems (pure core, zero Mathlib), Marton/PFR over
-        F<sub>2</sub><sup>n</sup>, Erdős #36 minimum overlap (continuous and all finite N), and Erdős #582 edge
-        Folkman (pure core, zero Mathlib).
+        Five end-to-end Lean&nbsp;4.34.0 theorems independently replayed by <code>leanchecker</code> (exit&nbsp;0,
+        axioms strictly <code>[propext, Classical.choice, Quot.sound]</code>, zero forbidden tokens).
       </p>
-    </div>
-
-    <div class="plate-wrap">
-      <HaagerupPlate />
     </div>
 
     <ol class="lead-table">
@@ -187,13 +184,13 @@ const jsonLd = {
             <div class="lead-main">
               <p class="small muted">{p.domain} · {verificationTier(p)}</p>
               <h3 class="row-title"><a href={`/math/${p.slug}/`}>{p.title}</a></h3>
-              <p>{briefSummary(p, 240)}</p>
+              {meta?.summary ? <p set:html={meta.summary} /> : <p>{briefSummary(p, 240)}</p>}
             </div>
             <div class="lead-side small">
               {meta && (
                 <dl class="lead-facts">
-                  <div><dt class="muted">Result</dt><dd class="strong num">{meta.result}</dd></div>
-                  <div><dt class="muted">Prior state</dt><dd>{meta.prior}</dd></div>
+                  <div><dt class="muted">Result</dt><dd class="strong num" set:html={meta.result} /></div>
+                  <div><dt class="muted">Prior state</dt><dd set:html={meta.prior} /></div>
                 </dl>
               )}
               <p class="row-links">
@@ -210,18 +207,21 @@ const jsonLd = {
       })}
     </ol>
 
-    <figure class="lean-plate">
-      <figcaption class="mono small muted">
-        CoveringSystems/MinimumModulus.lean · pure core Lean 4.34.0 (0 external packages, 0 Mathlib)
-      </figcaption>
-      <pre class="mono"><code>{covering13224Lean}</code></pre>
-      <p class="small muted">
-        12,392 modules · 2,539,703 lines · 1,117,546 audited declarations · <code>leanchecker</code> exit 0 (5 h 31 m) ·
-        84.6 MiB across three SHA-256-verified <code>.tar.zst</code> release archives · manuscript submitted to
-        <i>Journal of Automated Reasoning</i>.{" "}
-        <a class="link" href="/math/covering-systems-minimum-modulus-13224/">Full verification record</a>
-      </p>
-    </figure>
+    <div class="plate-wrap">
+      <HaagerupPlate />
+      <figure class="lean-plate">
+        <figcaption class="mono small muted">
+          CoveringSystems/MinimumModulus.lean · pure core Lean 4.34.0 (0 external packages, 0 Mathlib)
+        </figcaption>
+        <pre class="mono"><code>{covering13224Lean}</code></pre>
+        <p class="small muted">
+          12,392 modules · 2,539,703 lines · 1,117,546 audited declarations · <code>leanchecker</code> exit 0 (5 h 31 m) ·
+          84.6 MiB across three SHA-256-verified <code>.tar.zst</code> release archives · manuscript submitted to
+          <i>Journal of Automated Reasoning</i>.{" "}
+          <a class="link" href="/math/covering-systems-minimum-modulus-13224/">Full verification record</a>
+        </p>
+      </figure>
+    </div>
 
     <div class="subhead" id="more-lead">
       <h3 class="h3">Additional selected results</h3>
@@ -241,8 +241,8 @@ const jsonLd = {
             <div class="lead-side small">
               {meta && (
                 <dl class="lead-facts">
-                  <div><dt class="muted">Result</dt><dd class="strong num">{meta.result}</dd></div>
-                  <div><dt class="muted">Prior state</dt><dd>{meta.prior}</dd></div>
+                  <div><dt class="muted">Result</dt><dd class="strong num" set:html={meta.result} /></div>
+                  <div><dt class="muted">Prior state</dt><dd set:html={meta.prior} /></div>
                 </dl>
               )}
               <p class="row-links">

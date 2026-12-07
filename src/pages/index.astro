@@ -116,11 +116,11 @@ const profile = {
     <ul class="hl-list">
       <li class="hl-row">
         <span class="hl-lead num">K<sub>G</sub><sup>ℂ</sup> &le; 1.40457 &lt; &gamma;<sup>&dagger;&minus;1</sup></span>
-        <span class="hl-mid">Unconditional Lean 4.34.0 disproof of Haagerup's 1987 complex Grothendieck conjecture (zero extra hypotheses, 1,361 modules, leanchecker exit 0), sharpened to 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024 in exact arithmetic</span>
+        <span class="hl-mid">Unconditional Lean 4.34.0 disproof of Haagerup's 1987 conjecture (zero hypotheses, 1,361 modules, leanchecker exit 0); exact enclosure 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024</span>
         <span class="hl-links small">
           {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>paper</a>}
           {haagerupPaper && <a class="link" href={haagerupPaper.pdfUrl}>PDF</a>}
-          <a class="link" href="/math/#results">5 Lean 4 flagships</a>
+          <a class="link" href="/math/#results">5 flagships</a>
         </span>
       </li>
       <li class="hl-row">
@@ -157,8 +157,7 @@ const profile = {
       <h2 class="h2" id="formal-math">Formal mathematics and machine-checked proofs</h2>
       <p class="lede">
         Five unconditional Lean 4.34.0 proofs verified end-to-end by <code>leanchecker</code>—including Haagerup's
-        1987 conjecture and two zero-Mathlib pure-core proofs—alongside exact certificates across functional analysis,
-        number theory, and combinatorics, and machine-checked proofs of published landmark theorems.
+        1987 conjecture and two zero-Mathlib pure-core proofs—plus exact certificates and landmark formalizations.
       </p>
     </header>
     <div class="flag-body">
@@ -288,7 +287,7 @@ const profile = {
   .hl-list { border-top: 1px solid var(--line); }
   .hl-row {
     display: grid;
-    grid-template-columns: 15.5rem minmax(0, 1fr) auto;
+    grid-template-columns: 15.5rem minmax(0, 1fr) 14rem;
     gap: 8px clamp(20px, 3vw, 40px);
     align-items: baseline;
     padding-block: 14px;

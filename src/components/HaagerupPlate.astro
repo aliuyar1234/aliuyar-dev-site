@@ -27,10 +27,10 @@ const py = (v: number) =>
 const stages = [
   { key: "h87", x: 92, val: 1.4049091, label: "1987", sub: "Haagerup", fmt: "1.404910", pass: false },
   { key: "hjm", x: 178, val: 1.4048986, label: "Sep '26", sub: "HJM", fmt: "1.404899", pass: false },
-  { key: "r1", x: 262, val: 1.4046866, label: "R1", sub: "Dec '26", fmt: "1.404687", pass: false },
-  { key: "r2", x: 342, val: 1.4045924, label: "R2", sub: "Dec '26", fmt: "1.404593", pass: false },
+  { key: "r1", x: 262, val: 1.4046866, label: "Stage 1", sub: "Dec '26", fmt: "1.404687", pass: false },
+  { key: "r2", x: 342, val: 1.4045924, label: "Stage 2", sub: "Dec '26", fmt: "1.404593", pass: false },
   { key: "lean", x: 412, val: 1.4045700, label: "Lean 4", sub: "uncond.", fmt: "1.4045700", pass: true },
-  { key: "r3", x: 474, val: 1.4045024, label: "R3", sub: "Dec '26", fmt: "1.4045024", pass: true },
+  { key: "r3", x: 474, val: 1.4045024, label: "Exact cert", sub: "Dec '26", fmt: "1.4045024", pass: true },
 ];
 
 const prePath = stages
@@ -56,7 +56,7 @@ const zx = (v: number) =>
 
 const witnesses = [
   {
-    name: "Full R3 certificate (Python/GMP)",
+    name: "Full exact cert (Python/GMP)",
     file: "verify_r3.py",
     val: 1.404502384,
     fmt: "1.4045024",
@@ -139,7 +139,7 @@ const conjX = zx(haagerupConj);
           <line class="hp-axis" x1={P.x0} y1={P.y0} x2={P.x0} y2={P.y1} />
           <line class="hp-axis" x1={P.x0} y1={P.y1} x2={P.x1} y2={P.y1} />
           <text class="hp-axis-cap" x={P.x0} y={14}>
-            CERTIFIED UPPER BOUND ON K_G^C
+            CERTIFIED UPPER BOUND ON K<tspan dy="2.5" font-size="7.5">G</tspan><tspan dy="-5" font-size="7.5">ℂ</tspan>
           </text>
 
           {/* Haagerup 1987 Conjecture threshold line */}
@@ -274,7 +274,7 @@ const conjX = zx(haagerupConj);
       <dl class="hp-ledger small mono">
         <div>
           <dt class="muted">Lean 4.34.0</dt>
-          <dd class="strong">haagerup_conjecture_disproof · K_G^ℂ ≤ 140457/100000 &lt; γ†⁻¹ · 0 hypotheses</dd>
+          <dd class="strong">haagerup_conjecture_disproof · K<sub>G</sub><sup>ℂ</sup> ≤ 140457/100000 &lt; γ†⁻¹ · 0 hypotheses</dd>
         </div>
         <div>
           <dt class="muted">Kernel audit</dt>
@@ -282,7 +282,7 @@ const conjX = zx(haagerupConj);
         </div>
         <div>
           <dt class="muted">Exact certs</dt>
-          <dd>1.40095 &lt; K_G^ℂ &lt; 1.404502384 (verify_r3.py · Python + C++17/GMP, outside Lean)</dd>
+          <dd>1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.404502384 (exact Python + C++17/GMP, outside Lean)</dd>
         </div>
       </dl>
     </div>
