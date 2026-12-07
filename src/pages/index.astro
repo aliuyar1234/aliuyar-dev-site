@@ -7,13 +7,15 @@ import PaperLinks from "../components/PaperLinks.astro";
 import HaagerupPlate from "../components/HaagerupPlate.astro";
 import { SITE, formatDate } from "../lib/site";
 import { figureFor, paperBySlug } from "../lib/papers";
-import { mathSummary, mathPaperBySlug, originalMathPapers } from "../lib/math";
+import { mathSummary, mathPaperBySlug } from "../lib/math";
 import writing from "../content/writing.json";
 
 const essays = ["the-demo-is-not-the-product", "quiet-question-of-personhood", "designing-for-reversibility-in-high-speed-systems"]
   .map((slug) => writing.find((w) => w.slug === slug)!)
   .filter(Boolean);
 
+const judgePaper = paperBySlug("criterion-fidelity-in-llm-judges");
+const replayPaper = paperBySlug("selective-revocation-and-replay");
 const haagerupPaper = mathPaperBySlug("haagerup-complex-grothendieck-disproof");
 const coveringPaper = mathPaperBySlug("covering-systems-minimum-modulus-13224");
 const martonPaper = mathPaperBySlug("marton-pfr-exponent-below-5");
@@ -34,7 +36,7 @@ const flagship = [
   {
     paper: paperBySlug("inside-the-multilingual-transformer"),
     question: "Which computations inside the transformer carry that shared signal?",
-    answer: "The attention side. Each of the 12 blocks is tapped at four points, and in every encoder and cohort the states around attention align with the semantic regions better than the feed-forward states, the opposite of what the pre-specified hypothesis predicted. Nine of the 12 best taps sit on the attention side.",
+    answer: "The attention side. Each of the 12 transformer blocks is tapped at four points; across the 12 model-by-language-by-ROI cells, attention-side states consistently outperform feed-forward states (the opposite of the pre-specified hypothesis), with nine of the 12 winning taps on the attention side and none in the feed-forward layers.",
   },
 ];
 
@@ -115,96 +117,38 @@ const profile = {
   <section class="wrap index-lines" aria-label="Selected highlights">
     <ul class="hl-list">
       <li class="hl-row">
-        <span class="hl-lead num">K<sub>G</sub><sup>ℂ</sup> &le; 1.40457 &lt; &gamma;<sup>&dagger;&minus;1</sup></span>
-        <span class="hl-mid">Disproves Haagerup's 1987 complex Grothendieck conjecture in Lean&nbsp;4.34.0 (1,361 modules); exact enclosure 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024</span>
-        <span class="hl-links small">
-          {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>paper</a>}
-          {haagerupPaper && <a class="link" href={haagerupPaper.pdfUrl}>PDF</a>}
-          <a class="link" href="/math/#results">4 Lean 4 results</a>
-        </span>
-      </li>
-      <li class="hl-row">
-        <span class="hl-lead num">m &le; 13,224 (Erdős #2)</span>
-        <span class="hl-mid">Tightens the covering-system minimum modulus bound (Hough 2015) in pure core Lean&nbsp;4.34.0 (zero Mathlib, 12,392 modules)</span>
-        <span class="hl-links small">
-          {coveringPaper && <a class="link" href={`/math/${coveringPaper.slug}/`}>paper</a>}
-          {coveringPaper && <a class="link" href={coveringPaper.pdfUrl}>PDF</a>}
-        </span>
-      </li>
-      <li class="hl-row">
-        <span class="hl-lead num">Marton/PFR &lt; 5</span>
-        <span class="hl-mid">Covering constant C<sub>18</sub> &le; 4.9980864 &lt; 5 and c<sub>KL</sub> &lt; 4 over 𝔽<sub>2</sub><sup>n</sup> in Lean&nbsp;4.34.0, alongside Erdős #36 minimum overlap (&mu; &ge; 0.380635)</span>
-        <span class="hl-links small">
-          {martonPaper && <a class="link" href={`/math/${martonPaper.slug}/`}>Marton &lt; 5</a>}
-          {overlapPaper && <a class="link" href={`/math/${overlapPaper.slug}/`}>Overlap</a>}
-          <a class="link" href="/math/">all {originalMathPapers.length} papers</a>
-        </span>
-      </li>
-      <li class="hl-row">
         <span class="hl-lead">Shared semantic signal</span>
-        <span class="hl-mid">In fMRI across 94 listeners and 3 languages, the shared component predicts semantic cortex better than language-specific residuals in 6/6 tests (XLM-R, NLLB-200)</span>
+        <span class="hl-mid">In fMRI across 94 listeners and 3 languages, the shared component predicts semantic regions better in 6/6 tests, sitting mainly on the attention side (9/12 winning taps across ROIs, none FFN)</span>
         <span class="hl-links small">
           <a class="link" href="/research/language-neutral-or-language-specific/">paper 1</a>
           <a class="link" href="/research/inside-the-multilingual-transformer/">paper 2</a>
         </span>
       </li>
+      <li class="hl-row">
+        <span class="hl-lead">LLM judge fidelity</span>
+        <span class="hl-mid">On BioRubric, accuracy hides path dependence: 0.78 accuracy vs. 0.50 criterion fidelity (Qwen2.5-14B) and 0.73 vs. 0.22 (Llama-3.1-8B)</span>
+        <span class="hl-links small">
+          <a class="link" href={`/research/${judgePaper.slug}/`}>paper</a>
+          <a class="link" href={judgePaper.pdfUrl}>PDF</a>
+        </span>
+      </li>
+      <li class="hl-row">
+        <span class="hl-lead">Agent memory recovery</span>
+        <span class="hl-mid">Selective replay reaches 0 residual attack success and 0.75 retention on retrieval memory, cutting cost from 17 to 9 extra LLM calls</span>
+        <span class="hl-links small">
+          <a class="link" href={`/research/${replayPaper.slug}/`}>paper</a>
+          <a class="link" href={replayPaper.pdfUrl}>PDF</a>
+        </span>
+      </li>
+      <li class="hl-row">
+        <span class="hl-lead num">K<sub>G</sub><sup>ℂ</sup> &le; 1.40457 &lt; &gamma;<sup>&dagger;&minus;1</sup></span>
+        <span class="hl-mid">AI-assisted proof in Lean&nbsp;4.34.0 refutes Haagerup's 1987 conjecture (1.4045759); exact certificates narrow K<sub>G</sub><sup>ℂ</sup> from 1.404899 (HJM 2026) to 1.4045024</span>
+        <span class="hl-links small">
+          {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>paper</a>}
+          <a class="link" href="/math/">math archive</a>
+        </span>
+      </li>
     </ul>
-  </section>
-
-  <section class="section wrap flagship" aria-labelledby="formal-math">
-    <header class="flag-head">
-      <h2 class="h2" id="formal-math">Formal mathematics and machine-checked proofs</h2>
-      <p class="lede">
-        Machine-checked Lean&nbsp;4.34.0 proofs built with AI-assisted search pipelines and checked by Lean's external
-        kernel checker (<code>leanchecker</code>, standard axioms only), alongside exact certificates and formalizations
-        of published theorems.
-      </p>
-    </header>
-    <div class="flag-body">
-      <ol class="flag-qs">
-        <li class="flag-text">
-          <p class="flag-q"><span class="pn num">1</span><span>Can exact certificates and Lean&nbsp;4 improve decades-old open bounds?</span></p>
-          <p>
-            In Lean&nbsp;4.34.0, kernel-checked proofs refute Haagerup's 1987 complex Grothendieck conjecture, tighten
-            Erdős's covering-system minimum modulus to m &le; 13,224 (zero Mathlib, 12,392 modules), push the
-            Marton/PFR covering constant below 5, and certify Erdős's minimum overlap bound at &mu; &ge; 0.380635.
-            Further Lean&nbsp;4 proofs and exact Farkas certificates sharpen bounds on edge Folkman, Tuza, Vizing,
-            Hadwiger illumination, the ambidextrous moving sofa, and intersecting Ryser at r = 6.
-          </p>
-          <p class="inline-links small">
-            {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>Haagerup disproof</a>}
-            {coveringPaper && <a class="link" href={`/math/${coveringPaper.slug}/`}>Covering 13,224</a>}
-            {martonPaper && <a class="link" href={`/math/${martonPaper.slug}/`}>Marton &lt; 5</a>}
-            {overlapPaper && <a class="link" href={`/math/${overlapPaper.slug}/`}>Minimum overlap</a>}
-            {folkmanPaper && <a class="link" href={`/math/${folkmanPaper.slug}/`}>Folkman 652</a>}
-            {ryserPaper && <a class="link" href={`/math/${ryserPaper.slug}/`}>Ryser r = 6</a>}
-            <a class="link" href="/math/#method">Method</a>
-          </p>
-        </li>
-
-        <li class="flag-text">
-          <p class="flag-q"><span class="pn num">2</span><span>What published theorems have been formalized against external statements?</span></p>
-          <p>
-            Direct Lean&nbsp;4 proofs of published theorems, including Aharoni and Berger's infinite Menger theorem
-            (<i>Inventiones Mathematicae</i>, 2009), Gromov's polynomial growth theorem, and the Guth-Katz distinct
-            distances bound (<i>Annals of Mathematics</i>, 2015), checked against external
-            <code>FormalConjectures</code> statements via independent Lean CI (Left to Solve). Every proof uses only
-            Lean's three standard axioms, with external code contributions credited per entry.
-          </p>
-          <p class="inline-links small">
-            {mengerPaper && <a class="link" href={`/math/${mengerPaper.slug}/`}>Aharoni-Berger</a>}
-            {gromovPaper && <a class="link" href={`/math/${gromovPaper.slug}/`}>Gromov</a>}
-            {guthKatzPaper && <a class="link" href={`/math/${guthKatzPaper.slug}/`}>Guth-Katz</a>}
-            <a class="link" href={mathSummary.compendiumPdfUrl}>Compendium (PDF)</a>
-            <a class="link" href="/math/#formalizations">Formalizations</a>
-          </p>
-        </li>
-      </ol>
-      <div class="flag-figure">
-        <HaagerupPlate compact />
-      </div>
-    </div>
-    <p class="all"><a class="link" href="/math/">All mathematics results and the Lean 4 formalization archive</a></p>
   </section>
 
   <section class="section wrap flagship" aria-labelledby="flagship">
@@ -250,6 +194,64 @@ const profile = {
     <p class="all"><a class="link" href="/research/">All papers, by line of work</a></p>
   </section>
 
+  <section class="section wrap flagship" aria-labelledby="formal-math">
+    <header class="flag-head">
+      <h2 class="h2" id="formal-math">When the verifier is a proof kernel</h2>
+      <p class="lede">
+        The same verification discipline applied to mathematics: AI-assisted search and formalization pipelines graded
+        by Lean&nbsp;4.34.0 and its external kernel checker (<code>leanchecker</code>, standard axioms only), alongside
+        exact certificates and formalizations of published theorems.
+      </p>
+    </header>
+    <div class="flag-body">
+      <ol class="flag-qs">
+        <li class="flag-text">
+          <p class="flag-q"><span class="pn num">1</span><span>Can AI-assisted search and Lean&nbsp;4 improve open bounds?</span></p>
+          <p>
+            A kernel-checked Lean&nbsp;4.34.0 proof refutes Haagerup's 1987 complex Grothendieck conjecture
+            (K<sub>G</sub><sup>ℂ</sup> &le; 1.40457 &lt; &gamma;<sup>&dagger;&minus;1</sup>), while exact certificates
+            narrow the two-sided enclosure to 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024. Further Lean&nbsp;4
+            proofs tighten Erdős's covering-system minimum modulus from 13,278 to m &le; 13,224 (zero Mathlib), push
+            Marton/PFR below 5, certify Erdős's minimum overlap at &mu; &ge; 0.380635, and give the first
+            machine-checked edge Folkman bound below the published 786 (F<sub>e</sub>(3,3;4) &le; 652; Dhir preprint
+            483).
+          </p>
+          <p class="inline-links small">
+            {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>Haagerup disproof</a>}
+            {coveringPaper && <a class="link" href={`/math/${coveringPaper.slug}/`}>Covering 13,224</a>}
+            {martonPaper && <a class="link" href={`/math/${martonPaper.slug}/`}>Marton &lt; 5</a>}
+            {overlapPaper && <a class="link" href={`/math/${overlapPaper.slug}/`}>Minimum overlap</a>}
+            {folkmanPaper && <a class="link" href={`/math/${folkmanPaper.slug}/`}>Folkman 652</a>}
+            {ryserPaper && <a class="link" href={`/math/${ryserPaper.slug}/`}>Ryser r = 6</a>}
+            <a class="link" href="/math/#method">Method</a>
+          </p>
+        </li>
+
+        <li class="flag-text">
+          <p class="flag-q"><span class="pn num">2</span><span>What published theorems have been formalized against external statements?</span></p>
+          <p>
+            Direct Lean&nbsp;4 proofs of published theorems, including Aharoni and Berger's infinite Menger theorem
+            (<i>Inventiones Mathematicae</i>, 2009), Gromov's polynomial growth theorem, and the Guth-Katz distinct
+            distances bound (<i>Annals of Mathematics</i>, 2015), checked against external
+            <code>FormalConjectures</code> statements via independent Lean CI (Left to Solve). Every proof uses only
+            Lean's three standard axioms, with external code contributions credited per entry.
+          </p>
+          <p class="inline-links small">
+            {mengerPaper && <a class="link" href={`/math/${mengerPaper.slug}/`}>Aharoni-Berger</a>}
+            {gromovPaper && <a class="link" href={`/math/${gromovPaper.slug}/`}>Gromov</a>}
+            {guthKatzPaper && <a class="link" href={`/math/${guthKatzPaper.slug}/`}>Guth-Katz</a>}
+            <a class="link" href={mathSummary.compendiumPdfUrl}>Compendium (PDF)</a>
+            <a class="link" href="/math/#formalizations">Formalizations</a>
+          </p>
+        </li>
+      </ol>
+      <div class="flag-figure">
+        <HaagerupPlate compact />
+      </div>
+    </div>
+    <p class="all"><a class="link" href="/math/">All mathematics results and the Lean 4 formalization archive</a></p>
+  </section>
+
   <section class="section wrap" aria-labelledby="writing">
     <div class="section-head">
       <h2 class="h2" id="writing">Writing</h2>
@@ -274,12 +276,12 @@ const profile = {
 </BaseLayout>
 
 <style>
-  /* Three quiet typographic index lines directly below the hero. */
+  /* Four quiet typographic index lines directly below the hero. */
   .index-lines { padding-top: 8px; }
   .hl-list { border-top: 1px solid var(--line); }
   .hl-row {
     display: grid;
-    grid-template-columns: 15.5rem minmax(0, 1fr) 14rem;
+    grid-template-columns: 15.5rem minmax(0, 1fr) 11.5rem;
     gap: 8px clamp(20px, 3vw, 40px);
     align-items: baseline;
     padding-block: 14px;

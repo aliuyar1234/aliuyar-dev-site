@@ -55,17 +55,17 @@ const leadTableMeta: Record<string, { result: string; prior: string; summary?: s
     result: "min modulus m &le; 13,224 (zero Mathlib)",
     prior: "10<sup>16</sup> (Hough, 2015); 615,999 (BBMST, 2022); 13,999 / 13,278 (Dai–Li–Li–Yi, Nov. 2026)",
     summary:
-      "Tightens the minimum-modulus bound for finite distinct covering systems of the integers to m &le; 13,224 in pure core Lean&nbsp;4 without Mathlib (12,392 modules, 84.6 MiB compressed release archive).",
+      "Tightens the minimum-modulus bound for finite distinct covering systems of the integers from 13,278 to m &le; 13,224 in pure core Lean&nbsp;4 without Mathlib (12,392 modules across three compressed release archives).",
   },
   "marton-pfr-exponent-below-5": {
     result: "C<sub>18</sub> &le; 4.9980864 &lt; 5 &middot; c<sub>KL</sub> &lt; 4",
-    prior: "12 (GGMT, 2025); 9 (Liao, 2024); 5.2868 (Song & Yue, 2026)",
+    prior: "12 (GGMT, 2023/2025); 9 (Liao, 2024); 5.2868 (Song & Yue, 2026)",
     summary:
       "Establishes the sub-five Marton covering constant C<sub>18</sub> &le; 4.998086352 &lt; 5 and universal KL bound c<sub>KL</sub> &lt; 4 over 𝔽<sub>2</sub><sup>n</sup> (1,562 modules).",
   },
   "erdos-minimum-overlap-bound": {
     result: "&mu; &ge; 0.380635951724713 (continuous &amp; all finite N)",
-    prior: "0.379005 (White, 2022); 0.380876 upper (Haugland)",
+    prior: "0.379005 published (White, 2022); 0.3806359419 (Samar, Dec. 2026); 0.380927 upper (Haugland, 2016)",
     summary:
       "Certifies both the continuous minimum-overlap lower bound &mu; &ge; 380635951724713/10<sup>15</sup> and the uniform all-N finite discrete inequality (760 modules).",
   },
@@ -130,13 +130,13 @@ const jsonLd = {
   <header class="wrap page-head">
     <h1 class="h1">Mathematics</h1>
     <p class="lede">
-      Four machine-checked results on open problems in Lean&nbsp;4.34.0, alongside formalizations of published theorems
-      and exact certificates. Every original paper ships a PDF, Zenodo DOI, and verification boundary.
+      Four flagship results in Lean&nbsp;4.34.0, alongside further bounds, formalizations of published theorems, and
+      exact certificates. Every original paper ships a PDF, Zenodo DOI, and verification boundary.
     </p>
     <dl class="proof-strip" aria-label="Verification summary">
       <div>
-        <dt class="small muted">Open-problem proofs</dt>
-        <dd class="strong num">4 in Lean 4.34.0</dd>
+        <dt class="small muted">Flagship Lean 4 proofs</dt>
+        <dd class="strong num">{flagshipOriginals.length} in Lean 4.34.0</dd>
         <p class="small muted">Standard axioms · leanchecker exit 0</p>
       </div>
       <div>
@@ -156,11 +156,11 @@ const jsonLd = {
       </div>
     </dl>
     <nav class="subnav small" aria-label="Sections">
-      <a href="#results"><span>Results</span><span class="muted num">{flagshipOriginals.length}</span></a>
+      <a href="#results"><span>Flagships</span><span class="muted num">{flagshipOriginals.length}</span></a>
       <a href="#more-lead"><span>Selected</span><span class="muted num">{secondaryLeadOriginals.length}</span></a>
       <a href="#method"><span>Method</span></a>
       <a href="#formalizations"><span>Formalizations</span><span class="muted num">{formalizationPapers.length}</span></a>
-      <a href="#open-problems"><span>Open notes</span><span class="muted num">{openProblemPapers.length}</span></a>
+      <a href="#open-problems"><span>LTS open</span><span class="muted num">{openProblemPapers.length}</span></a>
       <a href="#further"><span>Further</span><span class="muted num">{furtherOriginals.length}</span></a>
       <a href="#notes"><span>Notes</span><span class="muted num">{notesPapers.length}</span></a>
       <a href={mathSummary.compendiumPdfUrl}><span>Compendium PDF</span></a>
@@ -169,7 +169,7 @@ const jsonLd = {
 
   <section class="wrap group" id="results" aria-labelledby="results-h">
     <div class="group-head">
-      <h2 class="h2" id="results-h">Results on open problems</h2>
+      <h2 class="h2" id="results-h">Four flagship results</h2>
       <p class="muted">
         Checked end-to-end in Lean&nbsp;4.34.0 with Lean's external kernel checker (<code>leanchecker</code> exit&nbsp;0;
         axioms strictly <code>[propext, Classical.choice, Quot.sound]</code>, no <code>sorry</code>).{" "}
@@ -230,7 +230,8 @@ const jsonLd = {
           <dt class="muted">Provenance</dt>
           <dd>
             Proofs and search certificates are constructed with AI-assisted optimization and formalization pipelines
-            designed and directed by the author, using the Lean kernel as a deterministic verifier.
+            designed and directed by the author, using the Lean kernel as a deterministic verifier. All original
+            preprints await independent peer review.
           </dd>
         </div>
         <div>
@@ -246,7 +247,6 @@ const jsonLd = {
           <dd>
             Companion numerical tightenings (such as the Python/C++17/GMP enclosure on K<sub>G</sub><sup>ℂ</sup>) and
             Farkas-certificate bounds are checked by standalone exact-arithmetic scripts, labeled explicitly per entry.
-            All original preprints await independent peer review.
           </dd>
         </div>
       </dl>
@@ -406,7 +406,7 @@ const jsonLd = {
 
   <section class="wrap group" id="open-problems" aria-labelledby="open-h">
     <div class="group-head">
-      <h2 class="h2" id="open-h">Open-problem proofs &amp; disproofs</h2>
+      <h2 class="h2" id="open-h">Left to Solve open-problem notes</h2>
       <p class="muted">
         Machine-checked Lean 4 proofs and counterexamples for conjectures listed as open on Left to Solve, including
         standalone Lean 4 developments. Each note states exact scope, verification status, and relation to prior work.

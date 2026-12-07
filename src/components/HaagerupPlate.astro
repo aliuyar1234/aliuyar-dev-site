@@ -18,8 +18,8 @@ const { compact = false } = Astro.props;
 
 const haagerupConj = 1.4045759347;
 
-// Panel A: Zoomed upper-bound progression (1.40446 to 1.40496) across stages
-const P = { x0: 66, x1: 548, y0: 28, y1: 368, minY: 1.40446, maxY: 1.40496 };
+// Panel A: Zoomed upper-bound milestones (1.40445 to 1.40496, uniform 0.00010 tick spacing)
+const P = { x0: 66, x1: 548, y0: 28, y1: 368, minY: 1.40445, maxY: 1.40496 };
 const py = (v: number) =>
   +(P.y1 - ((v - P.minY) / (P.maxY - P.minY)) * (P.y1 - P.y0)).toFixed(1);
 
@@ -36,16 +36,13 @@ const prePath = stages
   .map((s, i) => `${i === 0 ? "M" : "L"} ${s.x} ${py(s.val)}`)
   .join(" ");
 
-const crossPath = [
-  `M ${stages[1].x} ${py(stages[1].val)}`,
-  `L ${stages[2].x} ${py(stages[2].val)}`,
-  `L ${stages[3].x} ${py(stages[3].val)}`,
-].join(" ");
+const crossPath = `M ${stages[1].x} ${py(stages[1].val)} L ${stages[2].x} ${py(stages[2].val)}`;
+const refinePath = `M ${stages[2].x} ${py(stages[2].val)} L ${stages[3].x} ${py(stages[3].val)}`;
 
 const conjY = py(haagerupConj);
 const r3Y = py(1.4045024);
 
-const yTicks = [1.40495, 1.40485, 1.40475, 1.40465, 1.40455, 1.40446];
+const yTicks = [1.40495, 1.40485, 1.40475, 1.40465, 1.40455, 1.40445];
 
 // Panel B: Exact zoomed horizontal scale (1.404490 to 1.404595) showing clearance below Haagerup
 const Z = { x0: 20, x1: 424, minX: 1.404490, maxX: 1.404595 };
@@ -58,7 +55,7 @@ const witnesses = [
     file: "Disproof.lean",
     val: 1.4045700,
     fmt: "1.40457",
-    delta: "-5.93 × 10⁻⁶",
+    delta: "−5.93 × 10⁻⁶",
     y: 78,
     lead: true,
   },
@@ -67,7 +64,7 @@ const witnesses = [
     file: "verify_harmonic_witness.py",
     val: 1.404552401,
     fmt: "1.4045525",
-    delta: "-2.35 × 10⁻⁵",
+    delta: "−2.35 × 10⁻⁵",
     y: 128,
     lead: false,
   },
@@ -76,7 +73,7 @@ const witnesses = [
     file: "verify_r3.py",
     val: 1.404502384,
     fmt: "1.4045024",
-    delta: "-7.35 × 10⁻⁵",
+    delta: "−7.35 × 10⁻⁵",
     y: 178,
     lead: false,
   },
@@ -99,8 +96,8 @@ const conjX = zx(haagerupConj);
   <div class="hp-grid">
     <div class="hp-panel hp-panel-chart">
       <div class="hp-subhead mono">
-        <span>A · UPPER-BOUND PROGRESSION</span>
-        <span class="muted">1987 TO DEC 2026</span>
+        <span>A · CERTIFIED UPPER BOUNDS</span>
+        <span class="muted">MILESTONES (NOT TO TIME SCALE)</span>
       </div>
 
       <div class="hp-chart-wrap">
@@ -108,7 +105,7 @@ const conjX = zx(haagerupConj);
           class="hp-svg"
           viewBox="0 0 564 404"
           role="img"
-          aria-label="Plot of K_G^C upper bounds dropping from Haagerup (1987) 1.404909 and Heilman-Jones-Malavolta (Sept 2026) 1.404899 through Haagerup's conjectured value 1.404576 down to 1.404502 (Dec 2026)."
+          aria-label="Plot of K_G^C upper bounds dropping from Haagerup (1987) 1.404910 and Heilman-Jones-Malavolta (Sept 2026) 1.404899 through Haagerup's conjectured value 1.404576 down to Lean 4 1.40457 and exact certificate 1.4045024 (Dec 2026)."
         >
           {/* Shaded disproof region strictly below Haagerup's 1987 conjecture */}
           <rect
@@ -145,23 +142,24 @@ const conjX = zx(haagerupConj);
             HAAGERUP (1987) · γ†⁻¹ = 1.4045759
           </text>
 
-          {/* Trajectory lines */}
+          {/* Milestone connectors (dashed between same-month Dec '26 methods) */}
           <path class="hp-line" d={prePath} />
           <path class="hp-line-pass" d={crossPath} />
+          <path class="hp-line-refine" d={refinePath} />
 
           {/* Clearance bracket at exact cert (cleanly to the right of the curve) */}
           <line class="hp-margin-bar" x1={stages[3].x + 12} y1={conjY} x2={stages[3].x + 12} y2={r3Y} />
           <line class="hp-margin-bar" x1={stages[3].x + 8} y1={conjY} x2={stages[3].x + 16} y2={conjY} />
           <line class="hp-margin-bar" x1={stages[3].x + 8} y1={r3Y} x2={stages[3].x + 16} y2={r3Y} />
           <text class="hp-margin-txt" x={stages[3].x + 19} y={(conjY + r3Y) / 2 + 3} text-anchor="start">
-            -7.35×10⁻⁵
+            −7.35 × 10⁻⁵
           </text>
 
           {/* Nodes & labels */}
           {stages.map((s) => {
             const y = py(s.val);
             const tx = s.key === "exact" ? s.x - 10 : s.key === "lean" ? s.x - 10 : s.x;
-            const ty = s.key === "exact" ? y + 4 : s.key === "lean" ? y + 18 : y - 10;
+            const ty = s.key === "exact" ? y + 11 : s.key === "lean" ? y + 18 : y - 10;
             const anchor = s.key === "exact" || s.key === "lean" ? "end" : "middle";
             return (
               <g>
@@ -274,7 +272,7 @@ const conjX = zx(haagerupConj);
         </div>
         <div>
           <dt class="muted">Kernel audit</dt>
-          <dd>1,361 modules · 30,562 lines · 369,448 declarations · leanchecker exit 0 (2h 57m)</dd>
+          <dd>1,361 modules (incl. Mathlib) · 30,562 proof lines · 369,448 declarations · leanchecker exit 0 (2h 57m)</dd>
         </div>
         <div>
           <dt class="muted">Exact certs</dt>
@@ -321,13 +319,6 @@ const conjX = zx(haagerupConj);
     align-items: center;
     gap: 6px 8px;
     color: var(--strong);
-  }
-  .hp-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--pass);
-    flex: none;
   }
   .hp-delta { color: var(--muted); }
   .hp-bb { font-family: var(--sans); }
@@ -444,6 +435,13 @@ const conjX = zx(haagerupConj);
     fill: none;
     stroke: var(--pass);
     stroke-width: 2.1;
+  }
+  .hp-line-refine {
+    fill: none;
+    stroke: var(--pass);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+    opacity: 0.8;
   }
   .hp-margin-bar {
     stroke: var(--pass);
