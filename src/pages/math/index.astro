@@ -44,7 +44,10 @@ const erdos599Lean = `theorem erdos_599.variants.aharoni_berger :
         (∀ i, ∃! v, v ∈ S ∧ v ∈ (p i).support) ∧
         (∀ a' ∈ A, ∀ b' ∈ B, ∀ q : G.Walk a' b', q.IsPath → ∃ v ∈ q.support, v ∈ S)`;
 
-const leadTableMeta: Record<string, { result: string; prior: string; summary?: string }> = {
+const leadTableMeta: Record<
+  string,
+  { result: string; prior: string; summary?: string; epadUrl?: string; epadLabel?: string }
+> = {
   "haagerup-complex-grothendieck-disproof": {
     result: "K<sub>G</sub><sup>ℂ</sup> &le; 1.40457 &lt; &gamma;<sup>&dagger;&minus;1</sup> (Lean 4) &middot; 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024",
     prior: "Haagerup (1987) conjecture 1.4045759; upper 1.4048986 (HJM, 2026)",
@@ -53,9 +56,11 @@ const leadTableMeta: Record<string, { result: string; prior: string; summary?: s
   },
   "covering-systems-minimum-modulus-13224": {
     result: "min modulus m &le; 13,224 (zero Mathlib)",
-    prior: "10<sup>16</sup> (Hough, 2015); 615,999 (BBMST, 2022); 13,999 / 13,278 (Dai–Li–Li–Yi, Nov. 2026)",
+    prior: "10<sup>16</sup> (Hough, 2015); 615,999 (BBMST, 2022); 13,999 theorem / 13,278 remark (Dai–Li–Li–Yi, Nov. 2026)",
     summary:
-      "Tightens the minimum-modulus bound for finite distinct covering systems of the integers from 13,278 to m &le; 13,224 in pure core Lean&nbsp;4 without Mathlib (12,392 modules across three compressed release archives).",
+      "Tightens the minimum-modulus bound for finite distinct covering systems of the integers to m &le; 13,224 in pure core Lean&nbsp;4 without Mathlib (12,392 modules across three compressed release archives; Lean statement and C++ boundary check reproduced on Erdős Problem a Day #2).",
+    epadUrl: "https://erdosproblemaday.com/problem/2",
+    epadLabel: "EPAD #2",
   },
   "marton-pfr-exponent-below-5": {
     result: "C<sub>18</sub> &le; 4.9980864 &lt; 5 &middot; c<sub>KL</sub> &lt; 4",
@@ -65,15 +70,19 @@ const leadTableMeta: Record<string, { result: string; prior: string; summary?: s
   },
   "erdos-minimum-overlap-bound": {
     result: "&mu; &ge; 0.380635951724713 (continuous &amp; all finite N)",
-    prior: "0.379005 published (White, 2022); 0.3806359419 (Samar, Dec. 2026); 0.380927 upper (Haugland, 2016)",
+    prior: "0.379005 published (White, 2022); 0.3806359419 (Samar, Dec. 2026); later 0.38063623 (Samar, Dec. 7); 0.380927 upper (Haugland, 2016)",
     summary:
-      "Certifies both the continuous minimum-overlap lower bound &mu; &ge; 380635951724713/10<sup>15</sup> and the uniform all-N finite discrete inequality (760 modules).",
+      "Certifies both the continuous minimum-overlap lower bound &mu; &ge; 380635951724713/10<sup>15</sup> and the uniform all-N finite discrete inequality (760 modules). Held the best known lower bound for ~36 hours (Dec. 5–7) until Samar's 0.38063623; finite statement and Python verifier reproduced on Erdős Problem a Day #36.",
+    epadUrl: "https://erdosproblemaday.com/day/36-minimum-overlap-reader-bound-checked-and-the-record-race",
+    epadLabel: "EPAD #36",
   },
   "edge-folkman-652": {
     result: "F<sub>e</sub>(3,3;4) &le; 652 (zero Mathlib)",
     prior: "786 published (LRX, 2012); 483 preprint (Dhir, Nov. 2026)",
     summary:
-      "First machine-checked bound below the published 786: constructs a 652-vertex K<sub>4</sub>-free graph forcing a monochromatic triangle in every 2-edge-coloring (pure core Lean&nbsp;4, zero Mathlib, 456 modules; v1 certificate also checked on Erdős Problem a Day #582).",
+      "First machine-checked bound below the published 786: constructs a 652-vertex K<sub>4</sub>-free graph forcing a monochromatic triangle in every 2-edge-coloring (pure core Lean&nbsp;4, zero Mathlib, 456 modules; v2.1 Lean proof independently built and verified from source on Erdős Problem a Day #582).",
+    epadUrl: "https://erdosproblemaday.com/day/582-edge-folkman-number-at-most-483-three-new-bounds-checked",
+    epadLabel: "EPAD #582 ✓",
   },
   "tuza-conjecture-below-27-10": {
     result: "&tau;(G) &le; 2.6999613 &nu;(G) &lt; 2.70 &nu;(G)",
@@ -201,6 +210,9 @@ const jsonLd = {
                 {p.doi && (
                   <a class="link" href={mathDoiUrl(p.doi)} target="_blank" rel="noreferrer">DOI</a>
                 )}
+                {meta?.epadUrl && (
+                  <a class="link" href={meta.epadUrl} target="_blank" rel="noreferrer">{meta.epadLabel ?? "EPAD"}</a>
+                )}
               </p>
             </div>
           </li>
@@ -231,7 +243,8 @@ const jsonLd = {
           <dd>
             Proofs and search certificates are constructed with AI-assisted optimization and formalization pipelines
             designed and directed by the author, using the Lean kernel as a deterministic verifier. All original
-            preprints await independent peer review.
+            preprints await independent journal peer review; public external checks on Erdős Problem a Day are linked
+            directly on #2, #36, and #582.
           </dd>
         </div>
         <div>
@@ -280,6 +293,9 @@ const jsonLd = {
                 <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">{p.leanLines > 0 ? "Lean 4" : "Code"}</a>
                 {p.doi && (
                   <a class="link" href={mathDoiUrl(p.doi)} target="_blank" rel="noreferrer">DOI</a>
+                )}
+                {meta?.epadUrl && (
+                  <a class="link" href={meta.epadUrl} target="_blank" rel="noreferrer">{meta.epadLabel ?? "EPAD"}</a>
                 )}
               </p>
             </div>

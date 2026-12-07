@@ -105,6 +105,22 @@ theorem marton_covering_strict_exponent
       Nat.card H ≤ A.card ∧ A ⊆ T + points H ∧
         (T.card : ℝ) ≤ 2 * (((A + A).card : ℝ) / A.card) ^ coveringExponent`;
 
+const epadReviewLinks: Record<string, { url: string; label: string }> = {
+  "edge-folkman-652": {
+    url: "https://erdosproblemaday.com/day/582-edge-folkman-number-at-most-483-three-new-bounds-checked",
+    label: "Erdős Problem a Day #582 (verified from source)",
+  },
+  "erdos-minimum-overlap-bound": {
+    url: "https://erdosproblemaday.com/day/36-minimum-overlap-reader-bound-checked-and-the-record-race",
+    label: "Erdős Problem a Day #36 (partial check)",
+  },
+  "covering-systems-minimum-modulus-13224": {
+    url: "https://erdosproblemaday.com/problem/2",
+    label: "Erdős Problem a Day #2 (partial check)",
+  },
+};
+const epadReview = epadReviewLinks[paper.slug];
+
 const coveringSystemsLeanSnippet = `theorem CoveringSystems.erdos_minimum_modulus_le_13224
     (S : List (Nat × Int))
     (hmod : ∀ p ∈ S, 1 < p.1)
@@ -202,6 +218,9 @@ const jsonLd = isOriginal
       <div class="actions">
         <a class="btn" href={paper.pdfUrl}>{isOriginal ? "Read the paper (PDF)" : "Read technical note (PDF)"}</a>
         <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">{hasLean ? "Inspect Lean 4 source" : "Inspect source & verifiers"}</a>
+        {epadReview && (
+          <a class="link" href={epadReview.url} target="_blank" rel="noreferrer">{epadReview.label}</a>
+        )}
         {!isOriginal && <a class="link" href={mathSummary.compendiumPdfUrl}>Full Compendium (PDF)</a>}
       </div>
 

@@ -249,7 +249,7 @@
         "bellman-recursion"
       ],
       "credits": "Builds on the distortion method of Balister, Bollobás, Morris, Sahasrabudhe, and Tiba (arXiv:1811.03547) and the directionally convex comparison framework of Dai, Li, Li, and Yi (arXiv:2611.15110); multi-tier backward saving recurrences, conditional stopping, C++20 directed-integer engine, certificate compression reductions, and pure core Lean 4.34.0 formalization produced with AI coding agents directed and audited by Ali Uyar (December 2026).",
-      "statusNote": "Unconditionally proved end-to-end in pure core Lean 4.34.0 + leanchecker (CoveringSystems.erdos_minimum_modulus_le_13224, zero Mathlib, 12,392 modules, 1,117,546 audited declarations, standard axioms only, concept DOI 10.5281/zenodo.24852170); manuscript submitted to Journal of Automated Reasoning (December 2026) and Erdős Problem a Day #2; companion v1 C++20 directed-integer certificate preserved locally.",
+      "statusNote": "Unconditionally proved end-to-end in pure core Lean 4.34.0 + leanchecker (CoveringSystems.erdos_minimum_modulus_le_13224, zero Mathlib, 12,392 modules, 1,117,546 audited declarations, standard axioms only, concept DOI 10.5281/zenodo.24852170). Independently checked (PARTIAL) on Erdős Problem a Day #2 (Dec. 7, 2026): exported Lean theorem statement confirmed exact and certify_r4.cpp reproduced at the sharp K = 13,225 / 13,224 boundary (12,392-module Lean build not run on their shared machine). Manuscript submitted to Journal of Automated Reasoning (December 2026).",
       "doi": "10.5281/zenodo.24908412"
     },
     {
@@ -934,7 +934,7 @@
         "gershgorin"
       ],
       "credits": "Builds directly on the pinned 19-interval random-offset certificate of J. P. Samar (MIT) and the frameworks of Sonny (CC BY 4.0) and Flash631; moving-grid variance proof, exact spin-margin extraction, 24× lag refinement, exact verifiers, joint ablations, and the 760-file Lean 4 formalization produced with AI coding agents operated by Ali Uyar (December 2026).",
-      "statusNote": "Verified locally via Lean 4.34.0 lake build, Verify.lean (standard axioms only), standalone leanchecker replay across all 760 modules (exit 0), and independent standard-library Python exact certificate checker; submitted to Erdős Problem a Day #36; awaiting independent peer review.",
+      "statusNote": "Verified locally via Lean 4.34.0 lake build, Verify.lean (standard axioms only), standalone leanchecker replay across all 760 modules (exit 0), and exact Python certificate checker. Independently checked (PARTIAL) on Erdős Problem a Day #36 (Dec. 7, 2026): discrete_lower_bound confirmed as an exact finite statement and r2_verify.py reproduced at the sharp 15-digit threshold (Lean replay not run there); credited as the best known lower bound for ~36 hours from Dec. 5 until J. P. Samar's Dec. 7 0.38063623 entry. Formal journal peer review remains open.",
       "doi": "10.5281/zenodo.24864869"
     },
     {
@@ -1295,7 +1295,7 @@
         "computer-assisted"
       ],
       "credits": "Base graph: the circulant L(785,53) from Lu's family (L. Lu, SIAM J. Discrete Math. 2008). The 786-vertex graph and its 60-vertex apex neighborhood are due to Lange, Radziszowski and Xu (arXiv:1207.3750). The edge-graph MAX-CUT arrowing criterion is due to Dudek and Rödl (2008). No third-party Lean code was adapted, and there are no third-party contributions. The Lean proofs, searches and checkers were produced with AI coding agents operated by the author; the agent and model were not recorded.",
-      "statusNote": "Unconditionally proved end-to-end in pure core Lean 4.34.0 (Folkman.Solution.fe334_record : FolkmanUpper 652; zero Mathlib, 61,999 audited declarations, standalone leanchecker exit 0; concept DOI 10.5281/zenodo.24765043). Independently, Erdős Problem a Day #582 (Dec. 5, 2026) computationally verified the v1 spectral-rigidity certificate (v1 certificate only, not the v2 Lean build); formal journal peer review remains open.",
+      "statusNote": "Unconditionally proved end-to-end in pure core Lean 4.34.0 (Folkman.Solution.fe334_record : FolkmanUpper 652; zero Mathlib, 61,999 audited declarations, standalone leanchecker exit 0; concept DOI 10.5281/zenodo.24765043). Independently VERIFIED from source on Erdős Problem a Day #582 (Dec. 7, 2026): tag v2026.12-lean4 (commit 266cabb) built across all 460 jobs with standard axioms only, SHA-256 certificate match, bit-flip rejection, and an independent Lean derivation of the theorem from fe334_record (failing at 651). Formal journal peer review remains open.",
       "leanChecked": true,
       "doi": "10.5281/zenodo.24887817"
     },
