@@ -158,11 +158,11 @@ export const FLAGSHIP_LEAN_SLUGS = [
   "covering-systems-minimum-modulus-13224",
   "marton-pfr-exponent-below-5",
   "erdos-minimum-overlap-bound",
-  "edge-folkman-652",
 ];
 
 export const LEAD_ORIGINAL_SLUGS = [
   ...FLAGSHIP_LEAN_SLUGS,
+  "edge-folkman-652",
   "tuza-conjecture-below-27-10",
   "vizing-conjecture-domination-product",
   "ambidextrous-moving-sofa-1652",

@@ -23,25 +23,23 @@ const P = { x0: 66, x1: 548, y0: 28, y1: 368, minY: 1.40446, maxY: 1.40496 };
 const py = (v: number) =>
   +(P.y1 - ((v - P.minY) / (P.maxY - P.minY)) * (P.y1 - P.y0)).toFixed(1);
 
-// 6 evenly spaced x-positions for milestones (outward-rounded upper bounds, strictly valid)
+// 4 historical & certified milestones (outward-rounded upper bounds, strictly valid)
 const stages = [
-  { key: "h87", x: 92, val: 1.4049091, label: "1987", sub: "Haagerup", fmt: "1.404910", pass: false },
-  { key: "hjm", x: 178, val: 1.4048986, label: "Sep '26", sub: "HJM", fmt: "1.404899", pass: false },
-  { key: "r1", x: 262, val: 1.4046866, label: "Stage 1", sub: "Dec '26", fmt: "1.404687", pass: false },
-  { key: "r2", x: 342, val: 1.4045924, label: "Stage 2", sub: "Dec '26", fmt: "1.404593", pass: false },
-  { key: "lean", x: 412, val: 1.4045700, label: "Lean 4", sub: "uncond.", fmt: "1.4045700", pass: true },
-  { key: "r3", x: 474, val: 1.4045024, label: "Exact cert", sub: "Dec '26", fmt: "1.4045024", pass: true },
+  { key: "h87", x: 102, val: 1.4049091, label: "1987", sub: "Haagerup", fmt: "1.404910", pass: false },
+  { key: "hjm", x: 222, val: 1.4048986, label: "Sep '26", sub: "HJM", fmt: "1.404899", pass: false },
+  { key: "lean", x: 346, val: 1.4045700, label: "Lean 4", sub: "Dec '26", fmt: "1.40457", pass: true },
+  { key: "exact", x: 466, val: 1.4045024, label: "Exact cert", sub: "Dec '26", fmt: "1.4045024", pass: true },
 ];
 
 const prePath = stages
-  .slice(0, 4)
+  .slice(0, 2)
   .map((s, i) => `${i === 0 ? "M" : "L"} ${s.x} ${py(s.val)}`)
   .join(" ");
 
 const crossPath = [
-  `M ${stages[3].x} ${py(stages[3].val)}`,
-  `L ${stages[4].x} ${py(stages[4].val)}`,
-  `L ${stages[5].x} ${py(stages[5].val)}`,
+  `M ${stages[1].x} ${py(stages[1].val)}`,
+  `L ${stages[2].x} ${py(stages[2].val)}`,
+  `L ${stages[3].x} ${py(stages[3].val)}`,
 ].join(" ");
 
 const conjY = py(haagerupConj);
@@ -49,18 +47,18 @@ const r3Y = py(1.4045024);
 
 const yTicks = [1.40495, 1.40485, 1.40475, 1.40465, 1.40455, 1.40446];
 
-// Panel B: Exact zoomed horizontal scale (1.404495 to 1.404595) showing clearance below Haagerup
+// Panel B: Exact zoomed horizontal scale (1.404490 to 1.404595) showing clearance below Haagerup
 const Z = { x0: 20, x1: 424, minX: 1.404490, maxX: 1.404595 };
 const zx = (v: number) =>
   +(Z.x0 + ((v - Z.minX) / (Z.maxX - Z.minX)) * (Z.x1 - Z.x0)).toFixed(1);
 
 const witnesses = [
   {
-    name: "Full exact cert (Python/GMP)",
-    file: "verify_r3.py",
-    val: 1.404502384,
-    fmt: "1.4045024",
-    delta: "-7.35 × 10⁻⁵",
+    name: "Lean 4 kernel proof (96-bin)",
+    file: "Disproof.lean",
+    val: 1.4045700,
+    fmt: "1.40457",
+    delta: "-5.93 × 10⁻⁶",
     y: 78,
     lead: true,
   },
@@ -74,11 +72,11 @@ const witnesses = [
     lead: false,
   },
   {
-    name: "Lean 4 unconditional (96-bin)",
-    file: "Disproof.lean",
-    val: 1.4045700,
-    fmt: "1.4045700",
-    delta: "-5.93 × 10⁻⁶",
+    name: "Full exact cert (Python/GMP)",
+    file: "verify_r3.py",
+    val: 1.404502384,
+    fmt: "1.4045024",
+    delta: "-7.35 × 10⁻⁵",
     y: 178,
     lead: false,
   },
@@ -91,11 +89,10 @@ const conjX = zx(haagerupConj);
   aria-label="Complex Grothendieck constant upper-bound progression crossing strictly below Haagerup's 1987 conjectured value"
 >
   <header class="hp-head mono">
-    <span class="hp-title">PLATE · COMPLEX GROTHENDIECK CONSTANT K<sub>G</sub><sup>ℂ</sup></span>
+    <span class="hp-title">PLATE · COMPLEX GROTHENDIECK CONSTANT K<sub>G</sub><sup class="hp-bb">ℂ</sup></span>
     <span class="hp-status">
-      <span class="hp-dot" aria-hidden="true"></span>
-      <span class="num">1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024</span>
-      <span class="hp-delta num">(HAAGERUP 1987 DISPROVED)</span>
+      <span class="num">1.40095 &lt; K<sub>G</sub><sup class="hp-bb">ℂ</sup> &lt; 1.4045024</span>
+      <span class="hp-delta num">&middot; below &gamma;<sup>&dagger;&minus;1</sup></span>
     </span>
   </header>
 
@@ -139,7 +136,7 @@ const conjX = zx(haagerupConj);
           <line class="hp-axis" x1={P.x0} y1={P.y0} x2={P.x0} y2={P.y1} />
           <line class="hp-axis" x1={P.x0} y1={P.y1} x2={P.x1} y2={P.y1} />
           <text class="hp-axis-cap" x={P.x0} y={14}>
-            CERTIFIED UPPER BOUND ON K<tspan dy="2.5" font-size="7.5">G</tspan><tspan dy="-5" font-size="7.5">ℂ</tspan>
+            CERTIFIED UPPER BOUND ON K<tspan dy="2.5" font-size="7.5">G</tspan><tspan class="hp-bb" dy="-5" font-size="7.5">ℂ</tspan>
           </text>
 
           {/* Haagerup 1987 Conjecture threshold line */}
@@ -152,21 +149,20 @@ const conjX = zx(haagerupConj);
           <path class="hp-line" d={prePath} />
           <path class="hp-line-pass" d={crossPath} />
 
-          {/* Clearance bracket at R3 (cleanly to the right of the curve) */}
-          <line class="hp-margin-bar" x1={stages[5].x + 12} y1={conjY} x2={stages[5].x + 12} y2={r3Y} />
-          <line class="hp-margin-bar" x1={stages[5].x + 8} y1={conjY} x2={stages[5].x + 16} y2={conjY} />
-          <line class="hp-margin-bar" x1={stages[5].x + 8} y1={r3Y} x2={stages[5].x + 16} y2={r3Y} />
-          <text class="hp-margin-txt" x={stages[5].x + 19} y={(conjY + r3Y) / 2 + 3} text-anchor="start">
+          {/* Clearance bracket at exact cert (cleanly to the right of the curve) */}
+          <line class="hp-margin-bar" x1={stages[3].x + 12} y1={conjY} x2={stages[3].x + 12} y2={r3Y} />
+          <line class="hp-margin-bar" x1={stages[3].x + 8} y1={conjY} x2={stages[3].x + 16} y2={conjY} />
+          <line class="hp-margin-bar" x1={stages[3].x + 8} y1={r3Y} x2={stages[3].x + 16} y2={r3Y} />
+          <text class="hp-margin-txt" x={stages[3].x + 19} y={(conjY + r3Y) / 2 + 3} text-anchor="start">
             -7.35×10⁻⁵
           </text>
 
           {/* Nodes & labels */}
           {stages.map((s) => {
             const y = py(s.val);
-            const isRightAnchor = s.key === "r1" || s.key === "r2";
-            const tx = s.key === "r3" ? s.x - 10 : s.key === "lean" ? s.x - 10 : isRightAnchor ? s.x + 8 : s.x;
-            const ty = s.key === "r3" ? y + 4 : s.key === "lean" ? y + 16 : isRightAnchor ? y - 6 : y - 10;
-            const anchor = s.key === "r3" || s.key === "lean" ? "end" : isRightAnchor ? "start" : "middle";
+            const tx = s.key === "exact" ? s.x - 10 : s.key === "lean" ? s.x - 10 : s.x;
+            const ty = s.key === "exact" ? y + 4 : s.key === "lean" ? y + 18 : y - 10;
+            const anchor = s.key === "exact" || s.key === "lean" ? "end" : "middle";
             return (
               <g>
                 <line class="hp-tick-mark" x1={s.x} y1={P.y1} x2={s.x} y2={P.y1 + 4} />
@@ -182,12 +178,12 @@ const conjX = zx(haagerupConj);
                   {s.sub}
                 </text>
 
-                {s.key === "r3" && <circle class="hp-node-ring" cx={s.x} cy={y} r="6.5" />}
+                {s.key === "lean" && <circle class="hp-node-ring" cx={s.x} cy={y} r="6.5" />}
                 <circle
                   class={s.pass ? "hp-node-pass" : "hp-node"}
                   cx={s.x}
                   cy={y}
-                  r={s.key === "r3" ? 3.8 : 3}
+                  r={s.key === "lean" ? 3.8 : 3.2}
                 />
                 <text
                   class={s.pass ? "hp-val-pass" : "hp-val-strong"}
@@ -220,7 +216,7 @@ const conjX = zx(haagerupConj);
           class="hp-svg"
           viewBox="0 0 444 226"
           role="img"
-          aria-label="Comparison of three certified upper bounds strictly below Haagerup's 1.404575935 conjecture: full R3 certificate 1.4045024, 96-bin harmonic witness 1.4045525, and unconditional Lean 4 disproof 1.4045700."
+          aria-label="Comparison of three certified upper bounds strictly below Haagerup's 1.404575935 conjecture: Lean 4 kernel proof 1.40457, 96-bin harmonic witness 1.4045525, and full exact certificate 1.4045024."
         >
           {/* Shaded strictly-below-conjecture half-plane */}
           <rect class="hp-disproof-band" x={Z.x0} y={24} width={conjX - Z.x0} height={178} />
@@ -274,7 +270,7 @@ const conjX = zx(haagerupConj);
       <dl class="hp-ledger small mono">
         <div>
           <dt class="muted">Lean 4.34.0</dt>
-          <dd class="strong">haagerup_conjecture_disproof · K<sub>G</sub><sup>ℂ</sup> ≤ 140457/100000 &lt; γ†⁻¹ · 0 hypotheses</dd>
+          <dd class="strong">haagerup_conjecture_disproof · K<sub>G</sub><sup class="hp-bb">ℂ</sup> ≤ 140457/100000 &lt; γ†⁻¹ · 0 hypotheses</dd>
         </div>
         <div>
           <dt class="muted">Kernel audit</dt>
@@ -282,16 +278,16 @@ const conjX = zx(haagerupConj);
         </div>
         <div>
           <dt class="muted">Exact certs</dt>
-          <dd>1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.404502384 (exact Python + C++17/GMP, outside Lean)</dd>
+          <dd>1.40095 &lt; K<sub>G</sub><sup class="hp-bb">ℂ</sup> &lt; 1.404502384 (exact Python + C++17/GMP, outside Lean)</dd>
         </div>
       </dl>
     </div>
   </div>
 
   <figcaption class="hp-foot small">
-    Unconditional Lean 4.34.0 + Mathlib disproof: <code>Grothendieck.haagerup_conjecture_disproof</code> (zero extra
-    hypotheses) proves K<sub>G</sub><sup>ℂ</sup> ≤ 140457/100000 = 1.404570 &lt; γ<sub>†</sub><sup>−1</sup> and
-    γ<sub>†</sub><sup>−1</sup> ∈ (1.4045758, 1.4045760) across 1,361 modules and 369,448 audited declarations
+    Lean 4.34.0 + Mathlib proof: <code>Grothendieck.haagerup_conjecture_disproof</code> (zero extra hypotheses)
+    proves K<sub>G</sub><sup>ℂ</sup> ≤ 140457/100000 = 1.40457 &lt; γ<sup>†−1</sup> and
+    γ<sup>†−1</sup> ∈ (1.4045758, 1.4045760) across 1,361 modules and 369,448 audited declarations
     (<code>leanchecker</code> exit 0, standard axioms only). Separately, exact integer and outward rational arithmetic
     (Python + C++17/GMP) certifies the sharper two-sided enclosure 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt;
     1.404502384 and compact witnesses.
@@ -333,7 +329,8 @@ const conjX = zx(haagerupConj);
     background: var(--pass);
     flex: none;
   }
-  .hp-delta { color: var(--pass); }
+  .hp-delta { color: var(--muted); }
+  .hp-bb { font-family: var(--sans); }
 
   .hp-grid {
     display: grid;

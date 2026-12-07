@@ -116,34 +116,33 @@ const profile = {
     <ul class="hl-list">
       <li class="hl-row">
         <span class="hl-lead num">K<sub>G</sub><sup>ℂ</sup> &le; 1.40457 &lt; &gamma;<sup>&dagger;&minus;1</sup></span>
-        <span class="hl-mid">Unconditional Lean 4.34.0 disproof of Haagerup's 1987 conjecture (zero hypotheses, 1,361 modules, leanchecker exit 0); exact enclosure 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024</span>
+        <span class="hl-mid">Disproves Haagerup's 1987 complex Grothendieck conjecture in Lean&nbsp;4.34.0 (1,361 modules); exact enclosure 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024</span>
         <span class="hl-links small">
           {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>paper</a>}
           {haagerupPaper && <a class="link" href={haagerupPaper.pdfUrl}>PDF</a>}
-          <a class="link" href="/math/#results">5 flagships</a>
+          <a class="link" href="/math/#results">4 Lean 4 results</a>
         </span>
       </li>
       <li class="hl-row">
         <span class="hl-lead num">m &le; 13,224 (Erdős #2)</span>
-        <span class="hl-mid">Pure core Lean 4.34.0 proof of Erdős's covering-system minimum modulus (zero Mathlib, 12,392 modules, leanchecker exit 0; submitted to <i>Journal of Automated Reasoning</i>)</span>
+        <span class="hl-mid">Tightens the covering-system minimum modulus bound (Hough 2015) in pure core Lean&nbsp;4.34.0 (zero Mathlib, 12,392 modules)</span>
         <span class="hl-links small">
           {coveringPaper && <a class="link" href={`/math/${coveringPaper.slug}/`}>paper</a>}
           {coveringPaper && <a class="link" href={coveringPaper.pdfUrl}>PDF</a>}
         </span>
       </li>
       <li class="hl-row">
-        <span class="hl-lead num">C<sub>18</sub> &lt; 5 &middot; &mu; &ge; 0.380636</span>
-        <span class="hl-mid">Unconditional Lean 4.34.0 bounds (leanchecker exit 0) on Marton/PFR over 𝔽<sub>2</sub><sup>n</sup> and Erdős's minimum overlap (#36), alongside pure-core edge Folkman F<sub>e</sub>(3,3;4) &le; 652</span>
+        <span class="hl-lead num">Marton/PFR &lt; 5</span>
+        <span class="hl-mid">Covering constant C<sub>18</sub> &le; 4.9980864 &lt; 5 and c<sub>KL</sub> &lt; 4 over 𝔽<sub>2</sub><sup>n</sup> in Lean&nbsp;4.34.0, alongside Erdős #36 minimum overlap (&mu; &ge; 0.380635)</span>
         <span class="hl-links small">
           {martonPaper && <a class="link" href={`/math/${martonPaper.slug}/`}>Marton &lt; 5</a>}
           {overlapPaper && <a class="link" href={`/math/${overlapPaper.slug}/`}>Overlap</a>}
-          {folkmanPaper && <a class="link" href={`/math/${folkmanPaper.slug}/`}>Folkman 652</a>}
           <a class="link" href="/math/">all {originalMathPapers.length} papers</a>
         </span>
       </li>
       <li class="hl-row">
         <span class="hl-lead">Shared semantic signal</span>
-        <span class="hl-mid">fMRI, 94 listeners, 3 languages across XLM-R and NLLB-200</span>
+        <span class="hl-mid">In fMRI across 94 listeners and 3 languages, the shared component predicts semantic cortex better than language-specific residuals in 6/6 tests (XLM-R, NLLB-200)</span>
         <span class="hl-links small">
           <a class="link" href="/research/language-neutral-or-language-specific/">paper 1</a>
           <a class="link" href="/research/inside-the-multilingual-transformer/">paper 2</a>
@@ -156,25 +155,21 @@ const profile = {
     <header class="flag-head">
       <h2 class="h2" id="formal-math">Formal mathematics and machine-checked proofs</h2>
       <p class="lede">
-        Five unconditional Lean 4.34.0 proofs verified end-to-end by <code>leanchecker</code>—including Haagerup's
-        1987 conjecture and two zero-Mathlib pure-core proofs—plus exact certificates and landmark formalizations.
+        Machine-checked Lean&nbsp;4.34.0 proofs built with AI-assisted search pipelines and checked by Lean's external
+        kernel checker (<code>leanchecker</code>, standard axioms only), alongside exact certificates and formalizations
+        of published theorems.
       </p>
     </header>
     <div class="flag-body">
       <ol class="flag-qs">
         <li class="flag-text">
-          <p class="flag-q"><span class="pn num">1</span><span>Can exact certificates and Lean 4 settle decades-old open bounds?</span></p>
+          <p class="flag-q"><span class="pn num">1</span><span>Can exact certificates and Lean&nbsp;4 improve decades-old open bounds?</span></p>
           <p>
-            On the complex Grothendieck constant, an unconditional Lean 4 + Mathlib proof
-            (<code>Grothendieck.haagerup_conjecture_disproof</code>, zero extra hypotheses, 1,361 modules,
-            <code>leanchecker</code> exit 0) refutes Haagerup's 1987 conjecture (K<sub>G</sub><sup>ℂ</sup> &le;
-            140457/100000 &lt; 1.4045759), while exact integer and outward rational certificates sharpen the
-            two-sided enclosure to 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024. End-to-end Lean 4.34.0 proofs
-            (<code>leanchecker</code> exit 0) also establish Erdős's minimum covering modulus m &le; 13,224 (pure core
-            Lean 4, zero Mathlib, 12,392 modules; submitted to <i>Journal of Automated Reasoning</i>), Marton/PFR below
-            5, Erdős's minimum overlap bound 0.38063595, edge Folkman F<sub>e</sub>(3,3;4) &le; 652 (pure core Lean 4,
-            zero Mathlib), Hadwiger illumination H<sub>4</sub> &le; 92, the ambidextrous moving sofa bound 1.652, and
-            intersecting Ryser at r = 6; exact Farkas certificates further push Tuza below 2.70 and Vizing to 0.6985.
+            In Lean&nbsp;4.34.0, kernel-checked proofs refute Haagerup's 1987 complex Grothendieck conjecture, tighten
+            Erdős's covering-system minimum modulus to m &le; 13,224 (zero Mathlib, 12,392 modules), push the
+            Marton/PFR covering constant below 5, and certify Erdős's minimum overlap bound at &mu; &ge; 0.380635.
+            Further Lean&nbsp;4 proofs and exact Farkas certificates sharpen bounds on edge Folkman, Tuza, Vizing,
+            Hadwiger illumination, the ambidextrous moving sofa, and intersecting Ryser at r = 6.
           </p>
           <p class="inline-links small">
             {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>Haagerup disproof</a>}
@@ -183,19 +178,16 @@ const profile = {
             {overlapPaper && <a class="link" href={`/math/${overlapPaper.slug}/`}>Minimum overlap</a>}
             {folkmanPaper && <a class="link" href={`/math/${folkmanPaper.slug}/`}>Folkman 652</a>}
             {ryserPaper && <a class="link" href={`/math/${ryserPaper.slug}/`}>Ryser r = 6</a>}
-            {mathSummary.boundsRepoUrl && (
-              <a class="link" href={mathSummary.boundsRepoUrl} target="_blank" rel="noreferrer">verified-math-bounds</a>
-            )}
-            <a class="link" href={mathSummary.originalRepoUrl} target="_blank" rel="noreferrer">verified-combinatorics</a>
+            <a class="link" href="/math/#method">Method</a>
           </p>
         </li>
 
         <li class="flag-text">
           <p class="flag-q"><span class="pn num">2</span><span>What published theorems have been formalized against external statements?</span></p>
           <p>
-            Direct Lean 4 proofs of major published theorems—including Aharoni and Berger's infinite Menger theorem
+            Direct Lean&nbsp;4 proofs of published theorems, including Aharoni and Berger's infinite Menger theorem
             (<i>Inventiones Mathematicae</i>, 2009), Gromov's polynomial growth theorem, and the Guth-Katz distinct
-            distances bound (<i>Annals of Mathematics</i>, 2015)—checked against external
+            distances bound (<i>Annals of Mathematics</i>, 2015), checked against external
             <code>FormalConjectures</code> statements via independent Lean CI (Left to Solve). Every proof uses only
             Lean's three standard axioms, with external code contributions credited per entry.
           </p>

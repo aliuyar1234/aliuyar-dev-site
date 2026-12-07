@@ -26,7 +26,7 @@ import {
 
 const title = "Mathematics and Lean 4 Verification | Ali Uyar";
 const description =
-  "Five unconditional Lean 4.34.0 + leanchecker proofs—disproving Haagerup's 1987 complex Grothendieck conjecture, bounding Erdős covering systems m ≤ 13,224 (pure Lean 4, zero Mathlib), Marton/PFR < 5, Erdős minimum overlap, and edge Folkman ≤ 652—within a verified mathematics archive.";
+  "Machine-checked Lean 4.34.0 results on open problems (Haagerup's 1987 complex Grothendieck conjecture, Erdős covering systems m ≤ 13,224 without Mathlib, Marton/PFR < 5, and Erdős minimum overlap), alongside formalizations of published theorems and exact certificates.";
 
 const covering13224Lean = `theorem CoveringSystems.erdos_minimum_modulus_le_13224
     (S : List (Nat × Int))
@@ -46,34 +46,34 @@ const erdos599Lean = `theorem erdos_599.variants.aharoni_berger :
 
 const leadTableMeta: Record<string, { result: string; prior: string; summary?: string }> = {
   "haagerup-complex-grothendieck-disproof": {
-    result: "K<sub>G</sub><sup>ℂ</sup> &le; 1.404570 &lt; &gamma;<sup>&dagger;&minus;1</sup> (Lean 4) &middot; 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024",
+    result: "K<sub>G</sub><sup>ℂ</sup> &le; 1.40457 &lt; &gamma;<sup>&dagger;&minus;1</sup> (Lean 4) &middot; 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024",
     prior: "Haagerup (1987) conjecture 1.4045759; upper 1.4048986 (HJM, 2026)",
     summary:
-      "Unconditionally disproves Haagerup's 1987 conjecture in Lean&nbsp;4.34.0 (zero extra hypotheses, 1,361 modules, leanchecker exit&nbsp;0) and certifies the sharper two-sided enclosure 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024 in exact arithmetic.",
+      "Refutes Haagerup's 1987 conjecture with zero extra hypotheses (1,361 modules); standalone exact Python and C++17/GMP certificates sharpen the two-sided enclosure to 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024.",
   },
   "covering-systems-minimum-modulus-13224": {
-    result: "min modulus m &le; 13,224 (pure Lean 4, 0 Mathlib &middot; JAR submitted)",
-    prior: "615,999 (BBMST, 2022); 13,999 / 13,278 (Dai–Li–Li–Yi, Nov. 2026)",
+    result: "min modulus m &le; 13,224 (zero Mathlib)",
+    prior: "10<sup>16</sup> (Hough, 2015); 615,999 (BBMST, 2022); 13,999 / 13,278 (Dai–Li–Li–Yi, Nov. 2026)",
     summary:
-      "Proves unconditionally in pure core Lean&nbsp;4.34.0 (zero Mathlib, 12,392 modules, leanchecker exit&nbsp;0) that every finite distinct covering system of the integers has minimum modulus at most 13,224. Submitted to <i>Journal of Automated Reasoning</i>.",
+      "Tightens the minimum-modulus bound for finite distinct covering systems of the integers to m &le; 13,224 in pure core Lean&nbsp;4 without Mathlib (12,392 modules, 84.6 MiB compressed release archive).",
   },
   "marton-pfr-exponent-below-5": {
-    result: "C<sub>18</sub> &le; 4.9980864 &lt; 5 &middot; c<sub>KL</sub> &lt; 4 (Lean 4)",
+    result: "C<sub>18</sub> &le; 4.9980864 &lt; 5 &middot; c<sub>KL</sub> &lt; 4",
     prior: "12 (GGMT, 2025); 9 (Liao, 2024); 5.2868 (Song & Yue, 2026)",
     summary:
-      "Formalizes and machine-checks end-to-end in Lean&nbsp;4.34.0 (1,562 modules, leanchecker exit&nbsp;0) the sub-five Marton covering exponent C<sub>18</sub> &le; 4.998086352 &lt; 5 and universal KL constant c<sub>KL</sub> &lt; 4 over 𝔽<sub>2</sub><sup>n</sup>.",
+      "Establishes the sub-five Marton covering constant C<sub>18</sub> &le; 4.998086352 &lt; 5 and universal KL bound c<sub>KL</sub> &lt; 4 over 𝔽<sub>2</sub><sup>n</sup> (1,562 modules).",
   },
   "erdos-minimum-overlap-bound": {
-    result: "&mu; &ge; 0.380635951724713, continuous &amp; all finite N (Lean 4)",
+    result: "&mu; &ge; 0.380635951724713 (continuous &amp; all finite N)",
     prior: "0.379005 (White, 2022); 0.380876 upper (Haugland)",
     summary:
-      "Formalizes and machine-checks end-to-end in Lean&nbsp;4.34.0 (760 modules, leanchecker exit&nbsp;0) both the continuous lower bound &mu; &ge; 380635951724713/10<sup>15</sup> and the uniform all-N finite discrete inequality.",
+      "Certifies both the continuous minimum-overlap lower bound &mu; &ge; 380635951724713/10<sup>15</sup> and the uniform all-N finite discrete inequality (760 modules).",
   },
   "edge-folkman-652": {
-    result: "F<sub>e</sub>(3,3;4) &le; 652 (pure Lean 4, 0 Mathlib)",
-    prior: "786 published (LRX, 2012); 483 preprint (Dhir, Nov. 2026); v1 checked by EPAD #582",
+    result: "F<sub>e</sub>(3,3;4) &le; 652 (zero Mathlib)",
+    prior: "786 published (LRX, 2012); 483 preprint (Dhir, Nov. 2026)",
     summary:
-      "Constructs a 652-vertex K<sub>4</sub>-free graph whose every 2-edge-coloring contains a monochromatic triangle, verified end-to-end in pure core Lean&nbsp;4.34.0 (zero Mathlib, 456 modules, leanchecker exit&nbsp;0).",
+      "First machine-checked bound below the published 786: constructs a 652-vertex K<sub>4</sub>-free graph forcing a monochromatic triangle in every 2-edge-coloring (pure core Lean&nbsp;4, zero Mathlib, 456 modules; v1 certificate also checked on Erdős Problem a Day #582).",
   },
   "tuza-conjecture-below-27-10": {
     result: "&tau;(G) &le; 2.6999613 &nu;(G) &lt; 2.70 &nu;(G)",
@@ -130,37 +130,37 @@ const jsonLd = {
   <header class="wrap page-head">
     <h1 class="h1">Mathematics</h1>
     <p class="lede">
-      Five flagship open bounds and disproofs machine-checked end-to-end in Lean&nbsp;4.34.0 (<code>leanchecker</code>
-      exit&nbsp;0), alongside landmark theorem formalizations and exact certificates. Every entry ships a PDF, DOI, and
-      verification boundary.
+      Four machine-checked results on open problems in Lean&nbsp;4.34.0, alongside formalizations of published theorems
+      and exact certificates. Every original paper ships a PDF, Zenodo DOI, and verification boundary.
     </p>
     <dl class="proof-strip" aria-label="Verification summary">
       <div>
-        <dt class="small muted">Flagship Lean 4 proofs</dt>
-        <dd class="strong num">5 · leanchecker exit 0</dd>
-        <p class="small muted">Standard axioms · 2 zero-Mathlib</p>
+        <dt class="small muted">Open-problem proofs</dt>
+        <dd class="strong num">4 in Lean 4.34.0</dd>
+        <p class="small muted">Standard axioms · leanchecker exit 0</p>
       </div>
       <div>
-        <dt class="small muted">Original Lean 4 corpus</dt>
-        <dd class="strong num">{(mathSummary.originalLeanLines / 1e6).toFixed(2)}M lines</dd>
-        <p class="small muted">Incl. 12,392-module covering proof</p>
+        <dt class="small muted">Zero-Mathlib core</dt>
+        <dd class="strong num">2 pure-core proofs</dd>
+        <p class="small muted">Covering m ≤ 13,224 &amp; Folkman ≤ 652</p>
       </div>
       <div>
-        <dt class="small muted">Landmark formalizations</dt>
+        <dt class="small muted">Published theorems</dt>
         <dd class="strong">External statements</dd>
         <p class="small muted">Aharoni–Berger, Gromov &amp; Guth–Katz</p>
       </div>
       <div>
-        <dt class="small muted">External review &amp; checks</dt>
-        <dd class="strong">JAR submitted · EPAD</dd>
-        <p class="small muted">m ≤ 13,224 at JAR · #582 v1 checked</p>
+        <dt class="small muted">Original archive</dt>
+        <dd class="strong num">{originalMathPapers.length} papers · {originalMathPapers.length} DOIs</dd>
+        <p class="small muted">PDF, code &amp; trust boundary per paper</p>
       </div>
     </dl>
     <nav class="subnav small" aria-label="Sections">
-      <a href="#results"><span>Flagships</span><span class="muted num">{flagshipOriginals.length}</span></a>
+      <a href="#results"><span>Results</span><span class="muted num">{flagshipOriginals.length}</span></a>
       <a href="#more-lead"><span>Selected</span><span class="muted num">{secondaryLeadOriginals.length}</span></a>
+      <a href="#method"><span>Method</span></a>
       <a href="#formalizations"><span>Formalizations</span><span class="muted num">{formalizationPapers.length}</span></a>
-      <a href="#open-problems"><span>Open problems</span><span class="muted num">{openProblemPapers.length}</span></a>
+      <a href="#open-problems"><span>Open notes</span><span class="muted num">{openProblemPapers.length}</span></a>
       <a href="#further"><span>Further</span><span class="muted num">{furtherOriginals.length}</span></a>
       <a href="#notes"><span>Notes</span><span class="muted num">{notesPapers.length}</span></a>
       <a href={mathSummary.compendiumPdfUrl}><span>Compendium PDF</span></a>
@@ -169,10 +169,11 @@ const jsonLd = {
 
   <section class="wrap group" id="results" aria-labelledby="results-h">
     <div class="group-head">
-      <h2 class="h2" id="results-h">Unconditional Lean&nbsp;4 proofs</h2>
+      <h2 class="h2" id="results-h">Results on open problems</h2>
       <p class="muted">
-        Five end-to-end Lean&nbsp;4.34.0 theorems independently replayed by <code>leanchecker</code> (exit&nbsp;0,
-        axioms strictly <code>[propext, Classical.choice, Quot.sound]</code>, zero forbidden tokens).
+        Checked end-to-end in Lean&nbsp;4.34.0 with Lean's external kernel checker (<code>leanchecker</code> exit&nbsp;0;
+        axioms strictly <code>[propext, Classical.choice, Quot.sound]</code>, no <code>sorry</code>).{" "}
+        <a class="link" href="#method">Method &amp; trust boundary</a>
       </p>
     </div>
 
@@ -215,17 +216,45 @@ const jsonLd = {
         </figcaption>
         <pre class="mono"><code>{covering13224Lean}</code></pre>
         <p class="small muted">
-          12,392 modules · 2,539,703 lines · 1,117,546 audited declarations · <code>leanchecker</code> exit 0 (5 h 31 m) ·
-          84.6 MiB across three SHA-256-verified <code>.tar.zst</code> release archives · manuscript submitted to
-          <i>Journal of Automated Reasoning</i>.{" "}
+          12,392 modules · 1,117,546 audited declarations · <code>leanchecker</code> exit 0 (5 h 31 m) · 84.6 MiB across
+          three SHA-256-verified <code>.tar.zst</code> release archives.{" "}
           <a class="link" href="/math/covering-systems-minimum-modulus-13224/">Full verification record</a>
         </p>
       </figure>
     </div>
 
+    <aside class="method-note" id="method" aria-labelledby="method-h">
+      <h3 class="h3" id="method-h">Method &amp; trust boundary</h3>
+      <dl class="method-grid small">
+        <div>
+          <dt class="muted">Provenance</dt>
+          <dd>
+            Proofs and search certificates are constructed with AI-assisted optimization and formalization pipelines
+            designed and directed by the author, using the Lean kernel as a deterministic verifier.
+          </dd>
+        </div>
+        <div>
+          <dt class="muted">Inside the kernel</dt>
+          <dd>
+            For Lean&nbsp;4 results, trust rests solely on Lean&nbsp;4.34.0, its external kernel checker
+            (<code>leanchecker</code>), the three standard axioms, and checking that each formal statement matches the
+            mathematical problem in the literature.
+          </dd>
+        </div>
+        <div>
+          <dt class="muted">Outside the kernel</dt>
+          <dd>
+            Companion numerical tightenings (such as the Python/C++17/GMP enclosure on K<sub>G</sub><sup>ℂ</sup>) and
+            Farkas-certificate bounds are checked by standalone exact-arithmetic scripts, labeled explicitly per entry.
+            All original preprints await independent peer review.
+          </dd>
+        </div>
+      </dl>
+    </aside>
+
     <div class="subhead" id="more-lead">
       <h3 class="h3">Additional selected results</h3>
-      <p class="small muted">Exact Farkas certificates and further end-to-end Lean 4 bounds</p>
+      <p class="small muted">Further Lean 4 proofs and exact Farkas certificates</p>
     </div>
 
     <ol class="lead-table">
@@ -236,7 +265,7 @@ const jsonLd = {
             <div class="lead-main">
               <p class="small muted">{p.domain} · {verificationTier(p)}</p>
               <h3 class="row-title"><a href={`/math/${p.slug}/`}>{p.title}</a></h3>
-              <p>{briefSummary(p, 240)}</p>
+              {meta?.summary ? <p set:html={meta.summary} /> : <p>{briefSummary(p, 240)}</p>}
             </div>
             <div class="lead-side small">
               {meta && (
@@ -263,16 +292,14 @@ const jsonLd = {
   <section class="wrap group" id="formalizations" aria-labelledby="formalizations-h">
     <div class="form-intro">
       <div class="form-copy">
-        <h2 class="h2" id="formalizations-h">Landmark theorem formalizations</h2>
+        <h2 class="h2" id="formalizations-h">Formalizations of published theorems</h2>
         <p>
-          Direct Lean 4 proofs of published theorems—including Aharoni and Berger's infinite Menger theorem, Gromov's
-          polynomial growth theorem, and the Guth–Katz distinct distances bound—formalized against external
+          Direct Lean&nbsp;4 proofs of published theorems, including Aharoni and Berger's infinite Menger theorem,
+          Gromov's polynomial growth theorem, and the Guth-Katz distinct distances bound, formalized against external
           <code>FormalConjectures</code> statements and checked via independent Lean CI on{" "}
           <a class="link" href={mathSummary.leftToSolveUrl} target="_blank" rel="noreferrer">Left to Solve</a>{" "}
           (<span class="num">{prStatus.mergedPrs}</span> merged PRs, <span class="num">{prStatus.openPrs}</span> open;{" "}
-          <span class="num">{rootCounts.bySelf}</span> credited root problems of{" "}
-          <span class="num">{rootCounts.touched}</span> touched,{" "}
-          <span class="num">{rootCounts.withSelf}</span> co-closed).
+          <span class="num">{rootCounts.bySelf}</span> credited root problems).
         </p>
         <p class="small muted">
           Entries range from direct Lean 4 proofs of major published theorems to modular suites and reduction steps
@@ -617,13 +644,31 @@ const jsonLd = {
   .ledger-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   .ledger-acts { display: inline-flex; gap: 12px; white-space: nowrap; }
 
+  .method-note {
+    display: grid;
+    gap: 16px;
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 28px;
+    margin: 0;
+  }
+  .method-grid > div { display: grid; gap: 6px; align-content: start; }
+  .method-grid dd { margin: 0; color: var(--text); line-height: 1.55; }
+  .method-grid code { font-family: var(--mono); font-size: 0.88em; color: var(--strong); }
+
   @media (max-width: 960px) {
     .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .lead-row, .form-intro, .row { grid-template-columns: minmax(0, 1fr); }
+    .method-grid, .lead-row, .form-intro, .row { grid-template-columns: minmax(0, 1fr); }
     .row-meta { justify-items: start; text-align: left; white-space: normal; }
     .row-links { justify-content: flex-start; }
   }
   @media (max-width: 560px) {
-    .proof-strip { grid-template-columns: minmax(0, 1fr); }
+    .proof-strip { gap: 14px 16px; padding: 16px 0 14px; }
+    .proof-strip dd { font-size: 0.96rem; }
   }
 </style>
