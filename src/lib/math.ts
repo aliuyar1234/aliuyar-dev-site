@@ -153,18 +153,22 @@ export const formalizationPapers = mathPapers.filter(
 
 export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug === slug);
 
-export const LEAD_ORIGINAL_SLUGS = [
+export const FLAGSHIP_LEAN_SLUGS = [
   "haagerup-complex-grothendieck-disproof",
+  "covering-systems-minimum-modulus-13224",
+  "marton-pfr-exponent-below-5",
+  "erdos-minimum-overlap-bound",
   "edge-folkman-652",
+];
+
+export const LEAD_ORIGINAL_SLUGS = [
+  ...FLAGSHIP_LEAN_SLUGS,
   "tuza-conjecture-below-27-10",
   "vizing-conjecture-domination-product",
-  "marton-pfr-exponent-below-5",
-  "covering-systems-minimum-modulus-13224",
   "ambidextrous-moving-sofa-1652",
   "hadwiger-illumination-dimensions-4-to-8",
-  "polya-dirichlet-eigenvalue-bounds",
-  "fractional-chromatic-triangle-free-deg4",
   "ryser-conjecture-intersecting",
+  "fractional-chromatic-triangle-free-deg4",
   "caccetta-haggkvist-all-orders",
 ];
 
@@ -177,7 +181,9 @@ export const LEAD_FORMALIZATION_SLUGS = [
   "artin-primitive-roots-lean4",
 ];
 
+export const flagshipOriginals = FLAGSHIP_LEAN_SLUGS.map(mathPaperBySlug).filter((p): p is MathPaper => Boolean(p));
 export const leadOriginals = LEAD_ORIGINAL_SLUGS.map(mathPaperBySlug).filter((p): p is MathPaper => Boolean(p));
+export const secondaryLeadOriginals = leadOriginals.filter((p) => !FLAGSHIP_LEAN_SLUGS.includes(p.slug));
 export const furtherOriginals = originalMathPapers.filter((p) => !LEAD_ORIGINAL_SLUGS.includes(p.slug));
 export const leadFormalizations = LEAD_FORMALIZATION_SLUGS.map(mathPaperBySlug).filter(
   (p): p is MathPaper => Boolean(p),
