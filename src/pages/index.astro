@@ -7,7 +7,7 @@ import PaperLinks from "../components/PaperLinks.astro";
 import HaagerupPlate from "../components/HaagerupPlate.astro";
 import { SITE, formatDate } from "../lib/site";
 import { figureFor, paperBySlug } from "../lib/papers";
-import { mathSummary, mathPaperBySlug, originalMathPapers, prStatus, rootCounts } from "../lib/math";
+import { mathSummary, mathPaperBySlug, originalMathPapers } from "../lib/math";
 import writing from "../content/writing.json";
 
 const essays = ["the-demo-is-not-the-product", "quiet-question-of-personhood", "designing-for-reversibility-in-high-speed-systems"]
@@ -125,20 +125,20 @@ const profile = {
       </li>
       <li class="hl-row">
         <span class="hl-lead num">m &le; 13,224 (Erdős #2)</span>
-        <span class="hl-mid">Pure core Lean 4.34.0 proof of Erdős's covering-system minimum modulus (zero Mathlib, 12,392 modules, leanchecker exit 0; submitted to <i>Journal of Automated Reasoning</i>), alongside Marton/PFR (&lt; 5), Erdős minimum overlap (&ge; 0.380636) and edge Folkman (&le; 652)</span>
+        <span class="hl-mid">Pure core Lean 4.34.0 proof of Erdős's covering-system minimum modulus (zero Mathlib, 12,392 modules, leanchecker exit 0; submitted to <i>Journal of Automated Reasoning</i>)</span>
         <span class="hl-links small">
-          {coveringPaper && <a class="link" href={`/math/${coveringPaper.slug}/`}>Covering 13,224</a>}
-          {martonPaper && <a class="link" href={`/math/${martonPaper.slug}/`}>Marton &lt; 5</a>}
-          {overlapPaper && <a class="link" href={`/math/${overlapPaper.slug}/`}>Overlap</a>}
-          <a class="link" href="/math/">all {originalMathPapers.length} papers</a>
+          {coveringPaper && <a class="link" href={`/math/${coveringPaper.slug}/`}>paper</a>}
+          {coveringPaper && <a class="link" href={coveringPaper.pdfUrl}>PDF</a>}
         </span>
       </li>
       <li class="hl-row">
-        <span class="hl-lead num">{prStatus.mergedPrs} merged Lean 4 PRs</span>
-        <span class="hl-mid">{rootCounts.bySelf} root problems credited on Left to Solve, incl. direct proofs of Aharoni-Berger (infinite Menger), Gromov's polynomial growth and Guth-Katz</span>
+        <span class="hl-lead num">C<sub>18</sub> &lt; 5 &middot; &mu; &ge; 0.380636</span>
+        <span class="hl-mid">Unconditional Lean 4.34.0 bounds (leanchecker exit 0) on Marton/PFR over 𝔽<sub>2</sub><sup>n</sup> and Erdős's minimum overlap (#36), alongside pure-core edge Folkman F<sub>e</sub>(3,3;4) &le; 652</span>
         <span class="hl-links small">
-          <a class="link" href="/math/#formalizations">archive</a>
-          <a class="link" href={mathSummary.compendiumPdfUrl}>compendium</a>
+          {martonPaper && <a class="link" href={`/math/${martonPaper.slug}/`}>Marton &lt; 5</a>}
+          {overlapPaper && <a class="link" href={`/math/${overlapPaper.slug}/`}>Overlap</a>}
+          {folkmanPaper && <a class="link" href={`/math/${folkmanPaper.slug}/`}>Folkman 652</a>}
+          <a class="link" href="/math/">all {originalMathPapers.length} papers</a>
         </span>
       </li>
       <li class="hl-row">
@@ -156,9 +156,9 @@ const profile = {
     <header class="flag-head">
       <h2 class="h2" id="formal-math">Formal mathematics and machine-checked proofs</h2>
       <p class="lede">
-        {originalMathPapers.length} original manuscripts across functional analysis, spectral geometry, number theory,
-        and combinatorics—with exact certificates and {(mathSummary.originalLeanLines / 1e6).toFixed(2)}M lines of
-        Lean 4—alongside {prStatus.mergedPrs} merged Lean 4 PRs ({rootCounts.bySelf} root problems credited) on Left to Solve.
+        Five unconditional Lean 4.34.0 proofs verified end-to-end by <code>leanchecker</code>—including Haagerup's
+        1987 conjecture and two zero-Mathlib pure-core proofs—alongside exact certificates across functional analysis,
+        number theory, and combinatorics, and machine-checked proofs of published landmark theorems.
       </p>
     </header>
     <div class="flag-body">
@@ -192,20 +192,20 @@ const profile = {
         </li>
 
         <li class="flag-text">
-          <p class="flag-q"><span class="pn num">2</span><span>What fits inside a machine-checked Lean 4 formalization archive?</span></p>
+          <p class="flag-q"><span class="pn num">2</span><span>What published theorems have been formalized against external statements?</span></p>
           <p>
             Direct Lean 4 proofs of major published theorems—including Aharoni and Berger's infinite Menger theorem
             (<i>Inventiones Mathematicae</i>, 2009), Gromov's polynomial growth theorem, and the Guth-Katz distinct
-            distances bound (<i>Annals of Mathematics</i>, 2015)—alongside modular suites and reduction steps in larger
-            proof trees such as Alspach's theorem. Left to Solve credits <span class="num">{rootCounts.bySelf}</span>{" "}
-            solved root problems to aliuyar1234; every proof uses only Lean's three standard axioms, with external code
-            contributions credited per entry.
+            distances bound (<i>Annals of Mathematics</i>, 2015)—checked against external
+            <code>FormalConjectures</code> statements via independent Lean CI (Left to Solve). Every proof uses only
+            Lean's three standard axioms, with external code contributions credited per entry.
           </p>
           <p class="inline-links small">
             {mengerPaper && <a class="link" href={`/math/${mengerPaper.slug}/`}>Aharoni-Berger</a>}
             {gromovPaper && <a class="link" href={`/math/${gromovPaper.slug}/`}>Gromov</a>}
             {guthKatzPaper && <a class="link" href={`/math/${guthKatzPaper.slug}/`}>Guth-Katz</a>}
             <a class="link" href={mathSummary.compendiumPdfUrl}>Compendium (PDF)</a>
+            <a class="link" href="/math/#formalizations">Formalizations</a>
           </p>
         </li>
       </ol>

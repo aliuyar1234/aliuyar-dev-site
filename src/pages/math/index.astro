@@ -122,8 +122,8 @@ const jsonLd = {
     <p class="lede">
       Five flagship open bounds and disproofs unconditionally machine-checked end-to-end in Lean 4.34.0 with
       <code>leanchecker</code> exit 0—including Haagerup's 1987 complex Grothendieck conjecture and two zero-Mathlib
-      pure-core proofs—within an archive of {originalMathPapers.length} manuscripts and {prStatus.mergedPrs} merged
-      Lean 4 pull requests on Left to Solve. Every entry ships its PDF, persistent Zenodo DOI, and exact verification boundary.
+      pure-core proofs—alongside machine-checked proofs of landmark published theorems and exact certificates. Every
+      entry ships its PDF, persistent Zenodo DOI, and exact verification boundary.
     </p>
     <dl class="proof-strip" aria-label="Verification summary">
       <div>
@@ -137,9 +137,9 @@ const jsonLd = {
         <p class="small muted">Incl. 12,392-module covering proof (84.6 MiB zstd)</p>
       </div>
       <div>
-        <dt class="small muted">Left to Solve</dt>
-        <dd class="strong num">{prStatus.mergedPrs} merged PRs</dd>
-        <p class="small muted">{rootCounts.bySelf} credited root problems · daily sync</p>
+        <dt class="small muted">Landmark formalizations</dt>
+        <dd class="strong">External statements</dd>
+        <p class="small muted">Aharoni–Berger, Gromov &amp; Guth–Katz (FormalConjectures)</p>
       </div>
       <div>
         <dt class="small muted">External review &amp; checks</dt>
@@ -263,16 +263,16 @@ const jsonLd = {
   <section class="wrap group" id="formalizations" aria-labelledby="formalizations-h">
     <div class="form-intro">
       <div class="form-copy">
-        <h2 class="h2" id="formalizations-h">Formalizations on Left to Solve</h2>
+        <h2 class="h2" id="formalizations-h">Landmark theorem formalizations</h2>
         <p>
-          <span class="num">{prStatus.totalPrs}</span> pull requests on{" "}
-          <a class="link" href={mathSummary.leftToSolveUrl} target="_blank" rel="noreferrer">Left to Solve</a>:{" "}
-          <span class="num">{prStatus.mergedPrs}</span> accepted by its Lean checker and merged,{" "}
-          <span class="num">{prStatus.openPrs}</span> open and awaiting the checker. Of the{" "}
-          <span class="num">{rootCounts.touched}</span> root problems the papers below touch, Left to Solve credits{" "}
-          <span class="num">{rootCounts.bySelf}</span> to aliuyar1234; <span class="num">{rootCounts.withSelf}</span>{" "}
-          were closed with aliuyar1234 as a contributor, <span class="num">{rootCounts.byOthers}</span> by others,
-          and <span class="num">{rootCounts.open}</span> are not closed.
+          Direct Lean 4 proofs of published theorems—including Aharoni and Berger's infinite Menger theorem, Gromov's
+          polynomial growth theorem, and the Guth–Katz distinct distances bound—formalized against external
+          <code>FormalConjectures</code> statements and checked via independent Lean CI on{" "}
+          <a class="link" href={mathSummary.leftToSolveUrl} target="_blank" rel="noreferrer">Left to Solve</a>{" "}
+          (<span class="num">{prStatus.mergedPrs}</span> merged PRs, <span class="num">{prStatus.openPrs}</span> open;{" "}
+          <span class="num">{rootCounts.bySelf}</span> credited root problems of{" "}
+          <span class="num">{rootCounts.touched}</span> touched,{" "}
+          <span class="num">{rootCounts.withSelf}</span> co-closed).
         </p>
         <p class="small muted">
           Entries range from direct Lean 4 proofs of major published theorems to modular suites and reduction steps
