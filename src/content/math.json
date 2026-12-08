@@ -4,7 +4,7 @@
     "originalPapers": 45,
     "formalizationPapers": 33,
     "totalPrs": 231,
-    "mergedPrs": 201,
+    "mergedPrs": 203,
     "ltsLeanLines": 392084,
     "originalLeanLines": 5678242,
     "totalLeanLines": 6070326,
@@ -14,7 +14,7 @@
     "formalizationsRepoUrl": "https://github.com/aliuyar1234/lean4-landmark-formalizations",
     "openProblemPapers": 21,
     "notesPapers": 2,
-    "openPrs": 30,
+    "openPrs": 28,
     "compendiumDoi": "10.5281/zenodo.24765189",
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds"
   },
@@ -5008,7 +5008,7 @@
           "number": 182743,
           "id": "aist-apn-x3-trace-ccz-permutation",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/182743",
-          "status": "open"
+          "status": "merged"
         }
       ],
       "cluster": "34-bellini-apn-ccz-permutation",
@@ -5026,8 +5026,8 @@
       "credits": "Conjecture, Walsh-zero-space projection method and computations for n <= 24: Emanuele Bellini (arXiv:2611.10269). Case 4 | n: Faruk Göloğlu and Jiří Pavlů (Cryptogr. Commun. 2021). Function family: Budaghyan, Carlet and Leander (2009). Lean statement: Left to Solve (PR #49471 by tempico). The mathematical route for n = 2, the scaling/Frobenius symmetries, cube rigidity and non-lifting follows Left to Solve desk notes by other participants; the PR body states: 'Thanks to @IvanWest33 and @Zz-Crypt for their desk notes on the graph-sum invariant, cubic/Frobenius reduction, cube rigidity, and non-lifting strategy.' The file header records no adapted code, and a comparison with Zz-Crypt's n = 26 Lean gist and IvanWest33's reduction file found no shared code. Lean proof produced with AI coding agents operated by the author (antigravity-codex, models gemini-4-neon and gpt-6.2-astra, as recorded in the PR body).",
       "statusNote": "",
       "prCount": 1,
-      "mergedCount": 0,
-      "openCount": 1
+      "mergedCount": 1,
+      "openCount": 0
     },
     {
       "slug": "benedetti-menara-flag-layered-counterexample-lean4",
@@ -5381,7 +5381,7 @@
           "number": 185210,
           "id": "arxiv-2406.01773",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/185210",
-          "status": "open"
+          "status": "merged"
         }
       ],
       "cluster": "54-concurrent-normals-polytopes",
@@ -5398,8 +5398,8 @@
       "credits": "Conjecture and the 8-normals bound: Ivan Nasonov, Gaiane Panina and Dirk Siersma (arXiv:2406.01773). Generic case: Ivan Nasonov and Gaiane Panina (arXiv:2411.12745). Simple case: Raphael Angst, ETH Zurich master's thesis 2025 (doi:10.3929/ethz-c-000783475), per its introduction. Earlier claimed proof of the unrestricted statement, including the spherical skew-link classification that the argument uses: 'Talia (OpenAI ChatGPT research agents)', Project Diderot preprint of 27 November 2026, AI-generated and without independent human verification. Formal statement: GitHub user romechenko (Left to Solve PR #93006). Lean proof in PR #185210 produced with AI coding agents operated by the author (PR body: 'Agent: codex', 'Model: gpt-6.2-astra'). The PR body states: 'The skew-link, acute-cycle, and difference-body ideas originate in Nasonov–Panina–Siersma (arXiv:2406.01773v2) and Nasonov–Panina (arXiv:2411.12745v4, generic case). The unrestricted nongeneric theorem and §3 spherical skew-link classification also appear in Talia's 27 November 2026 unreviewed AI-authored preprint.' The Lean file credits no adapted code and the PR body records no other contributors.",
       "statusNote": "",
       "prCount": 1,
-      "mergedCount": 0,
-      "openCount": 1
+      "mergedCount": 1,
+      "openCount": 0
     },
     {
       "slug": "dirac-rectangles-square-minimizer-lean4",

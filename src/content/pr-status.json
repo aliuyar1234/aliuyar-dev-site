@@ -1,10 +1,10 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-07T19:13:54Z",
+  "asOf": "2026-12-08T18:19:13Z",
   "totalPrs": 231,
-  "mergedPrs": 201,
-  "openPrs": 30,
+  "mergedPrs": 203,
+  "openPrs": 28,
   "prs": [
     {
       "number": 27595,
@@ -2821,9 +2821,9 @@
       "rootIds": [
         "aist-apn-x3-trace-ccz-permutation"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "a21eccd2edcd7cc3b20b4ae34f309d99ff294a21",
-      "mergedAt": null,
+      "mergedAt": "2026-12-08T02:07:44Z",
       "createdAt": "2026-12-02T09:24:06Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/182743"
     },
@@ -3006,9 +3006,9 @@
       "rootIds": [
         "arxiv-2406.01773"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "0e0a012b26088746b987aa62cea26a523118b6bc",
-      "mergedAt": null,
+      "mergedAt": "2026-12-07T21:58:13Z",
       "createdAt": "2026-12-02T20:18:45Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/185210"
     }
@@ -3025,7 +3025,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 92,
-      "stepsSolved": 79
+      "stepsSolved": 85
     },
     {
       "id": "AlspachConjecture.alspach_conjecture.variants.even",
@@ -3038,7 +3038,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 64,
-      "stepsSolved": 45
+      "stepsSolved": 47
     },
     {
       "id": "AlspachConjecture.alspach_conjecture.variants.long_cycles",
@@ -3186,7 +3186,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 24,
-      "stepsSolved": 14
+      "stepsSolved": 15
     },
     {
       "id": "Constant14.c14_ge_5",
@@ -3216,7 +3216,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 369,
-      "stepsSolved": 236
+      "stepsSolved": 247
     },
     {
       "id": "Erdos100.erdos_100.variants.guth_katz",
@@ -3662,10 +3662,10 @@
       "found": true,
       "title": "Is x³ + a⁻¹Tr(a³x⁹) never CCZ-equivalent to a permutation in even dimension?",
       "kind": "open",
-      "solved": false,
-      "solvedBy": null,
+      "solved": true,
+      "solvedBy": "aliuyar1234",
       "contributors": [],
-      "userIsSolver": false,
+      "userIsSolver": true,
       "userIsContributor": false,
       "stepsTotal": 3,
       "stepsSolved": 1
@@ -3701,10 +3701,10 @@
       "found": true,
       "title": "Concurrent normals problem for convex polytopes and Euclidean distance degree",
       "kind": "open",
-      "solved": false,
-      "solvedBy": null,
+      "solved": true,
+      "solvedBy": "aliuyar1234",
       "contributors": [],
-      "userIsSolver": false,
+      "userIsSolver": true,
       "userIsContributor": false,
       "stepsTotal": 0,
       "stepsSolved": 0
