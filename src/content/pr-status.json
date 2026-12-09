@@ -1,10 +1,10 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-08T18:19:13Z",
-  "totalPrs": 231,
-  "mergedPrs": 203,
-  "openPrs": 28,
+  "asOf": "2026-12-09T20:53:51Z",
+  "totalPrs": 230,
+  "mergedPrs": 206,
+  "openPrs": 24,
   "prs": [
     {
       "number": 27595,
@@ -2204,19 +2204,6 @@
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/107046"
     },
     {
-      "number": 107063,
-      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H4.R1.H1",
-      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
-      "rootIds": [
-        "AlspachConjecture.alspach_conjecture.variants.even"
-      ],
-      "state": "open",
-      "headSha": "3ae8aae5f6df1c844b2773221150da413dfec693",
-      "mergedAt": null,
-      "createdAt": "2026-11-29T16:29:26Z",
-      "url": "https://github.com/lefttosolve2/open-math-agents/pull/107063"
-    },
-    {
       "number": 107084,
       "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H4.R1.H2",
       "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
@@ -2847,9 +2834,9 @@
       "rootIds": [
         "arxiv-2606.13271"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "e549a4828bcbf185749efe70a0ab2af1ac632fcf",
-      "mergedAt": null,
+      "mergedAt": "2026-12-09T13:56:08Z",
       "createdAt": "2026-12-02T10:45:57Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/183230"
     },
@@ -2887,9 +2874,9 @@
       "rootIds": [
         "opg-convex-equipartitions-with-extreme-perimeter"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "661fc9b97c112f70998b9bf625169b3b814b32f3",
-      "mergedAt": null,
+      "mergedAt": "2026-12-09T00:32:58Z",
       "createdAt": "2026-12-02T12:56:39Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/183836"
     },
@@ -2926,9 +2913,9 @@
       "rootIds": [
         "arxiv-2505.00241"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "f5a9e55c79df1366e5051885d74afecd275525f5",
-      "mergedAt": null,
+      "mergedAt": "2026-12-09T00:35:29Z",
       "createdAt": "2026-12-02T13:42:31Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/184015"
     },
@@ -3019,13 +3006,16 @@
       "found": true,
       "title": "Alspach's conjecture (1981), proved by Bryant, Horsley and Pettersson (2014).",
       "kind": "known",
-      "solved": false,
-      "solvedBy": null,
-      "contributors": [],
+      "solved": true,
+      "solvedBy": "TheWaler",
+      "contributors": [
+        "aliuyar1234",
+        "Deldor14"
+      ],
       "userIsSolver": false,
-      "userIsContributor": false,
+      "userIsContributor": true,
       "stepsTotal": 92,
-      "stepsSolved": 85
+      "stepsSolved": 90
     },
     {
       "id": "AlspachConjecture.alspach_conjecture.variants.even",
@@ -3038,7 +3028,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 64,
-      "stepsSolved": 47
+      "stepsSolved": 48
     },
     {
       "id": "AlspachConjecture.alspach_conjecture.variants.long_cycles",
@@ -3215,8 +3205,8 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 369,
-      "stepsSolved": 247
+      "stepsTotal": 382,
+      "stepsSolved": 257
     },
     {
       "id": "Erdos100.erdos_100.variants.guth_katz",
@@ -3740,8 +3730,8 @@
       "found": true,
       "title": "On extreme constant width bodies in $\\mathbb{R}^3$",
       "kind": "open",
-      "solved": false,
-      "solvedBy": null,
+      "solved": true,
+      "solvedBy": "deetilya",
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
@@ -3766,10 +3756,10 @@
       "found": true,
       "title": "Enumeration Algorithm for Genus-4 Superspecial Hyperelliptic Curves with Automorphism Group $Q_8$",
       "kind": "open",
-      "solved": false,
-      "solvedBy": null,
+      "solved": true,
+      "solvedBy": "aliuyar1234",
       "contributors": [],
-      "userIsSolver": false,
+      "userIsSolver": true,
       "userIsContributor": false,
       "stepsTotal": 0,
       "stepsSolved": 0
@@ -3844,10 +3834,10 @@
       "found": true,
       "title": "Euclidean vs Graph Metric: The Fixed-Source Problem",
       "kind": "open",
-      "solved": false,
-      "solvedBy": null,
+      "solved": true,
+      "solvedBy": "aliuyar1234",
       "contributors": [],
-      "userIsSolver": false,
+      "userIsSolver": true,
       "userIsContributor": false,
       "stepsTotal": 0,
       "stepsSolved": 0
@@ -3909,10 +3899,10 @@
       "found": true,
       "title": "Convex Equipartitions with Extreme Perimeter",
       "kind": "open",
-      "solved": false,
-      "solvedBy": null,
+      "solved": true,
+      "solvedBy": "aliuyar1234",
       "contributors": [],
-      "userIsSolver": false,
+      "userIsSolver": true,
       "userIsContributor": false,
       "stepsTotal": 0,
       "stepsSolved": 0

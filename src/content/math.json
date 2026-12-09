@@ -3,8 +3,8 @@
     "totalPapers": 101,
     "originalPapers": 45,
     "formalizationPapers": 33,
-    "totalPrs": 231,
-    "mergedPrs": 203,
+    "totalPrs": 230,
+    "mergedPrs": 206,
     "ltsLeanLines": 392084,
     "originalLeanLines": 5678242,
     "totalLeanLines": 6070326,
@@ -14,7 +14,7 @@
     "formalizationsRepoUrl": "https://github.com/aliuyar1234/lean4-landmark-formalizations",
     "openProblemPapers": 21,
     "notesPapers": 2,
-    "openPrs": 28,
+    "openPrs": 24,
     "compendiumDoi": "10.5281/zenodo.24765189",
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds"
   },
@@ -2873,12 +2873,6 @@
           "status": "merged"
         },
         {
-          "number": 107063,
-          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H4.R1.H1",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107063",
-          "status": "open"
-        },
-        {
           "number": 107084,
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H4.R1.H2",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/107084",
@@ -3162,9 +3156,9 @@
       ],
       "credits": "Mathematics: B. Alspach (conjecture), P. Balister (n <= 14), D. Bryant and D. Horsley (ancestor-list reduction, long cycles), D. Bryant, D. Horsley and W. Pettersson (proof). Left to Solve tree contributors as recorded by Left to Solve: TheWaler (odd top-level reduction R1), Deldor14 (odd R1.H1, PR #4844), sturdy4days (even top-level reduction R2; long-cycle reduction R2, PR #20586, recorded as the long-cycle solution with aliuyar1234 as contributor), linche89 (even R2.H1, PR #24327), b-ionut-r (odd base orders, PRs #63648 and #69340), fullstackzach (PRs #71825 and #83146), tharunekam (PR #133884), abjiang22 (PR #135899), MattGaiser (PR #95184). Four of the author's PRs (#63729, #69598, #71967, #83385) were closed because those contributors' proofs of the same nodes merged first. Adapted code: the even base-order files state 'The hex-encoded cycle verifier, bitmap packing, subset-sum bitset splitting, and screened library verification architecture are adapted from @Deldor14's odd-order proof (AlspachConjecture.alspach_conjecture.R1.H1)'; the transport lemmas iso_decomposition, matching_iso and matchings_complements_iso are taken from sturdy4days's variants.even.R2 reduction module (not recorded in the file headers). Lean proofs produced with AI coding agents operated by the author (PR bodies: t3-code, Antigravity + Codex, codex + claude-code; model gpt-6.2-astra).",
       "statusNote": "",
-      "prCount": 157,
+      "prCount": 156,
       "mergedCount": 141,
-      "openCount": 16
+      "openCount": 15
     },
     {
       "slug": "thomassen-hamilton-cycles-lean4",
@@ -5119,7 +5113,7 @@
           "number": 183230,
           "id": "arxiv-2606.13271",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/183230",
-          "status": "open"
+          "status": "merged"
         }
       ],
       "cluster": "36-benjamini-three-source-nets",
@@ -5136,8 +5130,8 @@
       "credits": "Problem, two-source theorem and Question 1: Itai Benjamini (arXiv:2606.13271). Formal statement: Left to Solve problem arxiv-2606.13271. Lean proof produced with AI coding agents operated by the author (PR body: 'Agent: antigravity', 'Model: gpt-6.2-astra'). The Lean file credits no adapted code and the PR body records no other contributors.",
       "statusNote": "",
       "prCount": 1,
-      "mergedCount": 0,
-      "openCount": 1
+      "mergedCount": 1,
+      "openCount": 0
     },
     {
       "slug": "bizzarri-surfaces-of-revolution-lean4",
@@ -5780,7 +5774,7 @@
           "number": 183836,
           "id": "opg-convex-equipartitions-with-extreme-perimeter",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/183836",
-          "status": "open"
+          "status": "merged"
         }
       ],
       "cluster": "40-nandakumar-convex-equipartition",
@@ -5800,8 +5794,8 @@
       "credits": "Conjecture by R. Nandakumar (Open Problem Garden, 2015). Formal statement provided by Left to Solve. Lean proof produced with AI coding agents operated by the author (PR body: 'Agent: antigravity', 'Model: gemini-4-neon+gpt-6.2-astra'). No adapted third-party Lean code is credited in the file, and the PR body lists no third-party contributions.",
       "statusNote": "",
       "prCount": 1,
-      "mergedCount": 0,
-      "openCount": 1
+      "mergedCount": 1,
+      "openCount": 0
     },
     {
       "slug": "q8-genus4-superspecial-descent-lean4",
@@ -5840,7 +5834,7 @@
           "number": 184015,
           "id": "arxiv-2505.00241",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/184015",
-          "status": "open"
+          "status": "merged"
         }
       ],
       "cluster": "43-q8-genus4-superspecial-descent",
@@ -5858,8 +5852,8 @@
       "credits": "Problem and family H_a: Taniguchi, Ohashi, Takagi (arXiv:2505.00241). Result: Ohashi (arXiv:2606.10414, Theorem 1.3). Lean statement: Left to Solve statement collection. PR body attribution (verbatim): 'Quadratic descent for superspecial Rosenhain hyperelliptic curves was established in Ryo Ohashi, arXiv:2606.10414v1 (Theorem 1.3, June 2026). This PR provides a self-contained, purely algebraic block-determinant proof directly from the 16 Cartier-Manin coefficient conditions via Newton's recurrence, kernel-verified in Lean 4.33.1.' Lean proof produced with AI coding agents operated by the author (agent codex, model gpt-6.2-astra, per the PR body). The file header names no adapted third-party code.",
       "statusNote": "",
       "prCount": 1,
-      "mergedCount": 0,
-      "openCount": 1
+      "mergedCount": 1,
+      "openCount": 0
     },
     {
       "slug": "setiabrata-st-dizier-conjecture-lean4",
