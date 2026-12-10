@@ -3,7 +3,7 @@
     "totalPapers": 101,
     "originalPapers": 45,
     "formalizationPapers": 33,
-    "totalPrs": 230,
+    "totalPrs": 226,
     "mergedPrs": 206,
     "ltsLeanLines": 392084,
     "originalLeanLines": 5678242,
@@ -14,7 +14,7 @@
     "formalizationsRepoUrl": "https://github.com/aliuyar1234/lean4-landmark-formalizations",
     "openProblemPapers": 21,
     "notesPapers": 2,
-    "openPrs": 24,
+    "openPrs": 20,
     "compendiumDoi": "10.5281/zenodo.24765189",
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds"
   },
@@ -2843,12 +2843,6 @@
           "status": "open"
         },
         {
-          "number": 106988,
-          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H2.R1.H4",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/106988",
-          "status": "open"
-        },
-        {
           "number": 107003,
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H3.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/107003",
@@ -2891,22 +2885,10 @@
           "status": "open"
         },
         {
-          "number": 107121,
-          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H2.R1.H2",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107121",
-          "status": "open"
-        },
-        {
           "number": 107136,
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H2.R1.H3",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/107136",
           "status": "merged"
-        },
-        {
-          "number": 107166,
-          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H2.R1.H4",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107166",
-          "status": "open"
         },
         {
           "number": 107180,
@@ -3119,12 +3101,6 @@
           "status": "open"
         },
         {
-          "number": 155805,
-          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H1",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/155805",
-          "status": "open"
-        },
-        {
           "number": 173329,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H4.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/173329",
@@ -3156,9 +3132,9 @@
       ],
       "credits": "Mathematics: B. Alspach (conjecture), P. Balister (n <= 14), D. Bryant and D. Horsley (ancestor-list reduction, long cycles), D. Bryant, D. Horsley and W. Pettersson (proof). Left to Solve tree contributors as recorded by Left to Solve: TheWaler (odd top-level reduction R1), Deldor14 (odd R1.H1, PR #4844), sturdy4days (even top-level reduction R2; long-cycle reduction R2, PR #20586, recorded as the long-cycle solution with aliuyar1234 as contributor), linche89 (even R2.H1, PR #24327), b-ionut-r (odd base orders, PRs #63648 and #69340), fullstackzach (PRs #71825 and #83146), tharunekam (PR #133884), abjiang22 (PR #135899), MattGaiser (PR #95184). Four of the author's PRs (#63729, #69598, #71967, #83385) were closed because those contributors' proofs of the same nodes merged first. Adapted code: the even base-order files state 'The hex-encoded cycle verifier, bitmap packing, subset-sum bitset splitting, and screened library verification architecture are adapted from @Deldor14's odd-order proof (AlspachConjecture.alspach_conjecture.R1.H1)'; the transport lemmas iso_decomposition, matching_iso and matchings_complements_iso are taken from sturdy4days's variants.even.R2 reduction module (not recorded in the file headers). Lean proofs produced with AI coding agents operated by the author (PR bodies: t3-code, Antigravity + Codex, codex + claude-code; model gpt-6.2-astra).",
       "statusNote": "",
-      "prCount": 156,
+      "prCount": 152,
       "mergedCount": 141,
-      "openCount": 15
+      "openCount": 11
     },
     {
       "slug": "thomassen-hamilton-cycles-lean4",
