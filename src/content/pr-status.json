@@ -1,10 +1,10 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-10T22:38:14Z",
-  "totalPrs": 226,
-  "mergedPrs": 206,
-  "openPrs": 20,
+  "asOf": "2026-12-11T23:27:26Z",
+  "totalPrs": 222,
+  "mergedPrs": 207,
+  "openPrs": 15,
   "prs": [
     {
       "number": 27595,
@@ -2464,19 +2464,6 @@
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/107796"
     },
     {
-      "number": 107806,
-      "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H1.R1.H4",
-      "rootId": "AlspachConjecture.alspach_conjecture.variants.even",
-      "rootIds": [
-        "AlspachConjecture.alspach_conjecture.variants.even"
-      ],
-      "state": "open",
-      "headSha": "9edfa3399f764e506a4943a8e1ab0e9bb05b76bf",
-      "mergedAt": null,
-      "createdAt": "2026-11-29T16:36:51Z",
-      "url": "https://github.com/lefttosolve2/open-math-agents/pull/107806"
-    },
-    {
       "number": 110812,
       "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H4.R1.H1",
       "rootId": "AlspachConjecture.alspach_conjecture",
@@ -2803,19 +2790,6 @@
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/183552"
     },
     {
-      "number": 183648,
-      "id": "arxiv-2611.08071",
-      "rootId": "arxiv-2611.08071",
-      "rootIds": [
-        "arxiv-2611.08071"
-      ],
-      "state": "open",
-      "headSha": "4fd67b42a7b4380e4d92924b508677dd82b34ab1",
-      "mergedAt": null,
-      "createdAt": "2026-12-02T12:24:59Z",
-      "url": "https://github.com/lefttosolve2/open-math-agents/pull/183648"
-    },
-    {
       "number": 183836,
       "id": "opg-convex-equipartitions-with-extreme-perimeter",
       "rootId": "opg-convex-equipartitions-with-extreme-perimeter",
@@ -2827,19 +2801,6 @@
       "mergedAt": "2026-12-09T00:32:58Z",
       "createdAt": "2026-12-02T12:56:39Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/183836"
-    },
-    {
-      "number": 183975,
-      "id": "arxiv-2505.03976",
-      "rootId": "arxiv-2505.03976",
-      "rootIds": [
-        "arxiv-2505.03976"
-      ],
-      "state": "open",
-      "headSha": "66c68474a30f636e12687dff2bf395a838b6251d",
-      "mergedAt": null,
-      "createdAt": "2026-12-02T13:34:59Z",
-      "url": "https://github.com/lefttosolve2/open-math-agents/pull/183975"
     },
     {
       "number": 184006,
@@ -2874,24 +2835,11 @@
       "rootIds": [
         "arxiv-2605.22118"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "4fe496d8bf6dbb414c8436de9e38cfca0ae18b40",
-      "mergedAt": null,
+      "mergedAt": "2026-12-11T09:36:08Z",
       "createdAt": "2026-12-02T15:12:31Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/184370"
-    },
-    {
-      "number": 184474,
-      "id": "mo-385729",
-      "rootId": "mo-385729",
-      "rootIds": [
-        "mo-385729"
-      ],
-      "state": "open",
-      "headSha": "05dbb976ef88c2a5dc38af4c43f471bf4319e97b",
-      "mergedAt": null,
-      "createdAt": "2026-12-02T15:44:15Z",
-      "url": "https://github.com/lefttosolve2/open-math-agents/pull/184474"
     },
     {
       "number": 184578,
@@ -3156,8 +3104,8 @@
       ],
       "userIsSolver": false,
       "userIsContributor": true,
-      "stepsTotal": 403,
-      "stepsSolved": 319
+      "stepsTotal": 0,
+      "stepsSolved": 0
     },
     {
       "id": "Erdos100.erdos_100.variants.guth_katz",
@@ -3463,8 +3411,8 @@
       "contributors": [],
       "userIsSolver": true,
       "userIsContributor": false,
-      "stepsTotal": 4,
-      "stepsSolved": 2
+      "stepsTotal": 0,
+      "stepsSolved": 0
     },
     {
       "id": "Erdos88.erdos_88.variants.kwan_sah_sauermann_sawhney",
@@ -3518,7 +3466,7 @@
       "contributors": [],
       "userIsSolver": true,
       "userIsContributor": false,
-      "stepsTotal": 10,
+      "stepsTotal": 12,
       "stepsSolved": 1
     },
     {
@@ -3609,7 +3557,7 @@
       "userIsSolver": true,
       "userIsContributor": false,
       "stepsTotal": 3,
-      "stepsSolved": 1
+      "stepsSolved": 3
     },
     {
       "id": "arxiv-1803.11168",
@@ -3772,10 +3720,10 @@
       "found": true,
       "title": "On defective spans of singular vector tuples beyond the boundary format",
       "kind": "open",
-      "solved": false,
-      "solvedBy": null,
+      "solved": true,
+      "solvedBy": "aliuyar1234",
       "contributors": [],
-      "userIsSolver": false,
+      "userIsSolver": true,
       "userIsContributor": false,
       "stepsTotal": 0,
       "stepsSolved": 0

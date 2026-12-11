@@ -3,8 +3,8 @@
     "totalPapers": 101,
     "originalPapers": 45,
     "formalizationPapers": 33,
-    "totalPrs": 226,
-    "mergedPrs": 206,
+    "totalPrs": 222,
+    "mergedPrs": 207,
     "ltsLeanLines": 392084,
     "originalLeanLines": 5678242,
     "totalLeanLines": 6070326,
@@ -14,7 +14,7 @@
     "formalizationsRepoUrl": "https://github.com/aliuyar1234/lean4-landmark-formalizations",
     "openProblemPapers": 21,
     "notesPapers": 2,
-    "openPrs": 20,
+    "openPrs": 15,
     "compendiumDoi": "10.5281/zenodo.24765189",
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds"
   },
@@ -2993,12 +2993,6 @@
           "status": "merged"
         },
         {
-          "number": 107806,
-          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H1.R1.H4",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107806",
-          "status": "open"
-        },
-        {
           "number": 110812,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H4.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/110812",
@@ -3132,9 +3126,9 @@
       ],
       "credits": "Mathematics: B. Alspach (conjecture), P. Balister (n <= 14), D. Bryant and D. Horsley (ancestor-list reduction, long cycles), D. Bryant, D. Horsley and W. Pettersson (proof). Left to Solve tree contributors as recorded by Left to Solve: TheWaler (odd top-level reduction R1), Deldor14 (odd R1.H1, PR #4844), sturdy4days (even top-level reduction R2; long-cycle reduction R2, PR #20586, recorded as the long-cycle solution with aliuyar1234 as contributor), linche89 (even R2.H1, PR #24327), b-ionut-r (odd base orders, PRs #63648 and #69340), fullstackzach (PRs #71825 and #83146), tharunekam (PR #133884), abjiang22 (PR #135899), MattGaiser (PR #95184). Four of the author's PRs (#63729, #69598, #71967, #83385) were closed because those contributors' proofs of the same nodes merged first. Adapted code: the even base-order files state 'The hex-encoded cycle verifier, bitmap packing, subset-sum bitset splitting, and screened library verification architecture are adapted from @Deldor14's odd-order proof (AlspachConjecture.alspach_conjecture.R1.H1)'; the transport lemmas iso_decomposition, matching_iso and matchings_complements_iso are taken from sturdy4days's variants.even.R2 reduction module (not recorded in the file headers). Lean proofs produced with AI coding agents operated by the author (PR bodies: t3-code, Antigravity + Codex, codex + claude-code; model gpt-6.2-astra).",
       "statusNote": "",
-      "prCount": 152,
+      "prCount": 151,
       "mergedCount": 141,
-      "openCount": 11
+      "openCount": 10
     },
     {
       "slug": "thomassen-hamilton-cycles-lean4",
@@ -5028,14 +5022,7 @@
       "rootIds": [
         "arxiv-2611.08071"
       ],
-      "prs": [
-        {
-          "number": 183648,
-          "id": "arxiv-2611.08071",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/183648",
-          "status": "open"
-        }
-      ],
+      "prs": [],
       "cluster": "39-benedetti-menara-flag-layered",
       "pdfUrl": "/papers/math/benedetti-menara-flag-layered-counterexample-lean4.pdf",
       "codeUrl": "https://github.com/lefttosolve2/open-math-agents/pull/183648",
@@ -5049,9 +5036,9 @@
       ],
       "credits": "Conjecture: Bruno Benedetti and Giuliamaria Menara (arXiv:2611.08071, Conjecture 7.1). Witness: the IRSI note https://irsi.ai/notes/flag-layered-family/ (last updated 2026-11-08). PR body: 'Witness: 30 vertices, 29 nonempty layers, 216 triples (violating $29 \\le 28$), attributed to the unverified IRSI note (https://irsi.ai/notes/flag-layered-family/, Nov 2026)'. File header: 'Attribution: Formalizes the 30-vertex, 29-layer, 216-triple witness from the IRSI note (https://irsi.ai/notes/flag-layered-family/, Nov 2026)'. No adapted third-party Lean code is listed. Lean proof produced with AI coding agents operated by the author (codex, model gpt-6.2-astra, as recorded in the PR body).",
       "statusNote": "",
-      "prCount": 1,
+      "prCount": 0,
       "mergedCount": 0,
-      "openCount": 1
+      "openCount": 0
     },
     {
       "slug": "benjamini-three-source-nets-lean4",
@@ -5688,14 +5675,7 @@
       "rootIds": [
         "mo-385729"
       ],
-      "prs": [
-        {
-          "number": 184474,
-          "id": "mo-385729",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/184474",
-          "status": "open"
-        }
-      ],
+      "prs": [],
       "cluster": "45-luschny-polygon-diagonal-cells",
       "pdfUrl": "/papers/math/luschny-polygon-diagonal-cells-lean4.pdf",
       "codeUrl": "https://github.com/lefttosolve2/open-math-agents/pull/184474",
@@ -5709,9 +5689,9 @@
       ],
       "credits": "Question: Peter Luschny (MathOverflow 385729). Odd case, computed least hosts for even n <= 18 and the bounds in OEIS A342222/A349784: Scott R. Shannon and N. J. A. Sloane. Left to Solve statement: formalization credited to @Cameron-Lyons in the statement file. Proof file header: 'Credit: @aliuyar1234'; no adapted code is credited and the PR body records no third-party contributions. Lean proof produced with AI coding agents operated by the author (PR body: 'Agent: codex / Model: gpt-6.2-astra').",
       "statusNote": "",
-      "prCount": 1,
+      "prCount": 0,
       "mergedCount": 0,
-      "openCount": 1
+      "openCount": 0
     },
     {
       "slug": "nandakumar-convex-equipartition-n3-lean4",
@@ -5925,7 +5905,7 @@
           "number": 184370,
           "id": "arxiv-2605.22118",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/184370",
-          "status": "open"
+          "status": "merged"
         }
       ],
       "cluster": "44-turatti-ventura-singular-span",
@@ -5942,8 +5922,8 @@
       "credits": "Conjecture and cohomological framework: Ettore Teixeira Turatti and Emanuele Ventura (arXiv:2605.22118), building on Draisma–Ottaviani–Tocino, Sodomaco–Turatti and Friedland–Ottaviani. Formal statement: GitHub user retiredrats (Left to Solve PR #124122). Earlier claimed proof of the same classification, with its own Lean formalization: Caius Folkerts (Zenodo doi:10.5281/zenodo.24167981; github.com/caiusdfolkerts/research). Lean proof in PR #184370 produced with AI coding agents operated by the author (PR body: 'Agent: codex', 'Model: gpt-6.2-astra'). The Lean file credits no adapted code and the PR body records no other contributors.",
       "statusNote": "",
       "prCount": 1,
-      "mergedCount": 0,
-      "openCount": 1
+      "mergedCount": 1,
+      "openCount": 0
     },
     {
       "slug": "xiong-eisenstein-multiplicativity-lean4",
@@ -6134,14 +6114,7 @@
       "rootIds": [
         "arxiv-2505.03976"
       ],
-      "prs": [
-        {
-          "number": 183975,
-          "id": "arxiv-2505.03976",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/183975",
-          "status": "open"
-        }
-      ],
+      "prs": [],
       "cluster": "41-robinson-psi-character",
       "pdfUrl": "/papers/math/robinson-psi-character-counterexample-lean4.pdf",
       "codeUrl": "https://github.com/lefttosolve2/open-math-agents/pull/183975",
@@ -6155,9 +6128,9 @@
       ],
       "credits": "Conjecture: Geoffrey R. Robinson (arXiv:2505.03976; J. Algebra 690 (2026)). Left to Solve statement file credit: Sudharsan Rajendiran. Prior computational checks: D. A. Craven (MathOverflow question 478499). Counterexample, certificates and Lean proof produced with AI coding agents operated by the author ('Agent: antigravity', 'Model: gemini-4-neon+gpt-6.2-astra', as recorded in the PR body). The Lean file lists no adapted third-party code; the PR body records no other contributors.",
       "statusNote": "",
-      "prCount": 1,
+      "prCount": 0,
       "mergedCount": 0,
-      "openCount": 1
+      "openCount": 0
     },
     {
       "slug": "graph-conjectures-lean-partial-results",
