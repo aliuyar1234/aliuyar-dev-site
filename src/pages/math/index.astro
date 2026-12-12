@@ -55,10 +55,10 @@ const leadTableMeta: Record<
       "Two parts of every nontrivial coset partition have equal size. The proof allows arbitrary exponents and nonsolvable layers and avoids the classification of finite simple groups. Exact Python checks cover finite calculations. Human review is pending.",
   },
   "chromatic-number-r3-at-least-10": {
-    result: "m₁(ℝ³) ≤ 0.1241 · χ(ℝ³) ≥ 10",
-    prior: "χ(ℝ³) ≥ 9 (Pelleriti, December 2026)",
+    result: "Theorem A · m₁(ℝ³) ≤ 0.1241 and χₘ(ℝ³) ≥ 9",
+    prior: "m₁(ℝ³) ≤ 0.1532996 (DeCorte, de Oliveira Filho and Vallentin)",
     summary:
-      "The exact density certificate rules out eight measurable colors. A separate geometric proof excludes nine. The transfer theorem gives ten for ordinary colorings. Human review is pending.",
+      "Lean verifies the density bound and rules out eight measurable colors. Theorem B gives ten for measurable and ordinary colorings by a separate written argument with exact Python checks of finite cases. Theorem B is outside Lean. Human peer review is pending.",
   },
   "hadamard-maximal-determinant-order-23": {
     result: "g(23) = 2²² × 662,671,875",

@@ -154,6 +154,7 @@ export const formalizationPapers = mathPapers.filter(
 export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug === slug);
 
 export const FLAGSHIP_LEAN_SLUGS = [
+  "chromatic-number-r3-at-least-10",
   "rota-basis-conjecture-rank-5",
   "erdos-szekeres-es7-72",
   "fourier-entropy-influence-product-spaces",
@@ -168,7 +169,6 @@ export const FLAGSHIP_LEAN_SLUGS = [
 export const LEAD_ORIGINAL_SLUGS = [
   ...FLAGSHIP_LEAN_SLUGS,
   "herzog-schonheim-five-primes",
-  "chromatic-number-r3-at-least-10",
   "hadamard-maximal-determinant-order-23",
   "lieb-thirring-3d-constant-113",
   "total-coloring-delta-plus-three-large-degree",
@@ -261,6 +261,7 @@ export function scopeLabel(p: MathPaper): string {
 
 /** Normalized 4-tier verification class for scannable index views. */
 export function verificationTier(p: MathPaper): string {
+  if (p.slug === "chromatic-number-r3-at-least-10") return "Theorem A · Lean 4.35.0 end-to-end";
   if (p.slug === "hadamard-maximal-determinant-order-23") return p.verificationBadge;
   if (p.kind !== "original") return scopeLabel(p);
   if (p.leanLines > 0) {

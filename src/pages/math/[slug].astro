@@ -42,6 +42,8 @@ const kindLabel =
         : "Formalization Note";
 const roots = (paper.rootIds ?? []).map((id) => ({ id, r: rootById.get(id) }));
 const hasLean = paper.leanLines > 0;
+const isThreeSpace = paper.slug === "chromatic-number-r3-at-least-10";
+const sourceFiles = paper.codeUrl.replace("/tree/", "/blob/");
 const isHadamard23 = paper.slug === "hadamard-maximal-determinant-order-23";
 const isLargeDegreeColoring = paper.slug === "total-coloring-delta-plus-three-large-degree";
 function rootLine(r: ReturnType<typeof rootById.get>): string {
@@ -221,6 +223,9 @@ const jsonLd = isOriginal
       <div class="actions">
         <a class="btn" href={paper.pdfUrl}>{isOriginal ? "Read the paper (PDF)" : "Read technical note (PDF)"}</a>
         <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">{hasLean && !isHadamard23 ? "Inspect Lean 4 source" : "Inspect source & verifiers"}</a>
+        {isThreeSpace && (
+          <a class="link" href="https://zenodo.org/records/25132596/files/track175-theoremA-lean4.tar.gz">Download Theorem A source</a>
+        )}
         {paper.slug === "rota-basis-conjecture-rank-5" && (
           <a class="link" href="https://github.com/aliuyar1234/verified-math-bounds/releases/tag/rota-rank5-v2-lean4">Complete Lean source and checksums</a>
         )}
@@ -237,7 +242,7 @@ const jsonLd = isOriginal
       </div>
 
       <p class={`status-line small ${status}`}>
-        {hasLean && paper.leanChecked !== false ? (
+        {hasLean && paper.leanChecked !== false && !isThreeSpace ? (
           <span class="badge">{isOriginal ? `${paper.verificationBadge} ✓` : "Machine-checked in Lean 4 ✓"}</span>
         ) : isOriginal ? (
           <span class="badge">{paper.verificationBadge}</span>
@@ -298,6 +303,30 @@ const jsonLd = isOriginal
             {abstractBlocks.map((b) => <p>{b}</p>)}
           </div>
         </section>
+
+        {isThreeSpace && (
+          <section>
+            <h2 class="label">Theorem A in Lean 4</h2>
+            <figure class="lean-snippet">
+              <figcaption class="mono small muted">
+                Track175/TheoremA.lean · Lean 4.35.0 · Mathlib · 426 modules · 117,100 lines
+              </figcaption>
+              <pre class="mono"><code>{`theorem Track175.density_bound : Track175.m₁ ≤ 1241 / 10000
+theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
+            </figure>
+            <p>
+              The <a class="link" href={sourceFiles + "/lean/Track175/Density.lean"}>density definition</a>
+              takes the best translate of a cube before letting its side length grow.
+              The <a class="link" href={sourceFiles + "/lean/Track175/TheoremA.lean"}>proof</a>
+              rules out eight measurable colors. Nine times the density bound is 1.1169, so this counting argument leaves nine colors possible.
+            </p>
+            <p>
+              Theorem B uses the geometry of how the colors meet to exclude nine measurable colors.
+              The <a class="link" href="https://arxiv.org/abs/2610.18907">transfer theorem</a>
+              extends that conclusion to arbitrary colorings. This part remains a written proof.
+            </p>
+          </section>
+        )}
 
         {paper.slug === "rota-basis-conjecture-rank-5" && (
           <section>
@@ -452,7 +481,7 @@ const jsonLd = isOriginal
           <p>{paper.setup}</p>
         </div>
         <div class="sheet-block">
-          <h2 class="label">{hasLean ? "Lean 4 audit" : isLargeDegreeColoring ? "Numerical and finite checks" : "Certificate audit"}</h2>
+          <h2 class="label">{isThreeSpace ? "Lean 4 audit of Theorem A" : hasLean ? "Lean 4 audit" : isLargeDegreeColoring ? "Numerical and finite checks" : "Certificate audit"}</h2>
           <ul class="chips mono">
             {hasLean && <li>{paper.leanLines.toLocaleString("en-US")} lines</li>}
             {hasLean && paper.leanFiles ? <li>{paper.leanFiles.toLocaleString("en-US")} {paper.leanFiles === 1 ? "file" : "files"}</li> : null}
@@ -462,7 +491,9 @@ const jsonLd = isOriginal
             {hasLean && paper.leanChecked === false && <li>{isHadamard23 ? "four lemmas" : "hybrid / reduction"}</li>}
           </ul>
           <p class="muted">
-            {isHadamard23
+            {isThreeSpace
+              ? <>The <a class="link" href={sourceFiles + "/LEAN_STATUS.md"}>audit</a> covers 4,222 declarations. The external kernel checker replayed all 426 modules successfully.</>
+              : isHadamard23
               ? "Lean 4.34.0 and leanchecker verified four algebraic implications. The enumeration and sign-column checks run separately in C++ and Python."
               : hasLean && paper.leanChecked === false
               ? "Lean 4 modules checked locally (zero sorry, standard axioms only); paired with exact external arithmetic certificates."
