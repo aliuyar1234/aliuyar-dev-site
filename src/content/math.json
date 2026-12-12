@@ -1,7 +1,7 @@
 {
   "summary": {
-    "totalPapers": 112,
-    "originalPapers": 56,
+    "totalPapers": 113,
+    "originalPapers": 57,
     "formalizationPapers": 33,
     "totalPrs": 222,
     "mergedPrs": 207,
@@ -19,6 +19,51 @@
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds"
   },
   "papers": [
+    {
+      "slug": "herzog-schonheim-five-primes",
+      "kind": "original",
+      "scope": "original",
+      "rankTier": "lead",
+      "domain": "Group Theory",
+      "featured": true,
+      "title": "The Herzog–Schönheim Conjecture for Groups with at Most Five Prime Divisors",
+      "short": "Herzog–Schönheim for five primes",
+      "date": "2026-12-12",
+      "orcid": "0009-0005-7490-8446",
+      "metric": "At most five distinct prime divisors",
+      "verificationBadge": "Written proof · exact Python certificates",
+      "finding": "Split a finite group into at least two disjoint cosets that cover it. If the group order has at most five distinct prime divisors, two of the pieces must have the same size.",
+      "contribution": "Theorem 94 proves the five-prime case of Erdős problem #274 without the classification of finite simple groups. Prime exponents and nonsolvable layers are unrestricted. Corollary 94.1 shows that a finite nontrivial coset partition with distinct indices in any group yields a finite quotient whose order has at least six distinct prime divisors.",
+      "abstract": "We compare unions of projected cosets with unions of divisibility events. A change of exponents makes this comparison compatible with a series of normal sections. Two projections settle the last prime sets {2,3,5,7,11} and {2,3,5,7,13}. The proof gives weight 2/3 to index 504 in each alternating group A₇ factor. The second projection controls the combined loss, even with arbitrarily many such factors. Exact finite calculations supplement the written proof.",
+      "whyItMatters": "The restriction counts different primes, so it covers infinitely many group orders. It allows arbitrary extensions, even when the group is neither simple nor solvable. The general conjecture remains open.",
+      "setup": "Check SHA256SUMS, then run python3 -B verify_r2.py, python3 -B verify.py and python3 -B check_binary.py with assertions enabled. All use the standard library.",
+      "methods": [
+        "Localization at the largest prime",
+        "Coset projections and arithmetic union bounds",
+        "Primitive permutation actions",
+        "Exact subgroup enumeration and rational flows",
+        "Weighted comparison on composition series"
+      ],
+      "leanLines": 0,
+      "leanFiles": 0,
+      "leanChecked": false,
+      "originalTheorem": "Herzog and Schönheim asked whether two subgroup indices must coincide in any finite nontrivial coset partition. Ginosar and Schnabel treated two primes and three primes with middle prime greater than three. Garonzi and Margolis treated simple and symmetric groups. Menon proved the solvable case and formalized it in Lean.",
+      "rootIds": [],
+      "prs": [],
+      "folder": "192-herzog-schonheim-conjecture",
+      "pdfUrl": "/papers/math/herzog-schonheim-five-primes.pdf",
+      "codeUrl": "https://github.com/aliuyar1234/verified-math-bounds/tree/main/192-herzog-schonheim-conjecture",
+      "tags": [
+        "herzog-schonheim",
+        "erdos-274",
+        "coset-partitions",
+        "finite-groups",
+        "permutation-groups"
+      ],
+      "credits": "AI coding agents operated by Ali Uyar assisted with mathematical development, computation, testing and exposition. An independent adversarial AI audit rated the source proof of Theorem 94 and Corollary 94.1 SOUND (NO ERRORS FOUND).",
+      "statusNote": "Python checks the finite calculations. The general deductions are written proofs. There is no Lean formalization of this work. Independent human peer review is pending.",
+      "doi": "10.5281/zenodo.25122864"
+    },
     {
       "slug": "chromatic-number-r3-at-least-10",
       "kind": "original",
