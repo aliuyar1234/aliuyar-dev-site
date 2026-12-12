@@ -154,6 +154,7 @@ export const formalizationPapers = mathPapers.filter(
 export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug === slug);
 
 export const FLAGSHIP_LEAN_SLUGS = [
+  "rota-basis-conjecture-rank-5",
   "erdos-szekeres-es7-72",
   "fourier-entropy-influence-product-spaces",
   "total-coloring-delta-plus-four-lean4",
@@ -171,7 +172,6 @@ export const LEAD_ORIGINAL_SLUGS = [
   "hadamard-maximal-determinant-order-23",
   "lieb-thirring-3d-constant-113",
   "total-coloring-delta-plus-three-large-degree",
-  "rota-basis-conjecture-rank-5",
   "hadwiger-k7-minor-free-7-colorable",
   "edge-folkman-652",
   "tuza-conjecture-below-27-10",

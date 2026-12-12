@@ -221,6 +221,9 @@ const jsonLd = isOriginal
       <div class="actions">
         <a class="btn" href={paper.pdfUrl}>{isOriginal ? "Read the paper (PDF)" : "Read technical note (PDF)"}</a>
         <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">{hasLean && !isHadamard23 ? "Inspect Lean 4 source" : "Inspect source & verifiers"}</a>
+        {paper.slug === "rota-basis-conjecture-rank-5" && (
+          <a class="link" href="https://github.com/aliuyar1234/verified-math-bounds/releases/tag/rota-rank5-v2-lean4">Complete Lean source and checksums</a>
+        )}
         {paper.slug === "erdos-szekeres-es7-72" && (
           <a class="link" href="https://github.com/aliuyar1234/verified-math-bounds/releases/tag/es7-72-v2-lean4">Lean proof plans and checksums</a>
         )}
@@ -295,6 +298,22 @@ const jsonLd = isOriginal
             {abstractBlocks.map((b) => <p>{b}</p>)}
           </div>
         </section>
+
+        {paper.slug === "rota-basis-conjecture-rank-5" && (
+          <section>
+            <h2 class="label">Lean 4 theorem statement</h2>
+            <figure class="lean-snippet">
+              <figcaption class="mono small muted">
+                Rota/RankFive.lean · Lean 4.35.0 · Mathlib · 144 modules · 19,503 lines
+              </figcaption>
+              <pre class="mono"><code>theorem Rota.rank_five (α : Type*) : Rota.Square 5 α</code></pre>
+            </figure>
+            <p>
+              Each row lists one of the five given bases exactly once. Every column must also be a basis.
+              The <a class="link" href="https://github.com/aliuyar1234/verified-math-bounds/blob/main/189-rota-basis-conjecture/LEAN_STATUS.md">verification record</a> gives the expanded Mathlib statement and replay logs.
+            </p>
+          </section>
+        )}
 
         {paper.slug === "haagerup-complex-grothendieck-disproof" && (
           <section>
