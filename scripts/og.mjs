@@ -117,7 +117,9 @@ jobs.push({
   figure: haagerupCardFig,
 });
 for (const mp of mathPapers) {
-  const kicker = mp.scope === "notes" ? `Notes / ${mp.domain}` : mp.scope === "open-problem" ? `Open-problem submission / ${mp.domain}` : mp.kind === "original" ? `Mathematics / ${mp.domain}` : `Lean 4 formalization / ${mp.domain}`;
+  const kicker = mp.slug === "erdos-szekeres-es7-72"
+    ? "Discrete geometry / Lean 4.35.0"
+    : mp.scope === "notes" ? `Notes / ${mp.domain}` : mp.scope === "open-problem" ? `Open-problem submission / ${mp.domain}` : mp.kind === "original" ? `Mathematics / ${mp.domain}` : `Lean 4 formalization / ${mp.domain}`;
   const fig =
     mp.slug === "haagerup-complex-grothendieck-disproof"
       ? haagerupCardFig

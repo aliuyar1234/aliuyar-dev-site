@@ -221,6 +221,9 @@ const jsonLd = isOriginal
       <div class="actions">
         <a class="btn" href={paper.pdfUrl}>{isOriginal ? "Read the paper (PDF)" : "Read technical note (PDF)"}</a>
         <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">{hasLean && !isHadamard23 ? "Inspect Lean 4 source" : "Inspect source & verifiers"}</a>
+        {paper.slug === "erdos-szekeres-es7-72" && (
+          <a class="link" href="https://github.com/aliuyar1234/verified-math-bounds/releases/tag/es7-72-v2-lean4">Lean proof plans and checksums</a>
+        )}
         {isHadamard23 && (
           <a class="link" href="https://github.com/aliuyar1234/verified-math-bounds/releases/tag/hadamard-23-v1">Candidate archive</a>
         )}
