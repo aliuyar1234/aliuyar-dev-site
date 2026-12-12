@@ -1,7 +1,7 @@
 {
   "summary": {
-    "totalPapers": 109,
-    "originalPapers": 53,
+    "totalPapers": 110,
+    "originalPapers": 54,
     "formalizationPapers": 33,
     "totalPrs": 222,
     "mergedPrs": 207,
@@ -19,6 +19,51 @@
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds"
   },
   "papers": [
+    {
+      "slug": "erdos-szekeres-es7-72",
+      "kind": "original",
+      "scope": "original",
+      "rankTier": "lead",
+      "domain": "Discrete Geometry",
+      "featured": true,
+      "title": "Seventy-Two Points Force a Convex Heptagon",
+      "short": "Erdős–Szekeres for convex heptagons",
+      "date": "2026-12-12",
+      "orcid": "0009-0005-7490-8446",
+      "metric": "33 ≤ ES(7) ≤ 72",
+      "verificationBadge": "Geometric proof and SAT certificates checked by RUP",
+      "finding": "Pick any 72 points in the plane with no three on one line. Seven of them form the corners of a convex heptagon. Other points may lie inside it.",
+      "contribution": "After removing one hull vertex, the proof keeps at most 46 points and rejects at most 24. Five retained witnesses for each rejection rule out the last two cases. This leaves at most 71 points without a convex heptagon.",
+      "abstract": "Every set of 72 points in the real plane with no three collinear contains seven in convex position. This lowers the upper bound of 81 in Michael Schroeder’s September 2026 preprint. The classical lower bound gives 33 ≤ ES(7) ≤ 72. After projecting from a hull vertex, we retain points from right to left while avoiding six-cups. A sharp bound of 23 for a restricted set whose last point starts a five-cup bounds the retained class by 46. For each rejected point we keep track of five retained witnesses. Separation of these witnesses restricts the positions of six-cup endpoints and bounds the rejected class by 24. Without the retained witnesses we obtain the separate residual bound D₇ ≤ 28. The main upper bound uses 21 reverse unit propagation certificates with 3,750,501 derived clauses.",
+      "whyItMatters": "The Erdős–Szekeres problem asks how many points force a convex polygon of a given size. For seven vertices the new upper bound is nine below Schroeder’s 81. A classical example shows that 32 points can still avoid such a polygon. Whether 33 always suffice remains open.",
+      "setup": "Extract es7-72-certificates.tar from Zenodo or GitHub Release es7-72-v1. With Python 3.10 or later and a C++17 compiler, run shasum -a 256 -c SHA256SUMS and python3 -B verify_r2.py. Add --audit for the second checker and corruption tests. The full replay covers 63 certificates and 8,306,767 derived clauses.",
+      "methods": [
+        "Projective reduction at a hull vertex",
+        "Cup and cap ranks",
+        "Terminal subsets and a two-sided count",
+        "Greedy selection and endpoint separation",
+        "Reverse unit propagation (RUP)"
+      ],
+      "leanLines": 0,
+      "leanFiles": 0,
+      "leanChecked": false,
+      "originalTheorem": "Michael Schroeder, Erdős–Szekeres: Upper Bounds for Convex Heptagons and Octagons, version 1 (19 September 2026), Theorem 1.1, gives ES(7) ≤ 81. DOI 10.5281/zenodo.22842891.",
+      "rootIds": [],
+      "prs": [],
+      "folder": "183-erdos-szekeres-es7",
+      "pdfUrl": "/papers/math/erdos-szekeres-es7-72.pdf",
+      "codeUrl": "https://github.com/aliuyar1234/verified-math-bounds/tree/main/183-erdos-szekeres-es7",
+      "tags": [
+        "erdos-szekeres",
+        "happy-ending-problem",
+        "convex-heptagons",
+        "discrete-geometry",
+        "sat-certificates"
+      ],
+      "credits": "AI coding agents operated by Ali Uyar assisted with proof development, testing, implementation and exposition. An independent AI audit reported MINOR_FIXABLE_GAP. Lemma 3.3 includes the missing slope argument. The audit records 1,510 rejected mutations of F3 and J1.",
+      "statusNote": "The SAT certificates verify the finite inferences. The geometric reductions are written arguments. There is no Lean formalization. Independent human peer review is pending. No claim of priority is made.",
+      "doi": "10.5281/zenodo.25121552"
+    },
     {
       "slug": "lieb-thirring-3d-constant-113",
       "kind": "original",
