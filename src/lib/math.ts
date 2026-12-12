@@ -164,6 +164,7 @@ export const FLAGSHIP_LEAN_SLUGS = [
 
 export const LEAD_ORIGINAL_SLUGS = [
   ...FLAGSHIP_LEAN_SLUGS,
+  "hadamard-maximal-determinant-order-23",
   "erdos-szekeres-es7-72",
   "lieb-thirring-3d-constant-113",
   "fourier-entropy-influence-product-spaces",
@@ -258,6 +259,7 @@ export function scopeLabel(p: MathPaper): string {
 
 /** Normalized 4-tier verification class for scannable index views. */
 export function verificationTier(p: MathPaper): string {
+  if (p.slug === "hadamard-maximal-determinant-order-23") return p.verificationBadge;
   if (p.kind !== "original") return scopeLabel(p);
   if (p.leanLines > 0) {
     if (
