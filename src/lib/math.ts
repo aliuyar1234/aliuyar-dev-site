@@ -164,6 +164,7 @@ export const FLAGSHIP_LEAN_SLUGS = [
 
 export const LEAD_ORIGINAL_SLUGS = [
   ...FLAGSHIP_LEAN_SLUGS,
+  "lieb-thirring-3d-constant-113",
   "fourier-entropy-influence-product-spaces",
   "total-coloring-delta-plus-three-large-degree",
   "rota-basis-conjecture-rank-5",

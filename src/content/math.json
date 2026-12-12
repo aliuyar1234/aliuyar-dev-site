@@ -1,7 +1,7 @@
 {
   "summary": {
-    "totalPapers": 108,
-    "originalPapers": 52,
+    "totalPapers": 109,
+    "originalPapers": 53,
     "formalizationPapers": 33,
     "totalPrs": 222,
     "mergedPrs": 207,
@@ -19,6 +19,51 @@
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds"
   },
   "papers": [
+    {
+      "slug": "lieb-thirring-3d-constant-113",
+      "kind": "original",
+      "scope": "original",
+      "rankTier": "lead",
+      "domain": "Spectral Theory",
+      "featured": true,
+      "title": "An Upper Bound Below 1.13 for the Three-Dimensional Lieb–Thirring Ratio",
+      "short": "The three-dimensional Lieb–Thirring ratio",
+      "date": "2026-12-12",
+      "orcid": "0009-0005-7490-8446",
+      "metric": "1 ≤ R₁,₃ < 1.129971171275825 < 1.13",
+      "verificationBadge": "Analytical proof with exact Python checks",
+      "finding": "For every three-dimensional potential in the stated class, the sum of the binding energies is less than 1.13 times the semiclassical prediction when the potential is nonzero. The upper factor is about 2.142% below the Read–Schulz bound.",
+      "contribution": "Two kinetic estimates give opposite coefficients for the integral of the squared gradient of the square root of the density. Combining them removes this term. Directional Fourier estimates and a family of additional low momentum states sharpen the resulting bound.",
+      "abstract": "For the spinless Schrödinger operator −Δ − V on ℝ³ with nonnegative V in L^(5/2)(ℝ³), the sum of the absolute values of all negative eigenvalues, counted with multiplicity, is bounded by 1.129971171275825 times the integral of V^(5/2) divided by 15π². The result requires neither radial symmetry nor a bound on the number of eigenvalues. The comparison factors are 2/√3 ≈ 1.15470054 from Read and Schulz (2026) and 1.44655 from Corso and Ried (2025).\n\nA shorter proof in Section 4.5 gives an upper factor below 1.141811640259994. The full proof averages a matrix Fourier comparison over directions, combines a matrix Nash inequality with a weighted moment estimate, and bounds the cubic trace cost of adding low momentum states. The conjectured value R₁,₃ = 1 remains open.",
+      "whyItMatters": "The semiclassical formula becomes exact in the large-volume limit. The question is how much a potential of any shape can exceed that prediction. The result reduces the upper bound on this excess from about 15.47% to less than 13%.",
+      "setup": "Run python3 -I -B verify_r3.py for the full certificate or add --short for Section 4.5. Both exited 0 on Python 3.14.9 using only the standard library. Exact integers, rational arithmetic and outward intervals check the finite estimates, including 1,473 Bernstein coefficients and 533 final subintervals for the Fourier multiplier.",
+      "methods": [
+        "Directional Fourier estimates for matrix densities",
+        "Acute triangles and reflected projections",
+        "Matrix Nash inequality",
+        "Weighted moment integration and gradient cancellation",
+        "Cubic trace estimates for overlapping states"
+      ],
+      "leanLines": 0,
+      "leanFiles": 0,
+      "leanChecked": false,
+      "originalTheorem": "Read–Schulz (2026), arXiv:2609.10478v2, Theorem 2, gives 2/√3 ≈ 1.15470054. Corso–Ried (2025), Commun. Math. Phys. 406, 50, Corollary 1.7 and the following discussion, gives 1.44655.",
+      "rootIds": [],
+      "prs": [],
+      "folder": "173-lieb-thirring-3d-constant",
+      "pdfUrl": "/papers/math/lieb-thirring-3d-constant-113.pdf",
+      "codeUrl": "https://github.com/aliuyar1234/verified-math-bounds/tree/main/173-lieb-thirring-3d-constant",
+      "tags": [
+        "lieb-thirring-inequality",
+        "spectral-theory",
+        "schrodinger-operators",
+        "kinetic-energy",
+        "mathematical-physics"
+      ],
+      "credits": "Lieb and Thirring introduced the inequality. The proof uses the Read–Schulz matrix argument and the Laptev–Weidl endpoint. AI coding agents operated by Ali Uyar assisted with the proof, verifier and exposition.",
+      "statusNote": "An independent adversarial AI audit of the source proof and certificate reported SOUND (NO ERRORS FOUND). The exact Python checks cover finite calculations. There is no Lean formalization. Independent human peer review is pending.",
+      "doi": "10.5281/zenodo.25121253"
+    },
     {
       "slug": "fourier-entropy-influence-product-spaces",
       "kind": "original",
