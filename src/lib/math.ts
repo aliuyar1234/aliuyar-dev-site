@@ -164,6 +164,7 @@ export const FLAGSHIP_LEAN_SLUGS = [
 
 export const LEAD_ORIGINAL_SLUGS = [
   ...FLAGSHIP_LEAN_SLUGS,
+  "chromatic-number-r3-at-least-10",
   "hadamard-maximal-determinant-order-23",
   "erdos-szekeres-es7-72",
   "lieb-thirring-3d-constant-113",
