@@ -1,7 +1,7 @@
 {
   "summary": {
-    "totalPapers": 101,
-    "originalPapers": 45,
+    "totalPapers": 102,
+    "originalPapers": 46,
     "formalizationPapers": 33,
     "totalPrs": 222,
     "mergedPrs": 207,
@@ -156,6 +156,51 @@
       "credits": "Builds on Aliabadi and Krop (arXiv:2607.01109v3), Steiner (arXiv:2606.14414), Fisher, Füredi, Hou and Lu, and Han, with scaling comparisons to Suen–Tarr and Zerbib; proof architecture, exact rational certificates, primal obstructions, stress suite, and reports produced with AI coding agents operated by Ali Uyar (December 2026).",
       "statusNote": "Exact rational Farkas certificate, conditional 7/10 coverage, diagnostics, and all three primal obstructions verified locally in Python without an LP solver; written graph-theoretic proofs await independent peer review.",
       "doi": "10.5281/zenodo.24852112"
+    },
+    {
+      "slug": "dudeney-no-three-in-line-156308",
+      "kind": "original",
+      "scope": "original",
+      "rankTier": "archive",
+      "domain": "Convex & Discrete Geometry",
+      "featured": true,
+      "title": "A Changing-Ellipse Sweep for Dudeney's No-Three-in-Line Problem",
+      "short": "No three in line on the square grid, C₉₈ ≥ 1.56308",
+      "date": "2026-12-12",
+      "metric": "C₉₈ ≥ 276992615/177209344 = 1.56308131810476… (FYS2026, 8 Dec 2026, unrefereed 1.551630293365)",
+      "verificationBadge": "Exact rational certificate",
+      "finding": "Every sufficiently large n × n square grid contains at least ⌈1.56308 n⌉ points with no three collinear. The exact liminf bound exceeds the unrefereed FYS2026 mass in Tao’s catalogue (98a, 8 December 2026) by 0.0114510247…. The proof supplies no practical starting size.",
+      "contribution": "A sweep by nested ellipses with varying aspect ratio gives C₉₈ ≥ 276992615/177209344. A second certificate bounds the mass for this particular clock, partition and all-pivot test by 1.56493701734.",
+      "abstract": "Let D(n) be the largest size of a subset of the n × n square grid with no three points on a Euclidean line. I prove C₉₈ = liminf D(n)/n ≥ 276992615/177209344 = 1.56308131810476…. Hall, Jackson, Sudbery and Wild obtained 3/2 in 1975. The 8 December 2026 entry FYS2026 in Tao’s catalogue gives the unrefereed mass 310326058673/200000000000 = 1.551630293365.\n\nThe construction orders a symmetric 52 × 52 density by decreasing r, where r = (x + y)² + B(r)(x − y)² and B is piecewise linear at 29 knots. Each pivot ellipse determines two earlier tails on each chord. A uniform enclosure over all pivots and slopes certifies the blocking estimate. A continuous-time selection argument and a separate finite-trial proof convert these inequalities into legal sets. A dual certificate leaves a gap below 0.00186 within the fixed family. The unrestricted value of C₉₈ remains open.",
+      "whyItMatters": "Two earlier choices on a line block every later point of that line. Changing the order controls how often this happens while preserving the amount of mass assigned to each part of the grid.",
+      "setup": "The written proof covers both lifting arguments and the continuum estimates. Run python3 -B verify_r2.py with Python 3.10+ and a C99 compiler supporting signed __int128. Both certificates are embedded. The staged replay exited 0 in 108.27 s with 354,783 accepted boxes, area 1 and 7/7 negative controls rejected. The separate Clang serial replay with undefined-behavior traps and inline dispatch took 21 min 57.83 s and checked 5,200 exact rational rays.",
+      "methods": [
+        "Compensated random selection",
+        "Finite trials with omitted-line products",
+        "Primitive lattice directions and Möbius inversion",
+        "Changing-ellipse wavefront",
+        "Rational chord enclosures and dyadic subdivision",
+        "Dual inequalities for the fixed family"
+      ],
+      "leanLines": 0,
+      "leanFiles": 0,
+      "leanChecked": false,
+      "originalTheorem": "Dudeney’s no-three-in-line problem on the square grid. Hall–Jackson–Sudbery–Wild (1975) give C₉₈ ≥ 3/2. FYS2026 reports the unrefereed mass 1.551630293365 in Tao’s catalogue, entry 98a.",
+      "rootIds": [],
+      "prs": [],
+      "folder": "176-no-three-in-line",
+      "pdfUrl": "/papers/math/dudeney-no-three-in-line-156308.pdf",
+      "codeUrl": "https://github.com/aliuyar1234/verified-math-bounds/tree/main/176-no-three-in-line",
+      "tags": [
+        "no-three-in-line",
+        "dudeney",
+        "discrete-geometry",
+        "probabilistic-method",
+        "exact-certificate"
+      ],
+      "credits": "The construction builds on compensated selection by agolkjaoi, the quadratic wavefront of DualverseAI and the discrete sweep of Thomas Prellberg. The search, construction, proof, verifier, manuscript and separate adversarial audit were prepared with AI coding agents operated by Ali Uyar (December 2026).",
+      "statusNote": "Written mathematical proof and exact Python/C99 certificate. The independent adversarial AI referee audit returned ACCEPTED_NO_GAPS. No Lean formalization. Awaiting independent human peer review.",
+      "doi": "10.5281/zenodo.25109236"
     },
     {
       "slug": "marton-pfr-exponent-below-5",

@@ -165,6 +165,7 @@ export const LEAD_ORIGINAL_SLUGS = [
   "edge-folkman-652",
   "tuza-conjecture-below-27-10",
   "vizing-conjecture-domination-product",
+  "dudeney-no-three-in-line-156308",
   "ambidextrous-moving-sofa-1652",
   "hadwiger-illumination-dimensions-4-to-8",
   "ryser-conjecture-intersecting",
