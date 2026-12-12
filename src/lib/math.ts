@@ -115,7 +115,7 @@ export interface MathArchiveData {
 const publicDir = join(process.cwd(), "public");
 const assetVersionCache = new Map<string, string>();
 
-function versionedPublicAsset(url: string): string {
+export function versionedPublicAsset(url: string): string {
   if (!url.startsWith("/") || url.includes("?")) return url;
   const cached = assetVersionCache.get(url);
   if (cached) return cached;

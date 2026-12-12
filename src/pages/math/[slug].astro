@@ -17,6 +17,7 @@ import {
   prStateLabel,
   rootById,
   scopeLabel,
+  versionedPublicAsset,
   type MathPaper,
 } from "../../lib/math";
 
@@ -169,7 +170,7 @@ const jsonLd = isOriginal
   description={paper.finding}
   jsonLd={jsonLd}
   ogType="article"
-  ogImage={`/og/math/${paper.slug}.png`}
+  ogImage={versionedPublicAsset(`/og/math/${paper.slug}.png`)}
 >
   {(isOriginal || paper.doi) && (
     <Fragment slot="head">
