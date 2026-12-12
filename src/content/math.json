@@ -1,7 +1,7 @@
 {
   "summary": {
-    "totalPapers": 104,
-    "originalPapers": 48,
+    "totalPapers": 105,
+    "originalPapers": 49,
     "formalizationPapers": 33,
     "totalPrs": 222,
     "mergedPrs": 207,
@@ -19,6 +19,51 @@
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds"
   },
   "papers": [
+    {
+      "slug": "rota-basis-conjecture-rank-5",
+      "kind": "original",
+      "scope": "original",
+      "rankTier": "lead",
+      "domain": "Matroid Theory",
+      "featured": true,
+      "title": "Rota's Basis Conjecture in Rank Five",
+      "short": "Rota’s basis conjecture in rank five",
+      "date": "2026-12-12",
+      "metric": "Five disjoint transversal bases in every rank-five matroid",
+      "verificationBadge": "Written proof and ordered LRAT certificates",
+      "finding": "Given five bases, arrange each one as a row. The entries can be reordered within the rows so that every column is also a basis. This holds for arbitrary rank-five matroids, including nonrepresentable examples, triangles, parallel elements and repeated bases.",
+      "contribution": "Three rows saturating a common flat admit a reduction to a two-row capacity test. Otherwise a repair on fifteen labels completes the square in at most eight moves after initialization.",
+      "abstract": "Given five bases of a rank-five matroid, we prove that their occurrences can be partitioned into five bases, each meeting every input row once. The proof allows parallel elements, repeated bases and arbitrary circuits, and requires no representation. If three rows saturate a common proper flat of positive rank, we split along it and complete two rows by a capacity inequality. Otherwise we construct four bases and one column of rank at least four. A choice of two other columns permits a repair on fifteen labels. A strictly increasing score bounds the number of moves. The main proof uses 19 ordered unit-propagation certificates with 1,010,619 derived clauses. We also characterize placements of three rows accepting every pair of later bases in a fixed matroid. Over every field, the first three vector bases can be placed irrevocably on arrival if the last two are disclosed together. Two auxiliary projective points suffice to protect this placement in arbitrary rank-preserving matroid extensions, and the bound is sharp over infinite fields.",
+      "whyItMatters": "Rota asked the question in 1989. Kirchweger, Scheucher and Szeider verified rank four and reported rank five for girth at least four. The proof here removes the girth restriction. The higher-rank conjecture is outside its scope.",
+      "setup": "Extract the full Zenodo archive or add the proofs_r2 directory from the GitHub release rota-rank5-v1. Run shasum -a 256 -c proofs_r2/SHA256SUMS and python3 -B verify_r2.py with Python 3.10 or later. The driver regenerates the formulas. It uses a 94-line C++17 checker when available or an independent Python reader with --python. The main proof has 19 certificates and 1,010,619 derived clauses. Including supplementary results gives 24 certificates and 1,057,490 derived clauses.",
+      "methods": [
+        "Matroid partition and pivot labelling",
+        "Two-row completion by quotient ranks",
+        "Restriction and contraction at a saturated flat",
+        "Three-column repair with a termination score",
+        "Ordered unit propagation",
+        "Exterior algebra over arbitrary fields"
+      ],
+      "leanLines": 0,
+      "leanFiles": 0,
+      "leanChecked": false,
+      "originalTheorem": "Rota (1989) asked whether n bases of a rank-n matroid can be rearranged into n disjoint transversal bases. This paper treats n = 5.",
+      "rootIds": [],
+      "prs": [],
+      "folder": "189-rota-basis-conjecture",
+      "pdfUrl": "/papers/math/rota-basis-conjecture-rank-5.pdf",
+      "codeUrl": "https://github.com/aliuyar1234/verified-math-bounds/tree/main/189-rota-basis-conjecture",
+      "tags": [
+        "rota-basis-conjecture",
+        "matroid-theory",
+        "combinatorics",
+        "transversal-bases",
+        "exact-certificate"
+      ],
+      "credits": "AI coding agents operated by Ali Uyar assisted with proof development, implementation, testing and manuscript preparation. An independent AI referee used backward resolution, fault injection and tests on actual matroids. Its verdict was SOUND (NO ERRORS FOUND).",
+      "statusNote": "Computer-assisted proof awaiting independent human peer review. The certificates check the finite inferences. The mathematical reductions have no Lean 4 formalization. Priority is unverified.",
+      "doi": "10.5281/zenodo.25110577"
+    },
     {
       "slug": "hadwiger-k7-minor-free-7-colorable",
       "kind": "original",
