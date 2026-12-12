@@ -118,7 +118,7 @@ jobs.push({
 });
 for (const mp of mathPapers) {
   const kicker = mp.slug === "chromatic-number-r3-at-least-10"
-    ? "Density bound in Lean 4.35.0 / Ten-color bound by written proof"
+    ? "Density bound in Lean 4.35.0 · Written proof for ten colors"
     : mp.slug === "rota-basis-conjecture-rank-5"
       ? "Matroid theory / Lean 4.35.0"
       : mp.slug === "erdos-szekeres-es7-72"
