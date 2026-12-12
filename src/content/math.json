@@ -239,7 +239,7 @@
       ],
       "credits": "AI coding agents operated by Ali Uyar assisted with the arguments, verifier and manuscript. The edge-first approach follows Molloy and Reed (1998).",
       "statusNote": "Theorem II has no Lean formalization. An independent adversarial AI audit returned SOUND (NO ERRORS FOUND), examined both inductions in Section 19 and separately checked 104,925 configurations. The preprint awaits independent human peer review.",
-      "doi": "10.5281/zenodo.25112476"
+      "doi": "10.5281/zenodo.25121977"
     },
     {
       "slug": "rota-basis-conjecture-rank-5",
