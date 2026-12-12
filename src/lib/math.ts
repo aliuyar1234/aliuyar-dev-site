@@ -163,6 +163,7 @@ export const FLAGSHIP_LEAN_SLUGS = [
 
 export const LEAD_ORIGINAL_SLUGS = [
   ...FLAGSHIP_LEAN_SLUGS,
+  "hadwiger-k7-minor-free-7-colorable",
   "edge-folkman-652",
   "tuza-conjecture-below-27-10",
   "vizing-conjecture-domination-product",

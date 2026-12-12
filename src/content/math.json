@@ -1,7 +1,7 @@
 {
   "summary": {
-    "totalPapers": 103,
-    "originalPapers": 47,
+    "totalPapers": 104,
+    "originalPapers": 48,
     "formalizationPapers": 33,
     "totalPrs": 222,
     "mergedPrs": 207,
@@ -19,6 +19,51 @@
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds"
   },
   "papers": [
+    {
+      "slug": "hadwiger-k7-minor-free-7-colorable",
+      "kind": "original",
+      "scope": "original",
+      "rankTier": "lead",
+      "domain": "Graph Theory",
+      "featured": true,
+      "title": "Seven-Colorability of K₇-Minor-Free Graphs",
+      "short": "Seven colors for graphs with no K₇ minor",
+      "date": "2026-12-12",
+      "metric": "χ(G) ≤ 7 when G has no K₇ minor",
+      "verificationBadge": "Exact rational certificate",
+      "finding": "Every finite simple graph with no K₇ minor can be properly colored with at most seven colors. Hadwiger’s conjecture at t = 7 asks for six colors and remains open.",
+      "contribution": "Contracting two disjoint stars forces adjacent degree-nine vertices outside all five-cliques to have exactly two common neighbors in a minor-minimal counterexample. This permits simultaneous contractions in four-cliques. Induced four-cycles bound the extra edge losses.",
+      "abstract": "I give a computer-assisted proof that every finite simple graph with no K₇ minor is 7-colorable. The proof uses results from four sources, including Dvořák’s September 2026 preprint on rooted K₅ minors (arXiv:2609.13818v1). A packing of two spanning forests establishes the rooted routing property (*) for every K₂,ᵣ. Cuts of order seven and a finite enumeration reduce the relevant degree-nine neighborhoods to nine types.\n\nA two-star contraction controls their intersections. A random assignment to four-cliques yields disjoint groups whose contraction contradicts Mader’s edge bound. Seven rational prices give the expectation estimate. A 16-case hand calculation and two exact enumerations of 471 inequalities verify the local estimate. The six-color question remains open.",
+      "whyItMatters": "Albar and Gonçalves proved that eight colors suffice. Dvořák listed the seven-color question as open in September 2026. A seven-color bound leaves one color between the proved bound and Hadwiger’s conjecture for this class.",
+      "setup": "Run python3 -B verify_r2.py with Python 3.10 or later and assertions enabled. Only the standard library is required. The staged run exited 0 and matched R2_VERIFICATION.txt byte for byte. Both enumerations give minimum slack 77/432000. The graph-theoretic reduction and probability estimates are written proofs.",
+      "methods": [
+        "Contraction-critical graphs",
+        "Rooted K₅ minors and separations",
+        "Kempe chains and disjoint spanning forests",
+        "Two-star contraction",
+        "Random assignment to four-cliques",
+        "Exact rational inequalities"
+      ],
+      "leanLines": 0,
+      "leanFiles": 0,
+      "leanChecked": false,
+      "originalTheorem": "Hadwiger’s conjecture at t = 7 predicts six colors for graphs with no K₇ minor. The theorem here establishes seven colors for all finite simple graphs in this class.",
+      "rootIds": [],
+      "prs": [],
+      "folder": "185-hadwiger-k7-minor",
+      "pdfUrl": "/papers/math/hadwiger-k7-minor-free-7-colorable.pdf",
+      "codeUrl": "https://github.com/aliuyar1234/verified-math-bounds/tree/main/185-hadwiger-k7-minor",
+      "tags": [
+        "graph-theory",
+        "hadwiger-conjecture",
+        "graph-minors",
+        "graph-coloring",
+        "exact-certificate"
+      ],
+      "credits": "The proof uses results recorded by Rolek–Song–Thomas, Lafferty–Liu–Rolek–Yu, Kriesell–Mohr and Dvořák. The research, proof, verifier, manuscript and separate audit were prepared with AI coding agents operated by Ali Uyar (December 2026).",
+      "statusNote": "Computer-assisted proof conditional on the cited external results, especially Dvořák’s Theorems 2–4 (arXiv:2609.13818v1). The independent adversarial AI referee audit of the source report and verifier returned SOUND (NO ERRORS FOUND). No Lean 4 formalization. Awaiting independent human peer review.",
+      "doi": "10.5281/zenodo.25109654"
+    },
     {
       "slug": "haagerup-complex-grothendieck-disproof",
       "kind": "original",
