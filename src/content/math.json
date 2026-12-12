@@ -1,7 +1,7 @@
 {
   "summary": {
-    "totalPapers": 106,
-    "originalPapers": 50,
+    "totalPapers": 107,
+    "originalPapers": 51,
     "formalizationPapers": 33,
     "totalPrs": 222,
     "mergedPrs": 207,
@@ -61,6 +61,50 @@
       "credits": "AI coding agents operated by Ali Uyar assisted with proof discovery, Lean 4 formalization, verification and manuscript preparation.",
       "statusNote": "Lean 4.35.0 and leanchecker verified the five public theorems with standard axioms only. Independent human peer review and priority review are pending.",
       "doi": "10.5281/zenodo.25112355"
+    },
+    {
+      "slug": "total-coloring-delta-plus-three-large-degree",
+      "kind": "original",
+      "scope": "original",
+      "rankTier": "lead",
+      "domain": "Graph Theory",
+      "featured": true,
+      "title": "Total Coloring with Δ + 3 Colors for Large Maximum Degree",
+      "short": "Total coloring with Δ + 3 colors",
+      "date": "2026-12-12",
+      "metric": "χ″(G) ≤ Δ(G) + 3 for Δ(G) ≥ 2^(10^12)",
+      "verificationBadge": "Written proof with exact Python checks",
+      "finding": "For finite simple graphs of maximum degree Δ ≥ 2^(10^12), the conflicts between vertex and edge colors can be made to form disjoint paths. Two extra colors suffice to repair them.",
+      "contribution": "Every finite simple graph with maximum degree Δ ≥ 2^(10^12) admits a total coloring with Δ + 3 colors. The proof chooses the starting edge coloring so that the edges needing repair form disjoint paths.",
+      "abstract": "Start with a proper edge coloring using Δ + 1 colors. Give each vertex a color from the same palette. If a vertex matches an incident edge, that edge needs repair. Part I proves that for Δ ≥ 10^120000, every such edge coloring of a Δ-regular graph admits a proper vertex coloring whose sends split into two injections, counting the missing color as a formal loop.\n\nPart II chooses the edge coloring by exchanging pairs of colors along alternating paths. Selected vertices take their missing colors and can accept two incoming edges. A reserve of targets and a switching argument for restricted permutations keep the remaining assignments free of cycles. The repair edges form paths, so alternating two new colors completes the total coloring.",
+      "whyItMatters": "The companion paper proves Δ + 4 for all degrees in Lean 4.35.0 (DOI 10.5281/zenodo.25112355). This separate argument saves one color above an explicit threshold without assuming the list edge coloring conjecture. The Behzad–Vizing bound of Δ + 2 remains open.",
+      "setup": "Run python3 -B verify_r2.py with assertions enabled. Groups 01–22 and U1–U6 passed with exit code 0. They check selected rational and Laurent polynomial inequalities and finite combinatorial examples. The U groups concern the companion result. The general existence arguments remain analytical.",
+      "methods": [
+        "Single-ticket randomized nibble",
+        "Binary prefix mixing on Kempe paths",
+        "Sink thinning and a trace-moment estimate",
+        "Directed paths and cycle exclusion",
+        "Three-row switches and two nested inductions"
+      ],
+      "leanLines": 0,
+      "leanFiles": 0,
+      "leanChecked": false,
+      "originalTheorem": "Behzad (1965) and Vizing (1968) conjectured that every finite simple graph admits a total coloring with Δ + 2 colors.",
+      "rootIds": [],
+      "prs": [],
+      "folder": "164-total-coloring-delta-plus-three",
+      "pdfUrl": "/papers/math/total-coloring-delta-plus-three-large-degree.pdf",
+      "codeUrl": "https://github.com/aliuyar1234/verified-math-bounds/tree/main/164-total-coloring-delta-plus-three",
+      "tags": [
+        "total-coloring",
+        "graph-theory",
+        "probabilistic-method",
+        "kempe-chains",
+        "restricted-permutations"
+      ],
+      "credits": "AI coding agents operated by Ali Uyar assisted with the arguments, verifier and manuscript. The edge-first approach follows Molloy and Reed (1998).",
+      "statusNote": "Theorem II has no Lean formalization. An independent adversarial AI audit returned SOUND (NO ERRORS FOUND), examined both inductions in Section 19 and separately checked 104,925 configurations. The preprint awaits independent human peer review.",
+      "doi": "10.5281/zenodo.25112476"
     },
     {
       "slug": "rota-basis-conjecture-rank-5",

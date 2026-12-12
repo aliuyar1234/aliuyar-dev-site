@@ -164,6 +164,7 @@ export const FLAGSHIP_LEAN_SLUGS = [
 
 export const LEAD_ORIGINAL_SLUGS = [
   ...FLAGSHIP_LEAN_SLUGS,
+  "total-coloring-delta-plus-three-large-degree",
   "rota-basis-conjecture-rank-5",
   "hadwiger-k7-minor-free-7-colorable",
   "edge-folkman-652",
@@ -266,6 +267,7 @@ export function verificationTier(p: MathPaper): string {
     }
     return "Lean 4 + exact certificate";
   }
+  if (p.slug === "total-coloring-delta-plus-three-large-degree") return p.verificationBadge;
   if (/written|paper/i.test(p.verificationBadge)) return "Exact certificate + written proof";
   return "Exact certificate";
 }

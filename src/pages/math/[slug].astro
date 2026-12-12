@@ -41,6 +41,7 @@ const kindLabel =
         : "Formalization Note";
 const roots = (paper.rootIds ?? []).map((id) => ({ id, r: rootById.get(id) }));
 const hasLean = paper.leanLines > 0;
+const isLargeDegreeColoring = paper.slug === "total-coloring-delta-plus-three-large-degree";
 function rootLine(r: ReturnType<typeof rootById.get>): string {
   if (!r || !r.found) return "status not available from Left to Solve";
   if (!r.solved) return `not closed on Left to Solve${r.stepsTotal ? ` (${r.stepsSolved}/${r.stepsTotal} steps solved)` : ""}`;
@@ -350,6 +351,9 @@ const jsonLd = isOriginal
         <section>
           <h2 class="label">Context</h2>
           <p>{paper.whyItMatters}</p>
+          {isLargeDegreeColoring && (
+            <p><a class="link" href="/math/total-coloring-delta-plus-four-lean4/">Paper 1 · Total coloring with Δ + 4 colors in Lean 4</a></p>
+          )}
         </section>
 
         {roots.length > 0 && (
@@ -421,7 +425,7 @@ const jsonLd = isOriginal
           <p>{paper.setup}</p>
         </div>
         <div class="sheet-block">
-          <h2 class="label">{hasLean ? "Lean 4 audit" : "Certificate audit"}</h2>
+          <h2 class="label">{hasLean ? "Lean 4 audit" : isLargeDegreeColoring ? "Numerical and finite checks" : "Certificate audit"}</h2>
           <ul class="chips mono">
             {hasLean && <li>{paper.leanLines.toLocaleString("en-US")} lines</li>}
             {hasLean && paper.leanFiles ? <li>{paper.leanFiles.toLocaleString("en-US")} files</li> : null}
@@ -439,7 +443,9 @@ const jsonLd = isOriginal
                     : status === "merged"
                       ? "Machine-checked in Lean 4 and merged on Left to Solve."
                       : "Machine-checked in Lean 4; submitted to Left to Solve for CI verification.")
-                : "Exact rational/integer certificates and standalone verifiers checked locally."}
+                : isLargeDegreeColoring
+                  ? "The verifier checks selected inequalities and finite examples. The existence proof is analytical."
+                  : "Exact rational/integer certificates and standalone verifiers checked locally."}
           </p>
         </div>
         {paper.methods?.length ? (

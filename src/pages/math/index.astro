@@ -54,6 +54,12 @@ const leadTableMeta: Record<
     summary:
       "Every finite simple graph can be totally colored with Δ + 4 colors while keeping any proper vertex coloring from that palette. Lean 4.35.0 checks the proof for every degree.",
   },
+  "total-coloring-delta-plus-three-large-degree": {
+    result: "χ″(G) ≤ Δ(G) + 3 for Δ(G) ≥ 2<sup>10<sup>12</sup></sup>",
+    prior: "Δ + 4 for all degrees in the <a class='link' href='/math/total-coloring-delta-plus-four-lean4/'>companion paper</a>",
+    summary:
+      "Choosing the edge coloring makes the conflicts form disjoint paths. Two extra colors repair them. This proof has no Lean formalization and awaits independent human review.",
+  },
   "haagerup-complex-grothendieck-disproof": {
     result: "K<sub>G</sub><sup>ℂ</sup> &le; 1.40457 &lt; &gamma;<sup>&dagger;&minus;1</sup> (Lean 4) &middot; 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024",
     prior: "Haagerup (1987) conjecture 1.4045759; upper 1.4048986 (HJM, 2026)",
@@ -295,7 +301,7 @@ const jsonLd = {
 
     <div class="subhead" id="more-lead">
       <h3 class="h3">Additional selected results</h3>
-      <p class="small muted">Further Lean 4 proofs and exact certificates</p>
+      <p class="small muted">Written proofs, Lean 4 proofs and exact certificates</p>
     </div>
 
     <ol class="lead-table">
