@@ -154,6 +154,7 @@ export const formalizationPapers = mathPapers.filter(
 export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug === slug);
 
 export const FLAGSHIP_LEAN_SLUGS = [
+  "total-coloring-delta-plus-four-lean4",
   "haagerup-complex-grothendieck-disproof",
   "fuglede-cyclic-groups-pnm-lean4",
   "covering-systems-minimum-modulus-13224",

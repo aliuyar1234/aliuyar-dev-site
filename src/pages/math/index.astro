@@ -26,7 +26,7 @@ import {
 
 const title = "Mathematics and Lean 4 Verification | Ali Uyar";
 const description =
-  "Machine-checked Lean 4.34.0 results on open problems (Haagerup's 1987 complex Grothendieck conjecture, Fuglede’s conjecture for cyclic groups, Erdős covering systems m ≤ 13,224 without Mathlib, Marton/PFR < 5, and Erdős minimum overlap), alongside formalizations of published theorems and exact certificates.";
+  "Machine-checked Lean 4 results on open problems (total coloring with Δ + 4 colors, Haagerup's 1987 complex Grothendieck conjecture, Fuglede’s conjecture for cyclic groups, Erdős covering systems m ≤ 13,224 without Mathlib, Marton/PFR < 5, and Erdős minimum overlap), alongside formalizations of published theorems and exact certificates.";
 
 const covering13224Lean = `theorem CoveringSystems.erdos_minimum_modulus_le_13224
     (S : List (Nat × Int))
@@ -48,6 +48,12 @@ const leadTableMeta: Record<
   string,
   { result: string; prior: string; summary?: string; epadUrl?: string; epadLabel?: string }
 > = {
+  "total-coloring-delta-plus-four-lean4": {
+    result: "χ″(G) ≤ χ′(G) + 3 ≤ Δ(G) + 4",
+    prior: "Δ + 10<sup>26</sup> for sufficiently large Δ (Molloy and Reed, 1998)",
+    summary:
+      "Every finite simple graph can be totally colored with Δ + 4 colors while keeping any proper vertex coloring from that palette. Lean 4.35.0 checks the proof for every degree.",
+  },
   "haagerup-complex-grothendieck-disproof": {
     result: "K<sub>G</sub><sup>ℂ</sup> &le; 1.40457 &lt; &gamma;<sup>&dagger;&minus;1</sup> (Lean 4) &middot; 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024",
     prior: "Haagerup (1987) conjecture 1.4045759; upper 1.4048986 (HJM, 2026)",
@@ -161,13 +167,13 @@ const jsonLd = {
   <header class="wrap page-head">
     <h1 class="h1">Mathematics</h1>
     <p class="lede">
-      {flagshipOriginals.length} flagship results in Lean&nbsp;4.34.0, alongside further bounds, formalizations of published theorems, and
+      {flagshipOriginals.length} flagship results in Lean&nbsp;4, alongside further bounds, formalizations of published theorems, and
       exact certificates. Every original paper ships a PDF, Zenodo DOI, and verification boundary.
     </p>
     <dl class="proof-strip" aria-label="Verification summary">
       <div>
         <dt class="small muted">Flagship Lean 4 proofs</dt>
-        <dd class="strong num">{flagshipOriginals.length} in Lean 4.34.0</dd>
+        <dd class="strong num">{flagshipOriginals.length} in Lean 4</dd>
         <p class="small muted">Standard axioms · leanchecker exit 0</p>
       </div>
       <div>
@@ -202,7 +208,7 @@ const jsonLd = {
     <div class="group-head">
       <h2 class="h2" id="results-h">{flagshipOriginals.length} flagship results</h2>
       <p class="muted">
-        Checked end-to-end in Lean&nbsp;4.34.0 with Lean's external kernel checker (<code>leanchecker</code> exit&nbsp;0;
+        Checked end-to-end in Lean&nbsp;4.34.0 or 4.35.0 with Lean's external kernel checker (<code>leanchecker</code> exit&nbsp;0;
         axioms strictly <code>[propext, Classical.choice, Quot.sound]</code>, no <code>sorry</code>).{" "}
         <a class="link" href="#method">Method &amp; trust boundary</a>
       </p>
@@ -272,7 +278,7 @@ const jsonLd = {
         <div>
           <dt class="muted">Inside the kernel</dt>
           <dd>
-            For Lean&nbsp;4 results, trust rests solely on Lean&nbsp;4.34.0, its external kernel checker
+            For Lean&nbsp;4 results, verification relies on the pinned Lean version, its external kernel checker
             (<code>leanchecker</code>), the three standard axioms, and checking that each formal statement matches the
             mathematical problem in the literature.
           </dd>

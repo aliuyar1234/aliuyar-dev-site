@@ -1,13 +1,13 @@
 {
   "summary": {
-    "totalPapers": 105,
-    "originalPapers": 49,
+    "totalPapers": 106,
+    "originalPapers": 50,
     "formalizationPapers": 33,
     "totalPrs": 222,
     "mergedPrs": 207,
     "ltsLeanLines": 392084,
-    "originalLeanLines": 5683455,
-    "totalLeanLines": 6075539,
+    "originalLeanLines": 5685872,
+    "totalLeanLines": 6077956,
     "compendiumPdfUrl": "/papers/math/lean4-landmark-compendium.pdf",
     "leftToSolveUrl": "https://lefttosolve.com/a/aliuyar1234",
     "originalRepoUrl": "https://github.com/aliuyar1234/verified-combinatorics",
@@ -19,6 +19,49 @@
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds"
   },
   "papers": [
+    {
+      "slug": "total-coloring-delta-plus-four-lean4",
+      "kind": "original",
+      "scope": "original",
+      "rankTier": "lead",
+      "domain": "Graph Theory",
+      "featured": true,
+      "title": "Total Coloring with Δ + 4 Colors: An Elementary Deterministic Proof in Lean 4",
+      "short": "Total coloring with Δ + 4 colors",
+      "date": "2026-12-12",
+      "metric": "χ″(G) ≤ χ′(G) + 3 ≤ Δ(G) + 4",
+      "verificationBadge": "Machine-checked in Lean 4.35.0",
+      "finding": "Every finite simple graph admits a total coloring with Δ + 4 colors. Any proper vertex coloring from that palette can be kept unchanged.",
+      "contribution": "A simultaneous selection lemma coordinates changes to whole matchings. The uncolored edges form a graph of maximum degree three with at most one cycle per component, so three additional colors suffice.",
+      "abstract": "Let G be a finite simple graph with a proper edge coloring from q colors. Every proper vertex coloring from the same palette enlarged by three colors extends to a total coloring. In particular, χ″(G) ≤ χ′(G) + 3 ≤ Δ(G) + 4. Only edges incident with an initial conflict need change, and the edges that receive new colors can be assigned distinct conflicting endpoints.\n\nThe deterministic construction processes one original color at a time. A simultaneous selection lemma controls the incoming and outgoing uncolored edges at each vertex. The resulting pseudoforest can be colored with three additional colors, even when some vertices already use them.",
+      "whyItMatters": "The Behzad–Vizing conjecture asks whether Δ + 2 colors always suffice. Molloy and Reed proved an absolute additive bound in 1998, with Δ + 10²⁶ for sufficiently large Δ. This proof gives Δ + 4 at every degree and preserves prescribed vertex colors. The Δ + 2 question remains open.",
+      "setup": "From the lean directory, run lake build, lake env leanchecker -v Solution and lake env leanchecker -v TotalColoring Challenge. Lean 4.35.0 and Mathlib v4.35.0 are pinned. The five public results use only propext, Classical.choice and Quot.sound. Run python3 -IB verify_u.py from the paper directory for separate finite regression tests.",
+      "methods": [
+        "Vizing fans and alternating paths",
+        "Simultaneous selection on involution orbits",
+        "Matching transfers with bounded indegree",
+        "Three-color repair of a pseudoforest"
+      ],
+      "leanLines": 2417,
+      "leanFiles": 15,
+      "leanChecked": true,
+      "originalTheorem": "Behzad (1965) and Vizing (1968) conjectured that every finite simple graph has a total coloring with Δ + 2 colors.",
+      "rootIds": [],
+      "prs": [],
+      "folder": "164-total-coloring-delta-plus-four",
+      "pdfUrl": "/papers/math/total-coloring-delta-plus-four-lean4.pdf",
+      "codeUrl": "https://github.com/aliuyar1234/verified-math-bounds/tree/main/164-total-coloring-delta-plus-four",
+      "tags": [
+        "total-coloring",
+        "graph-theory",
+        "edge-coloring",
+        "pseudoforest",
+        "lean4"
+      ],
+      "credits": "AI coding agents operated by Ali Uyar assisted with proof discovery, Lean 4 formalization, verification and manuscript preparation.",
+      "statusNote": "Lean 4.35.0 and leanchecker verified the five public theorems with standard axioms only. Independent human peer review and priority review are pending.",
+      "doi": "10.5281/zenodo.25112355"
+    },
     {
       "slug": "rota-basis-conjecture-rank-5",
       "kind": "original",
