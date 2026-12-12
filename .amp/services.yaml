@@ -1,0 +1,11 @@
+services:
+  preview:
+    # Astro sets Vite's allowedHosts itself, so pass Amp's portal domain explicitly.
+    command: >-
+      npm run build &&
+      npm run preview -- --host 0.0.0.0 --port "$PORT"
+      --allowed-hosts "$__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS"
+    health: /
+    portal:
+      title: Site preview
+      description: Production build served by astro preview. Restart the service to rebuild after changes.

@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb: installs the Node version pinned in .nvmrc and the
+# dependencies from package-lock.json. Safe to run again on a warm orb.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+step() { printf '\n==> %s\n' "$*"; }
+timed() { local start=$SECONDS; "$@"; printf '    (%ss)\n' "$((SECONDS - start))"; }
+
+node_version="v$(tr -d '[:space:]v' < .nvmrc)"
+node_root="$HOME/.local/share/node"
+node_dir="$node_root/$node_version"
+node_bin="$node_root/current/bin"
+
+install_node() {
+  if [[ -x "$node_dir/bin/node" ]]; then
+    echo "    Node $node_version already installed"
+  else
+    local name="node-$node_version-linux-x64.tar.xz"
+    local base="https://nodejs.org/dist/$node_version"
+    local tmp
+    tmp="$(mktemp -d)"
+    curl -fsSL --compressed -o "$tmp/$name" "$base/$name"
+    curl -fsSL --compressed "$base/SHASUMS256.txt" | grep " $name\$" > "$tmp/SHASUMS256.txt"
+    (cd "$tmp" && sha256sum -c --quiet SHASUMS256.txt)
+    mkdir -p "$node_dir"
+    tar -xJf "$tmp/$name" -C "$node_dir" --strip-components=1
+    rm -rf "$tmp"
+  fi
+  ln -sfn "$node_dir" "$node_root/current"
+}
+
+persist_path() {
+  local line="case \":\$PATH:\" in *\":$node_bin:\"*) ;; *) export PATH=\"$node_bin:\$PATH\" ;; esac # aliuyar-dev-site node"
+  local file
+  for file in "$HOME/.bash_profile" "$HOME/.profile" "$HOME/.bashrc"; do
+    grep -Fqx "$line" "$file" 2>/dev/null || printf '%s\n' "$line" >> "$file"
+  done
+}
+
+step "Node $node_version from .nvmrc"
+timed install_node
+persist_path
+export PATH="$node_bin:$PATH"
+echo "    node $(node -v), npm $(npm -v)"
+
+step "npm ci (package-lock.json)"
+timed npm ci --prefer-offline --no-audit --no-fund --no-update-notifier
