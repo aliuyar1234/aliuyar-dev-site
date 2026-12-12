@@ -3,6 +3,7 @@ export const SITE = {
   name: "Ali Uyar",
   email: "contact@aliuyar.dev",
   github: "https://github.com/aliuyar1234",
+  orcid: "https://orcid.org/0009-0005-7490-8446",
   location: "Vienna, Austria",
   jobTitle: "Principal AI Engineer",
   employer: "Giesswein",
