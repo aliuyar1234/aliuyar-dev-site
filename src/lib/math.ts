@@ -155,6 +155,7 @@ export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug =
 
 export const FLAGSHIP_LEAN_SLUGS = [
   "haagerup-complex-grothendieck-disproof",
+  "fuglede-cyclic-groups-pnm-lean4",
   "covering-systems-minimum-modulus-13224",
   "marton-pfr-exponent-below-5",
   "erdos-minimum-overlap-bound",

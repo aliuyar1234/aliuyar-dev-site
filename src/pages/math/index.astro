@@ -26,7 +26,7 @@ import {
 
 const title = "Mathematics and Lean 4 Verification | Ali Uyar";
 const description =
-  "Machine-checked Lean 4.34.0 results on open problems (Haagerup's 1987 complex Grothendieck conjecture, Erdős covering systems m ≤ 13,224 without Mathlib, Marton/PFR < 5, and Erdős minimum overlap), alongside formalizations of published theorems and exact certificates.";
+  "Machine-checked Lean 4.34.0 results on open problems (Haagerup's 1987 complex Grothendieck conjecture, Fuglede’s conjecture for cyclic groups, Erdős covering systems m ≤ 13,224 without Mathlib, Marton/PFR < 5, and Erdős minimum overlap), alongside formalizations of published theorems and exact certificates.";
 
 const covering13224Lean = `theorem CoveringSystems.erdos_minimum_modulus_le_13224
     (S : List (Nat × Int))
@@ -53,6 +53,12 @@ const leadTableMeta: Record<
     prior: "Haagerup (1987) conjecture 1.4045759; upper 1.4048986 (HJM, 2026)",
     summary:
       "Refutes Haagerup's 1987 conjecture with zero extra hypotheses (1,361 modules); standalone exact Python and C++17/GMP certificates sharpen the two-sided enclosure to 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024.",
+  },
+  "fuglede-cyclic-groups-pnm-lean4": {
+    result: "Spectral ⇔ tile for p<sup>n</sup>m with square-free m coprime to p",
+    prior: "Square-free orders (Tan and Zhang, 2026)",
+    summary:
+      "Extends the equivalence to one arbitrary prime power and constructs a tiling complement from the spectrum. With two repeated primes, every tile is spectral and the converse holds under explicit prime bounds.",
   },
   "covering-systems-minimum-modulus-13224": {
     result: "min modulus m &le; 13,224 (zero Mathlib)",
@@ -143,7 +149,7 @@ const jsonLd = {
   <header class="wrap page-head">
     <h1 class="h1">Mathematics</h1>
     <p class="lede">
-      Four flagship results in Lean&nbsp;4.34.0, alongside further bounds, formalizations of published theorems, and
+      {flagshipOriginals.length} flagship results in Lean&nbsp;4.34.0, alongside further bounds, formalizations of published theorems, and
       exact certificates. Every original paper ships a PDF, Zenodo DOI, and verification boundary.
     </p>
     <dl class="proof-strip" aria-label="Verification summary">
@@ -182,7 +188,7 @@ const jsonLd = {
 
   <section class="wrap group" id="results" aria-labelledby="results-h">
     <div class="group-head">
-      <h2 class="h2" id="results-h">Four flagship results</h2>
+      <h2 class="h2" id="results-h">{flagshipOriginals.length} flagship results</h2>
       <p class="muted">
         Checked end-to-end in Lean&nbsp;4.34.0 with Lean's external kernel checker (<code>leanchecker</code> exit&nbsp;0;
         axioms strictly <code>[propext, Classical.choice, Quot.sound]</code>, no <code>sorry</code>).{" "}
