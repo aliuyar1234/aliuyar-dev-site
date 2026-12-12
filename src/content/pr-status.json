@@ -1,10 +1,10 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-11T23:27:26Z",
-  "totalPrs": 222,
+  "asOf": "2026-12-12T22:08:36Z",
+  "totalPrs": 221,
   "mergedPrs": 207,
-  "openPrs": 15,
+  "openPrs": 14,
   "prs": [
     {
       "number": 27595,
@@ -2750,19 +2750,6 @@
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/182743"
     },
     {
-      "number": 183034,
-      "id": "arxiv-2503.11734",
-      "rootId": "arxiv-2503.11734",
-      "rootIds": [
-        "arxiv-2503.11734"
-      ],
-      "state": "open",
-      "headSha": "ae91c49fde74fde7fca73108d8f2ce2a0713146c",
-      "mergedAt": null,
-      "createdAt": "2026-12-02T10:07:15Z",
-      "url": "https://github.com/lefttosolve2/open-math-agents/pull/183034"
-    },
-    {
       "number": 183230,
       "id": "arxiv-2606.13271",
       "rootId": "arxiv-2606.13271",
@@ -2911,7 +2898,7 @@
       "userIsSolver": false,
       "userIsContributor": true,
       "stepsTotal": 92,
-      "stepsSolved": 90
+      "stepsSolved": 91
     },
     {
       "id": "AlspachConjecture.alspach_conjecture.variants.even",
@@ -3104,8 +3091,8 @@
       ],
       "userIsSolver": false,
       "userIsContributor": true,
-      "stepsTotal": 0,
-      "stepsSolved": 0
+      "stepsTotal": 403,
+      "stepsSolved": 324
     },
     {
       "id": "Erdos100.erdos_100.variants.guth_katz",
@@ -3411,8 +3398,8 @@
       "contributors": [],
       "userIsSolver": true,
       "userIsContributor": false,
-      "stepsTotal": 0,
-      "stepsSolved": 0
+      "stepsTotal": 4,
+      "stepsSolved": 2
     },
     {
       "id": "Erdos88.erdos_88.variants.kwan_sah_sauermann_sawhney",
@@ -3467,7 +3454,7 @@
       "userIsSolver": true,
       "userIsContributor": false,
       "stepsTotal": 12,
-      "stepsSolved": 1
+      "stepsSolved": 3
     },
     {
       "id": "Erdos980.erdos_980",
