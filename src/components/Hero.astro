@@ -5,10 +5,9 @@ import { SITE } from "../lib/site";
 <section class="hero">
   <div class="hero-field" aria-hidden="true"><slot name="field" /></div>
   <div class="wrap hero-copy">
-    <h1>I'm Ali, a principal AI engineer in Vienna. I work on the evaluation, alignment, security and interpretability of AI systems.</h1>
+    <h1>I’m Ali, a principal AI engineer in Vienna. <span>I work on the evaluation, alignment, security and interpretability of AI systems.</span></h1>
     <p class="lede">
-      Most of my research asks whether a claim about a model holds up under a harder test. In mathematics the hardest
-      test is a proof kernel.
+      I also work on open problems in mathematics and formalize proofs in Lean.
     </p>
     <div class="actions">
       <a class="btn" href="/research/">Read the research</a>
@@ -24,8 +23,8 @@ import { SITE } from "../lib/site";
     isolation: isolate;
     display: grid;
     align-items: end;
-    min-height: min(68svh, 720px);
-    padding-block: clamp(96px, 14vh, 152px) clamp(36px, 5vw, 68px);
+    min-height: clamp(505px, 65svh, 685px);
+    padding-block: clamp(172px, 21svh, 220px) clamp(42px, 5vw, 74px);
   }
   /* The field runs up behind the header and fades out before the next section. */
   .hero-field {
@@ -33,18 +32,29 @@ import { SITE } from "../lib/site";
     inset: -88px 0 0;
     z-index: -1;
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
-    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image:linear-gradient(to bottom, transparent, black 16%, black 57%, transparent 95%),
+      radial-gradient(ellipse 75% 69% at 13% 93%, transparent 76%, black 105%);
+    mask-composite:intersect;
   }
   .hero-copy { display: grid; gap: 24px; }
   .hero-copy h1 {
-    max-width: 34ch;
-    font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.25rem);
+    max-width: 35ch;
+    font-size: clamp(1.65rem, 1.05rem + 1.55vw, 2.47rem);
     font-weight: 540;
     font-stretch: 104%;
     line-height: 1.22;
-    letter-spacing: -0.018em;
+    letter-spacing: -0.03em; text-wrap:pretty;
   }
-  .lede { max-width: 60ch; font-size: clamp(1.05rem, 1rem + 0.2vw, 1.15rem); }
-  .actions { margin-top: 8px; }
+  .lede { text-wrap:balance; max-width: 52ch; font-size: clamp(1.05rem, 1rem + 0.2vw, 1.15rem); }
+  .actions { margin-top: 6px; font-size:1rem; }
+  @media(min-width:1000px) {
+    h1 span { display:block; text-wrap:balance; }
+  }
+  @media(max-width:630px) {
+    .hero { min-height:0; padding-block:clamp(112px, 32vw, 158px) 48px; }
+    .hero-field { inset:-12px 0 auto; height:clamp(200px,55vw,300px); mask-image:linear-gradient(transparent, black 15%, black 46%, transparent 68%); }
+    .hero-copy { gap:18px; }
+    .actions { gap:18px 22px; }
+    .btn { font-size:.94rem; padding:.78em 1.1em; }
+  }
 </style>

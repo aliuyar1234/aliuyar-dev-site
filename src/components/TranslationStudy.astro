@@ -1,0 +1,106 @@
+---
+import { researchHeadings } from "../lib/highlights";
+import LayerPlot from "./LayerPlot.astro";
+import "../figures/language-neutral-or-language-specific/figure.css";
+import { render } from "../figures/language-neutral-or-language-specific/art.mjs";
+import { selfCheck, table } from "../figures/language-neutral-or-language-specific/model.mjs";
+
+const problems = selfCheck();
+if (problems.length) throw Error(problems.join("; "));
+const { html } = render({ stageOnly: true });
+const languages = ["English", "French", "Chinese"];
+const subjects = table.slice(0, languages.length).reduce((sum, row) => sum + row.n, 0);
+const first = "language-neutral-or-language-specific";
+const second = "inside-the-multilingual-transformer";
+---
+<section class="feature" id="translation" aria-labelledby="story">
+  <header>
+    <p class="byline">Two studies on language and the brain</p>
+    <h3 id="story"><a href={`/research/${first}/`}>{researchHeadings[first]}</a></h3>
+    <p>If you hear a story in French, can I predict your brain activity using the English and Chinese translations?</p>
+  </header>
+  <div class="story">
+    <p>I tested this with two language models and fMRI recordings of {subjects} people listening to <i>Le Petit Prince</i>.</p>
+    <p>In brain regions associated with meaning, the models made better predictions from what the translations shared than from what was unique to the language people heard.</p>
+    <ol>
+      <li><a href={`/research/${first}/`}>What the languages share</a></li>
+      <li><a href={`/research/${second}/`}>{researchHeadings[second]}</a></li>
+    </ol>
+  </div>
+  <figure class="instrument iso engraving fig-language-neutral-or-language-specific">
+    <div class="drawing">
+      <Fragment set:html={html} />
+      <LayerPlot />
+      <button type="button" class="lever" data-fold hidden>Show plot</button>
+    </div>
+    <figcaption>
+      <div class="languages" role="group" aria-label="Listeners’ language" hidden>
+        {languages.map((language, i) => <button type="button" data-language={i} aria-pressed={i===0}>{language}</button>)}
+      </div>
+      <div class="models" role="group" aria-label="Encoder" hidden>
+        <button type="button" data-encoder="0" aria-pressed="true">XLM-R</button>
+        <button type="button" data-encoder="1" aria-pressed="false">NLLB</button>
+      </div>
+      <span data-scale>Shared signal · {table[0].n} listeners</span>
+    </figcaption>
+  </figure>
+</section>
+<script>
+  import { mount } from "../figures/language-neutral-or-language-specific/live.js";
+  const instrument = document.querySelector<HTMLElement>(".instrument")!;
+  mount(instrument);
+</script>
+<style>
+  .feature { display:grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); grid-template-rows:auto auto; align-content:center; column-gap:6%; padding-block:clamp(22px,3vw,38px) clamp(36px,4vw,56px); border-top:1px solid var(--line); }
+  h3 { font:540 clamp(2.4rem,4vw,3.8rem)/1.04 var(--font); letter-spacing:-.04em; margin:18px 0 24px; }
+  header { align-self:end; }
+  .story { align-self:start; margin-top:.86em; }
+  header p:last-child { color:var(--strong); font-size:clamp(1.15rem,1.52vw,1.36rem); line-height:1.45; max-width:42ch; text-wrap:pretty; }
+  .story p { max-width:48ch; font-size:clamp(1rem,1.3vw,1.15rem); line-height:1.55; text-wrap:pretty; }
+  .story p+p { margin-top:.86em; }
+  ol { margin-top:28px; counter-reset:papers; }
+  li { margin-top:8px; counter-increment:papers; font-size:1rem; }
+  li::before { content:counter(papers, upper-roman) "."; display:inline-block; width:1.9rem; font-family:var(--font); color:var(--accent); }
+  li a, button { text-decoration:underline; text-underline-offset:.25em; text-decoration-color:var(--line-strong); }
+  li a { color:var(--strong); font-weight:500; }
+  a:hover, button:hover { color:var(--accent); text-decoration-color:currentColor; }
+  .instrument {
+    margin:0; width:100%; grid-column:2; grid-row:1/3; align-self:center;
+  }
+  .drawing { position:relative; container-type:inline-size; }
+  .drawing :global(.ls-cells path) { fill:var(--accent); }
+  .drawing :global(.ls-cells [data-hollow]) { fill:none; stroke:var(--accent); }
+  .drawing :global(.ls-beam), .drawing :global(.ls-needle), .drawing :global(.ls-trace[data-tone="hi"]) { stroke:var(--accent); stroke-width:1.4px; }
+  .drawing :global(.ls-stage>.iso-svg) { max-width:100%; width:100%; margin:0; }
+  button { padding:8px 0; border:0; background:none; cursor:pointer; font:inherit; color:var(--strong); }
+  .lever { position:absolute; top:19%; right:0; font-size:.875rem; }
+  .lever:before { content:""; position:absolute; right:110%; width:clamp(16px,calc(27cqw - 85px),60px); top:50%; border-top:1px solid var(--muted); }
+  figcaption { display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:4px 20px; font-size:.83rem; color:var(--muted); }
+  figcaption div:not([hidden]) { display:flex; gap:14px; }
+  figcaption div + div { position:relative; }
+  .models::before { content:""; position:absolute; left:-10px; height:1em; top:calc(50% - .5em); border-left:1px solid var(--line-strong); }
+  @media(max-width:1120px) {
+    figcaption [data-scale] { flex-basis:100%; text-align:center; }
+  }
+  button[aria-pressed=true] { color:var(--accent); text-decoration-color:currentColor; font-weight:560; }
+  @media(max-width:900px) {
+    .feature { column-gap:3%; }
+    .lever:before { width:16px; }
+    figcaption { row-gap:0; }
+  }
+  @media(max-width:760px) {
+    .feature { grid-template-columns:1fr; gap:18px; padding-top:40px; }
+    .story { grid-row:3; margin-top:14px; }
+    .story p { max-width:56ch; }
+    h3 { font-size:clamp(2.1rem,9vw,3.25rem); margin:16px 0 22px; max-width:14ch; }
+    .instrument { grid-column:1; grid-row:2; max-width:440px; justify-self:center; }
+    li { font-size:.94rem; display:grid; grid-template-columns:1.6rem 1fr; }
+    .lever { font-size:.8rem; }
+    header p:last-child { font-size:1.07rem; }
+  }
+  @media(max-width:365px) {
+    .lever:before { display:none; }
+    .lever { font-size:.76rem; }
+    figcaption div:not([hidden]) { gap:9px; }
+  }
+</style>

@@ -800,10 +800,11 @@ function shortPath(d) {
 }
 export const tighten = (html) => html.replace(/ d="([MLZ0-9. ,-]+)"/g, (_, d) => ` d="${shortPath(d)}"`);
 
-export function render({ order } = {}) {
+export function render({ order, stageOnly = false } = {}) {
   const { svg } = build(order ? { order } : {});
   const row = Md.table[0];
   const stage = `<div class="ls-stage" tabindex="0" role="group" aria-label="Slice model. M switches the encoder, left and right arrows the listeners' language, up and down arrows the component, F or Space fans the plates." data-table='${JSON.stringify(Md.table)}'>${svg}<span class="ls-sr" role="status" aria-live="polite" data-status></span></div>`;
+  if (stageOnly) return { html: tighten(stage) };
   const html = k.plateHtml({
     title: "Acrylic slice model",
     hint: "Turn knobs · slide encoder · pull lever",

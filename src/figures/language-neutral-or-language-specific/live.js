@@ -31,6 +31,12 @@ export function mount(root) {
   const table = JSON.parse(stage.getAttribute("data-table"));
   const readout = q("[data-readout]");
   const status = q("[data-status]");
+  const fold = q("[data-fold]");
+  const languages = all("[data-language]");
+  const scale = q("[data-scale]");
+  const encoders = all("[data-encoder]");
+  const plot = q("[data-plot]");
+  const series = all("[data-series]");
 
   const plates = all("[data-plate]").map((el) => {
     const cells = el.querySelector(".ls-cells");
@@ -109,6 +115,14 @@ export function mount(root) {
     }
   }
   function writeReadout() {
+    if (fold) fold.textContent = want.fan ? "Show plot" : "Show slices";
+    if (scale) {
+      const component = ["Shared signal", "Language-specific signal", "Shared minus specific"][want.c];
+      scale.textContent = `${want.fan ? component : "Semantic regions"} · ${rowOf().n} listeners`;
+      series.forEach((g, i) => g.toggleAttribute("data-current", i === want.m * 3 + want.t));
+      encoders.forEach((button, i) => button.setAttribute("aria-pressed", String(want.m === i)));
+      languages.forEach((button, i) => button.setAttribute("aria-pressed", String(want.t === i)));
+    }
     if (readout) readout.textContent = Pt.readoutOf(rowOf(), stage.clientWidth < 520);
   }
   function startSweep(now) {
@@ -134,6 +148,8 @@ export function mount(root) {
   function drawFan() {
     if (Math.abs(shown.share - drawnShare) < 1e-5) return;
     drawnShare = shown.share;
+    // The top plate clears the chart only near the end of the spring movement.
+    if (plot) plot.setAttribute("aria-hidden", String(shown.share < 0.96));
     const fan = 1 - shown.share;
     const g = pitchOf(fan);
     const offset = (i) => shift(scaled(zv, plateZ(i, g) - plateZ(i, G_FAN)));
@@ -244,7 +260,7 @@ export function mount(root) {
   function schedule() {
     clearTimeout(tourTimer);
     tourTimer = 0;
-    if (!visible || still.matches || raf) return;
+    if (fold || !visible || still.matches || raf) return;
     const wait = Math.max(STEP, touched + IDLE - performance.now());
     tourTimer = setTimeout(() => {
       tourTimer = 0;
@@ -292,6 +308,20 @@ export function mount(root) {
     el.addEventListener(type, fn, opts);
     handlers.push(() => el.removeEventListener(type, fn, opts));
   };
+  if (fold) {
+    fold.hidden = false;
+    on(fold, "click", () => run("fan"));
+    for (const button of [...languages, ...encoders]) {
+      button.parentElement.hidden = false;
+      on(button, "click", () => {
+        if (button.dataset.language !== undefined) want.t = Number(button.dataset.language);
+        else want.m = Number(button.dataset.encoder);
+        touch();
+        apply();
+        announce();
+      });
+    }
+  }
   for (const [el, name] of clicks) {
     on(el, "click", (e) => {
       e.stopPropagation();

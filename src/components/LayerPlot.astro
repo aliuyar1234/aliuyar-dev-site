@@ -1,0 +1,52 @@
+---
+import { table } from "../figures/language-neutral-or-language-specific/model.mjs";
+
+// The model stores depth as a fraction of 12 layers. NLLB reports only layers 4, 6 and 8.
+const y = (z: number) => 144 - z * 1000;
+const x = (depth: number) => 10 + depth * 156;
+const series = ["shared","specific"] as const;
+---
+<div class="plot" data-plot aria-hidden="true">
+  <div class="legend"><span>Shared</span><span>Specific</span></div>
+  <svg viewBox="0 0 176 174" role="img" aria-label="Prediction of activity in semantic regions by encoder layer. Shared is solid and language-specific is dashed.">
+    { [0,0.12].map(z => <line x1="10" x2="166" y1={y(z)} y2={y(z)} />) }
+    <text x="10" y="16">0.12</text>
+    <text x="166" y="16" text-anchor="end">Fisher z</text>
+    <text x="10" y="137">0</text>
+    {table.map((row, i) => (
+      <g data-series={i}>
+        {series.map(key => (
+          <g class={key}>
+            <polyline points={row.depth.map((depth, j) => x(depth) + "," + y(row[key][j])).join(" ")} />
+            {row.depth.map((depth, j) => <circle cx={x(depth)} cy={y(row[key][j])} r="2.7" />)}
+          </g>
+        ))}
+        {[row.depth[0],.5,row.depth.at(-1)!].map(depth =>
+          <text x={x(depth)} y="166" text-anchor="middle">{Math.round(12*depth)}</text>
+        )}
+      </g>
+    ))}
+  </svg>
+  <span>Model layer</span>
+</div>
+<style>
+  .plot {
+    position:absolute; top:10%; left:38.6%; width:30%;
+    opacity:0; visibility:hidden; pointer-events:none; text-align:center;
+    font:450 clamp(.75rem,2.7cqw,.9rem)/1.4 var(--font); color:var(--text);
+  }
+  .plot[aria-hidden="false"] { visibility:visible; opacity:1; transition:opacity .28s ease-out; }
+  .legend { display:flex; flex-wrap:wrap; justify-content:space-around; gap:0 6px; margin-bottom:5px; }
+  .legend span:first-child, .shared { color:var(--accent); }
+  [data-series]:not([data-current]) { display:none; }
+  line { stroke:var(--line-strong); }
+  text { fill:currentColor; font:500 19px var(--font); }
+  polyline { fill:none; stroke:currentColor; stroke-width:2.5; stroke-linejoin:round; }
+  .specific polyline { stroke-dasharray:5 4; }
+  circle { fill:currentColor; }
+  svg { width:100%; overflow:visible; }
+  @container (max-width:330px) {
+    .plot { top:5%; }
+    .legend { font-size:.72rem; }
+  }
+</style>

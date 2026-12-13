@@ -49,8 +49,7 @@ const structured = [
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="author" content={SITE.name} />
-    <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f2f2ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0b" />
 
     <script is:inline>
       (() => {
@@ -60,6 +59,7 @@ const structured = [
           theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
         }
         document.documentElement.dataset.theme = theme;
+        if (theme === "light") document.querySelector('meta[name="theme-color"]').content = "#f2f2ef";
       })();
     </script>
 

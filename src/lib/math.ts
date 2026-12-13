@@ -272,7 +272,7 @@ export function briefSummary(p: MathPaper, maxChars = 230): string {
 export const mathDoiUrl = (doi?: string) => (doi ? `https://doi.org/${doi}` : "");
 
 export function mathBibtex(p: MathPaper): string {
-  const year = "2026";
+  const year = p.date.slice(0, 4);
   const key = `uyar${year}_${p.slug.replace(/[^a-z0-9]/gi, "_")}`;
   const url = p.doi ? mathDoiUrl(p.doi) : `${SITE.url}/math/${p.slug}/`;
   const note =

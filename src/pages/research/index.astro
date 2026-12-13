@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import TranslationStudy from "../../components/TranslationStudy.astro";
+import ResearchPlates from "../../components/ResearchPlates.astro";
 import PaperLinks from "../../components/PaperLinks.astro";
 import { SITE } from "../../lib/site";
 import { METHODS, THEMES, byTheme, paperBySlug, papers } from "../../lib/papers";
@@ -24,10 +26,8 @@ const jsonLd = {
 <BaseLayout title={title} description={description} jsonLd={jsonLd} ogImage="/og/research.png">
   <header class="wrap page-head">
     <h1 class="h1">Research</h1>
-    <p class="lede">
-      Papers on the evaluation, alignment, security and interpretability of AI systems, and one study in cell biology. Each has a page with its abstract, setup, key result and PDF.
-    </p>
-    <nav class="themes small" aria-label="Themes">
+    <ResearchPlates />
+    <nav class="collection-nav small" aria-label="Themes">
       {groups.map((g) => (
         <a href={`#${g.key}`}><span>{g.name}</span><span class="muted num">{g.items.length}</span></a>
       ))}
@@ -41,13 +41,13 @@ const jsonLd = {
         <h2 class="h2" id={`${g.key}-h`}>{g.name}</h2>
         <p class="muted">{g.blurb}</p>
       </div>
+      {g.key === "interpretability" && <TranslationStudy />}
       <ol class="rows">
         {g.items.map((p) => (
           <li class="row">
             <div class="row-main">
               <h3 class="row-title"><a href={`/research/${p.slug}/`}>{p.title}</a></h3>
               <p>{p.finding}</p>
-              <p class="models mono">{p.models.join(", ")}</p>
             </div>
             <div class="row-meta">
               <p class="small muted">{new Date(p.date).toLocaleDateString("en-GB", { month: "short", year: "numeric" })}</p>
@@ -62,7 +62,7 @@ const jsonLd = {
   <section class="wrap group" id="methods" aria-labelledby="methods-h">
     <div class="group-head">
       <h2 class="h2" id="methods-h">Methods</h2>
-      <p class="muted">The same instruments recur across the lines of work. Each family links to the papers that use it.</p>
+      <p class="muted">Browse the papers by the tests and techniques they use.</p>
     </div>
     <dl class="methods">
       {METHODS.map((m) => (
@@ -79,16 +79,8 @@ const jsonLd = {
 
 <style>
   .page-head { display: grid; gap: 28px; padding-top: clamp(40px, 7vw, 104px); }
-  .page-head .lede { max-width: 54ch; }
-  .themes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-  .themes a {
-    display: inline-flex; gap: 10px; align-items: baseline;
-    padding: 8px 14px; border: 1px solid var(--line); border-radius: 3px; color: var(--strong);
-    transition: border-color 0.2s var(--ease);
-  }
-  .themes a:hover { border-color: var(--strong); }
-
-  .group { margin-top: clamp(88px, 11vw, 150px); scroll-margin-top: 24px; }
+  .page-head nav { margin-top:16px; }
+  .group { margin-top: var(--section); scroll-margin-top: 24px; }
   .group-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px clamp(28px, 5vw, 72px); align-items: baseline; margin-bottom: 28px; }
   .group-head p { max-width: 52ch; }
 
@@ -98,11 +90,11 @@ const jsonLd = {
   }
   .row:last-child { border-bottom: 1px solid var(--line); }
   .row-main { display: grid; gap: 8px; max-width: 72ch; }
-  .row-title { font-size: 1.125rem; font-weight: 580; font-stretch: 102%; line-height: 1.35; letter-spacing: -0.005em; }
+  .row-title { font:560 clamp(1.18rem,1.65vw,1.42rem)/1.26 var(--font); letter-spacing:-.025em; }
   .row-title a { transition: opacity 0.2s; }
   .row-title a:hover { opacity: 0.72; }
   .row-meta { display: grid; gap: 4px; align-content: start; }
-  .models { font-size: 0.75rem; line-height: 1.6; color: var(--muted); }
+
 
   .methods { border-top: 1px solid var(--line); }
   .method {
@@ -112,7 +104,7 @@ const jsonLd = {
   .method dt { display: flex; justify-content: space-between; gap: 16px; color: var(--strong); font-weight: 560; max-width: 26rem; }
   .method ul { display: flex; flex-wrap: wrap; gap: 6px; }
   .method li a {
-    display: inline-block; padding: 3px 10px; border: 1px solid var(--line); border-radius: 3px;
+    display: inline-block; padding: 3px 10px 3px 0; text-decoration:underline; text-decoration-color:var(--line-strong); text-underline-offset:.2em;
     font-size: 0.875rem; color: var(--text); transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
   }
   .method li a:hover { border-color: var(--strong); color: var(--strong); }

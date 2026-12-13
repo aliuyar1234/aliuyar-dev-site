@@ -1,4 +1,6 @@
 ---
+import { SITE } from "../lib/site";
+import Search from "./Search.astro";
 const links = [
   { href: "/research/", label: "Research" },
   { href: "/math/", label: "Math" },
@@ -11,14 +13,17 @@ const current = (href: string) => (path === href || path.startsWith(href) ? "pag
 
 <header class="site-header">
   <div class="wrap">
-    <a class="wordmark" href="/">Ali Uyar</a>
+    <a class="wordmark" href="/">{SITE.name}</a>
     <nav class="nav" aria-label="Main">
       {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+    </nav>
+    <div class="tools">
+      <Search />
       <button class="theme-toggle" type="button" aria-label="Switch colour theme" data-theme-toggle>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" stroke-linejoin="round" /></svg>
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5" stroke-linecap="round" /></svg>
       </button>
-    </nav>
+    </div>
   </div>
 </header>
 
@@ -27,6 +32,7 @@ const current = (href: string) => (path === href || path.startsWith(href) ? "pag
   button?.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--bg").trim());
     try { localStorage.setItem("theme", next); } catch {}
   });
 </script>

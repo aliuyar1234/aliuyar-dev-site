@@ -1,9 +1,10 @@
 ---
+import { highlights } from "../../lib/highlights";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CopyButton from "../../components/CopyButton.astro";
 import FolkmanPlate from "../../components/FolkmanPlate.astro";
 import HaagerupPlate from "../../components/HaagerupPlate.astro";
-import { SITE } from "../../lib/site";
+import { SITE, formatDate } from "../../lib/site";
 import {
   briefSummary,
   mathBibtex,
@@ -142,7 +143,7 @@ const jsonLd = isOriginal
       name: paper.title,
       url,
       abstract: paper.abstract,
-      datePublished: "2026",
+      datePublished: paper.date,
       author: { "@type": "Person", "@id": SITE.personId, name: SITE.name },
       publisher: paper.doi ? { "@type": "Organization", name: "Zenodo" } : { "@id": SITE.personId },
       ...(paper.doi ? { identifier: { "@type": "PropertyValue", propertyID: "DOI", value: paper.doi }, sameAs: mathDoiUrl(paper.doi) } : {}),
@@ -169,7 +170,7 @@ const jsonLd = isOriginal
 
 <BaseLayout
   title={`${paper.title} | Ali Uyar`}
-  description={paper.finding}
+  description={highlights[paper.slug]?.intro ?? paper.finding}
   jsonLd={jsonLd}
   ogType="article"
   ogImage={versionedPublicAsset(`/og/math/${paper.slug}.png`)}
@@ -178,7 +179,7 @@ const jsonLd = isOriginal
     <Fragment slot="head">
       <meta name="citation_title" content={paper.title} />
       <meta name="citation_author" content="Uyar, Ali" />
-      <meta name="citation_publication_date" content="2026" />
+      <meta name="citation_publication_date" content={paper.date.replaceAll("-", "/")} />
       {paper.doi && <meta name="citation_doi" content={paper.doi} />}
       {paper.doi && <meta name="citation_publisher" content="Zenodo" />}
       <meta name="citation_pdf_url" content={pdf} />
@@ -194,35 +195,11 @@ const jsonLd = isOriginal
         <span class="muted"> / {kindLabel} / {paper.domain}</span>
       </p>
       <h1 class="paper-title">{paper.title}</h1>
-      <p class="lede">{paper.contribution}</p>
-
-      <dl class="facts small">
-        <div><dt>Author</dt><dd>Ali Uyar</dd></div>
-        {paper.doi && (
-          <div>
-            <dt>DOI</dt>
-            <dd>
-              <a class="link" href={mathDoiUrl(paper.doi)} target="_blank" rel="noreferrer">{paper.doi}</a>
-            </dd>
-          </div>
-        )}
-        <div><dt>Scope</dt><dd>{scopeLabel(paper)}</dd></div>
-        <div><dt>Status</dt><dd>{statusLabel}</dd></div>
-        {paper.originalTheorem && <div><dt>Original theorem</dt><dd>{paper.originalTheorem}</dd></div>}
-        {paper.rootIds && paper.rootIds.length > 0 && <div><dt>Statement source</dt><dd>Left to Solve (FormalConjectures / OMA statements)</dd></div>}
-        <div>
-          <dt>Source</dt>
-          <dd>
-            <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">
-              {paper.codeUrl.replace("https://github.com/", "github.com/")}
-            </a>
-          </dd>
-        </div>
-      </dl>
+      <p class="lede">{highlights[paper.slug]?.intro ?? paper.contribution}</p>
 
       <div class="actions">
-        <a class="btn" href={paper.pdfUrl}>{isOriginal ? "Read the paper (PDF)" : "Read technical note (PDF)"}</a>
-        <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">{hasLean && !isHadamard23 ? "Inspect Lean 4 source" : "Inspect source & verifiers"}</a>
+        <a class="btn" href={paper.pdfUrl}>{isOriginal ? "Read the paper (PDF)" : "Read the note (PDF)"}</a>
+        <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">{hasLean && !isHadamard23 ? "Lean 4 source" : "Source and verifiers"}</a>
         {isThreeSpace && (
           <a class="link" href="https://zenodo.org/records/25132596/files/track175-theoremA-lean4.tar.gz">Download Theorem A source</a>
         )}
@@ -243,22 +220,30 @@ const jsonLd = isOriginal
         )}
         {!isOriginal && <a class="link" href={mathSummary.compendiumPdfUrl}>Full Compendium (PDF)</a>}
       </div>
+      <dl class="facts small">
+        <div><dt>Date</dt><dd>{paper.date.length === 10 ? formatDate(paper.date) : new Date(paper.date).toLocaleDateString("en-GB", {month:"long",year:"numeric",timeZone:"UTC"})}</dd></div>
+        <div><dt>Author</dt><dd>Ali Uyar</dd></div>
+        {paper.doi && (
+          <div>
+            <dt>DOI</dt>
+            <dd>
+              <a class="link" href={mathDoiUrl(paper.doi)} target="_blank" rel="noreferrer">{paper.doi}</a>
+            </dd>
+          </div>
+        )}
+        <div><dt>Scope</dt><dd>{scopeLabel(paper)}</dd></div>
+        {!isOriginal && scopeLabel(paper) !== paper.verificationBadge && <div><dt>Verification</dt><dd>{paper.verificationBadge}</dd></div>}
+        {status !== "local" && <div><dt>Status</dt><dd>{statusLabel}{status !== "merged" && ` as of ${prStatus.asOf.slice(0, 10)}`}</dd></div>}
+        {paper.originalTheorem && <div><dt>Original theorem</dt><dd>{paper.originalTheorem}</dd></div>}
+        {paper.rootIds && paper.rootIds.length > 0 && <div><dt>Statement source</dt><dd>Left to Solve (FormalConjectures / OMA statements)</dd></div>}
+      </dl>
 
-      <p class={`status-line small ${status}`}>
-        <span class="badge">{paper.verificationBadge}</span>
-        <span class="muted">
-          {status === "merged" && " Accepted and merged on Left to Solve."}
-          {status === "partial" && " Partly merged on Left to Solve; the open pull requests are awaiting its checker."}
-          {status === "submitted" && " Submitted to Left to Solve, awaiting its checker."}
-          {(status === "partial" || status === "submitted") && ` Synced daily (${prStatus.asOf.slice(0, 10)}).`}
-        </span>
-      </p>
     </header>
 
     {paper.slug === "haagerup-complex-grothendieck-disproof" && (
       <section class="theorem-banner" aria-label="Main result and verification boundary">
         <p class="theorem-eq num">
-          1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.404502384 &lt; 140457/100000 &lt; γ<sub>†</sub><sup>−1</sup> = 1.404575935…
+          1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.404502384 &lt; 140457/100000 &lt; γ<sub>†</sub><sup>−1</sup> = 1.404575934…
         </p>
         <dl class="theorem-split mono small">
           <div>
@@ -470,6 +455,12 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
           <h2 class="label">Result</h2>
           <p class="strong">{paper.metric}</p>
         </div>
+        {highlights[paper.slug] && (
+          <div class="sheet-block">
+            <h2 class="label">Proof strategy</h2>
+            <p>{paper.contribution}</p>
+          </div>
+        )}
         <div class="sheet-block">
           <h2 class="label">Finding</h2>
           <p>{paper.finding}</p>
@@ -530,13 +521,6 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
 
 <style>
   .paper-head { display: grid; gap: 26px; padding-top: clamp(36px, 6vw, 88px); max-width: 60rem; }
-  .paper-title {
-    font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.1rem);
-    font-weight: 610;
-    font-stretch: 106%;
-    line-height: 1.08;
-    letter-spacing: -0.025em;
-  }
   .paper-head .lede { max-width: 56ch; }
   .facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0; }
   .facts dt { color: var(--muted); }
@@ -610,7 +594,7 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
   .paper-grid > * { min-width: 0; }
   .paper-body { display: grid; gap: 48px; max-width: var(--measure); min-width: 0; }
   .paper-body section { display: grid; gap: 14px; min-width: 0; }
-  .sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); position: sticky; top: 24px; min-width: 0; }
+  .sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); min-width: 0; }
   .sheet-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 18px; border-bottom: 1px solid var(--line); min-width: 0; }
   .sheet p, .sheet li { overflow-wrap: anywhere; word-break: break-word; }
   .sheet .label { font-size: 0.8125rem; color: var(--muted); font-weight: 500; }
@@ -638,17 +622,6 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
   }
   .pr-id { color: var(--text); overflow-wrap: anywhere; }
   .pr-st { color: var(--muted); }
-  .status-line { max-width: 64ch; }
-  .status-line .badge {
-    display: inline-block;
-    padding: 3px 10px;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    color: var(--strong);
-    font-weight: 540;
-  }
-  .status-line.merged .badge { border-color: var(--strong); }
-
   .cite-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
   .bib {
     margin: 0;

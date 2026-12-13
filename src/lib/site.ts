@@ -7,11 +7,11 @@ export const SITE = {
   location: "Vienna, Austria",
   jobTitle: "Principal AI Engineer",
   employer: "Giesswein",
-  title: "Ali Uyar: AI research and engineering in alignment, security and evaluation",
+  title: "Ali Uyar | Principal AI Engineer, AI Research & Mathematics",
   description:
-    "Ali Uyar is a principal AI engineer in Vienna working on the evaluation, alignment, security and interpretability of AI systems. Papers with abstracts, data sheets and PDFs, and essays.",
+    "Ali Uyar, principal AI engineer in Vienna. Research on language model evaluation, agent security and interpretability, plus mathematical proofs in Lean 4.",
   personId: "https://aliuyar.dev/#ali",
 };
 
 export const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

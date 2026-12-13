@@ -1,4 +1,5 @@
 ---
+import "@fontsource-variable/source-serif-4/standard.css";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { SITE, formatDate } from "../../lib/site";
 import { blocks, essays, readMinutes, words, type Essay } from "../../lib/essays";
@@ -47,6 +48,7 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
+  .prose { font-family:"Source Serif 4 Variable", Georgia, serif; font-size:clamp(1.16rem,1rem + .36vw,1.35rem); line-height:1.6; }
   .essay header { display: grid; gap: 22px; padding-top: clamp(40px, 7vw, 104px); max-width: 52rem; margin-bottom: clamp(48px, 6vw, 80px); }
   .sep { display: inline-block; width: 18px; }
   .essay-foot { display: grid; gap: 10px; margin-top: var(--section); padding-top: 28px; border-top: 1px solid var(--line); max-width: var(--measure); }

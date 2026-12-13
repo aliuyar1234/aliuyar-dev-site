@@ -60,15 +60,17 @@ const jsonLd = {
       <p class="small"><a class="link" href="/research/">Research</a> <span class="muted">/ {theme.name}</span></p>
       <h1 class="paper-title">{paper.title}</h1>
       <p class="lede">{paper.contribution}</p>
+      <div class="actions">
+        <a class="btn" href={paper.pdfUrl}>Read the paper (PDF)</a>
+        {fig && <a class="link" href="#figure">Interactive figure</a>}
+        {paper.codeUrl && <a class="link" href={paper.codeUrl}>Source code</a>}
+      </div>
       <dl class="facts small">
         <div><dt>Published</dt><dd>{formatDate(paper.date)}</dd></div>
         <div><dt>Author</dt><dd>Ali Uyar</dd></div>
         {paper.doi && <div><dt>DOI</dt><dd><a class="link" href={doiUrl(paper)}>{paper.doi}</a></dd></div>}
-        {paper.codeUrl && <div><dt>Code</dt><dd><a class="link" href={paper.codeUrl}>{paper.codeUrl.replace("https://github.com/", "github.com/")}</a></dd></div>}
       </dl>
-      <div class="actions">
-        <a class="btn" href={paper.pdfUrl}>Read the paper (PDF)</a>
-      </div>
+
     </header>
 
     <div class="paper-grid">
@@ -129,7 +131,7 @@ const jsonLd = {
       </aside>
     </div>
 
-    {fig && <div class="paper-figure"><FigureSlot slug={fig} label={paper.title} /></div>}
+    {fig && <div id="figure" class="paper-figure"><FigureSlot slug={fig} label={paper.title} /></div>}
 
     {related.length > 0 && (
       <aside class="related" aria-labelledby="related-h">
@@ -146,7 +148,6 @@ const jsonLd = {
 
 <style>
   .paper-head { display: grid; gap: 26px; padding-top: clamp(36px, 6vw, 88px); max-width: 60rem; }
-  .paper-title { font-size: clamp(2rem, 1.2rem + 2.6vw, 3.3rem); font-weight: 610; font-stretch: 106%; line-height: 1.06; letter-spacing: -0.025em; }
   .paper-head .lede { max-width: 56ch; }
   .facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0; }
   .facts dt { color: var(--muted); }
@@ -160,7 +161,7 @@ const jsonLd = {
     margin-top: clamp(56px, 7vw, 96px); align-items: start;
   }
   .paper-body { display: grid; gap: 48px; max-width: var(--measure); }
-  .sheet { display: grid; gap: 0; border-top: 1px solid var(--line); position: sticky; top: 24px; }
+  .sheet { display: grid; gap: 0; border-top: 1px solid var(--line); }
   .sheet-block { display: grid; gap: 8px; padding-block: 18px; border-bottom: 1px solid var(--line); }
   .sheet .label { font-size: 0.8125rem; color: var(--muted); font-weight: 500; }
   .sheet .strong { font-size: 0.9375rem; line-height: 1.5; font-weight: 500; }

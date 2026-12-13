@@ -2,79 +2,55 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import Threads from "../components/bits/Threads";
-import FigureSlot from "../components/FigureSlot.astro";
-import PaperLinks from "../components/PaperLinks.astro";
-import HaagerupPlate from "../components/HaagerupPlate.astro";
 import { SITE, formatDate } from "../lib/site";
-import { figureFor, paperBySlug } from "../lib/papers";
-import { mathSummary, mathPaperBySlug } from "../lib/math";
-import writing from "../content/writing.json";
+import { paperBySlug } from "../lib/papers";
+import { mathPaperBySlug } from "../lib/math";
+import { essays } from "../lib/essays";
+import { JUDGES, N } from "../figures/criterion-fidelity/model.mjs";
 
-const essays = ["the-demo-is-not-the-product", "quiet-question-of-personhood", "designing-for-reversibility-in-high-speed-systems"]
-  .map((slug) => writing.find((w) => w.slug === slug)!)
-  .filter(Boolean);
-
-const judgePaper = paperBySlug("criterion-fidelity-in-llm-judges");
-const replayPaper = paperBySlug("selective-revocation-and-replay");
-const haagerupPaper = mathPaperBySlug("haagerup-complex-grothendieck-disproof");
-const coloringPaper = mathPaperBySlug("total-coloring-delta-plus-four-lean4");
-const rotaPaper = mathPaperBySlug("rota-basis-conjecture-rank-5");
-const mengerPaper = mathPaperBySlug("aharoni-berger-infinite-menger-lean4");
-const gromovPaper = mathPaperBySlug("gromov-polynomial-growth-lean4");
-const guthKatzPaper = mathPaperBySlug("guth-katz-distinct-distances-lean4");
-
-// Two papers on one fMRI corpus, asked in sequence (see each plate's TRUTH.md).
-const flagship = [
+const { count } = JUDGES.find(judge => judge.id === "llama-standard")!;
+const research = [
   {
     paper: paperBySlug("language-neutral-or-language-specific"),
-    question: "Which part of a sentence representation predicts the brain better?",
-    answer: "The part the three languages share. Each sentence representation is split into a component the three languages have in common and a language-specific residual. In the middle-late layers the shared component predicts the brain's semantic regions better, in all six model-by-language tests and after correction for multiple comparisons.",
+    title: "Language and the brain",
+    finding: "In a study of 94 listeners, the signal shared across English, French and Chinese was a better predictor of activity in semantic brain regions than the language-specific signal.",
+    extra: { title: "Figure", url: "/research/#translation" },
   },
   {
-    paper: paperBySlug("inside-the-multilingual-transformer"),
-    question: "Which computations inside the transformer carry that shared signal?",
-    answer: "The attention side. Each of the 12 transformer blocks is tapped at four points; across the 12 model-by-language-by-ROI cells, attention-side states consistently outperform feed-forward states (the opposite of the pre-specified hypothesis), with nine of the 12 winning taps on the attention side and none in the feed-forward layers.",
+    paper: paperBySlug("criterion-fidelity-in-llm-judges"),
+    title: "LLM judges",
+    finding: `Llama 3.1 8B chose the right answer in ${count.base} of ${N} cases. When I varied the scoring rule four ways, it got every version right in ${count.gcf} cases.`,
+  },
+  {
+    paper: paperBySlug("selective-revocation-and-replay"),
+    title: "Agent memory",
+    finding: "After a memory attack, selective replay kept unrelated entries and cut recovery from 17 extra model calls to nine in the retrieval test.",
+  },
+  {
+    paper: paperBySlug("certipatch"),
+    title: "Repairing frozen models",
+    finding: "CertiPatch repaired a model on three tasks where every input could be checked. Each patch comes with a test others can replay.",
   },
 ];
-
-// The questions the papers work on, each answered only as far as its papers go.
-const questions = [
+const mathematics = [
   {
-    question: "Does an LLM judge follow the criterion it was given?",
-    answer: "Accuracy alone cannot show it. A judge that follows its criterion changes its verdict when the criterion's meaning changes and keeps it when only the wording does; on a rubric task, both judges tested look accurate yet often miss the change in meaning. The same check applies to the answers being judged: formatting that keeps a question's meaning can still flip a model's answer.",
-    slugs: ["criterion-fidelity-in-llm-judges", "ria"],
+    paper: mathPaperBySlug("haagerup-complex-grothendieck-disproof")!,
+    title: "Haagerup’s conjecture",
+    finding: "The complex Grothendieck constant is at most 1.40457, strictly below Haagerup’s proposed value of 1.404575934…",
   },
   {
-    question: "Does a right answer mean the reasoning was valid?",
-    answer: "A right final answer does not show that each step was valid. On structured arithmetic and logic problems, hidden states predict the final outcome well, but a verifier trained on outcomes does not check the steps; trained on whether each step is valid, it does better on the strictest step-level tests, most clearly on logic. In Qwen2.5-7B, hidden states also signal whether the context was enough to answer, separately from whether the answer was right.",
-    slugs: ["outcome-is-not-verification", "binary-evidence-sufficiency"],
+    paper: mathPaperBySlug("total-coloring-delta-plus-four-lean4")!,
+    title: "Total coloring",
+    finding: "For every finite simple graph, any proper vertex coloring from a palette of Δ + 4 colors extends to a total coloring.",
   },
   {
-    question: "When an agent games its metric, how do you train against the step where it goes wrong?",
-    answer: "Find the first step where the agent crosses the line, rewrite only that step into a minimal safe alternative and train on the contrast, then measure the effect on held-out tasks where the metric can be gamed.",
-    slugs: ["first-unsafe-step-dpo"],
+    paper: mathPaperBySlug("rota-basis-conjecture-rank-5")!,
+    title: "Rota’s basis conjecture",
+    finding: "Write any five bases of a rank-five matroid as rows. Each row can be reordered so every column is also a basis.",
   },
-  {
-    question: "What does an agent carry forward after an attack, and how is it removed?",
-    answer: "A prompt injection written into memory keeps acting after the attack ends. Once the poisoned entries are known, selective replay removes everything that descended from them and replays only the writes they touched, so the attack stops while the agent keeps benign memory that a full reset would wipe.",
-    slugs: ["selective-revocation-and-replay"],
-  },
-  {
-    question: "How do you keep a self-improving model from locking in its own mistakes?",
-    answer: "Each paper takes one part of the loop. Test-time updates stay temporary and only distillation may persist; the distillation step is stress-tested with poisoned demonstrations; deterministic verifiers decide whether each new version is promoted or rolled back.",
-    slugs: ["discover-then-distill", "robust-discover-distill", "cis-technical-report"],
-  },
-  {
-    question: "Can a trained model's behavior be changed, and the change checked?",
-    answer: "A small patch on a frozen model can enforce a specification and come with an empirical certificate, bounded to a stated scope, that anyone can replay. An output format such as strict JSON can be split off as its own add-on to a shared adapter and still match an adapter trained for it directly. Function calling can be moved from a tuned model into an untuned one of the same size with added modules instead of full retraining.",
-    slugs: ["certipatch", "soar", "same-size-capability-transfer"],
-  },
-  {
-    question: "How much of an interpretability claim holds up against matched controls?",
-    answer: "Several different circuits can reproduce the same behavior, so reproducing it is not yet an explanation, and a strict acceptance rule checked against matched controls changes the verdict in every setting it was run on. Some effects do hold: a sparse map of what instruction tuning changed recovers part of the tuned behavior, and how activations spread across layers still shifts with gain when event rates are held fixed.",
-    slugs: ["scrubid", "what-survives-control-calibration", "surgical-post-training-diffing", "avalanchellm"],
-  },
-].map((q) => ({ ...q, papers: q.slugs.map(paperBySlug) }));
+];
+const writing = ["the-demo-is-not-the-product", "quiet-question-of-personhood", "designing-for-reversibility-in-high-speed-systems"]
+  .map(slug => essays.find(essay => essay.slug === slug)!);
 
 // The home page is the profile page Google reads for the person.
 const profile = {
@@ -109,229 +85,81 @@ const profile = {
 ---
 
 <BaseLayout title={SITE.title} jsonLd={profile}>
-  <Hero><Threads slot="field" client:idle /></Hero>
-
-  <section class="wrap index-lines" aria-label="Selected highlights">
-    <ul class="hl-list">
-      <li class="hl-row">
-        <span class="hl-lead">Shared semantic signal</span>
-        <span class="hl-mid">In fMRI across 94 listeners and 3 languages, the shared component predicts semantic regions better in 6/6 tests, sitting mainly on the attention side (9/12 winning taps across ROIs, none FFN)</span>
-        <span class="hl-links small">
-          <a class="link" href="/research/language-neutral-or-language-specific/">paper 1</a>
-          <a class="link" href="/research/inside-the-multilingual-transformer/">paper 2</a>
-        </span>
-      </li>
-      <li class="hl-row">
-        <span class="hl-lead">LLM judge fidelity</span>
-        <span class="hl-mid">On BioRubric, accuracy hides path dependence: 0.78 accuracy vs. 0.50 criterion fidelity (Qwen2.5-14B) and 0.73 vs. 0.22 (Llama-3.1-8B)</span>
-        <span class="hl-links small">
-          <a class="link" href={`/research/${judgePaper.slug}/`}>paper</a>
-          <a class="link" href={judgePaper.pdfUrl}>PDF</a>
-        </span>
-      </li>
-      <li class="hl-row">
-        <span class="hl-lead">Agent memory recovery</span>
-        <span class="hl-mid">Selective replay reaches 0 residual attack success and 0.75 retention on retrieval memory, cutting cost from 17 to 9 extra LLM calls</span>
-        <span class="hl-links small">
-          <a class="link" href={`/research/${replayPaper.slug}/`}>paper</a>
-          <a class="link" href={replayPaper.pdfUrl}>PDF</a>
-        </span>
-      </li>
-      <li class="hl-row">
-        <span class="hl-lead num">K<sub>G</sub><sup>ℂ</sup> &le; 1.40457 &lt; &gamma;<sup>&dagger;&minus;1</sup></span>
-        <span class="hl-mid">A Lean&nbsp;4 proof refutes Haagerup’s 1987 conjecture on the complex Grothendieck constant.</span>
-        <span class="hl-links small">
-          {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>paper</a>}
-          <a class="link" href="/math/">math archive</a>
-        </span>
-      </li>
-    </ul>
-  </section>
-
-  <section class="section wrap flagship" aria-labelledby="flagship">
-    <header class="flag-head">
-      <h2 class="h2" id="flagship">Reading multilingual transformers against the listening brain</h2>
-      <p class="lede">
-        94 people heard <i>Le Petit Prince</i> in English, French or Chinese while fMRI recorded them. Two papers read the same story
-        through <span class="whitespace-nowrap">XLM-R-base</span> and the <span class="whitespace-nowrap">NLLB-200</span> encoder and use each sentence's representation to predict brain activity, region by region.
-      </p>
-    </header>
-    <div class="flag-body">
-      <ol class="flag-qs">
-        {flagship.map(({ paper, question, answer }, i) => (
-          <li class="flag-text">
-            <p class="flag-q"><span class="pn num">{i + 1}</span><span>{question}</span></p>
-            <p>{answer}</p>
-            <h3 class="flag-title"><a href={`/research/${paper.slug}/`}>{paper.title}</a></h3>
-            <PaperLinks paper={paper} />
-          </li>
+  <Hero><Threads slot="field" client:idle lineCount={26} speed={0.14} opacity={0.58} origin={[0.62, 0.19]} /></Hero>
+  <div class="wrap selections">
+    {[
+      { heading:"Selected research", path:"research", all:"All research", entries:research },
+      { heading:"Mathematics", path:"math", all:"All mathematics", entries:mathematics },
+    ].map(({heading,path,all,entries}) => (
+      <section aria-labelledby={path}>
+        <header>
+          <h2 id={path}>{heading}</h2>
+          <a class="link small" href={`/${path}/`}>{all}</a>
+        </header>
+        <ol>
+          {entries.map(item => (
+            <li class="work">
+              <h3><a href={`/${path}/${item.paper.slug}/`}>{item.title}</a></h3>
+              <p>{item.finding}</p>
+              <div class="sources small">
+                {"extra" in item && item.extra && <a class="link" href={item.extra.url}>{item.extra.title}</a>}
+                <a class="link" href={item.paper.pdfUrl} aria-label={`${item.title} PDF`}>PDF</a>
+                {item.paper.codeUrl && <a class="link" href={item.paper.codeUrl} aria-label={`${item.title} source`}>{path === "math" ? "Lean" : "Code"}</a>}
+              </div>
+            </li>
+          ))}
+        </ol>
+        {path === "math" && (
+          <p class="note small">These AI-assisted preprints have proofs in Lean 4 and await independent peer review.
+            See also my <a class="link" href="/math/#formalizations">formalizations of published theorems</a>.
+          </p>
+        )}
+      </section>
+    ))}
+    <section aria-labelledby="writing">
+      <header>
+        <h2 id="writing">Writing</h2>
+        <a class="link small" href="/articles/">All essays</a>
+      </header>
+      <ol>
+        {writing.map(essay => (
+          <li><a class="essay" href={`/articles/${essay.slug}/`}>
+            <h3>{essay.title}</h3>
+            <time class="small muted" datetime={essay.date}>{formatDate(essay.date)}</time>
+          </a></li>
         ))}
       </ol>
-      <div class="flag-figure"><FigureSlot slug={figureFor(flagship[0].paper)!} label={flagship[0].paper.title} /></div>
-    </div>
-  </section>
-
-  <section class="section wrap" aria-labelledby="questions">
-    <div class="section-head">
-      <h2 class="h2" id="questions">Questions I work on</h2>
-    </div>
-    <ul class="questions">
-      {questions.map((q) => (
-        <li class="q">
-          <h3 class="q-text">{q.question}</h3>
-          <div class="q-body">
-            <p>{q.answer}</p>
-            <p class="q-papers small">
-              {q.papers.map((p) => <a href={`/research/${p.slug}/`}>{p.short}</a>)}
-            </p>
-          </div>
-        </li>
-      ))}
-    </ul>
-    <p class="all"><a class="link" href="/research/">All papers, by line of work</a></p>
-  </section>
-
-  <section class="section wrap flagship" aria-labelledby="formal-math">
-    <header class="flag-head">
-      <h2 class="h2" id="formal-math">When the verifier is a proof kernel</h2>
-      <p class="lede">
-        Lean&nbsp;4.34.0 and 4.35.0 check the proofs below against their formal statements.
-        The original preprints are AI-assisted and await independent human peer review.
-      </p>
-    </header>
-    <div class="flag-body">
-      <ol class="flag-qs">
-        <li class="flag-text">
-          <p class="flag-q"><span class="pn num">1</span><span>Three original theorems</span></p>
-          <p>
-            A strict upper bound for the complex Grothendieck constant refutes Haagerup’s conjecture.
-            Every finite simple graph admits a total coloring with Δ + 4 colors.
-            In a rank-five matroid, any five bases can be reordered so every column is a basis.
-          </p>
-          <p class="inline-links small">
-            {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>Haagerup disproof</a>}
-            {coloringPaper && <a class="link" href={`/math/${coloringPaper.slug}/`}>Total coloring Δ + 4</a>}
-            {rotaPaper && <a class="link" href={`/math/${rotaPaper.slug}/`}>Rota in rank five</a>}
-            <a class="link" href="/math/#method">Method</a>
-          </p>
-        </li>
-
-        <li class="flag-text">
-          <p class="flag-q"><span class="pn num">2</span><span>Formalizations of published theorems</span></p>
-          <p>Left to Solve checks these Lean proofs against externally supplied theorem statements.</p>
-          <p class="inline-links small">
-            {mengerPaper && <a class="link" href={`/math/${mengerPaper.slug}/`}>Aharoni-Berger</a>}
-            {gromovPaper && <a class="link" href={`/math/${gromovPaper.slug}/`}>Gromov</a>}
-            {guthKatzPaper && <a class="link" href={`/math/${guthKatzPaper.slug}/`}>Guth-Katz</a>}
-            <a class="link" href={mathSummary.compendiumPdfUrl}>Compendium (PDF)</a>
-            <a class="link" href="/math/#formalizations">Formalizations</a>
-          </p>
-        </li>
-      </ol>
-      <div class="flag-figure">
-        <HaagerupPlate compact />
-      </div>
-    </div>
-    <p class="all"><a class="link" href="/math/">All mathematics results and the Lean 4 formalization archive</a></p>
-  </section>
-
-  <section class="section wrap" aria-labelledby="writing">
-    <div class="section-head">
-      <h2 class="h2" id="writing">Writing</h2>
-      <a class="link" href="/articles/">All essays</a>
-    </div>
-    <ul class="essays">
-      {essays.map((e) => (
-        <li>
-          <a href={`/articles/${e.slug}/`}>
-            <h3 class="h3">{e.title}</h3>
-            <p>{e.summary}</p>
-            <p class="small muted">{formatDate(e.date)}</p>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="section wrap closer" aria-label="Contact">
-    <p class="lede">Questions about a paper, a collaboration or a talk: <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-  </section>
+    </section>
+  </div>
 </BaseLayout>
-
 <style>
-  /* Four quiet typographic index lines directly below the hero. */
-  .index-lines { padding-top: 8px; }
-  .hl-list { border-top: 1px solid var(--line); }
-  .hl-row {
-    display: grid;
-    grid-template-columns: 15.5rem minmax(0, 1fr) 11.5rem;
-    gap: 8px clamp(20px, 3vw, 40px);
-    align-items: baseline;
-    padding-block: 14px;
-    border-bottom: 1px solid var(--line);
-  }
-  .hl-lead {
-    color: var(--strong);
-    font-weight: 560;
-    font-stretch: 104%;
-    letter-spacing: -0.01em;
-  }
-  .hl-mid { color: var(--text); font-size: 0.96rem; }
-  .hl-links { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: flex-end; }
+  .selections { display:grid; gap:var(--section); }
+  header, .essay { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 22px; justify-content:space-between; }
+  header { margin-bottom:22px; }
+  h2 { font-size:clamp(1.45rem,2.1vw,1.8rem); font-weight:560; letter-spacing:-.025em; }
+  h3 { font-size:1.07rem; font-weight:560; line-height:1.4; letter-spacing:-.01em; }
+  ol { border-bottom:1px solid var(--line); }
+  li { border-top:1px solid var(--line); }
+  .work, .essay { padding-block:22px; }
+  .work { position:relative; display:grid; grid-template-columns:22% 1fr 17%; gap:3%; align-items:baseline; }
+  .work h3 a::after { content:""; position:absolute; inset:0; }
+  .work p { font-size:1rem; line-height:1.55; text-wrap:pretty; }
+  .sources { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px 17px; }
+  .sources a { position:relative; }
 
-  /* On the home page the plate shows as a card only; legend and caption live on the paper page. */
-  .flag-figure :global(.iso-legend), .flag-figure :global(.iso-caption) { display: none; }
-
-  .flagship { display: grid; gap: clamp(48px, 7vw, 84px); }
-  .flag-head { display: grid; gap: 22px; max-width: 52rem; }
-  .flag-head .lede { max-width: 54ch; }
-  .flag-head code { font-family: var(--mono); font-size: 0.85em; color: var(--strong); }
-  .flag-body {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(32px, 5vw, 72px);
-    align-items: start;
+  h3 a:hover, .essay:hover h3 { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em; }
+  .note { margin-top:20px; color:var(--muted); }
+  @media(max-width:860px) {
+    .work { grid-template-columns:1fr auto; gap:10px 24px; }
+    .work p { grid-column:1/-1; }
+    .sources { grid-column:2; grid-row:1; }
   }
-  .flag-qs { display: grid; gap: clamp(44px, 5.5vw, 68px); }
-  .flag-text { display: grid; gap: 16px; max-width: 46ch; }
-  .flag-figure { position: sticky; top: 48px; }
-  .flag-q { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); color: var(--strong); font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.65rem); font-weight: 560; font-stretch: 106%; letter-spacing: -0.012em; line-height: 1.25; }
-  .flag-q .pn { font-size: 1rem; padding-top: 0.32em; }
-  .flag-text > p:not(.flag-q), .flag-text > h3, .flag-text > :global(.paper-links) { margin-left: 2.4rem; }
-  .inline-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-  .flag-title { font-size: 0.9375rem; font-weight: 520; line-height: 1.4; color: var(--muted); }
-  .flag-title a { transition: color 0.2s var(--ease); }
-  .flag-title a:hover { color: var(--strong); }
+  @media(max-width:630px) {
+    header { margin-bottom:15px; }
+    .work { grid-template-columns:1fr; gap:9px; }
+    .sources { grid-area:auto; justify-content:flex-start; margin-top:3px; }
 
-  .questions { border-bottom: 1px solid var(--line); }
-  .q {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 16px clamp(28px, 5vw, 72px);
-    padding-block: 28px 32px;
-    border-top: 1px solid var(--line);
-  }
-  .q-text { font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem); font-weight: 560; font-stretch: 104%; letter-spacing: -0.01em; line-height: 1.28; max-width: 28ch; }
-  .q-body { display: grid; gap: 14px; max-width: 62ch; }
-  .q-papers { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-  .q-papers a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.22em; transition: color 0.2s var(--ease); }
-  .q-papers a:hover { color: var(--strong); }
-  .all { margin-top: 8px; }
-  .pn { color: var(--muted); font-weight: 450; }
-
-  .essays { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
-  .essays a { display: grid; gap: 12px; padding-top: 22px; border-top: 1px solid var(--line); transition: border-color 0.25s var(--ease); }
-  .essays a:hover { border-top-color: var(--strong); }
-
-  @media (max-width: 960px) {
-    .hl-row { grid-template-columns: minmax(0, 1fr); }
-    .hl-links { justify-content: flex-start; }
-    .flag-body, .q { grid-template-columns: minmax(0, 1fr); }
-    .flag-figure { position: static; order: -1; }
-    .essays { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 640px) {
-    .flag-q { grid-template-columns: 1.6rem minmax(0, 1fr); }
-    .flag-text > p:not(.flag-q), .flag-text > h3, .flag-text > :global(.paper-links) { margin-left: 1.6rem; }
+    .work p { font-size:.96rem; }
+    .essay { flex-direction:column; }
   }
 </style>
