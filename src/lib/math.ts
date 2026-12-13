@@ -154,6 +154,7 @@ export const formalizationPapers = mathPapers.filter(
 export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug === slug);
 
 export const FLAGSHIP_LEAN_SLUGS = [
+  "herzog-schonheim-five-primes",
   "chromatic-number-r3-at-least-10",
   "rota-basis-conjecture-rank-5",
   "erdos-szekeres-es7-72",
@@ -168,7 +169,6 @@ export const FLAGSHIP_LEAN_SLUGS = [
 
 export const LEAD_ORIGINAL_SLUGS = [
   ...FLAGSHIP_LEAN_SLUGS,
-  "herzog-schonheim-five-primes",
   "hadamard-maximal-determinant-order-23",
   "lieb-thirring-3d-constant-113",
   "total-coloring-delta-plus-three-large-degree",
