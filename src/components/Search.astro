@@ -12,16 +12,16 @@
   <ul></ul>
 </dialog>
 <script>
+  import { normalize, searchQuery } from "../lib/search";
   const trigger = document.querySelector<HTMLButtonElement>(".find")!;
   const dialog = trigger.nextElementSibling as HTMLDialogElement;
   const input = dialog.querySelector("input")!;
   const status = dialog.querySelector("p")!;
   const list = dialog.querySelector("ul")!;
-  const normalize = (s:string) => s.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase();
-  let index: {label:string;title:string;url:string;terms:string}[] = [];
+  let index: {label:string;title:string;url:string;terms:string;prNumbers?:number[]}[] = [];
   function search() {
-    const words = normalize(input.value.trim()).split(/\s+/);
-    const matches = index.filter(x => words.every(w => x.terms.includes(w)))
+    const { words, number: request, matches: includesQuery } = searchQuery(input.value);
+    const matches = index.filter(x => includesQuery(x.terms))
       .sort((a,b) => score(b.title) - score(a.title));
     function score(title:string) {
       return words.filter(word => normalize(title).includes(word)).length;
@@ -31,8 +31,10 @@
       const row = document.createElement("li");
       const a = document.createElement("a");
       const label = document.createElement("span");
-      label.textContent = x.label;
-      a.href = x.url;
+      const direct = x.prNumbers?.includes(request);
+      label.textContent = direct ? x.label + " · PR #" + request : x.label;
+      a.href = direct ? x.url + "#pr-" + request : x.url;
+      a.addEventListener("click", () => dialog.close());
       a.append(label, x.title);
       row.append(a);
       return row;

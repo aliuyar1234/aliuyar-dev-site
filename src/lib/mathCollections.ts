@@ -55,24 +55,6 @@ export const theoremLinks: Record<string, string> = {
   "marton-pfr-exponent-below-5": bounds + "131-marton-pfr-exponent/lean/MartonPFR/Record.lean#L28-L42",
 };
 
-export const followUps = [
-  {
-    slug: "vizing-conjecture-domination-product",
-    title: "Vizing’s domination conjecture",
-    source: "Wu and Peng, Remark 4.4",
-    url: "https://zenodo.org/records/25073823/files/vizing_domination_above_seven_tenths.pdf#page=9",
-    text: "Wu and Peng use my example at p = q = 7/50 and d = 0.6999 to show what their new inequality rules out. Their preprint raises the general bound from 0.6985 to 0.7005.",
-  },
-  {
-    slug: "edge-folkman-652",
-    title: "The 652-vertex Folkman graph",
-    source: "Erdős Problem a Day, #582",
-    url: "https://erdosproblemaday.com/day/582-edge-folkman-number-at-most-483-three-new-bounds-checked",
-    text: "Erdős Problem a Day reconstructed the graph, matched all 42,103 edges and rebuilt the Lean proof from source. The same report covers Dhir’s smaller 483-vertex graph.",
-  },
-];
-export const followUpFor = (slug: string) => followUps.find(item => item.slug === slug);
-
 export function relatedMath(paper: MathPaper) {
   const collection = collectionFor(paper);
   const score = (other: MathPaper) => {

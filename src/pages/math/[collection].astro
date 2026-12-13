@@ -2,11 +2,12 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import MathNav from "../../components/MathNav.astro";
 import CopyButton from "../../components/CopyButton.astro";
-import { SITE } from "../../lib/site";
-import { collections, fields, fieldFor, followUpFor, theoremLinks } from "../../lib/mathCollections";
+import { SITE, formatDate } from "../../lib/site";
+import { collections, fields, fieldFor, theoremLinks } from "../../lib/mathCollections";
+import { referenceFor, referenceTerms } from "../../lib/mathReferences";
 import { highlights } from "../../lib/highlights";
 import {
-  compendiumBibtex, mathSummary, mathDoiUrl, paperStatusLabel,
+  compendiumBibtex, mathSummary, mathDoiUrl, paperSubmissions, submissionSummary,
   prStatus, verificationTier, type MathPaper,
 } from "../../lib/math";
 
@@ -74,29 +75,36 @@ const jsonLd = {
       <section id={group.id} aria-label={group.name}>
         {groups.length > 1 && <h3 class="h3">{group.name}</h3>}
         <ol>
-          {group.papers.map((p: MathPaper) => (
-            <li data-terms={[p.title,p.domain,p.doi,...p.tags,followUpFor(p.slug)?.text].join(" ")}>
-              <div>
-                <a class="paper-title-link" href={`/math/${p.slug}/`}>{highlights[p.slug]?.title ?? p.title}</a>
-                <p class="small muted">
-                  {original || key === "notes" ? verificationTier(p) : p.domain+" · "+paperStatusLabel(p)}
-                  {followUpFor(p.slug) && <> · <a class="link" href={`/math/${p.slug}/#follow-up`}>{followUpFor(p.slug)?.source}</a></>}
-                </p>
-              </div>
-              <div class="sources small">
-                <a class="link" href={p.pdfUrl} aria-label={p.short+" PDF"}>PDF</a>
-                <a class="link" href={theoremLinks[p.slug] ?? p.codeUrl} aria-label={p.short+" source"}>{theoremLinks[p.slug] ? "Theorem" : p.leanLines > 0 && p.leanChecked !== false ? "Lean 4" : "Code"}</a>
-                {p.doi && <a class="link" href={mathDoiUrl(p.doi)} aria-label={p.short+" DOI"}>DOI</a>}
-                {!original && p.prs && p.prs.length > 0 && <a class="link" href={`/math/${p.slug}/#prs`}>{p.prs.length} {p.prs.length===1 ? "PR" : "PRs"}</a>}
-              </div>
-            </li>
-          ))}
+          {group.papers.map((p: MathPaper) => {
+            const reference = referenceFor(p.slug);
+            const submissions = paperSubmissions(p);
+            const terms = [p.title, p.domain, p.doi, ...p.tags, referenceTerms(p.slug), ...submissions.map(s => "#"+s.number)];
+            const status = submissions.length ? "Left to Solve · "+submissionSummary(submissions) : "Standalone result";
+            return (
+              <li data-terms={terms.join(" ")}>
+                <div>
+                  <a class="paper-title-link" href={`/math/${p.slug}/`}>{highlights[p.slug]?.title ?? p.title}</a>
+                  <p class="small muted">
+                    {original || key === "notes" ? verificationTier(p) : p.domain+" · "+status}
+                    {reference && <> · <a class="link" href={`/math/${p.slug}/#follow-up`}>{reference.source}</a></>}
+                  </p>
+                </div>
+                <div class="sources small">
+                  <a class="link" href={p.pdfUrl} aria-label={p.short+" PDF"}>PDF</a>
+                  <a class="link" href={theoremLinks[p.slug] ?? p.codeUrl} aria-label={p.short+" source"}>{theoremLinks[p.slug] ? "Theorem" : p.leanLines > 0 && p.leanChecked !== false ? "Lean 4" : "Code"}</a>
+                  {p.doi && <a class="link" href={mathDoiUrl(p.doi)} aria-label={p.short+" DOI"}>DOI</a>}
+                  {submissions.length > 0 && <a class="link" href={`/math/${p.slug}/#prs`}>{submissions.length} {submissions.length===1 ? "PR" : "PRs"}</a>}
+                </div>
+              </li>
+            );
+          })}
         </ol>
         {groups.length>1 && <a class="link top small" href="#main">Back to top ↑</a>}
       </section>
     ))}
     {(formal || key==="open-problems") &&
-      <p class="small muted">Submission status from <a class="link" href={mathSummary.leftToSolveUrl}>Left to Solve</a> as of {prStatus.asOf.slice(0,10)}.</p>}
+      <p class="small muted">Across all my work on <a class="link" href={mathSummary.leftToSolveUrl}>Left to Solve</a>,
+        <a class="link" href={mathSummary.leftToSolveUrl+"?status=accepted#submissions"}>{prStatus.mergedPrs} pull requests have been merged</a> as of {formatDate(prStatus.asOf.slice(0,10))}.</p>}
   </div>
 </BaseLayout>
 <style>
@@ -127,12 +135,12 @@ const jsonLd = {
 </style>
 
 <script>
+  import { normalize, searchQuery } from "../../lib/search";
   const filter = document.querySelector<HTMLElement>(".filter");
   if (filter) {
     const input = filter.querySelector("input")!;
     const status = filter.querySelector("p")!;
     const nav = document.querySelector<HTMLElement>("[data-groups]");
-    const normalize = (s:string) => s.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase();
     const groups = Array.from(document.querySelectorAll("main section"), section => ({
       section,
       rows: Array.from(section.querySelectorAll<HTMLElement>("[data-terms]"), row => ({
@@ -140,12 +148,12 @@ const jsonLd = {
       })),
     }));
     function update() {
-      const words = normalize(input.value).split(/\s+/).filter(Boolean);
+      const { words, matches } = searchQuery(input.value);
       let count = 0;
       for (const {section, rows} of groups) {
         const previous = count;
         for (const {row,terms} of rows) {
-          row.hidden = !words.every(word => terms.includes(word));
+          row.hidden = !matches(terms);
           if (!row.hidden) count++;
         }
         section.hidden = previous === count;

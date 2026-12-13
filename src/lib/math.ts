@@ -68,14 +68,23 @@ export interface PrStatusRecord {
   url: string;
 }
 
+interface Rejection {
+  number: number;
+  id: string;
+  rootId: string;
+  url: string;
+  reason: "replacement" | "already-merged" | "other";
+}
+
 export interface PrStatusLedger {
   asOf: string;
-  upstreamRepo: string;
+  repo: string;
   author: string;
   totalPrs: number;
   mergedPrs: number;
   openPrs: number;
   prs: PrStatusRecord[];
+  rejections: Rejection[];
   roots?: RootStatusRecord[];
 }
 
@@ -198,32 +207,41 @@ export const leadFormalizations = LEAD_FORMALIZATION_SLUGS.map(mathPaperBySlug).
 export const prByNumber = new Map(prStatus.prs.map((r) => [r.number, r]));
 export const rootById = new Map((prStatus.roots ?? []).map((r) => [r.id, r]));
 
-/** Live state of a paper's Left to Solve submissions, read from the daily-synced PR ledger. */
-export type PaperStatus = "merged" | "partial" | "submitted" | "local";
+// Keep the site verdict separate from the state of the GitHub pull request.
+export const submissionStates = ["merged", "pending", "rejected"] as const;
+export type Submission = Pick<MathPR, "number" | "id" | "url"> & {
+  state: typeof submissionStates[number];
+  reason?: Rejection["reason"];
+};
 
-export function paperStatus(p: MathPaper): PaperStatus {
-  const prs = p.prs ?? [];
-  if (prs.length === 0) return "local";
-  const merged = prs.filter((pr) => (prByNumber.get(pr.number)?.state ?? pr.status) === "merged").length;
-  if (merged === prs.length) return "merged";
-  return merged > 0 ? "partial" : "submitted";
-}
-
-export function paperStatusLabel(p: MathPaper): string {
-  switch (paperStatus(p)) {
-    case "merged":
-      return "Merged on Left to Solve";
-    case "partial":
-      return "Partly merged on Left to Solve";
-    case "submitted":
-      return "Submitted to Left to Solve";
-    default:
-      return "Standalone result";
+export function paperSubmissions(p: MathPaper): Submission[] {
+  const submissions = new Map<number, Submission>();
+  for (const pr of p.prs ?? []) {
+    const record = prByNumber.get(pr.number);
+    if (!record) continue;
+    const state = record.state === "merged" ? "merged" : "pending";
+    submissions.set(pr.number, {number:pr.number, id:record.id, url:record.url, state});
   }
+  for (const r of prStatus.rejections) {
+    if (!p.rootIds?.includes(r.rootId) || prByNumber.get(r.number)?.state === "merged") continue;
+    submissions.set(r.number, {...r, state:"rejected"});
+  }
+  return [...submissions.values()].sort((a,b) => b.number - a.number);
 }
 
-export function prStateLabel(state: string): string {
-  return state === "merged" ? "merged" : "open";
+export function submissionSummary(rows: Submission[]) {
+  if (rows.length === 1) {
+    const [row] = rows;
+    if (row.state === "merged") return "Merged";
+    if (row.state === "rejected") {
+      return row.reason === "other" ? "Rejected" : "Rejected · proof already on file";
+    }
+    return row.id.startsWith("[batch]") ? "Batch awaiting review" : "Submitted";
+  }
+  return submissionStates.flatMap(state => {
+    const count = rows.filter(row => row.state === state).length;
+    return count ? [count + " " + state] : [];
+  }).join(" · ");
 }
 
 /** Root problems touched by the site's papers, split by who closed them on Left to Solve. */

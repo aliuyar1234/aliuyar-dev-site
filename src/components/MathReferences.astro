@@ -1,0 +1,66 @@
+---
+import { mathSummary, prStatus } from "../lib/math";
+import { references } from "../lib/mathReferences";
+const elsewhere = references.filter(item => item.kind !== "Automated check");
+const checks = references.filter(item => item.kind === "Automated check");
+---
+<section id="follow-up" aria-labelledby="external-h">
+  <h2 class="h3" id="external-h">Citations and contributions</h2>
+  <ul>
+    {elsewhere.map(item => (
+      <li>
+        <h3><a href={`/math/${item.slug}/#follow-up`}>{item.title}</a></h3>
+        <p>{item.text}</p>
+        <a class="link small" href={item.url}>{item.source} ↗</a>
+      </li>
+    ))}
+    <li>
+      <h3><a href="/math/formalizations/">Left to Solve</a></h3>
+      <p>Left to Solve has merged <strong class="num">{prStatus.mergedPrs} of my pull requests</strong>, from individual lemmas to complete Lean proofs.</p>
+      <a class="link small" href={mathSummary.leftToSolveUrl + "?status=accepted#submissions"}>Merged contributions ↗</a>
+    </li>
+  </ul>
+  <div class="subheading">
+    <h2 class="h3" id="checks-h">Erdős Problem a Day</h2>
+    <p class="small muted">Automated checks · 7 December 2026</p>
+  </div>
+  <ul aria-labelledby="checks-h">
+    {checks.map(item => (
+      <li>
+        <h3>
+          <a href={`/math/${item.slug}/#follow-up`}>
+            <span class="num small muted">#{item.problem}</span>
+            {item.title}
+          </a>
+        </h3>
+        <p>{item.text}</p>
+        <a class="link small" href={item.url} aria-label={`${item.verdict} · ${item.source} report`}>{item.verdict} ↗</a>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  section { margin-top:clamp(58px,7vw,98px); }
+  .subheading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 20px; margin-top:clamp(40px,4vw,60px); }
+  h2 { font-weight:550; letter-spacing:-.025em; }
+  ul { margin-top:22px; border-bottom:1px solid var(--line); }
+  li { border-top:1px solid var(--line); display:grid; grid-template-columns:26% minmax(0,1fr) 12.5rem; gap:4%; align-items:baseline; padding-block:22px; }
+  h3 { font-size:1.07rem; font-weight:560; line-height:1.35; letter-spacing:-.012em; }
+  h3 a { display:flex; gap:12px; align-items:baseline; }
+  h3 a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em; }
+  h3 span { min-width:2.6rem; font-weight:450; }
+  p:not(.small) { font-size:1rem; text-wrap:pretty; }
+  strong { font-weight:530; color:var(--strong); }
+  .link { justify-self:end; }
+  @media(max-width:980px) {
+    li { grid-template-columns:minmax(0,1fr) auto; gap:8px 18px; }
+    li p { grid-column:1/-1; }
+    .link { grid-area:1/2; }
+  }
+  @media(max-width:600px) {
+    li { grid-template-columns:minmax(0,1fr); gap:8px; padding-block:18px; }
+    h3 span { min-width:0; }
+    .link { grid-area:auto; justify-self:start; padding-block:4px; }
+    ul { margin-top:16px; }
+  }
+</style>

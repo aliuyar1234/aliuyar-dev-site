@@ -1,7 +1,7 @@
 // Curated HTML, rendered on the corresponding paper pages.
 export const comparisons: Record<
   string,
-  { result: string; prior: string; note?: string }
+  { result: string; prior: string }
 > = {
   "herzog-schonheim-five-primes": {
     result: "All finite groups with at most five distinct prime divisors",
@@ -46,7 +46,6 @@ export const comparisons: Record<
   "covering-systems-minimum-modulus-13224": {
     result: "min modulus m &le; 13,224 (zero Mathlib)",
     prior: "10<sup>16</sup> (Hough, 2015); 615,999 (BBMST, 2022); 13,999 theorem / 13,278 remark (Dai–Li–Li–Yi, Nov. 2026)",
-    note: "EPAD #2 confirmed the exported Lean statement and reproduced the C++ boundary check. They did not rerun the 12,392-module Lean build. Submitted to the Journal of Automated Reasoning.",
   },
   "marton-pfr-exponent-below-5": {
     result: "C<sub>18</sub> &le; 4.9980864 &lt; 5 and c<sub>KL</sub> &lt; 4",
@@ -79,7 +78,6 @@ export const comparisons: Record<
   "dudeney-no-three-in-line-156308": {
     result: "C<sub>98</sub> &ge; 276992615/177209344 = 1.5630813&hellip;",
     prior: "Hall–Jackson–Sudbery–Wild (1975) gave 3/2. FYS2026 reported 1.551630 and Prellberg obtained 1.56010135.",
-    note: "A sweep by nested ellipses gives the lower bound. On 12 December 2026, teorth/optimizationproblems merged <a class='link' href='https://github.com/teorth/optimizationproblems/pull/708'>PR #708</a>. The independent replay excluded the risk-enclosure and lifting proofs. Prellberg later proposed 1.56400215 in <a class='link' href='https://github.com/teorth/optimizationproblems/pull/747'>PR #747</a>.",
   },
   "spencer-discrepancy-2833771": {
     result: "‖Ae‖∞ ≤ 2.833771√n for every n ≥ 1",

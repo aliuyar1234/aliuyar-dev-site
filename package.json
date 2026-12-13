@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "test": "node --test scripts/*.test.mjs",
     "preview": "astro preview",
     "sync:research-pdfs": "node scripts/sync_research_pdfs.mjs",
     "og": "node scripts/og.mjs",

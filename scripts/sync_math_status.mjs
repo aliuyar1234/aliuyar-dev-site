@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fetchRejections, reconcileVerdicts, updatePapers } from "./lts-verdicts.mjs";
 
 const REPO = "lefttosolve2/open-math-agents";
 const AUTHOR = "aliuyar1234";
@@ -152,7 +153,7 @@ function prevRoots(snapshot) {
 async function fetchJson(url) {
   for (let attempt = 1; attempt <= 4; attempt += 1) {
     try {
-      const res = await fetch(url, { headers: { "user-agent": "aliuyar-dev-site math sync" } });
+      const res = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { "user-agent": "aliuyar-dev-site math sync" } });
       if (res.status === 404) return { notFound: true };
       if (res.ok) return await res.json();
     } catch {
@@ -193,6 +194,7 @@ async function fetchRoots(ids, previous) {
 }
 
 async function main() {
+  const verdicts = await fetchRejections(AUTHOR, REPO, fetchJson);
   const mergedRaw = runGhJson([
     "pr",
     "list",
@@ -227,34 +229,18 @@ async function main() {
     byNumber.set(entry.number, entry);
   }
 
-  const prs = Array.from(byNumber.values()).sort((a, b) => a.number - b.number);
-  const mergedPrs = prs.filter((p) => p.state === "merged").length;
-  const openPrs = prs.filter((p) => p.state === "open").length;
-  const totalPrs = prs.length;
+  const ledger = reconcileVerdicts(
+    Array.from(byNumber.values()).sort((a, b) => a.number - b.number), verdicts,
+  );
+  const { mergedPrs, openPrs, totalPrs } = ledger;
   const force = process.argv.includes("--force");
 
-  let prevSnapshot = null;
-  if (existsSync(PR_STATUS_PATH)) {
-    try {
-      prevSnapshot = JSON.parse(readFileSync(PR_STATUS_PATH, "utf8").replace(/^\uFEFF/, ""));
-    } catch {
-      prevSnapshot = null;
-    }
-  }
-
-  const roots = await fetchRoots(mathRootIds(), prevRoots(prevSnapshotForRoots()));
-  const semanticNext = JSON.stringify({ repo: REPO, author: AUTHOR, totalPrs, mergedPrs, openPrs, prs, roots });
-  const semanticPrev = prevSnapshot
-    ? JSON.stringify({
-        repo: prevSnapshot.repo,
-        author: prevSnapshot.author,
-        totalPrs: prevSnapshot.totalPrs,
-        mergedPrs: prevSnapshot.mergedPrs,
-        openPrs: prevSnapshot.openPrs,
-        prs: prevSnapshot.prs,
-        roots: prevSnapshot.roots,
-      })
-    : null;
+  const prevSnapshot = prevSnapshotForRoots();
+  const roots = await fetchRoots(mathRootIds(), prevRoots(prevSnapshot));
+  const semanticNext = JSON.stringify({ repo: REPO, author: AUTHOR, ...ledger, roots });
+  const semanticPrev = prevSnapshot && JSON.stringify(prevSnapshot, (key, value) =>
+    key === "asOf" ? undefined : value
+  );
   const prDataChanged = semanticNext !== semanticPrev;
   const asOf = prDataChanged || force || !prevSnapshot?.asOf
     ? new Date().toISOString().replace(/\.\d{3}Z$/, "Z")
@@ -264,10 +250,7 @@ async function main() {
     repo: REPO,
     author: AUTHOR,
     asOf,
-    totalPrs,
-    mergedPrs,
-    openPrs,
-    prs,
+    ...ledger,
     roots,
   };
 
@@ -278,55 +261,7 @@ async function main() {
   const mathRaw = readFileSync(MATH_JSON_PATH, "utf8").replace(/^\uFEFF/, "");
   const mathData = JSON.parse(mathRaw);
 
-  mathData.summary.totalPrs = totalPrs;
-  mathData.summary.mergedPrs = mergedPrs;
-  mathData.summary.openPrs = openPrs;
-  delete mathData.summary.verifiedPendingPrs;
-
-  let updatedPrEntries = 0;
-  for (const paper of mathData.papers) {
-    if (!Array.isArray(paper.prs)) continue;
-    // Drop PRs that were closed or turned down by the bot, and pick up new PRs on the paper's root problems.
-    const kept = paper.prs.filter((pr) => byNumber.has(Number(pr.number)));
-    updatedPrEntries += paper.prs.length - kept.length;
-    paper.prs = kept;
-    const roots = new Set(Array.isArray(paper.rootIds) ? paper.rootIds : []);
-    const listed = new Set(paper.prs.map((pr) => Number(pr.number)));
-    for (const live of prs) {
-      if (listed.has(live.number) || !(live.rootIds || [live.rootId]).some((r) => roots.has(r))) continue;
-      paper.prs.push({ number: live.number, id: live.id, url: live.url, status: "open" });
-      updatedPrEntries += 1;
-    }
-    paper.prs.sort((a, b) => Number(a.number) - Number(b.number));
-    if (typeof paper.prCount === "number") {
-      paper.prCount = paper.prs.length;
-    }
-    let paperMerged = 0;
-    let paperPending = 0;
-    for (const pr of paper.prs) {
-      const live = byNumber.get(Number(pr.number));
-      if (live) {
-        const nextStatus = live.state === "merged" ? "merged" : "open";
-        if (pr.status !== nextStatus) {
-          pr.status = nextStatus;
-          updatedPrEntries += 1;
-        }
-      }
-      if (pr.status === "merged") {
-        paperMerged += 1;
-      } else {
-        paperPending += 1;
-      }
-    }
-    if (typeof paper.mergedCount === "number") {
-      paper.mergedCount = paperMerged;
-    }
-    delete paper.verifiedPendingCount;
-    if (typeof paper.openCount === "number" || paper.prs.length > 0) {
-      paper.openCount = paperPending;
-    }
-  }
-
+  updatePapers(mathData, ledger);
   const nextMathRaw = `${JSON.stringify(mathData, null, 2)}\n`;
   const mathChanged = nextMathRaw !== mathRaw;
   if (mathChanged || force) {
@@ -334,7 +269,7 @@ async function main() {
   }
 
   console.log(
-    `Synced ${REPO} (${AUTHOR}) as of ${asOf}: ${totalPrs} active PRs (${mergedPrs} merged, ${openPrs} open; ${skippedOpen} rejected/non-green open skipped). pr-status changed=${prDataChanged}, math.json changed=${mathChanged} (${updatedPrEntries} PR entries updated).`
+    `Synced ${REPO} (${AUTHOR}) as of ${asOf}: ${totalPrs} active PRs (${mergedPrs} merged, ${openPrs} open), ${ledger.rejections.length} Left to Solve rejections. GitHub checks filtered ${skippedOpen}. pr-status changed=${prDataChanged}, math.json changed=${mathChanged}.`
   );
 }
 

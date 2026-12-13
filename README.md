@@ -30,6 +30,7 @@ A paper gets its plate by adding `src/figures/<paper slug>/Figure.astro`; the pa
 npm install
 npm run dev                  # http://localhost:4321
 npm run build                # builds dist/ and checks links, metadata and search coverage
+npm test                     # checks Left to Solve verdicts, counts and batch assignments
 npm run og                   # regenerate public/og/*.png (headless Chrome)
 node scripts/generate_favicons.mjs   # favicon.ico and PNGs from public/favicon.svg
 npm run sync:research-pdfs   # pull paper PDFs from the linked GitHub repos
@@ -41,6 +42,8 @@ Figure previews and checks run from each figure folder: `node src/figures/<slug>
 
 The homepage takes its three math selections from the start of `FLAGSHIP_LEAN_SLUGS` in `src/lib/math.ts`. The math overview uses that list and `LEAD_ORIGINAL_SLUGS`. Short titles and introductions live in `src/lib/highlights.ts`.
 
-The four collections come from `src/lib/mathCollections.ts`. Map any new original subject to a field there. For a featured theorem, link the exact declaration at a fixed commit and add the illustration in `MathDrawing.astro`. Follow-up references appear both on the overview and on the corresponding paper. Keep the scope of any external check explicit.
+The four collections come from `src/lib/mathCollections.ts`. Map any new original subject to a field there. For a featured theorem, link the exact declaration at a fixed commit and add the illustration in `MathDrawing.astro`. Add citations, catalogue entries and automated checks to `src/lib/mathReferences.ts`. The overview, corresponding paper and search index use the same records. Keep the scope of each check explicit.
+
+The existing daily sync reads GitHub and the Left to Solve open-rejections feed. A project rejection removes a still-open PR from the pending count. A subsequent merge takes precedence. The sync stops before writing if the feed is unavailable or incomplete. Batch PRs count once in the totals and appear under each paper they cover.
 
 The build checks that every math item appears in exactly one collection, has a citation section and is searchable. The original paper URLs stay stable when a paper moves between sections.

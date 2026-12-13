@@ -7,6 +7,18 @@ const errors = new Set();
 const references = [];
 const math = JSON.parse(readFileSync("src/content/math.json", "utf8")).papers;
 const archiveEntries = new Map();
+const ledger = JSON.parse(readFileSync("src/content/pr-status.json","utf8"));
+const statuses = new Map(ledger.prs.map(pr => [pr.number,pr.state === "merged" ? "merged" : "pending"]));
+const merged = ledger.prs.filter(pr => pr.state === "merged").length;
+if (statuses.size !== ledger.totalPrs || ledger.mergedPrs !== merged || ledger.openPrs !== statuses.size - merged) {
+  errors.add("Left to Solve counts disagree with the ledger");
+}
+for (const pr of ledger.rejections) {
+  if (statuses.has(pr.number)) errors.add("#" + pr.number + " appears in more than one status");
+  statuses.set(pr.number, "rejected");
+}
+const renderedVerdicts = new Map();
+
 const catalogues = new Set(["papers", "formalizations", "open-problems", "notes"].map(key => "/math/" + key + "/"));
 const index = JSON.parse(readFileSync("dist/search.json","utf8"));
 const searchable = new Set(index.map(item => item.url));
@@ -22,6 +34,11 @@ for (const file of readdirSync("dist", {recursive:true}).filter(f => f.endsWith(
     const attrs = Object.fromEntries((node.attrs ?? []).map(({name,value}) => [name,value]));
     if (attrs.id) ids.add(attrs.id);
     if (node.tagName === "h1") headings++;
+    if (attrs["data-verdict"]) {
+      const number = Number(attrs.id?.replace(/^pr-/, ""));
+      if (statuses.get(number) !== attrs["data-verdict"]) errors.add(path + " wrong verdict for #" + number);
+      renderedVerdicts.set(path + "#" + number, attrs["data-verdict"]);
+    }
     if (catalogues.has(path) && attrs.class?.split(" ").includes("paper-title-link")) {
       if (archiveEntries.has(attrs.href)) errors.add("Duplicate collection entry " + attrs.href);
       archiveEntries.set(attrs.href, path);
@@ -45,6 +62,10 @@ for (const paper of math) {
     : paper.kind === "original" ? "papers" : "formalizations";
   if (archiveEntries.get(path) !== "/math/" + key + "/") errors.add(path + " missing from " + key);
   if (!pages.get(path)?.has("cite")) errors.add(path + " missing citation");
+  const history = ledger.rejections.filter(pr => paper.rootIds?.includes(pr.rootId));
+  for (const pr of [...(paper.prs ?? []), ...history]) {
+    if (!renderedVerdicts.has(path + "#" + pr.number)) errors.add(path + " missing verdict for #" + pr.number);
+  }
 }
 
 for (const [source,href] of references) {

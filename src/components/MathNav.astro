@@ -9,6 +9,7 @@ const { active } = Astro.props as {active?: string};
       {label}<span class="num">{items.length}</span>
     </a>
   ))}
+  <a class="jump" href={active ? "/math/#follow-up" : "#follow-up"}>Citations &amp; checks <span aria-hidden="true">{active ? "→" : "↓"}</span></a>
 </nav>
 {!active && (
   <script is:inline>
@@ -26,8 +27,15 @@ const { active } = Astro.props as {active?: string};
   a { display:flex; align-items:baseline; gap:7px; padding:13px 0; margin-bottom:-1px; border-bottom:1px solid transparent; font-size:.99rem; font-weight:500; }
   span { font-size:.78rem; color:var(--muted); font-weight:430; }
   a:hover, a[aria-current] { color:var(--strong); border-color:currentColor; }
-  @media(max-width:820px) {
-    .math-nav { gap:3px 20px; border:0; }
-    a { font-size:.9rem; padding:7px 0; border-color:var(--line); }
+  .jump { margin-left:auto; }
+  @media(max-width:1000px) {
+    .jump { margin-left:0; }
+    .math-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 24px; border:0; }
+    a { font-size:.9rem; padding:9px 0; border-color:var(--line); justify-content:space-between; }
+  }
+  @media(max-width:570px) {
+    .math-nav { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(12px,5vw,24px); }
+    a { font-size:clamp(.82rem,3.8vw,.9rem); }
+    .jump span { color:inherit; }
   }
 </style>

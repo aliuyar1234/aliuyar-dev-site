@@ -1,5 +1,8 @@
 ---
-import { archiveUrl, collectionFor, followUpFor, relatedMath, theoremLinks } from "../../lib/mathCollections";
+import { archiveUrl, collectionFor, relatedMath, theoremLinks } from "../../lib/mathCollections";
+import { referenceFor } from "../../lib/mathReferences";
+import PaperReference from "../../components/PaperReference.astro";
+import SubmissionHistory from "../../components/SubmissionHistory.astro";
 import { comparisons } from "../../lib/comparisons";
 import { highlights } from "../../lib/highlights";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -13,11 +16,8 @@ import {
   mathDoiUrl,
   mathPapers,
   mathSummary,
-  paperStatus,
-  paperStatusLabel,
-  prByNumber,
-  prStatus,
-  prStateLabel,
+  paperSubmissions,
+  submissionSummary,
   rootById,
   scopeLabel,
   versionedPublicAsset,
@@ -34,12 +34,11 @@ const pdf = new URL(paper.pdfUrl, SITE.url).toString();
 const bib = mathBibtex(paper);
 const isOriginal = paper.kind === "original";
 const proof = theoremLinks[paper.slug];
-const followUp = followUpFor(paper.slug);
+const reference = referenceFor(paper.slug);
 const comparison = comparisons[paper.slug];
 const introduction = highlights[paper.slug]?.intro ?? (paper.contribution.length <= 280 ? paper.contribution : undefined);
 const collection = collectionFor(paper);
-const status = paperStatus(paper);
-const statusLabel = paperStatusLabel(paper);
+const submissions = paperSubmissions(paper);
 const roots = (paper.rootIds ?? []).map((id) => ({ id, r: rootById.get(id) }));
 const hasLean = paper.leanLines > 0;
 const isThreeSpace = paper.slug === "chromatic-number-r3-at-least-10";
@@ -107,18 +106,6 @@ theorem marton_covering_strict_exponent
     coveringExponent < 5 ∧ ∃ (H : AddSubgroup (Fin n → ZMod 2)) (T : Finset (Fin n → ZMod 2)),
       Nat.card H ≤ A.card ∧ A ⊆ T + points H ∧
         (T.card : ℝ) ≤ 2 * (((A + A).card : ℝ) / A.card) ^ coveringExponent`;
-
-const epadReviewLinks: Record<string, { url: string; label: string }> = {
-  "erdos-minimum-overlap-bound": {
-    url: "https://erdosproblemaday.com/day/36-minimum-overlap-reader-bound-checked-and-the-record-race",
-    label: "Erdős Problem a Day #36 (partial check)",
-  },
-  "covering-systems-minimum-modulus-13224": {
-    url: "https://erdosproblemaday.com/problem/2",
-    label: "Erdős Problem a Day #2 (partial check)",
-  },
-};
-const epadReview = epadReviewLinks[paper.slug];
 
 const coveringSystemsLeanSnippet = `theorem CoveringSystems.erdos_minimum_modulus_le_13224
     (S : List (Nat × Int))
@@ -198,15 +185,7 @@ const jsonLd = isOriginal
         <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">{!proof && hasLean && !isHadamard23 ? "Lean source" : "Source"}</a>
         <a class="link" href="#cite">Cite</a>
       </div>
-      {followUp && (
-        <aside class="follow-up" id="follow-up">
-          <h2 class="label">Follow-up work</h2>
-          <div>
-            <p>{followUp.text}</p>
-            <a class="link small" href={followUp.url}>{followUp.source} ↗</a>
-          </div>
-        </aside>
-      )}
+      {reference && <PaperReference item={reference} />}
       <dl class="facts small">
         <div><dt>Date</dt><dd>{paper.date.length === 10 ? formatDate(paper.date) : new Date(paper.date).toLocaleDateString("en-GB", {month:"long",year:"numeric",timeZone:"UTC"})}</dd></div>
         <div><dt>Author</dt><dd>Ali Uyar</dd></div>
@@ -220,7 +199,9 @@ const jsonLd = isOriginal
         )}
         <div><dt>Scope</dt><dd>{scopeLabel(paper)}</dd></div>
         {!isOriginal && scopeLabel(paper) !== paper.verificationBadge && <div><dt>Verification</dt><dd>{paper.verificationBadge}</dd></div>}
-        {status !== "local" && <div><dt>Status</dt><dd>{statusLabel}{status !== "merged" && ` as of ${prStatus.asOf.slice(0, 10)}`}</dd></div>}
+        {submissions.length > 0 && (
+          <div><dt>Left to Solve</dt><dd><a class="link" href="#prs">{submissionSummary(submissions)}</a></dd></div>
+        )}
 
         {paper.rootIds && paper.rootIds.length > 0 && <div><dt>Statement source</dt><dd>Left to Solve (FormalConjectures / OMA statements)</dd></div>}
       </dl>
@@ -377,7 +358,6 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
         <section>
           <h2 class="label">Context</h2>
           <p>{paper.whyItMatters}</p>
-          {comparison?.note && <p set:html={comparison.note} />}
           {paper.slug === "total-coloring-delta-plus-four-lean4" && (
             <p>For sufficiently large maximum degree, the <a class="link" href="/math/total-coloring-delta-plus-three-large-degree/">companion paper</a> gives Δ + 3 by a written argument.</p>
           )}
@@ -412,25 +392,7 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
           </section>
         )}
 
-        {paper.prs && paper.prs.length > 0 && (
-          <details id="prs" open={paper.prs.length <= 10}>
-            <summary class="label">Pull requests ({paper.prs.length})</summary>
-            <ul class="pr-list mono">
-              {paper.prs.map((pr) => {
-                const live = prByNumber.get(pr.number);
-                const state = live ? live.state : pr.status === "merged" ? "merged" : "open";
-                return (
-                  <li>
-                    <a class="link" href={pr.url} target="_blank" rel="noreferrer">#{pr.number}</a>
-                    <span class="pr-id">{pr.id}</span>
-                    <span class="pr-st">{prStateLabel(state)}</span>
-                  </li>
-                );
-              })}
-
-            </ul>
-          </details>
-        )}
+        {submissions.length > 0 && <SubmissionHistory submissions={submissions} />}
 
         <section id="cite">
           <div class="cite-head">
@@ -463,7 +425,6 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
           <ul class="chips mono">
             {hasLean && <li>{paper.leanLines.toLocaleString("en-US")} lines</li>}
             {hasLean && paper.leanFiles ? <li>{paper.leanFiles.toLocaleString("en-US")} {paper.leanFiles === 1 ? "file" : "files"}</li> : null}
-            {paper.prs && paper.prs.length > 0 ? <li>{paper.prs.length} PR{paper.prs.length === 1 ? "" : "s"}</li> : null}
             <li>{paper.verificationScope ?? paper.verificationBadge}</li>
           </ul>
           {paper.statusNote && <p class="muted">{paper.statusNote}</p>}
@@ -481,9 +442,6 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
           )}
           {paper.slug === "fuglede-cyclic-groups-pnm-lean4" && (
             <a class="link" href="https://github.com/aliuyar1234/fuglede-cyclic-pnm-lean4">Standalone Lean 4.35.0 proof</a>
-          )}
-          {epadReview && (
-            <a class="link" href={epadReview.url} target="_blank" rel="noreferrer">{epadReview.label}</a>
           )}
 
           {isThreeSpace && (
@@ -537,12 +495,9 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
 <style>
   .paper-head { display: grid; gap: 26px; padding-top: clamp(36px, 6vw, 88px); max-width: 60rem; }
   .paper-head .lede { max-width: 62ch; text-wrap:pretty; }
-  .follow-up { padding:20px 0 0; border-top:1px solid var(--line); display:grid; grid-template-columns:9rem 1fr; gap:8px 26px; }
-  .follow-up p { max-width:68ch; margin-bottom:6px; font-size:1rem; text-wrap:pretty; }
   details summary { cursor:pointer; padding-block:4px; }
   details p { margin-top:10px; }
   details.sheet-block { display:block; }
-  @media(max-width:680px) { .follow-up { grid-template-columns:1fr; } }
   .facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0; }
   .facts dt { color: var(--muted); }
   .facts dd { margin: 2px 0 0; color: var(--strong); overflow-wrap: anywhere; }
@@ -626,7 +581,6 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
   .label { font-size: 0.9375rem; font-weight: 560; color: var(--strong); letter-spacing: 0; }
   .abstract { display: grid; gap: 1em; font-size: 1.1rem; line-height: 1.7; }
 
-  #prs { min-width:0; }
   .pr-list {
     max-height:30rem; overflow:auto; margin-top:12px;
     display: grid;

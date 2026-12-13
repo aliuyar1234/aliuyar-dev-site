@@ -1,0 +1,73 @@
+---
+import { mathSummary, prStatus, submissionStates, type Submission } from "../lib/math";
+import { formatDate } from "../lib/site";
+const { submissions } = Astro.props as { submissions: Submission[] };
+const groups = submissionStates.map(state => ({
+  state, rows: submissions.filter(row => row.state === state),
+})).filter(group => group.rows.length);
+const headings = {merged:"Merged", pending:"Pending", rejected:"Rejected"};
+const reasonText = {
+  replacement: "Left to Solve already had a proof. The new proof was too long to replace it.",
+  "already-merged": "Another proof of the same statement was merged first.",
+  other: "The project recorded a rejection. See the submission for details.",
+};
+const profileUrl = (pr: Submission) =>
+  mathSummary.leftToSolveUrl + "?q=" + pr.number + "#submissions";
+const single = submissions.length === 1 && !submissions[0].id.startsWith("[batch]");
+const history = single ? profileUrl(submissions[0]) : mathSummary.leftToSolveUrl + (submissions[0].id.startsWith("[batch]") ? "#notes" : "#submissions");
+const label = (id: string) => id.replace(/^AlspachConjecture\.alspach_conjecture\./, "");
+---
+<section id="prs" aria-labelledby="prs-title">
+  <header>
+    <h2 id="prs-title">Left to Solve</h2>
+    {(!single || submissions[0].state !== "rejected") && (
+      <a class="small link" href={history}>{single ? "Project record" : "Submission history"} ↗</a>
+    )}
+  </header>
+  {groups.map(({state,rows}) => (
+    <details open={submissions.length <= 10}>
+      <summary>{headings[state]} <span class="num muted">{rows.length}</span></summary>
+      {state === "rejected" && (
+        <p class="small">{rows.every(row => row.reason === "replacement") && rows.length > 1
+          ? "Left to Solve already had proofs for these steps. The new proofs were too long to replace them."
+          : [...new Set(rows.map(row => reasonText[row.reason ?? "other"]))].join(" ")}
+        </p>
+      )}
+      <ul class:list={["mono", { long: rows.length > 10 }]} aria-label={headings[state]+" pull requests"}>
+        {rows.map(pr => (
+          <li id={`pr-${pr.number}`} data-verdict={pr.state}>
+            <a class="link" href={pr.url}>#{pr.number}</a>
+            <span title={pr.id}>{label(pr.id)}</span>
+            {pr.state === "rejected"
+              ? <a class="link decision" href={profileUrl(pr)} aria-label={"Reason for rejection of #" + pr.number}><span>Rejected · </span>Reason ↗</a>
+              : <span class="muted">{pr.state === "pending" && pr.id.startsWith("[batch]") ? "batch pending" : pr.state}</span>}
+          </li>
+        ))}
+      </ul>
+    </details>
+  ))}
+  <p class="small muted">Status on {formatDate(prStatus.asOf.slice(0,10))}.</p>
+</section>
+<style>
+  #prs { display:grid; gap:0; min-width:0; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 18px; padding-bottom:12px; }
+  h2 { font-size:1.04rem; font-weight:560; }
+  details { border-top:1px solid var(--line); min-width:0; }
+  summary { cursor:pointer; padding-block:12px; font-size:.96rem; color:var(--strong); font-weight:510; }
+  summary span { padding-left:6px; font-size:.87rem; }
+  details p { margin-bottom:12px; text-wrap:pretty; }
+  ul { padding:0 10px 12px; }
+  .long { overflow:auto; max-height:26rem; }
+  li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:baseline; gap:8px 16px; padding:9px 0; }
+  li+li { border-top:1px solid var(--line); }
+  li span { overflow-wrap:anywhere; }
+  li a { white-space:nowrap; }
+  li:not(:target) .decision span { display:none; }
+  li:target { scroll-margin-top:min(38vh,20rem); background:var(--surface); box-shadow:inset 2px 0 var(--strong); padding-left:10px; }
+  #prs > p { padding-top:12px; border-top:1px solid var(--line); }
+  @media(max-width:580px) {
+    ul { padding-inline:2px; }
+    li { grid-template-columns:1fr auto; gap:6px; }
+    li > span:first-of-type { grid-column:1/-1; grid-row:2; }
+  }
+</style>

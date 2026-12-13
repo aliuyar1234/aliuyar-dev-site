@@ -5,7 +5,8 @@ import MathDrawing from "../../components/MathDrawing.astro";
 import { highlights } from "../../lib/highlights";
 import { SITE } from "../../lib/site";
 import { flagshipOriginals, secondaryLeadOriginals, leadOriginals, originalMathPapers } from "../../lib/math";
-import { followUps, theoremLinks } from "../../lib/mathCollections";
+import MathReferences from "../../components/MathReferences.astro";
+import { theoremLinks } from "../../lib/mathCollections";
 
 const title = "Mathematics and Lean 4 proofs | Ali Uyar";
 const description = "Original mathematics by Ali Uyar, including a disproof of Haagerup’s conjectured value, total coloring with Δ + 4 colors and Rota’s basis conjecture in rank five.";
@@ -44,20 +45,7 @@ const jsonLd = {
         ))}
       </ol>
     </section>
-    <section id="follow-up" aria-labelledby="follow-h">
-      <h2 class="h3" id="follow-h">Follow-up work</h2>
-      <ul>
-        {followUps.map(item => (
-          <li class="reference">
-            <h3><a class="link" href={`/math/${item.slug}/#follow-up`}>{item.title}</a></h3>
-            <div>
-              <p>{item.text}</p>
-              <a class="link small" href={item.url}>{item.source} ↗</a>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <MathReferences />
     <section id="more-lead" aria-labelledby="more-h">
       <div class="section-title">
         <h2 class="h3" id="more-h">Further results</h2>
@@ -95,9 +83,7 @@ const jsonLd = {
   .main p { margin-top:9px; max-width:67ch; }
   .sources { display:flex; gap:10px 24px; flex-wrap:wrap; }
   .sources a { position:relative; }
-  .reference,.further { display:grid; grid-template-columns:31% 1fr auto; gap:4%; align-items:baseline; padding-block:20px; font-size:1rem; }
-  .reference { grid-template-columns:31% 1fr; padding-block:26px; }
-  .reference p { max-width:68ch; margin-bottom:9px; }
+  .further { display:grid; grid-template-columns:31% 1fr auto; gap:4%; align-items:baseline; padding-block:20px; font-size:1rem; }
   .further:hover h3, .main a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em; }
   .index { display:inline-block; margin-top:24px; }
   @media(max-width:940px) {
@@ -110,8 +96,8 @@ const jsonLd = {
     .main { display:contents; }
     .drawing { grid-row:1; grid-column:2; }
     .main p,.sources { grid-column:1/-1; margin:0; }
-    .reference,.further { grid-template-columns:minmax(0,1fr) auto; gap:8px; }
-    .reference div,.further p { grid-column:1/-1; }
+    .further { grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+    .further p { grid-column:1/-1; }
     .further span { grid-area:1/2; }
     .sources a { padding-block:4px; }
     .main p { font-size:1rem; }

@@ -3,7 +3,7 @@
     "totalPapers": 113,
     "originalPapers": 57,
     "formalizationPapers": 33,
-    "totalPrs": 221,
+    "totalPrs": 217,
     "mergedPrs": 207,
     "ltsLeanLines": 394050,
     "originalLeanLines": 5881185,
@@ -14,7 +14,7 @@
     "formalizationsRepoUrl": "https://github.com/aliuyar1234/lean4-landmark-formalizations",
     "openProblemPapers": 21,
     "notesPapers": 2,
-    "openPrs": 14,
+    "openPrs": 10,
     "compendiumDoi": "10.5281/zenodo.24765189",
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds"
   },
@@ -717,7 +717,7 @@
         "exact-certificate"
       ],
       "credits": "The construction builds on compensated selection by agolkjaoi, the quadratic wavefront of DualverseAI and the discrete sweep of Thomas Prellberg. The search, construction, proof, verifier, manuscript and separate adversarial audit were prepared with AI coding agents operated by Ali Uyar (December 2026).",
-      "statusNote": "The written proof uses exact Python and C99 checks. On 12 December 2026, teorth/optimizationproblems merged PR #708. The independent replay excluded the risk-enclosure and lifting proofs. Prellberg later proposed 1.56400215 in PR #747. Independent human peer review is pending.",
+      "statusNote": "The written proof uses exact Python and C99 checks. Independent human peer review is pending.",
       "doi": "10.5281/zenodo.25109236"
     },
     {
@@ -814,7 +814,7 @@
         "bellman-recursion"
       ],
       "credits": "Builds on the distortion method of Balister, Bollobás, Morris, Sahasrabudhe, and Tiba (arXiv:1811.03547) and the directionally convex comparison framework of Dai, Li, Li, and Yi (arXiv:2611.15110); multi-tier backward saving recurrences, conditional stopping, C++20 directed-integer engine, certificate compression reductions, and pure core Lean 4.34.0 formalization produced with AI coding agents directed and audited by Ali Uyar (December 2026).",
-      "statusNote": "Lean 4.34.0 and leanchecker checked the full proof. Erdős Problem a Day #2 confirmed the exported Lean statement and reproduced the C++ boundary check at 13,224 and 13,225. They did not rerun the 12,392-module build. Submitted to the Journal of Automated Reasoning in December 2026. Independent human peer review is pending.",
+      "statusNote": "The local Lean 4.34.0 build and leanchecker replay covered all 12,392 modules. Journal peer review is pending.",
       "doi": "10.5281/zenodo.24908412"
     },
     {
@@ -1514,7 +1514,7 @@
         "gershgorin"
       ],
       "credits": "Builds directly on the pinned 19-interval random-offset certificate of J. P. Samar (MIT) and the frameworks of Sonny (CC BY 4.0) and Flash631; moving-grid variance proof, exact spin-margin extraction, 24× lag refinement, exact verifiers, joint ablations, and the 760-file Lean 4 formalization produced with AI coding agents operated by Ali Uyar (December 2026).",
-      "statusNote": "Verified locally via Lean 4.34.0 lake build, Verify.lean (standard axioms only), standalone leanchecker replay across all 760 modules (exit 0), and exact Python certificate checker. Independently checked (PARTIAL) on Erdős Problem a Day #36 (Dec. 7, 2026): discrete_lower_bound confirmed as an exact finite statement and r2_verify.py reproduced at the sharp 15-digit threshold (Lean replay not run there); credited as the best known lower bound for ~36 hours from Dec. 5 until J. P. Samar's Dec. 7 0.38063623 entry. Formal journal peer review remains open.",
+      "statusNote": "The local build and leanchecker replay covered all 760 modules. The Python verifier checked the certificate separately. This preprint has not been peer reviewed.",
       "doi": "10.5281/zenodo.24864869"
     },
     {
@@ -1883,7 +1883,7 @@
         "computer-assisted"
       ],
       "credits": "Base graph: the circulant L(785,53) from Lu's family (L. Lu, SIAM J. Discrete Math. 2008). The 786-vertex graph and its 60-vertex apex neighborhood are due to Lange, Radziszowski and Xu (arXiv:1207.3750). The edge-graph MAX-CUT arrowing criterion is due to Dudek and Rödl (2008). No third-party Lean code was adapted, and there are no third-party contributions. The Lean proofs, searches and checkers were produced with AI coding agents operated by the author; the agent and model were not recorded.",
-      "statusNote": "Unconditionally proved end-to-end in pure core Lean 4.34.0 (Folkman.Solution.fe334_record : FolkmanUpper 652; zero Mathlib, 61,999 audited declarations, standalone leanchecker exit 0; concept DOI 10.5281/zenodo.24765043). Independently VERIFIED from source on Erdős Problem a Day #582 (Dec. 7, 2026): tag v2026.12-lean4 (commit 266cabb) built across all 460 jobs with standard axioms only, SHA-256 certificate match, bit-flip rejection, and an independent Lean derivation of the theorem from fe334_record (failing at 651). Formal journal peer review remains open.",
+      "statusNote": "Lean 4.34.0 checked all 61,999 declarations using the standard axioms. The Lean proof includes the matrix inequality. This preprint has not been peer reviewed.",
       "leanChecked": true,
       "doi": "10.5281/zenodo.24887817"
     },
@@ -3453,12 +3453,6 @@
           "status": "open"
         },
         {
-          "number": 107019,
-          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H3.R1.H2",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107019",
-          "status": "open"
-        },
-        {
           "number": 107027,
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H3.R1.H3",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/107027",
@@ -3481,12 +3475,6 @@
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H4.R1.H3",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/107103",
           "status": "merged"
-        },
-        {
-          "number": 107114,
-          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H2.R1.H2.R1.H1",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107114",
-          "status": "open"
         },
         {
           "number": 107136,
@@ -3547,12 +3535,6 @@
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H1.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/107682",
           "status": "merged"
-        },
-        {
-          "number": 107705,
-          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H1.R1.H2",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107705",
-          "status": "open"
         },
         {
           "number": 107713,
@@ -3693,12 +3675,6 @@
           "status": "merged"
         },
         {
-          "number": 155795,
-          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H3",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/155795",
-          "status": "open"
-        },
-        {
           "number": 173329,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H4.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/173329",
@@ -3730,9 +3706,9 @@
       ],
       "credits": "Mathematics: B. Alspach (conjecture), P. Balister (n <= 14), D. Bryant and D. Horsley (ancestor-list reduction, long cycles), D. Bryant, D. Horsley and W. Pettersson (proof). Left to Solve tree contributors as recorded by Left to Solve: TheWaler (odd top-level reduction R1), Deldor14 (odd R1.H1, PR #4844), sturdy4days (even top-level reduction R2; long-cycle reduction R2, PR #20586, recorded as the long-cycle solution with aliuyar1234 as contributor), linche89 (even R2.H1, PR #24327), b-ionut-r (odd base orders, PRs #63648 and #69340), fullstackzach (PRs #71825 and #83146), tharunekam (PR #133884), abjiang22 (PR #135899), MattGaiser (PR #95184). Four of the author's PRs (#63729, #69598, #71967, #83385) were closed because those contributors' proofs of the same nodes merged first. Adapted code: the even base-order files state 'The hex-encoded cycle verifier, bitmap packing, subset-sum bitset splitting, and screened library verification architecture are adapted from @Deldor14's odd-order proof (AlspachConjecture.alspach_conjecture.R1.H1)'; the transport lemmas iso_decomposition, matching_iso and matchings_complements_iso are taken from sturdy4days's variants.even.R2 reduction module (not recorded in the file headers). Lean proofs produced with AI coding agents operated by the author (PR bodies: t3-code, Antigravity + Codex, codex + claude-code; model gpt-6.2-astra).",
       "statusNote": "",
-      "prCount": 151,
+      "prCount": 147,
       "mergedCount": 141,
-      "openCount": 10
+      "openCount": 6
     },
     {
       "slug": "thomassen-hamilton-cycles-lean4",
@@ -5549,7 +5525,7 @@
       "originalTheorem": "Emanuele Bellini, 'Testing CCZ-equivalence to permutations via projections of Walsh zero spaces, with applications to APN functions', arXiv:2611.10269 (2026): conjectured for every even n that F_a(x) = x^3 + a^-1 Tr(a^3 x^9) (the Budaghyan-Carlet-Leander APN family, Finite Fields Appl. 15 (2009)) is not CCZ-equivalent to a permutation; this is the final clause of his Conjecture 14, whose structural part (the m-dimensional subspaces of non-bent masks for odd m >= 5) is not formalized. Known before: 4 | n by Göloğlu and Pavlů (Cryptogr. Commun. 13 (2021) 377-391) and, with that result, every even n <= 24 by Bellini's computations.",
       "date": "2026-12",
       "metric": "All even n | 2,435 Lean lines | 177 decls | 0 sorry",
-      "verificationBadge": "Lean 4 proof submitted (open problem)",
+      "verificationBadge": "Lean 4 proof",
       "finding": "Proves in Lean 4 that for every even n > 0 and every nonzero a in GF(2^n), F_a(x) = x^3 + a^-1 Tr(a^3 x^9) is not CCZ-equivalent to any permutation: no F2-affine bijection of GF(2^n) x GF(2^n) maps the graph of F_a onto the graph of a bijection. This is Bellini's non-equivalence conjecture in every even dimension, where before only 4 | n (Göloğlu-Pavlů) and even n <= 24 (Bellini's computations) were settled; the structural part of his Conjecture 14 is not covered. The file compiles in a local Lean build (Lean 4.33.1) with only the axioms propext, Classical.choice and Quot.sound.",
       "contribution": "A 2,435-line Lean 4 file proves Bellini's non-equivalence conjecture for every even n by splitting on m = n/2: n = 2 by a graph-sum invariant; m even (4 | n) by an exact zero-frequency Walsh spectrum and a sign count over the projection of a Walsh zero space, a separate proof of the Göloğlu-Pavlů case; odd m >= 5 by cube-subspace rigidity (Moore-determinant moments) and a non-lifting argument from vanishing field moments; and n = 6 by an explicit 6-bit model of GF(64) with tables checked by kernel decide (no native_decide). The route for n = 2, the scaling/Frobenius symmetries and odd m >= 5 follows desk notes by other Left to Solve participants (IvanWest33, Zz-Crypt).",
       "abstract": "For a != 0 in GF(2^n) let F_a(x) = x^3 + a^-1 Tr(a^3 x^9), an APN family of Budaghyan, Carlet and Leander. The Lean proof shows that F_a is not CCZ-equivalent to a permutation for any even n > 0 and any a != 0, which is the non-equivalence conjecture of Bellini (arXiv:2611.10269); Göloğlu and Pavlů had proved it for 4 | n, and with their result Bellini's computations cover every even n <= 24. CCZ-equivalence is formalized as an F2-affine bijection of GF(2^n) x GF(2^n) carrying graph onto graph. A CCZ-equivalence to a permutation gives an n-dimensional Walsh zero space whose second projection B has dimension at least m = n/2. The exact zero-frequency Walsh values and radical sizes of F_a follow from its 3-to-1 fiber structure; a sign count over B excludes even m. For odd m the proof extracts radical witnesses on a dimension-m space P, shows that an (m-1)-dimensional binary space of cubes lies on a single GF(2^m)-line for odd m >= 5, and derives a contradiction from vanishing field moments. The cases n = 2 and n = 6 are handled separately, the latter by kernel-checked finite tables.",
@@ -5656,7 +5632,7 @@
       "originalTheorem": "None: no published answer is known to us (arXiv search, 2 December 2026). Question 1 of I. Benjamini, Euclidean vs Graph Metric: The Fixed-Source Problem, arXiv:2606.13271 (2026), which proves the two-source case with universal constants.",
       "date": "2026-12",
       "metric": "D = 10^10, C = 250 for every triple | 3,735 Lean lines | 0 sorry",
-      "verificationBadge": "Submitted to Left to Solve",
+      "verificationBadge": "Lean 4 proof",
       "finding": "Proves in Lean 4 an affirmative answer to Benjamini's Question 1, uniformly over all triples: for every non-collinear p_1, p_2, p_3 in the Euclidean plane there is a connected graph drawn in the plane, of maximum degree at most 10^10, whose vertex set is a 10-net containing the three points and whose graph distances satisfy |d_G(p_i, x) - |p_i - x|| <= 250 for every vertex x and i = 1, 2, 3. Since D and C are fixed before the triple, the bounds hold for every shape and scale, which Question 1 (posed for a fixed triple) does not require. The file compiles in a local Lean build (Lean 4.33.1) with only the axioms propext, Classical.choice and Quot.sound.",
       "contribution": "A single 3,735-line Lean 4 file (PR #183230) proves the uniform three-source statement directly, with D = 10^10 and C = 250. The graph is a subdivided dual of a chamber-wise arrangement of integer level curves of five half-difference functions built from the three distance functions and the two coordinates; a rounded potential gives the lower bound on graph distance, and walks along rays from each source give the upper bound.",
       "abstract": "Benjamini (arXiv:2606.13271) proved that for any two points of the plane there is a bounded-degree graph drawn in the plane on a 10-net containing them whose graph distances from both points equal Euclidean distance up to a universal additive constant, and asked whether this holds for three non-collinear sources. The Lean proof answers this affirmatively in the uniform form stated by Left to Solve: one degree bound D = 10^10 and one constant C = 250 for all non-collinear triples. The graph is a subdivided dual of a chamber-wise arrangement of integer level curves of five half-difference functions built from the three distance functions and the two coordinates. A rounded potential gives the lower bound on graph distance; walks along rays from each source give the upper bound.",
@@ -5799,11 +5775,11 @@
       "domain": "Number Theory",
       "featured": false,
       "title": "Bruin-Fokkink Conjecture 7 in Lean 4: Records of Quadratic Rotation Walks Are Ostrowski-Automatic",
-      "short": "Lean 4 proof of Bruin-Fokkink Conjecture 7 for every real quadratic irrational xi: the record times of the walk S_n(2xi) are recognized by a finite automaton reading Ostrowski digits. Bruin and Fokkink had proved it for BR-numbers only. Submitted to Left to Solve (PR #183034).",
+      "short": "Lean 4 proof of Bruin-Fokkink Conjecture 7 for every real quadratic irrational xi: the record times of the walk S_n(2xi) are recognized by a finite automaton reading Ostrowski digits. Bruin and Fokkink had proved it for BR-numbers only.",
       "originalTheorem": "Henk Bruin and Robbert Fokkink, 'On the records and zeros of a deterministic random walk', arXiv:2503.11734, Conjecture 7: the records of S_n(2xi) = sum_{j<=n} (-1)^floor(2j xi) are xi-Ostrowski automatic for quadratic irrational xi. They prove it when xi is a BR-number (all odd partial quotients even; Theorem 11 and Corollary 12) and describe it as a variation of a conjecture of van de Lune and Arias de Reyna.",
       "date": "2026-12",
       "metric": "All real quadratic irrationals | 2,998 Lean lines | 245 decls | 0 sorry",
-      "verificationBadge": "Lean 4 proof submitted (open problem)",
+      "verificationBadge": "Lean 4 proof",
       "finding": "Proves Bruin-Fokkink Conjecture 7 in Lean 4 for every real quadratic irrational xi: there is a finite automaton that reads the least-significant-first Ostrowski digits of n and accepts exactly when n is a record of S_n(2xi) = sum_{j<=n} (-1)^floor(2j xi), that is, when no earlier partial sum (including S_0 = 0) takes the same value. Bruin and Fokkink had proved this only for BR-numbers. The file compiles in a local Lean build (Lean 4.33.1) against the verbatim Left to Solve statement with only the axioms propext, Classical.choice and Quot.sound.",
       "contribution": "A 2,998-line Lean 4 file proves the general case of Conjecture 7 in two parts. Part A is an abstract theorem: a colored digit machine whose block words have bounded totals and boundedly different prefix maxima yields a regular language of strict upper and lower records. Part B builds such a machine for every real quadratic irrational (Lagrange periodicity, a finite step automaton from bounded residual coordinates, reversal, aligned-interval structure of block words, and comparison with the rational grid of the convergent).",
       "abstract": "Bruin and Fokkink conjectured that the record times of the deterministic random walk S_n(2xi) are xi-Ostrowski automatic whenever xi is a quadratic irrational, and proved this for BR-numbers. The Lean proof establishes the conjecture for every real quadratic irrational. The Left to Solve statement formalizes it with Mathlib's continued fractions: Ostrowski digits least significant first under the three standard digit conditions, records as first visits including the start, and a DFA that must answer correctly on canonical representations; it also covers negative xi, which changes nothing because the walk depends only on the fractional part. Part A shows that a most-significant-first colored machine with uniformly bounded block totals and prefix-maximum spread has a regular set of strict upper and lower records, using a finite cell code that is stable under prepending a digit. Part B constructs such a machine for any real quadratic irrational: finiteness of complete quotients (Lagrange), threshold automata for the step sign from bounded integer residual coordinates, reversal, the fact that every block word is the step sequence on an aligned interval [h, h + q_j), and a comparison with the convergent's rational grid that bounds totals by 27 and prefix maxima within 120.",
@@ -5910,7 +5886,7 @@
       "originalTheorem": "The 10-normals conjecture of I. Nasonov, G. Panina and D. Siersma, Concurrent normals problem for convex polytopes and Euclidean distance degree, Acta Math. Hungar. 174 (2024), 522–538, arXiv:2406.01773: N(P) >= 10 for every convex polytope P in R^3 (stated for all polytopes in the introduction, for simple polytopes in the abstract). Proved by the authors for tetrahedra and triangular prisms, by Nasonov–Panina (arXiv:2411.12745) for generic polytopes, and, according to its introduction, by R. Angst's ETH Zurich master's thesis (2025, doi:10.3929/ethz-c-000783475) for simple polytopes. The unrestricted case is claimed in Talia (OpenAI ChatGPT research agents), 'Ten concurrent normals in every convex polyhedron', Project Diderot preprint, 27 November 2026; its author states it has no independent human verification or peer review. Not checked by us.",
       "date": "2026-12",
       "metric": "1 root PR | 8,024 Lean lines | 423 decls | 0 sorry | every convex polytope in R^3",
-      "verificationBadge": "Submitted to Left to Solve",
+      "verificationBadge": "Lean 4 proof",
       "finding": "The Lean file proves the Left to Solve statement arxiv-2406.01773: for every finite family of points in R^3 whose convex hull P has nonempty interior, there are an interior point y and ten distinct points z of P, z != y, such that the plane through z orthogonal to z - y supports P, that is, ten normals from y to the boundary. This is the 10-normals conjecture of Nasonov, Panina and Siersma in the all-polytope form of their introduction, with no simplicity or genericity assumption; human proofs cover tetrahedra, triangular prisms and generic polytopes, and a master's thesis covers simple polytopes. Recompiled locally against the formal-conjectures commit used by Left to Solve (Lean 4.33.1), the byte-identical file passes the exact-type audit with only propext, Classical.choice and Quot.sound.",
       "contribution": "PR #185210 proves the root statement directly in one 8,024-line file, without reduction steps. The argument replaces degree arguments by a finite count of signed nearest-point tokens (m - e + M = 2 at every interior point, including points on bifurcation walls) and a local conservation law, and the Lean file proves the spherical skew-link classification that it takes from the AI-generated, unreviewed Project Diderot preprint of 27 November 2026; that preprint claimed the unrestricted statement five days before the PR. The proof and the Lean code were produced with AI coding agents operated by the author (PR body: 'Agent: codex', 'Model: gpt-6.2-astra').",
       "abstract": "Nasonov, Panina and Siersma (arXiv:2406.01773) showed that every convex polytope in R^3 has an interior point with eight normals to the boundary and conjectured that ten is always attained; a tetrahedron shows ten cannot be improved. The Lean file proves the Left to Solve formalization of the unrestricted conjecture, by contradiction. Signed nearest-point tokens on the faces give the count m - e + M = 2 of strict facet, edge and vertex bases at every interior point, including points on bifurcation walls. A finite local conservation law replaces degree arguments. Under the no-ten hypothesis, every vertex link is skew; a skew link has exactly two nonobtuse corners with negative inner product. The centre of the difference body P - P supplies a strict edge, hence an edge of P facing a vertex. Following the segment from that vertex towards the edge keeps eight strict branches and ends with m + M >= 6, so ten bases exist.",
@@ -6024,7 +6000,7 @@
       "originalTheorem": "Yiming Chen, Neil J. Y. Fan, Rui Xiong and Ming Yao, 'Non-vanishing of Single, Double, and Triple Schubert Structure Constants', arXiv:2608.17378, Conjecture A (eq. 1.1): for u, v in S_infinity, Supp2(u,v) is the union over reduced u = u1 u2 and v = v1 v2 of Supp1(u, v2) intersected with Supp1(u2, v). They proved the inclusion 'subset' and three special cases of the reverse. The full conjecture was proved in the preprint of Zeng, Hasan, Yang, Meng and Kvinge, arXiv:2611.33966 (Theorem B.1.5 and Corollary B.1.6, posted 2026-11-25; the preprint labels these results LLM-generated).",
       "date": "2026-12",
       "metric": "1 root PR | 8,060 Lean lines | 1,056 decls | 0 sorry",
-      "verificationBadge": "Lean 4 proof submitted (formalization of a known result)",
+      "verificationBadge": "Lean 4 proof of a known result",
       "finding": "The Lean file proves both directions of OMA.S_arxiv_2608_17378.main: for every n and all u, v, w in Perm (Fin n), doubleSupport u v w holds iff there are a, b, c, d with u = ab and v = cd length-additive, singleSupport u d w and singleSupport b v w. With coefficients defined by Billey's localization formula, this is Conjecture A of Chen, Fan, Xiong and Yao. A local run of the Left to Solve checker script (Lean 4.33.1) compiles the byte-identical file with only the axioms propext, Classical.choice and Quot.sound. The proof characterizes nonvanishing by the codimension of an explicit rational chart, a different route from the first proof of the conjecture by Zeng, Hasan, Yang, Meng and Kvinge.",
       "contribution": "A Lean proof built only on Mathlib. It proves existence and uniqueness of the coefficient table defined by Billey's localization formula and a Chevalley-type recurrence with a uniqueness principle, and identifies nonvanishing with equality in a dimension bound for the image of an explicit rational chart (codimension via transcendence degree, weighted Hilbert series, divisor multiplicities). One-parameter sweeps along left covers then give both inclusions. The submitted file is a mechanically compacted version of a 15-module, 15,073-line development archived alongside it.",
       "abstract": "The Lean file proves Conjecture A of Chen, Fan, Xiong and Yao as formalized on Left to Solve: the double (torus-equivariant) Schubert structure constant c^w_{u,v}(t) is nonzero iff there are length-additive factorizations u = u1 u2, v = v1 v2 with c^w_{u,v2} and c^w_{u2,v} nonzero. Chen, Fan, Xiong and Yao proved one inclusion and three special cases of the other; Zeng, Hasan, Yang, Meng and Kvinge posted a proof of the full conjecture on 25 November 2026. The Left to Solve statement defines the coefficients through Billey's localization formula in finite rank S_n over Q[t], for every n; up to the classical identification of these coefficients with double Schubert structure constants and stability in n (argued on paper, not formalized), it is Conjecture A itself. The Lean proof needs no triple Schubert calculus and no Graham positivity: it shows that nonvanishing is equivalent to the image of an explicit transporter chart in the unitriangular group having the smallest possible codimension, and moves this property along left covers by sweeps with one-parameter subgroups.",
@@ -6080,7 +6056,7 @@
       "originalTheorem": "Alastair N. Fletcher, 'Equipotentials and folds for quasiregular Mandelbrot sets', arXiv:2609.36377 (2026): the analogue of the Douady-Hubbard uniformizing map has folds, so connectivity of M_{K,theta} cannot be proved along the Douady-Hubbard route; Fletcher writes that whether M_{K,theta} is connected 'remains open'. He poses the question and does not conjecture an answer. The family f_c = (h_{K,theta})^2 + c is due to Fletcher and Goodman (Conform. Geom. Dyn. 14 (2010)).",
       "date": "2026-12",
       "metric": "Disproof at K = 10^8 | 449 Lean lines | 75 declarations | 0 sorry",
-      "verificationBadge": "Lean 4 disproof submitted (open problem)",
+      "verificationBadge": "Lean 4 disproof",
       "finding": "Disproves, in Lean 4, the universal connectivity statement for Fletcher's quasiregular Mandelbrot sets: M_{K,0} is not connected for K = 10^8. The proof exhibits two disjoint open sets that cover M_{K,0} and both meet it, one at c = 0, the other at an explicit rational parameter (about 3.55e-9 + 0.3552i) whose critical orbit returns to a tiny box every 13 steps. This answers Fletcher's open question negatively in its universal form; connectivity for other pairs, such as K = 5, theta = 0, and the components of M_{10^8,0} are not determined. A local run of the Left to Solve checker script (Lean 4.33.1) accepted the file with only the axioms propext, Classical.choice and Quot.sound.",
       "contribution": "A 449-line Lean 4 file certifies the disconnection with sound integer interval arithmetic evaluated by the Lean kernel (decide, no native_decide): escape estimates for the stretched quadratic map at K = 10^8; a 235-cell certificate and two endpoint certificates showing that on M_{K,0} ten weak sign conditions on u_j v_j and a strip condition on Im c are automatically strict, so they cut out a relatively clopen piece; and a 13-step trapping-box certificate at scale 10^300 placing an explicit rational parameter in that piece.",
       "abstract": "For K > 1 and theta in (-pi/2, pi/2], Fletcher and Goodman's quasiregular Mandelbrot set M_{K,theta} consists of the parameters c for which the orbit of 0 under f_c(z) = h_{K,theta}(z)^2 + c does not tend to infinity, where h_{K,theta} is the affine stretch by K in direction e^{i theta}. Fletcher (2026) showed that the Douady-Hubbard approach to connectivity breaks down and left connectivity open. The Lean proof shows that M_{10^8,0} is not connected, which refutes the Left to Solve statement asserting connectivity for every admissible (K, theta), with definitions matching Fletcher's. In rescaled coordinates u_n = 2K Re z_n, v_n = 2 Im z_n a bounded orbit satisfies |u_n^2 - v_n^2| <= 16/K, so v_{n+1} is within 1.6e-7 of Im(2c) +/- v_n^2. Interval certificates show that on M_{K,0} the closed conditions '0.6990 <= 2 Im c <= 0.7225 and W_j u_j v_j >= 0 for j = 1..10' (W = + - - + + - + - - +) imply the strict ones, so they cut out a relatively clopen piece of M_{K,0}. This piece contains an explicit rational parameter with a period-13 trapping box and does not contain 0.",
@@ -6249,7 +6225,7 @@
       "domain": "Combinatorics",
       "featured": false,
       "title": "Cells with Every Number of Sides in Regular Polygons with All Diagonals Drawn, Proved in Lean 4",
-      "short": "Answers Peter Luschny's MathOverflow question 385729 for every n: for each n >= 3, some regular m-gon with all sides and diagonals drawn has a cell with exactly n sides. Examples were previously known only for odd n and even n <= 18. A 2,086-line Lean 4 proof, checked by a local Lean build, is submitted to Left to Solve (PR #184474).",
+      "short": "Answers Peter Luschny's MathOverflow question 385729 for every n: for each n >= 3, some regular m-gon with all sides and diagonals drawn has a cell with exactly n sides. Examples were previously known only for odd n and even n <= 18. A local Lean 4 build checked the 2,086-line proof.",
       "date": "2026-12",
       "metric": "1 root PR | 2,086 Lean lines | 161 decls | 0 sorry",
       "verificationBadge": "Lean 4 proof of an open-problem statement",
@@ -6302,7 +6278,7 @@
       "originalTheorem": "Conjecture 1a of R. Nandakumar, 'Convex Equipartitions with Extreme Perimeter', Open Problem Garden (posted 22 October 2015; original appearance on Nandakumar's blog, August 2015). Listed as open on the Open Problem Garden and on Left to Solve.",
       "date": "2026-12",
       "metric": "Conjecture 1a, n = 3 | 3,402 Lean lines | 142 declarations | 66 kernel-checked certificate blocks",
-      "verificationBadge": "Lean 4 proof submission (Left to Solve)",
+      "verificationBadge": "Lean 4 proof",
       "finding": "Proves Nandakumar's Conjecture 1a in Lean 4 for partitions into convex pieces: if a compact convex planar body C is split into three equal-area compact convex pieces whose interior interfaces are exactly the segments from an interior point p to three boundary points q_i, then from some q_i two cuts give an equal-area convex partition with strictly larger sum of piece perimeters. The result is the n = 3 subconjecture 1a only, not Nandakumar's Conjecture 1 or 2, and three-ray partitions with a non-convex piece lie outside the formal statement. The last parameter region is closed by an integer box certificate evaluated by the Lean kernel (decide +kernel). The submitted file compiles in a local Lean build (Lean 4.33.1) with only the axioms propext, Classical.choice and Quot.sound.",
       "contribution": "A 3,402-line Lean 4 file (OMA PR #183836) proves Conjecture 1a for convex pieces. It reduces the perimeter comparison to a cut-length comparison, proves that the given pieces are the three angular sectors at p, constructs the new boundary fan by an area-sweep argument, derives area inequalities for the new cut endpoints, proves the length comparison analytically in two parameter regions after a metric normalization, and covers the remaining parameter region with a 66-block integer certificate checked by the Lean kernel.",
       "abstract": "R. Nandakumar asked (Open Problem Garden, 2015) for equal-area convex divisions of a planar convex region with extremal total perimeter. He conjectured that the cuts of a maximal division do not meet in the interior (Conjecture 1) and proposed for n = 3 the subconjecture 1a: if three rays from an interior point divide the region into three equal-area pieces, then from one of the three ray endpoints two rays give an equal-area division with strictly larger perimeter sum. The Lean proof establishes the Left to Solve statement of Conjecture 1a, which requires the three given pieces to be convex and includes the case where the junction lies on a side of the endpoint triangle. It picks an endpoint opposite a shortest side of the endpoint triangle (with a separate rule for straight-angle junctions), bounds the new cut lengths through area inequalities, and closes the remaining three-parameter region by an integer certificate checked by the Lean kernel.",
@@ -6420,7 +6396,7 @@
       "originalTheorem": "Linus Setiabrata and Avery St. Dizier, 'Double orthodontia formulas and Lascoux positivity', Algebr. Comb. 9 (2026) 953-972 (arXiv:2410.08038), Conjecture 1.5: for every alpha in N^n and i in [n], x_1...x_i(1-x_{i+1})...(1-x_n) L_alpha is a graded nonnegative linear combination of Lascoux polynomials. Proved by Avery St. Dizier, Linus Setiabrata and Tianyi Yu, FPSAC 2026 extended abstract (Sem. Lothar. Combin. 95B, Article #83), Theorem 1.4.",
       "date": "2026-12",
       "metric": "1 root PR | 741 Lean lines | 116 decls | 0 sorry",
-      "verificationBadge": "Lean 4 formalization of a known result (submitted)",
+      "verificationBadge": "Lean 4 formalization of a known result",
       "finding": "The Lean file proves OMA.S_arxiv_2410_08038.main, the Left to Solve formalization of Conjecture 1.5: for every family L satisfying IsLascoux (the dominant base case and the cleared Demazure-Lascoux recurrence), every composition alpha and every 1 <= i <= n, initialProduct i * L alpha is a finite sum of (-1)^(|beta|+|alpha|+i) c_beta L_beta with natural-number c_beta. Rebuilt against the verbatim statement (Lean 4.33.1, Mathlib 0df444a3), the unmodified PR file compiles with no errors or warnings and an axiom audit listing only propext, Classical.choice and Quot.sound.",
       "contribution": "A machine-checked proof of the St. Dizier-Setiabrata-Yu theorem, built only on Mathlib. The file follows the strategy of their FPSAC 2026 proof sketch: it moves the multiplier past the divided-difference operators with the same three-case commutation rule and splits the terminal terms into dominant and vanishing ones. It replaces Lascoux's punched tableaux by induction over reduced words, and expands the dominant terms by peeling one factor (1 - x_k) at a time.",
       "abstract": "The Lean file proves that x_1...x_i(1-x_{i+1})...(1-x_n) L_alpha is graded Lascoux positive for every composition alpha and every i in [n], with natural-number coefficients and for any family L satisfying the Lascoux recurrence. This is Conjecture 1.5 of Setiabrata and St. Dizier (arXiv:2410.08038), which by their Proposition 4.4 implies their Conjecture 1.4 on reverse-complemented double Schubert polynomials; St. Dizier, Setiabrata and Yu proved both in their FPSAC 2026 extended abstract (Theorems 1.4 and 1.3). Applied to the Lascoux polynomials, the formal statement gives Conjecture 1.5; the problem text on Left to Solve quotes Conjecture 1.4, which the Lean target implies only through the unformalized Proposition 4.4. The file works in the fraction field of Z[x_1..x_n]: it defines the Demazure-Lascoux operators, proves idempotence, commutation and the braid relation, shows that each operator sends any L_b to a single L_b', and proves a three-case commutation rule for the multiplier. Induction over reduced words then leaves terms that either vanish or are dominant monomials times products of (1 - x_k), and those expand with the required signs.",
@@ -6690,7 +6666,7 @@
       "domain": "Geometry & Group Theory",
       "featured": false,
       "title": "Robinson's Generalized Character Psi_{1,p,G} Is Not Always a Character: A Counterexample of Order 11,664 with a Lean 4 Disproof",
-      "short": "Disproves G. R. Robinson's conjecture (arXiv:2505.03976; J. Algebra 2026) that Psi_{1,p,G} is always a character: at p = 2, a solvable group of order 11,664 has a degree-18 irreducible constituent of multiplicity -1. A 596-line Lean 4 disproof, checked by a local Lean build and submitted to Left to Solve (PR #183975), and independent GAP and Python certificates establish the counterexample.",
+      "short": "Disproves G. R. Robinson's conjecture (arXiv:2505.03976; J. Algebra 2026) that Psi_{1,p,G} is always a character: at p = 2, a solvable group of order 11,664 has a degree-18 irreducible constituent of multiplicity -1. A 596-line Lean 4 proof and independent GAP and Python certificates establish the counterexample.",
       "date": "2026-12",
       "metric": "|G| = 11,664 | multiplicity -1 | 596 Lean lines | 139 decls | 0 sorry",
       "verificationBadge": "Lean 4 disproof + GAP/Python certificates",
