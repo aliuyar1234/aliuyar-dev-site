@@ -1,7 +1,7 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-13T08:19:11Z",
+  "asOf": "2026-12-13T21:29:10Z",
   "totalPrs": 217,
   "mergedPrs": 207,
   "openPrs": 10,
@@ -2946,7 +2946,7 @@
       "userIsSolver": false,
       "userIsContributor": true,
       "stepsTotal": 92,
-      "stepsSolved": 91
+      "stepsSolved": 92
     },
     {
       "id": "AlspachConjecture.alspach_conjecture.variants.even",
@@ -2958,8 +2958,8 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 81,
-      "stepsSolved": 49
+      "stepsTotal": 92,
+      "stepsSolved": 55
     },
     {
       "id": "AlspachConjecture.alspach_conjecture.variants.long_cycles",
@@ -3077,7 +3077,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 6,
-      "stepsSolved": 1
+      "stepsSolved": 2
     },
     {
       "id": "ChebyshevBias.knapowski_turan_natural_density_false",
@@ -3140,7 +3140,7 @@
       "userIsSolver": false,
       "userIsContributor": true,
       "stepsTotal": 403,
-      "stepsSolved": 324
+      "stepsSolved": 328
     },
     {
       "id": "Erdos100.erdos_100.variants.guth_katz",
@@ -3612,8 +3612,8 @@
       "found": true,
       "title": "Spectral optimisation of Dirac rectangles",
       "kind": "open",
-      "solved": false,
-      "solvedBy": null,
+      "solved": true,
+      "solvedBy": "deetilya",
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
@@ -3864,8 +3864,8 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 9,
-      "stepsSolved": 0
+      "stepsTotal": 12,
+      "stepsSolved": 4
     }
   ]
 }
