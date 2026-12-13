@@ -1,4 +1,6 @@
 ---
+import { archiveUrl, collectionFor, followUpFor, relatedMath, theoremLinks } from "../../lib/mathCollections";
+import { comparisons } from "../../lib/comparisons";
 import { highlights } from "../../lib/highlights";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CopyButton from "../../components/CopyButton.astro";
@@ -31,16 +33,13 @@ const url = `${SITE.url}/math/${paper.slug}/`;
 const pdf = new URL(paper.pdfUrl, SITE.url).toString();
 const bib = mathBibtex(paper);
 const isOriginal = paper.kind === "original";
+const proof = theoremLinks[paper.slug];
+const followUp = followUpFor(paper.slug);
+const comparison = comparisons[paper.slug];
+const introduction = highlights[paper.slug]?.intro ?? (paper.contribution.length <= 280 ? paper.contribution : undefined);
+const collection = collectionFor(paper);
 const status = paperStatus(paper);
 const statusLabel = paperStatusLabel(paper);
-const kindLabel =
-  paper.scope === "notes"
-    ? "Research Notes"
-    : paper.scope === "open-problem"
-      ? "Open-Problem Submission"
-      : isOriginal
-        ? "Original Research"
-        : "Formalization Note";
 const roots = (paper.rootIds ?? []).map((id) => ({ id, r: rootById.get(id) }));
 const hasLean = paper.leanLines > 0;
 const isThreeSpace = paper.slug === "chromatic-number-r3-at-least-10";
@@ -55,9 +54,7 @@ function rootLine(r: ReturnType<typeof rootById.get>): string {
   return r.userIsContributor ? `closed; credited to ${by}, with aliuyar1234 as contributor` : `closed by ${by}`;
 }
 
-const related = mathPapers
-  .filter((p) => p.slug !== paper.slug && (p.domain === paper.domain || p.kind === paper.kind))
-  .slice(0, 3);
+const related = relatedMath(paper);
 
 const abstractBlocks = paper.abstract.split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean);
 
@@ -112,10 +109,6 @@ theorem marton_covering_strict_exponent
         (T.card : ℝ) ≤ 2 * (((A + A).card : ℝ) / A.card) ^ coveringExponent`;
 
 const epadReviewLinks: Record<string, { url: string; label: string }> = {
-  "edge-folkman-652": {
-    url: "https://erdosproblemaday.com/day/582-edge-folkman-number-at-most-483-three-new-bounds-checked",
-    label: "Erdős Problem a Day #582 (verified from source)",
-  },
   "erdos-minimum-overlap-bound": {
     url: "https://erdosproblemaday.com/day/36-minimum-overlap-reader-bound-checked-and-the-record-race",
     label: "Erdős Problem a Day #36 (partial check)",
@@ -170,7 +163,7 @@ const jsonLd = isOriginal
 
 <BaseLayout
   title={`${paper.title} | Ali Uyar`}
-  description={highlights[paper.slug]?.intro ?? paper.finding}
+  description={introduction ?? paper.title + " by Ali Uyar. " + paper.verificationBadge + ". Read the paper, source files and verification details."}
   jsonLd={jsonLd}
   ogType="article"
   ogImage={versionedPublicAsset(`/og/math/${paper.slug}.png`)}
@@ -192,34 +185,28 @@ const jsonLd = isOriginal
     <header class="paper-head">
       <p class="small">
         <a class="link" href="/math/">Mathematics</a>
-        <span class="muted"> / {kindLabel} / {paper.domain}</span>
+        <span class="muted"> / </span>
+        <a class="link" href={archiveUrl(paper)}>{collection.label}</a>
+        <span class="muted"> / {paper.domain}</span>
       </p>
       <h1 class="paper-title">{paper.title}</h1>
-      <p class="lede">{highlights[paper.slug]?.intro ?? paper.contribution}</p>
+      {introduction && <p class="lede">{introduction}</p>}
 
       <div class="actions">
-        <a class="btn" href={paper.pdfUrl}>{isOriginal ? "Read the paper (PDF)" : "Read the note (PDF)"}</a>
-        <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">{hasLean && !isHadamard23 ? "Lean 4 source" : "Source and verifiers"}</a>
-        {isThreeSpace && (
-          <a class="link" href="https://zenodo.org/records/25132596/files/track175-theoremA-lean4.tar.gz">Download Theorem A source</a>
-        )}
-        {paper.slug === "rota-basis-conjecture-rank-5" && (
-          <a class="link" href="https://github.com/aliuyar1234/verified-math-bounds/releases/tag/rota-rank5-v2-lean4">Complete Lean source and checksums</a>
-        )}
-        {paper.slug === "erdos-szekeres-es7-72" && (
-          <a class="link" href="https://github.com/aliuyar1234/verified-math-bounds/releases/tag/es7-72-v2-lean4">Lean proof plans and checksums</a>
-        )}
-        {isHadamard23 && (
-          <a class="link" href="https://github.com/aliuyar1234/verified-math-bounds/releases/tag/hadamard-23-v1">Candidate archive</a>
-        )}
-        {paper.slug === "fuglede-cyclic-groups-pnm-lean4" && (
-          <a class="link" href="https://github.com/aliuyar1234/fuglede-cyclic-pnm-lean4">Standalone Lean 4.35.0 proof</a>
-        )}
-        {epadReview && (
-          <a class="link" href={epadReview.url} target="_blank" rel="noreferrer">{epadReview.label}</a>
-        )}
-        {!isOriginal && <a class="link" href={mathSummary.compendiumPdfUrl}>Full Compendium (PDF)</a>}
+        <a class="btn" href={paper.pdfUrl}>{isOriginal ? "Paper PDF" : "Note PDF"}</a>
+        {proof && <a class="link" href={proof}>Lean theorem ↗</a>}
+        <a class="link" href={paper.codeUrl} target="_blank" rel="noreferrer">{!proof && hasLean && !isHadamard23 ? "Lean source" : "Source"}</a>
+        <a class="link" href="#cite">Cite</a>
       </div>
+      {followUp && (
+        <aside class="follow-up" id="follow-up">
+          <h2 class="label">Follow-up work</h2>
+          <div>
+            <p>{followUp.text}</p>
+            <a class="link small" href={followUp.url}>{followUp.source} ↗</a>
+          </div>
+        </aside>
+      )}
       <dl class="facts small">
         <div><dt>Date</dt><dd>{paper.date.length === 10 ? formatDate(paper.date) : new Date(paper.date).toLocaleDateString("en-GB", {month:"long",year:"numeric",timeZone:"UTC"})}</dd></div>
         <div><dt>Author</dt><dd>Ali Uyar</dd></div>
@@ -234,7 +221,7 @@ const jsonLd = isOriginal
         <div><dt>Scope</dt><dd>{scopeLabel(paper)}</dd></div>
         {!isOriginal && scopeLabel(paper) !== paper.verificationBadge && <div><dt>Verification</dt><dd>{paper.verificationBadge}</dd></div>}
         {status !== "local" && <div><dt>Status</dt><dd>{statusLabel}{status !== "merged" && ` as of ${prStatus.asOf.slice(0, 10)}`}</dd></div>}
-        {paper.originalTheorem && <div><dt>Original theorem</dt><dd>{paper.originalTheorem}</dd></div>}
+
         {paper.rootIds && paper.rootIds.length > 0 && <div><dt>Statement source</dt><dd>Left to Solve (FormalConjectures / OMA statements)</dd></div>}
       </dl>
 
@@ -390,6 +377,14 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
         <section>
           <h2 class="label">Context</h2>
           <p>{paper.whyItMatters}</p>
+          {comparison?.note && <p set:html={comparison.note} />}
+          {paper.slug === "total-coloring-delta-plus-four-lean4" && (
+            <p>For sufficiently large maximum degree, the <a class="link" href="/math/total-coloring-delta-plus-three-large-degree/">companion paper</a> gives Δ + 3 by a written argument.</p>
+          )}
+          {paper.originalTheorem && <details>
+            <summary class="label">Original statement and references</summary>
+            <p>{paper.originalTheorem}</p>
+          </details>}
           {isLargeDegreeColoring && (
             <p><a class="link" href="/math/total-coloring-delta-plus-four-lean4/">Paper 1 · Total coloring with Δ + 4 colors in Lean 4</a></p>
           )}
@@ -418,10 +413,10 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
         )}
 
         {paper.prs && paper.prs.length > 0 && (
-          <section>
-            <h2 class="label">Pull request ledger ({paper.prs.length})</h2>
+          <details id="prs" open={paper.prs.length <= 10}>
+            <summary class="label">Pull requests ({paper.prs.length})</summary>
             <ul class="pr-list mono">
-              {paper.prs.slice(0, 20).map((pr) => {
+              {paper.prs.map((pr) => {
                 const live = prByNumber.get(pr.number);
                 const state = live ? live.state : pr.status === "merged" ? "merged" : "open";
                 return (
@@ -432,16 +427,12 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
                   </li>
                 );
               })}
-              {paper.prs.length > 20 && (
-                <li class="muted">
-                  + {paper.prs.length - 20} additional PRs recorded in MANIFEST.json on GitHub.
-                </li>
-              )}
+
             </ul>
-          </section>
+          </details>
         )}
 
-        <section>
+        <section id="cite">
           <div class="cite-head">
             <h2 class="label">Cite</h2>
             <CopyButton text={bib} label="Copy BibTeX" />
@@ -453,22 +444,20 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
       <aside class="sheet small" aria-label="Verification data">
         <div class="sheet-block">
           <h2 class="label">Result</h2>
-          <p class="strong">{paper.metric}</p>
+          {comparison ? <p class="strong" set:html={comparison.result}/> : <p class="strong">{paper.metric}</p>}
         </div>
-        {highlights[paper.slug] && (
+        {comparison && (
           <div class="sheet-block">
-            <h2 class="label">Proof strategy</h2>
+            <h2 class="label">Earlier work</h2>
+            <p set:html={comparison.prior} />
+          </div>
+        )}
+        {introduction !== paper.contribution && (
+          <div class="sheet-block">
+            <h2 class="label">Contribution</h2>
             <p>{paper.contribution}</p>
           </div>
         )}
-        <div class="sheet-block">
-          <h2 class="label">Finding</h2>
-          <p>{paper.finding}</p>
-        </div>
-        <div class="sheet-block">
-          <h2 class="label">Verification</h2>
-          <p>{paper.setup}</p>
-        </div>
         <div class="sheet-block">
           <h2 class="label">{isThreeSpace ? "Lean 4 audit of Theorem A" : paper.leanChecked === true ? "Lean 4 audit" : "Scope of checks"}</h2>
           <ul class="chips mono">
@@ -479,6 +468,25 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
           </ul>
           {paper.statusNote && <p class="muted">{paper.statusNote}</p>}
           {isThreeSpace && (
+            <a class="link" href="https://zenodo.org/records/25132596/files/track175-theoremA-lean4.tar.gz">Download Theorem A source</a>
+          )}
+          {paper.slug === "rota-basis-conjecture-rank-5" && (
+            <a class="link" href="https://github.com/aliuyar1234/verified-math-bounds/releases/tag/rota-rank5-v2-lean4">Complete Lean source and checksums</a>
+          )}
+          {paper.slug === "erdos-szekeres-es7-72" && (
+            <a class="link" href="https://github.com/aliuyar1234/verified-math-bounds/releases/tag/es7-72-v2-lean4">Lean proof plans and checksums</a>
+          )}
+          {isHadamard23 && (
+            <a class="link" href="https://github.com/aliuyar1234/verified-math-bounds/releases/tag/hadamard-23-v1">Candidate archive</a>
+          )}
+          {paper.slug === "fuglede-cyclic-groups-pnm-lean4" && (
+            <a class="link" href="https://github.com/aliuyar1234/fuglede-cyclic-pnm-lean4">Standalone Lean 4.35.0 proof</a>
+          )}
+          {epadReview && (
+            <a class="link" href={epadReview.url} target="_blank" rel="noreferrer">{epadReview.label}</a>
+          )}
+
+          {isThreeSpace && (
             <p class="muted">The <a class="link" href={sourceFiles + "/LEAN_STATUS.md"}>audit</a> covers 4,222 declarations. The external checker replayed all 426 modules of Theorem A.</p>
           )}
           {isHadamard23 && (
@@ -488,6 +496,12 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
             <p class="muted">The verifier checks selected inequalities and finite examples. The existence proof is analytical.</p>
           )}
         </div>
+        <details class="sheet-block">
+          <summary class="label">Full result and verification details</summary>
+          {comparison && <p class="strong">{paper.metric}</p>}
+          <p>{paper.finding}</p>
+          <p>{paper.setup}</p>
+        </details>
         {paper.methods?.length ? (
           <div class="sheet-block">
             <h2 class="label">Methods</h2>
@@ -495,8 +509,9 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
           </div>
         ) : null}
         <div class="sheet-block">
-          <h2 class="label">Field</h2>
-          <p><a class="link" href="/math/">{paper.domain}</a></p>
+          <h2 class="label">Collection</h2>
+          <p><a class="link" href={archiveUrl(paper)}>{collection.label}</a></p>
+          {!isOriginal && <a class="link" href={mathSummary.compendiumPdfUrl}>Compendium PDF</a>}
         </div>
       </aside>
     </div>
@@ -521,7 +536,13 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
 
 <style>
   .paper-head { display: grid; gap: 26px; padding-top: clamp(36px, 6vw, 88px); max-width: 60rem; }
-  .paper-head .lede { max-width: 56ch; }
+  .paper-head .lede { max-width: 62ch; text-wrap:pretty; }
+  .follow-up { padding:20px 0 0; border-top:1px solid var(--line); display:grid; grid-template-columns:9rem 1fr; gap:8px 26px; }
+  .follow-up p { max-width:68ch; margin-bottom:6px; font-size:1rem; text-wrap:pretty; }
+  details summary { cursor:pointer; padding-block:4px; }
+  details p { margin-top:10px; }
+  details.sheet-block { display:block; }
+  @media(max-width:680px) { .follow-up { grid-template-columns:1fr; } }
   .facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0; }
   .facts dt { color: var(--muted); }
   .facts dd { margin: 2px 0 0; color: var(--strong); overflow-wrap: anywhere; }
@@ -605,7 +626,9 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
   .label { font-size: 0.9375rem; font-weight: 560; color: var(--strong); letter-spacing: 0; }
   .abstract { display: grid; gap: 1em; font-size: 1.1rem; line-height: 1.7; }
 
+  #prs { min-width:0; }
   .pr-list {
+    max-height:30rem; overflow:auto; margin-top:12px;
     display: grid;
     gap: 8px;
     padding: 16px 18px;
@@ -622,7 +645,7 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
   }
   .pr-id { color: var(--text); overflow-wrap: anywhere; }
   .pr-st { color: var(--muted); }
-  .cite-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .cite-head { flex-wrap:wrap; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
   .bib {
     margin: 0;
     padding: 18px 20px;
@@ -650,7 +673,7 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
 
   @media (max-width: 960px) {
     .paper-grid { grid-template-columns: minmax(0, 1fr); }
-    .sheet { position: static; order: -1; }
+    .sheet { position: static; }
     .theorem-split > div { grid-template-columns: 1fr; gap: 2px; }
   }
   @media (max-width: 860px) { .related ul { grid-template-columns: minmax(0, 1fr); } }

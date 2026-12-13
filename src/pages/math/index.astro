@@ -1,616 +1,119 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import MathNav from "../../components/MathNav.astro";
+import MathDrawing from "../../components/MathDrawing.astro";
 import { highlights } from "../../lib/highlights";
-import CopyButton from "../../components/CopyButton.astro";
 import { SITE } from "../../lib/site";
-import {
-  briefSummary,
-  compendiumBibtex,
-  flagshipOriginals,
-  formalizationPapers,
-  furtherOriginals,
-  leadFormalizations,
-  leadOriginals,
-  mathDoiUrl,
-  mathSummary,
-  notesPapers,
-  openProblemPapers,
-  paperStatusLabel,
-  prStatus,
-  rootCounts,
-  scopeLabel,
-  secondaryLeadOriginals,
-  verificationTier,
-} from "../../lib/math";
+import { flagshipOriginals, secondaryLeadOriginals, leadOriginals, originalMathPapers } from "../../lib/math";
+import { followUps, theoremLinks } from "../../lib/mathCollections";
 
-const title = "Mathematics and Lean 4 Verification | Ali Uyar";
-const description =
-  "Mathematics by Ali Uyar. Original preprints on Grothendieck’s constant, total coloring and Rota’s basis conjecture, plus Lean 4 formalizations of published theorems.";
-
-const erdos599Lean = `theorem erdos_599.variants.aharoni_berger :
-    ∀ (V : Type) (G : SimpleGraph V) (A B : Set V),
-      ∃ (ι : Type) (a b : ι → V) (p : ∀ i, G.Walk (a i) (b i)) (S : Set V),
-        (∀ i, a i ∈ A) ∧ (∀ i, b i ∈ B) ∧ (∀ i, (p i).IsPath) ∧
-        (Pairwise fun i j => Disjoint {v | v ∈ (p i).support} {v | v ∈ (p j).support}) ∧
-        S ⊆ {v | ∃ i, v ∈ (p i).support} ∧
-        (∀ i, ∃! v, v ∈ S ∧ v ∈ (p i).support) ∧
-        (∀ a' ∈ A, ∀ b' ∈ B, ∀ q : G.Walk a' b', q.IsPath → ∃ v ∈ q.support, v ∈ S)`;
-
-const leadTableMeta: Record<
-  string,
-  { result: string; prior: string; summary?: string; epadUrl?: string; epadLabel?: string }
-> = {
-  "herzog-schonheim-five-primes": {
-    result: "All finite groups with at most five distinct prime divisors",
-    prior: "Two primes and certain triples (Ginosar and Schnabel), simple and symmetric groups (Garonzi and Margolis), solvable groups (Menon)",
-    summary:
-      "Two parts of every nontrivial coset partition have equal size. The proof allows arbitrary exponents and nonsolvable layers and avoids the classification of finite simple groups. Lean 4.35.0 checks the theorem and its corollary end to end. Human review is pending.",
-  },
-  "chromatic-number-r3-at-least-10": {
-    result: "Theorem A · m₁(ℝ³) ≤ 0.1241 and χₘ(ℝ³) ≥ 9",
-    prior: "m₁(ℝ³) ≤ 0.1532996 (DeCorte, de Oliveira Filho and Vallentin)",
-    summary: "<strong>Theorem A.</strong> The Lean 4.35.0 kernel verifies m₁(ℝ³) ≤ 0.1241 and χₘ(ℝ³) ≥ 9. <strong>Theorem B.</strong> A written proof gives χₘ(ℝ³) ≥ 10 and, by the <a class='link' href='https://arxiv.org/abs/2610.18907'>KKV transfer theorem (arXiv:2610.18907)</a>, χ(ℝ³) ≥ 10. Exact Python checks cover the finite cases. Theorem B is outside Lean.",
-  },
-  "hadamard-maximal-determinant-order-23": {
-    result: "g(23) = 2²² × 662,671,875",
-    prior: "g(23) / 2²² ≤ 679,499,999 (Kawakami, November 2026)",
-    summary:
-      "The 2003 construction is optimal. Of 432,385 candidate Gram matrices, one admits sign columns. Its realizations give 14 signed equivalence classes. Lean checks four auxiliary lemmas.",
-  },
-  "erdos-szekeres-es7-72": {
-    result: "33 ≤ ES(7) ≤ 72",
-    prior: "ES(7) ≤ 81 (Schroeder, September 2026)",
-    summary:
-      "Among any 72 points in the plane with no three collinear, seven form a convex heptagon. Lean 4.35.0 checks the geometry and all 21 refutations for the upper bound. Whether 33 points suffice remains open.",
-  },
-  "lieb-thirring-3d-constant-113": {
-    result: "R₁,₃ < 1.129971171275825 < 1.13",
-    prior: "2/√3 ≈ 1.15470054 (Read–Schulz, 2026)",
-    summary:
-      "The upper bound drops by about 2.142% for the sum over all negative eigenvalues in three dimensions. The conjectured value 1 remains open. Exact Python checks cover the finite estimates. Human review is pending.",
-  },
-  "fourier-entropy-influence-product-spaces": {
-    result: "ℋ⁺ ≤ (35/4)(D − V) for weighted thresholds",
-    prior: "Symmetric thresholds under arbitrary product measures (Shmalo, 2026)",
-    summary:
-      "The same bound holds for a single weighted vote and for trees of votes on disjoint inputs. Lean 4.35.0 checks all five headline theorems, including three families that refute the spectral-superset endpoint bound. The general conjecture remains open.",
-  },
-  "total-coloring-delta-plus-four-lean4": {
-    result: "χ″(G) ≤ χ′(G) + 3 ≤ Δ(G) + 4",
-    prior: "For sufficiently large Δ, Molloy–Reed (1998) gave Δ + 10<sup>26</sup> and <a class='link' href='https://doi.org/10.5281/zenodo.25016115'>Peng–Wu</a> gave χ′ + 3.",
-    summary:
-      "Every finite simple graph can be totally colored with Δ + 4 colors while keeping any proper vertex coloring from that palette. Lean 4.35.0 checks the proof for every degree. A <a class='link' href='/math/total-coloring-delta-plus-three-large-degree/'>written companion proof</a> gives Δ + 3 for sufficiently large Δ.",
-  },
-  "total-coloring-delta-plus-three-large-degree": {
-    result: "χ″(G) ≤ Δ(G) + 3 for Δ(G) ≥ 2<sup>10<sup>12</sup></sup>",
-    prior: "<a class='link' href='https://doi.org/10.5281/zenodo.25076821'>Peng–Wu</a> gave Δ + 3 for sufficiently large Δ on 11 December 2026.",
-    summary:
-      "Choosing the edge coloring makes the conflicts form disjoint paths. Two extra colors repair them. This proof has no Lean formalization and awaits independent human review.",
-  },
-  "haagerup-complex-grothendieck-disproof": {
-    result: "K<sub>G</sub><sup>ℂ</sup> &le; 1.40457 &lt; &gamma;<sup>&dagger;&minus;1</sup> (Lean 4) &middot; 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024",
-    prior: "Haagerup (1987) conjecture 1.4045759; upper 1.4048986 (HJM, 2026)",
-    summary:
-      "The upper bound proved in Lean falls strictly below Haagerup’s proposed value for the complex Grothendieck constant. Separate exact computations in Python and C++ give a narrower interval.",
-  },
-  "fuglede-cyclic-groups-pnm-lean4": {
-    result: "Spectral ⇔ tile for p<sup>n</sup>m with square-free m coprime to p",
-    prior: "Square-free orders (<a class='link' href='https://arxiv.org/abs/2610.02218'>Tan–Zhang, arXiv:2610.02218</a>)",
-    summary:
-      "Extends the equivalence to one arbitrary prime power and constructs a tiling complement from the spectrum. With two repeated primes, every tile is spectral and the converse holds under explicit prime bounds.",
-  },
-  "covering-systems-minimum-modulus-13224": {
-    result: "min modulus m &le; 13,224 (zero Mathlib)",
-    prior: "10<sup>16</sup> (Hough, 2015); 615,999 (BBMST, 2022); 13,999 theorem / 13,278 remark (Dai–Li–Li–Yi, Nov. 2026)",
-    summary: "EPAD #2 confirmed the exported Lean statement and reproduced the C++ boundary check. They did not rerun the 12,392-module Lean build. Submitted to the Journal of Automated Reasoning.",
-    epadUrl: "https://erdosproblemaday.com/problem/2",
-    epadLabel: "EPAD #2",
-  },
-  "marton-pfr-exponent-below-5": {
-    result: "C<sub>18</sub> &le; 4.9980864 &lt; 5 &middot; c<sub>KL</sub> &lt; 4",
-    prior: "12 (GGMT, 2023/2025); 9 (Liao, 2024); 5.2868 (Song & Yue, 2026)",
-    summary:
-      "For sets with small doubling in vector spaces over the two-element field, the proof reduces the covering exponent to 4.998086352.",
-  },
-  "erdos-minimum-overlap-bound": {
-    result: "&mu; &ge; 0.380635951724713 (continuous &amp; all finite N)",
-    prior: "0.379005 published (White, 2022); 0.3806359419 (Samar, Dec. 2026); later 0.38063623 (Samar, Dec. 7); 0.380927 upper (Haugland, 2016)",
-    summary:
-      "Certifies both the continuous minimum-overlap lower bound &mu; &ge; 380635951724713/10<sup>15</sup> and the uniform all-N finite discrete inequality (760 modules). Held the best known lower bound for ~36 hours (Dec. 5–7) until Samar's 0.38063623; finite statement and Python verifier reproduced on Erdős Problem a Day #36.",
-    epadUrl: "https://erdosproblemaday.com/day/36-minimum-overlap-reader-bound-checked-and-the-record-race",
-    epadLabel: "EPAD #36",
-  },
-  "rota-basis-conjecture-rank-5": {
-    result: "Reorder any five bases so every column is a basis",
-    prior: "Rank four and rank five with girth at least four (Kirchweger, Scheucher and Szeider, 2022)",
-    summary:
-      "Write five bases of a rank-five matroid as rows and rearrange each row so that the columns are bases too. This works even if some bases repeat or the matroid has parallel elements.",
-  },
-  "hadwiger-k7-minor-free-7-colorable": {
-    result: "χ(G) &le; 7 for graphs with no K<sub>7</sub> minor",
-    prior: "Eight colors (Albar and Gonçalves)",
-    summary: "The proof assumes Dvořák’s Theorems 2–4 (arXiv:2609.13818v1). Two exact enumerations check 471 rational inequalities. The six-color question remains open.",
-  },
-  "edge-folkman-652": {
-    result: "F<sub>e</sub>(3,3;4) &le; 652 (zero Mathlib)",
-    prior: "786 published (LRX, 2012); 483 preprint (Dhir, Nov. 2026)",
-    summary:
-      "First machine-checked bound below the published 786: constructs a 652-vertex K<sub>4</sub>-free graph forcing a monochromatic triangle in every 2-edge-coloring (pure core Lean&nbsp;4, zero Mathlib, 456 modules; v2.1 Lean proof independently built and verified from source on Erdős Problem a Day #582).",
-    epadUrl: "https://erdosproblemaday.com/day/582-edge-folkman-number-at-most-483-three-new-bounds-checked",
-    epadLabel: "EPAD #582 ✓",
-  },
-  "tuza-conjecture-below-27-10": {
-    result: "τ(G) ≤ 2.6999613 ν(G)",
-    prior: "66/23 &approx; 2.8696 (Haxell, 1999); 81/29 &approx; 2.7931 (Hughes, Nov. 2026)",
-  },
-  "vizing-conjecture-domination-product": {
-    result: "γ(G □ H) ≥ (1397/2000) γ(G)γ(H) = 0.6985 γ(G)γ(H)",
-    prior: "1/2 (Clark & Suen, 2000); 2/3 (Aliabadi & Krop, 2026)",
-  },
-  "dudeney-no-three-in-line-156308": {
-    result: "C<sub>98</sub> &ge; 276992615/177209344 = 1.5630813&hellip;",
-    prior: "Hall–Jackson–Sudbery–Wild (1975) gave 3/2. FYS2026 reported 1.551630 and Prellberg obtained 1.56010135.",
-    summary: "A sweep by nested ellipses gives the lower bound. On 12 December 2026, teorth/optimizationproblems merged <a class='link' href='https://github.com/teorth/optimizationproblems/pull/708'>PR #708</a>. The independent replay excluded the risk-enclosure and lifting proofs. Prellberg later proposed 1.56400215 in <a class='link' href='https://github.com/teorth/optimizationproblems/pull/747'>PR #747</a>.",
-  },
-  "spencer-discrepancy-2833771": {
-    result: "‖Ae‖∞ ≤ 2.833771√n for every n ≥ 1",
-    prior: "<a class='link' href='https://arxiv.org/abs/2609.34471'>Reis–Song (arXiv:2609.34471)</a> gave 2.9992√n + 4 and Iqbal gave 2.899√n uniformly. <a class='link' href='https://airr.science/papers/ARR-2026-7D8DD5VHJA9ZHR9F/'>Eriksson</a> (10 December 2026) reported 2.846√n uniformly and 2.7936√n asymptotically.",
-    summary: "For every square matrix with entries in [−1, 1], signs can be chosen for the columns so each row sum has magnitude at most 2.833771√n. Lean 4.34.0 checks this uniform bound in every positive dimension.",
-  },
-  "ambidextrous-moving-sofa-1652": {
-    result: "C<sub>41b</sub> &le; 413/250 = 1.652 (Lean 4)",
-    prior: "2.2195 (Baek); 1.732 (Kirschenman, 2026); Romik lower 1.644955",
-  },
-  "hadwiger-illumination-dimensions-4-to-8": {
-    result: "H<sub>4</sub> &le; 92 (Lean 4); 8 records in d = 5..8",
-    prior: "H<sub>4</sub> &le; 96 (Prymak & Shepelska, 2020)",
-  },
-  "ryser-conjecture-intersecting": {
-    result: "Intersecting Ryser at r = 6: &tau; &le; 5 (Lean 4)",
-    prior: "Smallest open rank; r &le; 5 by Tuza (1983)",
-  },
-  "fractional-chromatic-triangle-free-deg4": {
-    result: "&chi;<sub>f</sub>(G) &le; 8018/2323 &lt; 7/2 (Lean 4)",
-    prior: "7/2 for &Delta; &le; 4 (Molloy–Reed; Pirot & Sereni, 2021)",
-  },
-  "caccetta-haggkvist-all-orders": {
-    result: "Directed triangle at out-degree 1453/4292 &approx; 0.338537n (Lean 4)",
-    prior: "0.3465 (Hladký, Král' & Norin, 2017)",
-  },
-};
-
-const orderedForSchema = [...leadOriginals, ...furtherOriginals];
-
+const title = "Mathematics and Lean 4 proofs | Ali Uyar";
+const description = "Original mathematics by Ali Uyar, including a disproof of Haagerup’s conjectured value, total coloring with Δ + 4 colors and Rota’s basis conjecture in rank five.";
 const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  name: "Mathematics and Lean 4 Verification",
-  url: `${SITE.url}/math/`,
-  author: { "@id": SITE.personId },
-  description,
-  mainEntity: {
-    "@type": "ItemList",
-    itemListElement: orderedForSchema.map((p, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      url: `${SITE.url}/math/${p.slug}/`,
-      name: p.title,
-    })),
-  },
+  "@context":"https://schema.org", "@type":"CollectionPage",
+  name:"Selected mathematics", url:SITE.url+"/math/", author:{"@id":SITE.personId}, description,
+  mainEntity:{"@type":"ItemList",itemListElement:leadOriginals.map((p,i) => ({
+    "@type":"ListItem",position:i+1,name:p.title,url:SITE.url+"/math/"+p.slug+"/",
+  }))},
 };
 ---
-
 <BaseLayout title={title} description={description} jsonLd={jsonLd} ogImage="/og/math.png">
-  <header class="wrap page-head">
-    <h1 class="h1">Mathematics</h1>
-    <p class="lede">Original preprints and formal proofs in Lean 4.</p>
-    <nav class="collection-nav small" aria-label="Sections">
-      <a href="#results">Featured</a>
-      <a href="#more-lead">Selected results</a>
-      <a href="#further">More papers <span class="muted">{furtherOriginals.length}</span></a>
-      <a href="#formalizations">Formalizations <span class="muted">{formalizationPapers.length}</span></a>
-      <a href="#open-problems">Open problems <span class="muted">{openProblemPapers.length}</span></a>
-      <a href="#notes">Notes</a>
-      <a href={mathSummary.compendiumPdfUrl}>Compendium PDF</a>
-    </nav>
-  </header>
-
-  {[
-    {id:"results", heading:"Featured theorems", items:flagshipOriginals},
-    {id:"more-lead", heading:"Selected results", items:secondaryLeadOriginals},
-  ].map(({id,heading,items}) => (
-  <section class="wrap group" id={id} aria-labelledby={id+"-h"}>
-    <div class="group-head">
-      <h2 class="h2" id={id+"-h"}>{heading}</h2>
-      {id === "results" && <p class="small muted">Lean 4 checks the main theorem in each paper. These AI-assisted preprints await independent peer review.</p>}
-    </div>
-    <ol class="lead-table">
-      {items.map((p) => {
-        const meta = leadTableMeta[p.slug];
-        return (
-          <li class="lead-row">
-            <div class="lead-main">
-              <p class="small muted">{p.domain} · {verificationTier(p)}</p>
-              <h3 class="row-title"><a href={`/math/${p.slug}/`}>{highlights[p.slug]?.title ?? p.short ?? p.title}</a></h3>
-              {meta?.summary ? <p set:html={meta.summary} /> : <p>{briefSummary(p, 240)}</p>}
+  <div class="wrap">
+    <header>
+      <h1 class="h1">Mathematics</h1>
+      <MathNav />
+    </header>
+    <section id="results" aria-labelledby="results-h">
+      <div class="section-title">
+        <h2 class="h3" id="results-h">Selected theorems</h2>
+        <p class="small muted">These AI-assisted preprints have Lean 4 proofs of their main results and await peer review.</p>
+      </div>
+      <ol>
+        {flagshipOriginals.map(p => (
+          <li class="theorem">
+            <div class="drawing"><MathDrawing slug={p.slug}/></div>
+            <div class="main">
+              <h3><a href={`/math/${p.slug}/`}>{highlights[p.slug].title}</a></h3>
+              <p>{highlights[p.slug].intro}</p>
             </div>
-            <div class="lead-side small">
-              {meta && (
-                <dl class="lead-facts">
-                  <div><dt class="muted">Result</dt><dd class="strong num" set:html={meta.result} /></div>
-                  <div><dt class="muted">Earlier work</dt><dd set:html={meta.prior} /></div>
-                </dl>
-              )}
-              <p class="row-links">
-                <a class="link" href={p.pdfUrl}>PDF</a>
-                <a class="link" href={`/math/${p.slug}/`}>Details</a>
-                <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">{p.leanLines > 0 ? "Lean 4" : "Code"}</a>
-                {p.doi && (
-                  <a class="link" href={mathDoiUrl(p.doi)} target="_blank" rel="noreferrer">DOI</a>
-                )}
-                {meta?.epadUrl && (
-                  <a class="link" href={meta.epadUrl} target="_blank" rel="noreferrer">{meta.epadLabel ?? "EPAD"}</a>
-                )}
-              </p>
+            <div class="sources small">
+              <a class="link" href={p.pdfUrl} aria-label={p.short+" PDF"}>PDF</a>
+              <a class="link" href={theoremLinks[p.slug]} aria-label={p.short+" theorem in Lean"}>Lean theorem ↗</a>
             </div>
           </li>
-        );
-      })}
-    </ol>
-
-    {id === "results" && (
-    <details class="method-note" id="method" aria-labelledby="method-h">
-      <summary id="method-h">How the proofs are checked</summary>
-      <dl class="method-grid small">
-        <div>
-          <dt class="muted">Provenance</dt>
-          <dd>
-            These original preprints are AI-assisted. Independent human peer review is pending.
-          </dd>
-        </div>
-        <div>
-          <dt class="muted">Lean kernel</dt>
-          <dd>Lean checks a proof against its formal statement. Readers can compare that statement with the mathematical claim.</dd>
-        </div>
-        <div>
-          <dt class="muted">Outside Lean</dt>
-          <dd>Standalone programs check the specified calculations using exact arithmetic. Written arguments, including reductions to those calculations, require separate review.</dd>
-        </div>
-      </dl>
-    </details>
-
-    )}
-  </section>
-  ))}
-
-  <section class="wrap group" id="further" aria-labelledby="further-h">
-    <div class="group-head">
-      <h2 class="h2" id="further-h">More original papers</h2>
-    </div>
-
-    <ol class="rows">
-      {furtherOriginals.map((p) => (
-        <li class="row">
-          <div class="row-main">
-            <p class="small muted">{p.domain} · {verificationTier(p)}</p>
-            <h3 class="row-title"><a href={`/math/${p.slug}/`}>{p.title}</a></h3>
-            {leadTableMeta[p.slug] && <p class="small muted" set:html={leadTableMeta[p.slug].prior} />}
-          </div>
-          <div class="row-meta small">
-            <p class="row-links">
-              <a class="link" href={p.pdfUrl}>PDF</a>
-              <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">{p.leanLines > 0 ? "Lean 4" : "Code"}</a>
-              {p.doi && (
-                <a class="link" href={mathDoiUrl(p.doi)} target="_blank" rel="noreferrer">DOI</a>
-              )}
-            </p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </section>
-  <section class="wrap group" id="formalizations" aria-labelledby="formalizations-h">
-    <div class="form-intro">
-      <div class="form-copy">
-        <h2 class="h2" id="formalizations-h">Formalizations of published theorems</h2>
-        <p>
-          Direct Lean&nbsp;4 proofs of published theorems, including Aharoni and Berger's infinite Menger theorem,
-          Gromov's polynomial growth theorem, and the Guth-Katz distinct distances bound, formalized against external
-          <code>FormalConjectures</code> statements and checked via independent Lean CI on{" "}
-          <a class="link" href={mathSummary.leftToSolveUrl} target="_blank" rel="noreferrer">Left to Solve</a>{" "}
-          (<span class="num">{prStatus.mergedPrs}</span> merged PRs, <span class="num">{prStatus.openPrs}</span> open;{" "}
-          <span class="num">{rootCounts.bySelf}</span> credited root problems).
-        </p>
-        <p class="small muted">
-          Entries range from direct Lean 4 proofs of major published theorems to modular suites and reduction steps
-          inside larger proof trees; each note specifies its exact scope and credits any adapted code. Status as of {prStatus.asOf.slice(0, 10)}.
-        </p>
-        <div class="actions form-actions small">
-          <a class="btn" href={mathSummary.compendiumPdfUrl}>Read the Compendium (PDF)</a>
-          {mathSummary.compendiumDoi && (
-            <a class="link" href={mathDoiUrl(mathSummary.compendiumDoi)} target="_blank" rel="noreferrer">
-              DOI: {mathSummary.compendiumDoi}
-            </a>
-          )}
-          <a class="link" href={mathSummary.formalizationsRepoUrl} target="_blank" rel="noreferrer">
-            GitHub archive ({mathSummary.ltsLeanLines.toLocaleString("en-US")} lines)
-          </a>
-          <CopyButton text={compendiumBibtex} label="Copy Compendium BibTeX" />
-        </div>
+        ))}
+      </ol>
+    </section>
+    <section id="follow-up" aria-labelledby="follow-h">
+      <h2 class="h3" id="follow-h">Follow-up work</h2>
+      <ul>
+        {followUps.map(item => (
+          <li class="reference">
+            <h3><a class="link" href={`/math/${item.slug}/#follow-up`}>{item.title}</a></h3>
+            <div>
+              <p>{item.text}</p>
+              <a class="link small" href={item.url}>{item.source} ↗</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section id="more-lead" aria-labelledby="more-h">
+      <div class="section-title">
+        <h2 class="h3" id="more-h">Further results</h2>
+        <a class="link small" href="/math/papers/">All {originalMathPapers.length} original papers</a>
       </div>
-
-      <figure class="lean-plate">
-        <figcaption class="mono small muted">
-          FormalConjectures/ErdosProblems/599.lean · statement by FormalConjectures
-        </figcaption>
-        <pre class="mono"><code>{erdos599Lean}</code></pre>
-        <p class="small muted">
-          Aharoni and Berger's infinite Menger theorem (<i>Inventiones Mathematicae</i>, 2009); the Lean proof of this
-          statement was merged on Left to Solve.
-        </p>
-      </figure>
-    </div>
-
-    <div class="subhead">
-      <h3 class="h3">Selected formalizations</h3>
-    </div>
-    <ol class="rows">
-      {leadFormalizations.map((p) => (
-        <li class="row">
-          <div class="row-main">
-            <p class="small muted">
-              {scopeLabel(p)} · {p.domain}{p.originalTheorem ? ` · ${p.originalTheorem}` : ""}
-            </p>
-            <h4 class="row-title"><a href={`/math/${p.slug}/`}>{p.title}</a></h4>
-            <p>{p.finding}</p>
-          </div>
-          <div class="row-meta small">
-            <p class="mono muted num">{p.leanLines.toLocaleString("en-US")} lines</p>
-            <p class="row-links">
-              <a class="link" href={p.pdfUrl}>Note (PDF)</a>
-              <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">Lean 4</a>
-              {p.prs && p.prs[0] && (
-                <a class="link" href={p.prs[0].url} target="_blank" rel="noreferrer">PR #{p.prs[0].number}</a>
-              )}
-            </p>
-          </div>
-        </li>
-      ))}
-    </ol>
-
-    <div class="subhead ledger-head">
-      <h3 class="h3">Complete formalization ledger</h3>
-      <p class="small muted num">
-        {formalizationPapers.length} entries · {rootCounts.touched} root problems touched · {prStatus.totalPrs} PRs in total ({prStatus.mergedPrs} merged, {prStatus.openPrs} open)
-      </p>
-    </div>
-
-    <div class="ledger-wrap">
-      <table class="ledger small">
-        <thead>
-          <tr>
-            <th>Theorem / Cluster</th>
-            <th>Original attribution</th>
-            <th>Scope</th>
-            <th>Status</th>
-            <th class="n">Lines</th>
-            <th>Artifacts</th>
-          </tr>
-        </thead>
-        <tbody>
-          {formalizationPapers.map((p) => (
-            <tr>
-              <td>
-                <a class="strong ledger-link" href={`/math/${p.slug}/`}>{p.short}</a>
-              </td>
-              <td class="muted">{p.originalTheorem ?? p.domain}</td>
-              <td class="mono muted">{scopeLabel(p)}</td>
-              <td class="muted">{paperStatusLabel(p)}</td>
-              <td class="mono n num muted">{p.leanLines.toLocaleString("en-US")}</td>
-              <td>
-                <span class="ledger-acts">
-                  <a class="link" href={p.pdfUrl}>Note</a>
-                  <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">Lean</a>
-                  {p.prs && p.prs[0] && (
-                    <a class="link" href={p.prs[0].url} target="_blank" rel="noreferrer">#{p.prs[0].number}</a>
-                  )}
-                </span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="wrap group" id="open-problems" aria-labelledby="open-h">
-    <div class="group-head">
-      <h2 class="h2" id="open-h">Left to Solve open-problem notes</h2>
-      <p class="muted">
-        Machine-checked Lean 4 proofs and counterexamples for conjectures listed as open on Left to Solve, including
-        standalone Lean 4 developments. Each note states exact scope, verification status, and relation to prior work.
-      </p>
-    </div>
-
-    <ol class="rows">
-      {openProblemPapers.map((p) => (
-        <li class="row">
-          <div class="row-main">
-            <p class="small muted">{p.domain} · {paperStatusLabel(p)}</p>
-            <h3 class="row-title"><a href={`/math/${p.slug}/`}>{p.title}</a></h3>
-            <p class="row-metric mono small">{p.metric}</p>
-            <p>{briefSummary(p, 210)}</p>
-          </div>
-          <div class="row-meta small">
-            <p class="row-links">
-              <a class="link" href={p.pdfUrl}>Note (PDF)</a>
-              <a class="link" href={`/math/${p.slug}/`}>Details</a>
-              <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">{p.prs && p.prs.length ? "PR" : "Source"}</a>
-            </p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="wrap group" id="notes" aria-labelledby="notes-h">
-    <div class="group-head">
-      <h2 class="h2" id="notes-h">Notes</h2>
-      <p class="muted">
-        Collected partial results, special cases, and certified computations across combinatorics, algebra, and number
-        theory. Each section specifies its exact verification status.
-      </p>
-    </div>
-    <ol class="rows">
-      {notesPapers.map((p) => (
-        <li class="row">
-          <div class="row-main">
-            <p class="small muted">{p.domain} · {p.metric}</p>
-            <h3 class="row-title"><a href={`/math/${p.slug}/`}>{p.title}</a></h3>
-            <p>{p.finding}</p>
-          </div>
-          <div class="row-meta small">
-            <p class="row-links">
-              <a class="link" href={p.pdfUrl}>PDF</a>
-              <a class="link" href={p.codeUrl} target="_blank" rel="noreferrer">Source</a>
-            </p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </section>
+      <ul>
+        {secondaryLeadOriginals.map(p => (
+          <li>
+            <a class="further" href={`/math/${p.slug}/`}>
+              <h3>{highlights[p.slug].title}</h3>
+              <p>{highlights[p.slug].intro}</p>
+              <span aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="link index" href="/math/papers/">Browse by field →</a>
+    </section>
+  </div>
 </BaseLayout>
-
 <style>
-  .page-head {
-    display: grid;
-    gap: 24px;
-    padding-top: clamp(36px, 6vw, 88px);
-    padding-bottom: 0;
+  header { display:grid; gap:26px; padding-top:clamp(36px,6vw,88px); }
+  section { margin-top:clamp(58px,7vw,98px); }
+  #results { margin-top:clamp(38px,4.6vw,64px); }
+  .section-title { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px 30px; }
+  .h3 { font-weight:550; letter-spacing:-.025em; }
+  h3 { font-size:1.07rem; font-weight:560; line-height:1.35; letter-spacing:-.012em; }
+  ol,ul { margin-top:22px; border-bottom:1px solid var(--line); }
+  li { border-top:1px solid var(--line); }
+  p { text-wrap:pretty; }
+  .theorem { position:relative; display:grid; grid-template-columns:clamp(96px,10vw,130px) minmax(0,1fr) auto; align-items:center; gap:4.5%; padding-block:28px; }
+  .drawing { width:95%; aspect-ratio:1; justify-self:center; opacity:.87; }
+  .main h3 { font-size:clamp(1.3rem,2.1vw,1.76rem); line-height:1.22; letter-spacing:-.025em; }
+  .main h3 a::after { content:""; position:absolute; inset:0; }
+  .main p { margin-top:9px; max-width:67ch; }
+  .sources { display:flex; gap:10px 24px; flex-wrap:wrap; }
+  .sources a { position:relative; }
+  .reference,.further { display:grid; grid-template-columns:31% 1fr auto; gap:4%; align-items:baseline; padding-block:20px; font-size:1rem; }
+  .reference { grid-template-columns:31% 1fr; padding-block:26px; }
+  .reference p { max-width:68ch; margin-bottom:9px; }
+  .further:hover h3, .main a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em; }
+  .index { display:inline-block; margin-top:24px; }
+  @media(max-width:940px) {
+    .theorem { grid-template-columns:16% minmax(0,1fr); gap:12px 5%; }
+    .drawing { grid-row:1/3; }
+    .sources { grid-column:2; }
   }
-  .page-head .lede { max-width: 62ch; }
-  .page-head .lede code { font-family: var(--mono); font-size: 0.86em; color: var(--strong); }
-  .group {
-    padding-top:var(--section);
-    display: grid;
-    gap: clamp(28px, 4vw, 44px);
-  }
-  .group-head { display: grid; gap: 12px; max-width: 74ch; }
-  .group-head code, .form-copy code { font-family: var(--mono); font-size: 0.84em; color: var(--strong); }
-
-  /* Selected results rows */
-  .lead-main .row-title { font:560 clamp(1.34rem,2vw,1.7rem)/1.19 var(--font); letter-spacing:-.03em; }
-  .lead-main .small { color:var(--accent); }
-  .lead-side .row-links { justify-content:flex-start; }
-  #further .row { padding-block:19px; align-items:center; }
-  .lead-table { border-bottom: 1px solid var(--line); }
-  .lead-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(16rem, 0.9fr);
-    gap: 18px clamp(28px, 5vw, 64px);
-    padding-block: 26px;
-    border-top: 1px solid var(--line);
-    align-items: start;
-  }
-  .lead-main { display: grid; gap: 8px; max-width: 62ch; }
-  .lead-side { display: grid; gap: 14px; align-content: start; }
-  .lead-facts { display: grid; gap: 8px; margin: 0; }
-  .lead-facts dd { margin: 2px 0 0; }
-
-  /* Formalizations 2-col intro */
-  .form-intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 28px clamp(28px, 5vw, 64px);
-    align-items: start;
-  }
-  .form-copy { display: grid; gap: 16px; max-width: 74ch; }
-  .form-actions { margin-top: 4px; }
-  .lean-plate {
-    margin: 0;
-    padding: 18px 20px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    display: grid;
-    gap: 12px;
-  }
-  .lean-plate pre {
-    margin: 0;
-    overflow-x: auto;
-    color: var(--strong);
-    font-size: 0.76rem;
-    line-height: 1.55;
-  }
-
-  .subhead {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px 24px;
-    padding-top: 12px;
-  }
-  .ledger-head { padding-top: 24px; }
-
-  /* Standard /research/-style rows */
-  .rows { border-bottom: 1px solid var(--line); }
-  .row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 14px clamp(24px, 4vw, 56px);
-    padding-block: 20px;
-    border-top: 1px solid var(--line);
-    align-items: start;
-  }
-  .row-main { display: grid; gap: 7px; max-width: 68ch; min-width: 0; }
-  .row-metric { color: var(--strong); overflow-wrap: anywhere; }
-  .row-title {
-    font-size: clamp(1.06rem, 1rem + 0.25vw, 1.22rem);
-    font-weight: 570;
-    font-stretch: 104%;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-  }
-  .row-title a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-  .row-meta { display: grid; gap: 8px; justify-items: end; text-align: right; white-space: nowrap; }
-  .row-links { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: flex-end; }
-
-  /* Compact ledger table */
-  .ledger-wrap { overflow-x: auto; }
-  .ledger { width: 100%; border-collapse: collapse; }
-  .ledger th {
-    text-align: left;
-    font-weight: 520;
-    color: var(--muted);
-    padding: 10px 14px 10px 0;
-    border-bottom: 1px solid var(--line-strong);
-    white-space: nowrap;
-  }
-  .ledger td {
-    padding: 10px 14px 10px 0;
-    border-bottom: 1px solid var(--line);
-    vertical-align: baseline;
-  }
-  .ledger th.n, .ledger td.n { text-align: right; padding-right: 18px; }
-  .ledger-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-  .ledger-acts { display: inline-flex; gap: 12px; white-space: nowrap; }
-
-  .method-note summary { cursor:pointer; color:var(--accent); font-weight:520; }
-  .method-note[open] summary { margin-bottom:18px; }
-  .method-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px 28px;
-    margin: 0;
-  }
-  .method-grid > div { display: grid; gap: 6px; align-content: start; }
-  .method-grid dd { margin: 0; color: var(--text); line-height: 1.55; }
-  .method-grid code { font-family: var(--mono); font-size: 0.88em; color: var(--strong); }
-
-  @media (max-width: 960px) {
-    .method-grid, .lead-row, .form-intro, .row { grid-template-columns: minmax(0, 1fr); }
-    .row-meta { justify-items: start; text-align: left; white-space: normal; }
-    .row-links { justify-content: flex-start; }
+  @media(max-width:650px) {
+    .theorem { grid-template-columns:minmax(0,1fr) 70px; gap:12px 18px; padding-block:22px; }
+    .main { display:contents; }
+    .drawing { grid-row:1; grid-column:2; }
+    .main p,.sources { grid-column:1/-1; margin:0; }
+    .reference,.further { grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+    .reference div,.further p { grid-column:1/-1; }
+    .further span { grid-area:1/2; }
+    .sources a { padding-block:4px; }
+    .main p { font-size:1rem; }
   }
 </style>

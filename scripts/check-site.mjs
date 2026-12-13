@@ -5,6 +5,9 @@ const origin = "https://aliuyar.dev";
 const pages = new Map();
 const errors = new Set();
 const references = [];
+const math = JSON.parse(readFileSync("src/content/math.json", "utf8")).papers;
+const archiveEntries = new Map();
+const catalogues = new Set(["papers", "formalizations", "open-problems", "notes"].map(key => "/math/" + key + "/"));
 const index = JSON.parse(readFileSync("dist/search.json","utf8"));
 const searchable = new Set(index.map(item => item.url));
 if (index.length !== searchable.size) errors.add("Duplicate search result");
@@ -19,6 +22,10 @@ for (const file of readdirSync("dist", {recursive:true}).filter(f => f.endsWith(
     const attrs = Object.fromEntries((node.attrs ?? []).map(({name,value}) => [name,value]));
     if (attrs.id) ids.add(attrs.id);
     if (node.tagName === "h1") headings++;
+    if (catalogues.has(path) && attrs.class?.split(" ").includes("paper-title-link")) {
+      if (archiveEntries.has(attrs.href)) errors.add("Duplicate collection entry " + attrs.href);
+      archiveEntries.set(attrs.href, path);
+    }
     if (attrs.rel === "canonical") canonical = attrs.href;
     if (attrs.name === "description") description = attrs.content;
     if (attrs.type === "application/ld+json") JSON.parse(node.childNodes[0].value);
@@ -31,6 +38,15 @@ for (const file of readdirSync("dist", {recursive:true}).filter(f => f.endsWith(
   if (path !== "/404.html" && canonical !== origin+path) errors.add(path+" canonical mismatch");
   if (/^\/(research|math|articles)\/.+\/$/.test(path) && !searchable.has(path)) errors.add(path+" missing from search");
 }
+for (const paper of math) {
+  const path = "/math/" + paper.slug + "/";
+  const key = ["open-problem", "notes"].includes(paper.scope)
+    ? (paper.scope === "notes" ? "notes" : "open-problems")
+    : paper.kind === "original" ? "papers" : "formalizations";
+  if (archiveEntries.get(path) !== "/math/" + key + "/") errors.add(path + " missing from " + key);
+  if (!pages.get(path)?.has("cite")) errors.add(path + " missing citation");
+}
+
 for (const [source,href] of references) {
   const url = new URL(href, origin+"/"+source.replace(/^\//,""));
   if (url.origin !== origin) continue;

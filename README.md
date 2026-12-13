@@ -36,3 +36,11 @@ npm run sync:research-pdfs   # pull paper PDFs from the linked GitHub repos
 ```
 
 Figure previews and checks run from each figure folder: `node src/figures/<slug>/build.mjs` (add `--audit` where the figure has round parts or pipes).
+
+## Mathematics
+
+The homepage takes its three math selections from the start of `FLAGSHIP_LEAN_SLUGS` in `src/lib/math.ts`. The math overview uses that list and `LEAD_ORIGINAL_SLUGS`. Short titles and introductions live in `src/lib/highlights.ts`.
+
+The four collections come from `src/lib/mathCollections.ts`. Map any new original subject to a field there. For a featured theorem, link the exact declaration at a fixed commit and add the illustration in `MathDrawing.astro`. Follow-up references appear both on the overview and on the corresponding paper. Keep the scope of any external check explicit.
+
+The build checks that every math item appears in exactly one collection, has a citation section and is searchable. The original paper URLs stay stable when a paper moves between sections.

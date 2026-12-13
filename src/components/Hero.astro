@@ -9,14 +9,14 @@ import { SITE } from "../lib/site";
     <slot name="field" />
   </div>
   <div class="wrap hero-copy">
-    <h1>I’m Ali, a principal AI engineer in Vienna. <span>I work on the evaluation, alignment, security and interpretability of AI systems.</span></h1>
+    <h1>I’m Ali, a principal AI engineer in Vienna. <span>I study how language models make decisions and how agents recover from attacks.</span></h1>
     <p class="lede">
-      I also work on open problems in mathematics. I use Lean to check my proofs in graph theory and analysis.
+      I also work on open problems in graph theory and analysis. I use Lean to check the proofs.
     </p>
     <div class="actions">
-      <a class="btn" href="/research/">Read the research</a>
+      <a class="btn" href="/research/">AI research</a>
       <a class="link" href="/math/">Mathematics</a>
-      <a class="link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a class="link" href={`mailto:${SITE.email}`}><span class="address">{SITE.email}</span><span class="mail">Email</span></a>
     </div>
   </div>
 </section>
@@ -53,6 +53,7 @@ import { SITE } from "../lib/site";
     letter-spacing: -0.03em; text-wrap:pretty;
   }
   .lede { text-wrap:balance; max-width: 62ch; font-size: clamp(1.05rem, 1rem + 0.2vw, 1.15rem); }
+  .mail { display:none; }
   .actions { margin-top: 6px; font-size:1rem; }
   @media(min-width:1000px) {
     h1 span { display:block; text-wrap:balance; }
@@ -61,7 +62,9 @@ import { SITE } from "../lib/site";
     .hero { min-height:0; padding-block:clamp(112px, 32vw, 158px) 48px; }
     .hero-field { inset:-12px 0 auto; height:clamp(200px,55vw,300px); mask-image:linear-gradient(transparent, black 15%, black 46%, transparent 68%); }
     .hero-copy { gap:18px; }
-    .actions { gap:18px 22px; }
+    .address { display:none; }
+    .mail { display:inline; }
+    .actions { gap:12px clamp(14px,5vw,24px); font-size:.94rem; }
     .btn { font-size:.94rem; padding:.78em 1.1em; }
   }
 </style>

@@ -1,0 +1,96 @@
+---
+interface Props { slug: string }
+const {slug} = Astro.props;
+const range = (n: number) => Array.from({length: n}, (_, i) => i);
+const tau = 2 * Math.PI;
+const point = (x: number,y: number) => [x,y].map(n => +n.toFixed(2)).join(",");
+const polar = (i: number, n: number, r: number) => point(60 + r*Math.sin(tau*i/n),60 - r*Math.cos(tau*i/n));
+const ink = (n: number) => `color-mix(in srgb, currentColor ${n}%, var(--bg))`;
+
+// Cross-sections of the graph of Re(z²), in an isometric projection.
+function saddle(x: number, y: number) {
+  return point(60 + 32*x - 23*y, 59 + 13*x + 18*y - 32*(x*x - y*y));
+}
+const section = (y:number) => range(33).map(i => saddle(i/16-1,y));
+// A Latin square of basis elements. Each height occurs once per row and column.
+const square = range(25).map(i => {
+  const x = i%5, y = Math.floor(i/5);
+  return {x: 60+(x-y)*11.8, y: 30+(x+y)*6.6, value:(x+2*y)%5};
+});
+// Projection of F₂⁵. Each of the 32 vertices has five neighbours.
+const project = (v:number) => {
+  let x=60, y=60;
+  for (let j=0;j<5;j++) {
+    const sign = v & (2 ** j) ? 1 : -1;
+    x += sign * Math.sin(j*tau/5)*16;
+    y += sign * Math.cos(j*tau/5)*16;
+  }
+  return point(x,y);
+};
+---
+<svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
+  {slug==="haagerup-complex-grothendieck-disproof" && (
+    <g stroke-width=".82">
+      {range(24).map(i => {
+        const y=i/12-1;
+        const a=section(y), b=section(y+1/12);
+        return <g>
+          <polygon points={a.concat([...b].reverse()).join(" ")} fill="var(--bg)" />
+          <path d={a.map((p,j) => j%2===0 ? "M"+p+"L"+b[j] : "").join("")} opacity=".53"/>
+        </g>;
+      })}
+    </g>
+  )}
+  {slug==="total-coloring-delta-plus-four-lean4" && (
+    <g stroke-width="1.25">
+      {/* A total coloring of K₉. Edge ij has color i+j mod 9 and vertex i has color 2i. */}
+      {range(9).map(i => range(i).map(j =>
+        <path d={"M"+polar(i,9,51)+"L"+polar(j,9,51)} stroke={ink(26+9*((i+j)%9))} />
+      ))}
+      {range(9).map(i =>
+        <circle transform={`translate(${polar(i,9,51)})`} r="4.6" fill={ink(26+9*((2*i)%9))} stroke="var(--bg)" stroke-width="1.55" />
+      )}
+    </g>
+  )}
+  {slug==="rota-basis-conjecture-rank-5" && (
+    <g stroke-width=".8" stroke={ink(80)}>
+      {square.map(({x,y,value}) => {
+        const h = 4+value*4.2;
+        return <g transform={`translate(${x} ${y})`}>
+          <path d={`M-10.5 0l10.5 6 10.5 -6v-${h}l-10.5 -6 -10.5 6Z`} fill="var(--bg)" />
+          <path d={`M0 6v-${h}l10.5 -6v${h}Z`} fill={ink(17)} />
+          <path transform={`translate(0 -${h})`} d="M-10.5 0L0 -6 10.5 0 0 6Z" fill={ink(15+value*19)} />
+        </g>;
+      })}
+    </g>
+  )}
+  {slug==="fuglede-cyclic-groups-pnm-lean4" && (
+    <g>
+      {range(24).map(i =>
+        <g transform={`rotate(${i*15} 60 60)`} opacity={i%3===0?1:.52}>
+          <path d="M60 11Q97 45 60 80Q23 45 60 11Z" />
+          <path d="M60 5v4" stroke-width="2" />
+        </g>
+      )}
+    </g>
+  )}
+  {slug==="herzog-schonheim-five-primes" && (
+    <g stroke-width="1.05">
+      {range(4).map(j => range(4).map(i =>
+        <polygon points={range(3).map(k=>polar(i+j/4+4*k,12,52-j*9)).join(" ")} opacity={1-j*.2}/>
+      ))}
+      {range(12).map(i => <circle transform={`translate(${polar(i,12,52)})`} r="2" fill="currentColor" />)}
+    </g>
+  )}
+  {slug==="marton-pfr-exponent-below-5" && (
+    <g>
+      {range(32).map(v => range(5).map(j => !(v & (2 ** j)) &&
+        <path d={"M"+project(v)+"L"+project(v | (2 ** j))} opacity={(v & 1) ? .42 : .84} />
+      ))}
+      {range(32).map(v => <circle transform={`translate(${project(v)})`} r="2.2" fill="var(--bg)" />)}
+    </g>
+  )}
+</svg>
+<style>
+  svg { display:block; width:100%; height:100%; color:var(--strong); pointer-events:none; }
+</style>

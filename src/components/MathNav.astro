@@ -1,0 +1,33 @@
+---
+import { collections } from "../lib/mathCollections";
+const { active } = Astro.props as {active?: string};
+---
+<nav class="math-nav" aria-label="Mathematics">
+  <a href="/math/" aria-current={!active ? "page" : undefined}>Selected work</a>
+  {collections.map(({key,label,items,legacy}) => (
+    <a href={`/math/${key}/`} aria-current={key===active ? "page" : undefined} id={!active ? legacy : undefined}>
+      {label}<span class="num">{items.length}</span>
+    </a>
+  ))}
+</nav>
+{!active && (
+  <script is:inline>
+    // Keep links to sections of the former single-page index working.
+    function resolveMathBookmark() {
+      const link = document.getElementById(location.hash.slice(1));
+      if (link?.matches(".math-nav a[id]")) location.replace(link.href);
+    }
+    resolveMathBookmark();
+    window.addEventListener("hashchange", resolveMathBookmark);
+  </script>
+)}
+<style>
+  .math-nav { display:flex; flex-wrap:wrap; gap:0 clamp(20px,3vw,40px); border-bottom:1px solid var(--line); }
+  a { display:flex; align-items:baseline; gap:7px; padding:13px 0; margin-bottom:-1px; border-bottom:1px solid transparent; font-size:.99rem; font-weight:500; }
+  span { font-size:.78rem; color:var(--muted); font-weight:430; }
+  a:hover, a[aria-current] { color:var(--strong); border-color:currentColor; }
+  @media(max-width:820px) {
+    .math-nav { gap:3px 20px; border:0; }
+    a { font-size:.9rem; padding:7px 0; border-color:var(--line); }
+  }
+</style>

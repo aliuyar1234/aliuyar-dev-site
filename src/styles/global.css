@@ -242,3 +242,13 @@ main :is(.page-head, .group) { grid-template-columns:minmax(0,1fr); }
 .iso.engraving { --anatomy-mid:#bababa; --anatomy-lo:#838383; --anatomy-faint:#505050; --anatomy-top:#303030; --anatomy-weight:.8px; }
 :root[data-theme="light"] .iso.engraving { --anatomy-mid:#505050; --anatomy-lo:#787878; --anatomy-faint:#aaaaaa; --anatomy-top:#ffffff; }
 html { scroll-padding-top: 24px; }
+
+@media (max-width:560px) {
+  .paper-head .actions { font-size:.875rem; gap:10px clamp(10px,4vw,18px); }
+  .paper-head .actions .btn { font-size:.875rem; padding:.78em 1em; }
+  .paper-head .actions .link { padding-block:8px; }
+}
+@media (max-width:365px) {
+  .paper-head .actions { font-size:.82rem; gap:8px 10px; }
+  .paper-head .actions .btn { font-size:.82rem; padding:.72em .85em; }
+}

@@ -3,7 +3,7 @@ interface Props { text: string; label: string }
 const { text, label } = Astro.props;
 ---
 
-<button class="copy small" type="button" data-copy={text} data-label={label}>{label}</button>
+<button class="copy small" type="button" aria-live="polite" data-copy={text} data-label={label}>{label}</button>
 
 <script>
   for (const button of document.querySelectorAll<HTMLButtonElement>("button[data-copy]")) {
@@ -12,7 +12,18 @@ const { text, label } = Astro.props;
         await navigator.clipboard.writeText(button.dataset.copy ?? "");
         button.textContent = "Copied";
       } catch {
-        button.textContent = "Select and copy";
+        const text = button.dataset.copy ?? "";
+        const field = document.createElement("textarea");
+        field.readOnly = true;
+        field.value = text;
+        field.setAttribute("aria-label", button.dataset.label ?? "Citation");
+        field.rows = 7;
+        field.style.cssText = "width:100%;flex-basis:100%;font-size:14px";
+        button.after(field);
+        field.focus();
+        field.select();
+        field.addEventListener("blur", () => field.remove(), {once:true});
+        button.textContent = "Copy selection";
       }
       setTimeout(() => (button.textContent = button.dataset.label ?? ""), 1800);
     });

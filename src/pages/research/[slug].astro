@@ -61,9 +61,10 @@ const jsonLd = {
       <h1 class="paper-title">{paper.title}</h1>
       <p class="lede">{paper.contribution}</p>
       <div class="actions">
-        <a class="btn" href={paper.pdfUrl}>Read the paper (PDF)</a>
-        {fig && <a class="link" href="#figure">Interactive figure</a>}
-        {paper.codeUrl && <a class="link" href={paper.codeUrl}>Source code</a>}
+        <a class="btn" href={paper.pdfUrl}>Paper PDF</a>
+        {fig && <a class="link" href="#figure">Figure</a>}
+        {paper.codeUrl && <a class="link" href={paper.codeUrl}>Source</a>}
+        <a class="link" href="#cite">Cite</a>
       </div>
       <dl class="facts small">
         <div><dt>Published</dt><dd>{formatDate(paper.date)}</dd></div>
@@ -90,7 +91,7 @@ const jsonLd = {
           <h2 class="label">Why it matters</h2>
           <p>{paper.whyItMatters}</p>
         </section>
-        <section>
+        <section id="cite">
           <div class="cite-head">
             <h2 class="label">Cite</h2>
             <CopyButton text={bib} label="Copy BibTeX" />
@@ -172,7 +173,7 @@ const jsonLd = {
   .label { font-size: 0.9375rem; font-weight: 560; color: var(--strong); letter-spacing: 0; }
   .abstract { display: grid; gap: 1em; font-size: 1.125rem; line-height: 1.7; }
   .abstract ul { display: grid; gap: 0.5em; padding-left: 1.2em; list-style: disc; }
-  .cite-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  .cite-head { flex-wrap:wrap; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
   .bib {
     margin: 0; padding: 18px 20px; white-space: pre-wrap; overflow-wrap: anywhere;
     background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
@@ -188,7 +189,7 @@ const jsonLd = {
 
   @media (max-width: 960px) {
     .paper-grid { grid-template-columns: minmax(0, 1fr); }
-    .sheet { position: static; order: -1; }
+    .sheet { position: static; }
   }
   @media (max-width: 860px) { .related ul { grid-template-columns: minmax(0, 1fr); } }
 </style>
