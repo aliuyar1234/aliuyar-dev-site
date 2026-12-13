@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Instrument from "../components/Instrument.astro";
 import Hero from "../components/Hero.astro";
 import Threads from "../components/bits/Threads";
 import { SITE, formatDate } from "../lib/site";
@@ -13,13 +14,13 @@ const research = [
   {
     paper: paperBySlug("language-neutral-or-language-specific"),
     title: "Language and the brain",
-    finding: "In a study of 94 listeners, the signal shared across English, French and Chinese was a better predictor of activity in semantic brain regions than the language-specific signal.",
+    finding: "For 94 people listening to Le Petit Prince, the signal shared across translations predicted activity in semantic brain regions better than the language-specific signal.",
     extra: { title: "Figure", url: "/research/#translation" },
   },
   {
     paper: paperBySlug("criterion-fidelity-in-llm-judges"),
     title: "LLM judges",
-    finding: `Llama 3.1 8B chose the right answer in ${count.base} of ${N} cases. When I varied the scoring rule four ways, it got every version right in ${count.gcf} cases.`,
+    finding: `Llama 3.1 8B chose the right answer in ${count.base} of ${N} cases. It passed all four versions of the scoring rule in ${count.gcf} cases.`,
   },
   {
     paper: paperBySlug("selective-revocation-and-replay"),
@@ -99,6 +100,7 @@ const profile = {
         <ol>
           {entries.map(item => (
             <li class="work">
+              {path === "research" && <div class="drawing"><Instrument slug={item.paper.slug} /></div>}
               <h3><a href={`/${path}/${item.paper.slug}/`}>{item.title}</a></h3>
               <p>{item.finding}</p>
               <div class="sources small">
@@ -142,6 +144,10 @@ const profile = {
   li { border-top:1px solid var(--line); }
   .work, .essay { padding-block:22px; }
   .work { position:relative; display:grid; grid-template-columns:22% 1fr 17%; gap:3%; align-items:baseline; }
+  .drawing { width:100%; height:96px; filter:grayscale(1); transition:filter .25s; }
+  .work:hover .drawing { filter:none; }
+  .work:has(.drawing) { grid-template-columns:10% 18% 1fr 16%; gap:2.5%; align-items:center; padding-block:14px; }
+  .drawing :global(.iso.engraving) { --anatomy-weight:.56px; }
   .work h3 a::after { content:""; position:absolute; inset:0; }
   .work p { font-size:1rem; line-height:1.55; text-wrap:pretty; }
   .sources { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px 17px; }
@@ -149,6 +155,11 @@ const profile = {
 
   h3 a:hover, .essay:hover h3 { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em; }
   .note { margin-top:20px; color:var(--muted); }
+  @media(max-width:980px) {
+    .work:has(.drawing) { grid-template-columns:16% 1fr; gap:8px 26px; padding-block:22px; }
+    .drawing { grid-row:1/4; height:auto; aspect-ratio:1; }
+    .work:has(.drawing) .sources, .work:has(.drawing) p { grid-column:2; grid-row:auto; justify-content:flex-start; }
+  }
   @media(max-width:860px) {
     .work { grid-template-columns:1fr auto; gap:10px 24px; }
     .work p { grid-column:1/-1; }
@@ -157,6 +168,10 @@ const profile = {
   @media(max-width:630px) {
     header { margin-bottom:15px; }
     .work { grid-template-columns:1fr; gap:9px; }
+    .work:has(.drawing) { grid-template-columns:minmax(0,1fr) 76px; gap:9px 16px; }
+    .drawing { grid-column:2; grid-row:1/3; align-self:start; }
+    .work:has(.drawing) .sources { grid-column:1/-1; }
+    .work:has(.drawing) p { grid-column:1; }
     .sources { grid-area:auto; justify-content:flex-start; margin-top:3px; }
 
     .work p { font-size:.96rem; }

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Renders the 1200x630 Open Graph images into public/og/ with headless Chrome.
 // Run after content or figure changes: npm run og
+import { lines } from "../src/lib/thread-lines.mjs";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -45,7 +46,7 @@ async function figureSvg(slug) {
   return "";
 }
 
-function page({ kicker, title, foot, figure, size }) {
+function page({ kicker, title, foot, figure, size, out }) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Mona;src:url(${FONT}) format("woff2");font-weight:200 900;font-stretch:75% 125%}
 ${ISO_CSS}
@@ -59,7 +60,16 @@ h1{color:#ededed;font-size:${size}px;line-height:1.04;font-weight:620;font-stret
 .foot{font-size:24px}
 .fig{display:grid;place-items:center;margin:-40px -48px -40px 0}
 .fig .plate{width:520px}.fig .plate>svg{width:100%;height:auto}
-</style></head><body class="iso"><div class="text"><div class="mark">Ali Uyar</div><div><p class="kicker">${esc(kicker)}</p><h1>${esc(title)}</h1></div><p class="foot">${esc(foot)}</p></div>${figure ? `<div class="fig">${figure}</div>` : ""}</body></html>`;
+${out === "default.png" ? `
+body { position:relative }
+.text { position:relative; z-index:1; justify-content:flex-end; align-items:flex-start }
+.mark { font-size:42px; letter-spacing:-.03em; position:absolute; top:0 }
+.kicker { margin-bottom:16px; }
+h1 { font-size:62px; line-height:1.08; font-weight:550; letter-spacing:-.035em; max-width:790px; font-stretch:104%; text-wrap:balance; }
+.foot { margin-top:42px; }
+svg { position:absolute; top:-28px; left:0; width:100%; height:440px; color:#ededed; mask-image:radial-gradient(ellipse 75% 100% at 15% 100%,transparent 42%,black 92%) }
+` : ""}
+</style></head><body class="iso">${out === "default.png" ? lines : ""}<div class="text"><div class="mark">Ali Uyar</div><div><p class="kicker">${esc(kicker)}</p><h1>${esc(title)}</h1></div><p class="foot">${esc(foot)}</p></div>${figure ? `<div class="fig">${figure}</div>` : ""}</body></html>`;
 }
 
 const fit = (title, figure) => {
@@ -69,8 +79,7 @@ const fit = (title, figure) => {
 };
 
 const jobs = [];
-const flagship = await figureSvg("language-neutral-or-language-specific");
-jobs.push({ out: "default.png", kicker: "Principal AI Engineer, Vienna", title: "Research on AI alignment, security and evaluation.", foot: "aliuyar.dev", figure: flagship });
+jobs.push({ out: "default.png", kicker: "Principal AI Engineer, Vienna", title: "AI research and formal mathematics", foot: "aliuyar.dev", figure: "" });
 jobs.push({ out: "research.png", kicker: "Research", title: "Papers on AI evaluation, alignment, security and interpretability.", foot: "aliuyar.dev/research", figure: "" });
 for (const p of research) {
   const figure = await figureSvg(FOLDERS[p.slug] ?? p.slug);
@@ -137,7 +146,7 @@ const onlyMath = process.argv.includes("--math-only");
 const onlyHeroMath = process.argv.includes("--math-hero");
 const slugArg = process.argv.find((a) => a.startsWith("--slug="))?.slice("--slug=".length);
 const activeJobs = slugArg
-  ? jobs.filter((j) => j.out.endsWith(`/${slugArg}.png`))
+  ? jobs.filter((j) => j.out === `${slugArg}.png` || j.out.endsWith(`/${slugArg}.png`))
   : onlyHeroMath
     ? jobs.filter((j) => j.out === "math.png" || j.out === "math/haagerup-complex-grothendieck-disproof.png" || j.out === "math/edge-folkman-652.png")
     : onlyMath

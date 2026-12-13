@@ -1,0 +1,30 @@
+---
+import { render as balance } from "../figures/criterion-fidelity/art.mjs";
+import { render as cabinet } from "../figures/selective-revocation/art.mjs";
+import { render as jig } from "../figures/certipatch/art.mjs";
+import { render as slices } from "../figures/language-neutral-or-language-specific/art.mjs";
+import "../figures/criterion-fidelity/figure.css";
+import "../figures/selective-revocation/figure.css";
+import "../figures/certipatch/figure.css";
+import "../figures/language-neutral-or-language-specific/figure.css";
+import { plateSvg } from "../lib/plate.mjs";
+import { figureFor, paperBySlug } from "../lib/papers";
+
+const { slug } = Astro.props as { slug:string };
+const illustrations = {
+  "criterion-fidelity": balance,
+  "selective-revocation": cabinet,
+  certipatch: jig,
+  "language-neutral-or-language-specific": slices,
+};
+const folder = figureFor(paperBySlug(slug));
+const draw = folder && illustrations[folder as keyof typeof illustrations];
+if (!draw) throw Error(`Missing drawing for ${slug}`);
+const svg = plateSvg(draw().html);
+if (!svg) throw Error(`Empty illustration for ${slug}`);
+---
+<div class={`iso engraving fig-${folder}`} aria-hidden="true" inert set:html={svg} />
+<style>
+  .engraving { pointer-events:none; height:100%; }
+  .engraving :global(.iso-svg) { height:100%; }
+</style>

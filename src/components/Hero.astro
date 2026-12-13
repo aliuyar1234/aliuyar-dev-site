@@ -1,13 +1,17 @@
 ---
+import { lines } from "../lib/thread-lines.mjs";
 import { SITE } from "../lib/site";
 ---
 
 <section class="hero">
-  <div class="hero-field" aria-hidden="true"><slot name="field" /></div>
+  <div class="hero-field" aria-hidden="true">
+    <div class="fallback" set:html={lines} />
+    <slot name="field" />
+  </div>
   <div class="wrap hero-copy">
     <h1>I’m Ali, a principal AI engineer in Vienna. <span>I work on the evaluation, alignment, security and interpretability of AI systems.</span></h1>
     <p class="lede">
-      I also work on open problems in mathematics and formalize proofs in Lean.
+      I also work on open problems in mathematics. I use Lean to check my proofs in graph theory and analysis.
     </p>
     <div class="actions">
       <a class="btn" href="/research/">Read the research</a>
@@ -36,6 +40,9 @@ import { SITE } from "../lib/site";
       radial-gradient(ellipse 75% 69% at 13% 93%, transparent 76%, black 105%);
     mask-composite:intersect;
   }
+  .fallback { position:absolute; inset:0; color:var(--strong); transition:opacity .55s; }
+  .fallback :global(svg) { width:100%; height:100%; }
+  :global(.hero-field:has([data-rendered])) .fallback { opacity:0; }
   .hero-copy { display: grid; gap: 24px; }
   .hero-copy h1 {
     max-width: 35ch;
@@ -45,7 +52,7 @@ import { SITE } from "../lib/site";
     line-height: 1.22;
     letter-spacing: -0.03em; text-wrap:pretty;
   }
-  .lede { text-wrap:balance; max-width: 52ch; font-size: clamp(1.05rem, 1rem + 0.2vw, 1.15rem); }
+  .lede { text-wrap:balance; max-width: 62ch; font-size: clamp(1.05rem, 1rem + 0.2vw, 1.15rem); }
   .actions { margin-top: 6px; font-size:1rem; }
   @media(min-width:1000px) {
     h1 span { display:block; text-wrap:balance; }

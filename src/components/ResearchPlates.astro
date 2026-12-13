@@ -1,29 +1,12 @@
 ---
-import { render as balance } from "../figures/criterion-fidelity/art.mjs";
-import { render as cabinet } from "../figures/selective-revocation/art.mjs";
-import { render as jig } from "../figures/certipatch/art.mjs";
-import "../figures/criterion-fidelity/figure.css";
-import "../figures/selective-revocation/figure.css";
-import "../figures/certipatch/figure.css";
-import { plateSvg } from "../lib/plate.mjs";
-import { figureFor, paperBySlug } from "../lib/papers";
-
+import Instrument from "./Instrument.astro";
 import { researchQuestions } from "../lib/highlights";
-const illustrations = { "criterion-fidelity": balance, "selective-revocation": cabinet, certipatch: jig };
-const plates = researchQuestions.map(({slug,title}) => {
-  const folder = figureFor(paperBySlug(slug));
-  const draw = folder && illustrations[folder as keyof typeof illustrations];
-  if (!draw) throw Error(`Missing drawing for ${slug}`);
-  const svg = plateSvg(draw().html);
-  if (!svg) throw Error(`Empty illustration for ${slug}`);
-  return { slug, title, folder, svg };
-});
 ---
 <ol aria-label="Selected studies with interactive figures">
-  {plates.map(({slug, folder, title, svg}) => (
+  {researchQuestions.map(({slug, title}) => (
     <li>
       <a href={`/research/${slug}/`}>
-        <div class={`iso engraving fig-${folder}`} aria-hidden="true" inert set:html={svg} />
+        <div class="drawing"><Instrument slug={slug} /></div>
         <span class="h3">{title}</span>
       </a>
     </li>
@@ -32,14 +15,13 @@ const plates = researchQuestions.map(({slug,title}) => {
 <style>
   ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5%; margin-top:14px; }
   a { display:grid; gap:18px; }
-  .engraving { pointer-events:none; height:clamp(170px,19vw,252px); }
-  .engraving :global(.iso-svg) { height:100%; }
+  .drawing { pointer-events:none; height:clamp(170px,19vw,252px); }
   .h3 { font-size:clamp(1.3rem,2vw,1.63rem); text-wrap:balance; }
   a:hover .h3 { color:var(--accent); }
   @media(max-width:740px) {
     ol { grid-template-columns:1fr; gap:18px; }
     a { grid-template-columns:29% 1fr; align-items:center; }
-    .engraving { height:auto; }
+    .drawing { height:auto; }
     .h3 { font-size:clamp(1.18rem,4.7vw,1.55rem); }
   }
 </style>

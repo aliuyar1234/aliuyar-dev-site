@@ -298,6 +298,7 @@ const start = (container: HTMLDivElement, canvas: HTMLCanvasElement, read: () =>
     if (!shown) {
       shown = true;
       canvas.style.opacity = '1';
+      canvas.dataset.rendered = 'true';
     }
   };
 
@@ -385,6 +386,7 @@ const start = (container: HTMLDivElement, canvas: HTMLCanvasElement, read: () =>
       if (!raf) render();
     },
     stop: () => {
+      delete canvas.dataset.rendered;
       alive = false;
       cancelAnimationFrame(raf);
       theme.disconnect();
