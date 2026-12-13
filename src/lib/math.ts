@@ -50,7 +50,9 @@ export interface MathPaper {
   tags: string[];
   credits?: string;
   statusNote?: string;
-  /** false when a Lean file exists but no successful build is on record */
+  /** Scope of the verification, including any external proof steps. */
+  verificationScope?: string;
+  /** True for a checked Lean result within the stated scope. False may still include checked lemmas. */
   leanChecked?: boolean;
 }
 
@@ -154,34 +156,26 @@ export const formalizationPapers = mathPapers.filter(
 export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug === slug);
 
 export const FLAGSHIP_LEAN_SLUGS = [
-  "herzog-schonheim-five-primes",
-  "chromatic-number-r3-at-least-10",
-  "rota-basis-conjecture-rank-5",
-  "erdos-szekeres-es7-72",
-  "fourier-entropy-influence-product-spaces",
-  "total-coloring-delta-plus-four-lean4",
   "haagerup-complex-grothendieck-disproof",
+  "total-coloring-delta-plus-four-lean4",
+  "rota-basis-conjecture-rank-5",
   "fuglede-cyclic-groups-pnm-lean4",
-  "covering-systems-minimum-modulus-13224",
+  "herzog-schonheim-five-primes",
   "marton-pfr-exponent-below-5",
-  "erdos-minimum-overlap-bound",
 ];
 
 export const LEAD_ORIGINAL_SLUGS = [
   ...FLAGSHIP_LEAN_SLUGS,
+  "erdos-szekeres-es7-72",
+  "spencer-discrepancy-2833771",
+  "chromatic-number-r3-at-least-10",
+  "fourier-entropy-influence-product-spaces",
   "hadamard-maximal-determinant-order-23",
-  "lieb-thirring-3d-constant-113",
-  "total-coloring-delta-plus-three-large-degree",
-  "hadwiger-k7-minor-free-7-colorable",
-  "edge-folkman-652",
-  "tuza-conjecture-below-27-10",
-  "vizing-conjecture-domination-product",
-  "dudeney-no-three-in-line-156308",
-  "ambidextrous-moving-sofa-1652",
-  "hadwiger-illumination-dimensions-4-to-8",
+  "covering-systems-minimum-modulus-13224",
   "ryser-conjecture-intersecting",
-  "fractional-chromatic-triangle-free-deg4",
-  "caccetta-haggkvist-all-orders",
+  "lieb-thirring-3d-constant-113",
+  "ambidextrous-moving-sofa-1652",
+  "dudeney-no-three-in-line-156308",
 ];
 
 export const LEAD_FORMALIZATION_SLUGS = [
@@ -259,25 +253,8 @@ export function scopeLabel(p: MathPaper): string {
   return "Lean 4";
 }
 
-/** Normalized 4-tier verification class for scannable index views. */
 export function verificationTier(p: MathPaper): string {
-  if (p.slug === "chromatic-number-r3-at-least-10") return "Theorem A · Lean 4.35.0 end-to-end";
-  if (p.slug === "hadamard-maximal-determinant-order-23") return p.verificationBadge;
-  if (p.kind !== "original") return scopeLabel(p);
-  if (p.leanLines > 0) {
-    if (
-      p.leanChecked !== false &&
-      !/exact|certificate|partial|reduction|computation|recount|exhaustive|refinement|parametric|explicit|base/i.test(
-        p.verificationBadge,
-      )
-    ) {
-      return "Lean 4 · end-to-end";
-    }
-    return "Lean 4 + exact certificate";
-  }
-  if (p.slug === "total-coloring-delta-plus-three-large-degree") return p.verificationBadge;
-  if (/written|paper/i.test(p.verificationBadge)) return "Exact certificate + written proof";
-  return "Exact certificate";
+  return p.verificationScope ?? scopeLabel(p);
 }
 
 /** Concise 1–2 sentence index summary (keeps full finding & abstract on each paper page). */

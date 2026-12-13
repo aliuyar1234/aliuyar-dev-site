@@ -17,11 +17,8 @@ const essays = ["the-demo-is-not-the-product", "quiet-question-of-personhood", "
 const judgePaper = paperBySlug("criterion-fidelity-in-llm-judges");
 const replayPaper = paperBySlug("selective-revocation-and-replay");
 const haagerupPaper = mathPaperBySlug("haagerup-complex-grothendieck-disproof");
-const coveringPaper = mathPaperBySlug("covering-systems-minimum-modulus-13224");
-const martonPaper = mathPaperBySlug("marton-pfr-exponent-below-5");
-const overlapPaper = mathPaperBySlug("erdos-minimum-overlap-bound");
-const folkmanPaper = mathPaperBySlug("edge-folkman-652");
-const ryserPaper = mathPaperBySlug("ryser-conjecture-intersecting");
+const coloringPaper = mathPaperBySlug("total-coloring-delta-plus-four-lean4");
+const rotaPaper = mathPaperBySlug("rota-basis-conjecture-rank-5");
 const mengerPaper = mathPaperBySlug("aharoni-berger-infinite-menger-lean4");
 const gromovPaper = mathPaperBySlug("gromov-polynomial-growth-lean4");
 const guthKatzPaper = mathPaperBySlug("guth-katz-distinct-distances-lean4");
@@ -142,7 +139,7 @@ const profile = {
       </li>
       <li class="hl-row">
         <span class="hl-lead num">K<sub>G</sub><sup>ℂ</sup> &le; 1.40457 &lt; &gamma;<sup>&dagger;&minus;1</sup></span>
-        <span class="hl-mid">AI-assisted proof in Lean&nbsp;4.34.0 refutes Haagerup's 1987 conjecture (1.4045759); exact certificates narrow K<sub>G</sub><sup>ℂ</sup> from 1.404899 (HJM 2026) to 1.4045024</span>
+        <span class="hl-mid">A Lean&nbsp;4 proof refutes Haagerup’s 1987 conjecture on the complex Grothendieck constant.</span>
         <span class="hl-links small">
           {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>paper</a>}
           <a class="link" href="/math/">math archive</a>
@@ -198,45 +195,30 @@ const profile = {
     <header class="flag-head">
       <h2 class="h2" id="formal-math">When the verifier is a proof kernel</h2>
       <p class="lede">
-        The same verification discipline applied to mathematics: AI-assisted search and formalization pipelines graded
-        by Lean&nbsp;4.34.0 and its external kernel checker (<code>leanchecker</code>, standard axioms only), alongside
-        exact certificates and formalizations of published theorems.
+        Lean&nbsp;4.34.0 and 4.35.0 check the proofs below against their formal statements.
+        The original preprints are AI-assisted and await independent human peer review.
       </p>
     </header>
     <div class="flag-body">
       <ol class="flag-qs">
         <li class="flag-text">
-          <p class="flag-q"><span class="pn num">1</span><span>Can AI-assisted search and Lean&nbsp;4 improve open bounds?</span></p>
+          <p class="flag-q"><span class="pn num">1</span><span>Three original theorems</span></p>
           <p>
-            A kernel-checked Lean&nbsp;4.34.0 proof refutes Haagerup's 1987 complex Grothendieck conjecture
-            (K<sub>G</sub><sup>ℂ</sup> &le; 1.40457 &lt; &gamma;<sup>&dagger;&minus;1</sup>), while exact certificates
-            narrow the two-sided enclosure to 1.40095 &lt; K<sub>G</sub><sup>ℂ</sup> &lt; 1.4045024. Further Lean&nbsp;4
-            proofs tighten Erdős's covering-system minimum modulus to m &le; 13,224 (zero Mathlib; improving
-            Dai–Li–Li–Yi's 13,999 theorem and 13,278 remark), push Marton/PFR below 5, certify Erdős's minimum overlap
-            at &mu; &ge; 0.380635, and give the first machine-checked edge Folkman bound below the published 786
-            (F<sub>e</sub>(3,3;4) &le; 652, independently built from source on Erdős Problem a Day #582; Dhir preprint
-            483).
+            A strict upper bound for the complex Grothendieck constant refutes Haagerup’s conjecture.
+            Every finite simple graph admits a total coloring with Δ + 4 colors.
+            In a rank-five matroid, any five bases can be reordered so every column is a basis.
           </p>
           <p class="inline-links small">
             {haagerupPaper && <a class="link" href={`/math/${haagerupPaper.slug}/`}>Haagerup disproof</a>}
-            {coveringPaper && <a class="link" href={`/math/${coveringPaper.slug}/`}>Covering 13,224</a>}
-            {martonPaper && <a class="link" href={`/math/${martonPaper.slug}/`}>Marton &lt; 5</a>}
-            {overlapPaper && <a class="link" href={`/math/${overlapPaper.slug}/`}>Minimum overlap</a>}
-            {folkmanPaper && <a class="link" href={`/math/${folkmanPaper.slug}/`}>Folkman 652</a>}
-            {ryserPaper && <a class="link" href={`/math/${ryserPaper.slug}/`}>Ryser r = 6</a>}
+            {coloringPaper && <a class="link" href={`/math/${coloringPaper.slug}/`}>Total coloring Δ + 4</a>}
+            {rotaPaper && <a class="link" href={`/math/${rotaPaper.slug}/`}>Rota in rank five</a>}
             <a class="link" href="/math/#method">Method</a>
           </p>
         </li>
 
         <li class="flag-text">
-          <p class="flag-q"><span class="pn num">2</span><span>What published theorems have been formalized against external statements?</span></p>
-          <p>
-            Direct Lean&nbsp;4 proofs of published theorems, including Aharoni and Berger's infinite Menger theorem
-            (<i>Inventiones Mathematicae</i>, 2009), Gromov's polynomial growth theorem, and the Guth-Katz distinct
-            distances bound (<i>Annals of Mathematics</i>, 2015), checked against external
-            <code>FormalConjectures</code> statements via independent Lean CI (Left to Solve). Every proof uses only
-            Lean's three standard axioms, with external code contributions credited per entry.
-          </p>
+          <p class="flag-q"><span class="pn num">2</span><span>Formalizations of published theorems</span></p>
+          <p>Left to Solve checks these Lean proofs against externally supplied theorem statements.</p>
           <p class="inline-links small">
             {mengerPaper && <a class="link" href={`/math/${mengerPaper.slug}/`}>Aharoni-Berger</a>}
             {gromovPaper && <a class="link" href={`/math/${gromovPaper.slug}/`}>Gromov</a>}

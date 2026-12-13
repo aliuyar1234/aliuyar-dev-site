@@ -26,7 +26,7 @@ import {
 
 const title = "Mathematics and Lean 4 Verification | Ali Uyar";
 const description =
-  "Machine-checked Lean 4 results on open problems (total coloring with Δ + 4 colors, Haagerup's 1987 complex Grothendieck conjecture, Fuglede’s conjecture for cyclic groups, Erdős covering systems m ≤ 13,224 without Mathlib, Marton/PFR < 5, and Erdős minimum overlap), alongside formalizations of published theorems and exact certificates.";
+  "Six theorems in Lean 4.34.0 and 4.35.0 on Haagerup’s conjecture, total coloring, Rota in rank five, Fuglede, Herzog–Schönheim and Marton/PFR.";
 
 const covering13224Lean = `theorem CoveringSystems.erdos_minimum_modulus_le_13224
     (S : List (Nat × Int))
@@ -57,8 +57,7 @@ const leadTableMeta: Record<
   "chromatic-number-r3-at-least-10": {
     result: "Theorem A · m₁(ℝ³) ≤ 0.1241 and χₘ(ℝ³) ≥ 9",
     prior: "m₁(ℝ³) ≤ 0.1532996 (DeCorte, de Oliveira Filho and Vallentin)",
-    summary:
-      "Lean verifies the density bound and rules out eight measurable colors. Theorem B gives ten for measurable and ordinary colorings by a separate written argument with exact Python checks of finite cases. Theorem B is outside Lean. Human peer review is pending.",
+    summary: "<strong>Theorem A.</strong> The Lean 4.35.0 kernel verifies m₁(ℝ³) ≤ 0.1241 and χₘ(ℝ³) ≥ 9. <strong>Theorem B.</strong> A written proof gives χₘ(ℝ³) ≥ 10 and, by the <a class='link' href='https://arxiv.org/abs/2610.18907'>KKV transfer theorem (arXiv:2610.18907)</a>, χ(ℝ³) ≥ 10. Exact Python checks cover the finite cases. Theorem B is outside Lean.",
   },
   "hadamard-maximal-determinant-order-23": {
     result: "g(23) = 2²² × 662,671,875",
@@ -86,13 +85,13 @@ const leadTableMeta: Record<
   },
   "total-coloring-delta-plus-four-lean4": {
     result: "χ″(G) ≤ χ′(G) + 3 ≤ Δ(G) + 4",
-    prior: "Δ + 10<sup>26</sup> for sufficiently large Δ (Molloy and Reed, 1998)",
+    prior: "For sufficiently large Δ, Molloy–Reed (1998) gave Δ + 10<sup>26</sup> and <a class='link' href='https://doi.org/10.5281/zenodo.25016115'>Peng–Wu</a> gave χ′ + 3.",
     summary:
-      "Every finite simple graph can be totally colored with Δ + 4 colors while keeping any proper vertex coloring from that palette. Lean 4.35.0 checks the proof for every degree.",
+      "Every finite simple graph can be totally colored with Δ + 4 colors while keeping any proper vertex coloring from that palette. Lean 4.35.0 checks the proof for every degree. A <a class='link' href='/math/total-coloring-delta-plus-three-large-degree/'>written companion proof</a> gives Δ + 3 for sufficiently large Δ.",
   },
   "total-coloring-delta-plus-three-large-degree": {
     result: "χ″(G) ≤ Δ(G) + 3 for Δ(G) ≥ 2<sup>10<sup>12</sup></sup>",
-    prior: "Δ + 4 for all degrees in the <a class='link' href='/math/total-coloring-delta-plus-four-lean4/'>companion paper</a>",
+    prior: "<a class='link' href='https://doi.org/10.5281/zenodo.25076821'>Peng–Wu</a> gave Δ + 3 for sufficiently large Δ on 11 December 2026.",
     summary:
       "Choosing the edge coloring makes the conflicts form disjoint paths. Two extra colors repair them. This proof has no Lean formalization and awaits independent human review.",
   },
@@ -104,15 +103,14 @@ const leadTableMeta: Record<
   },
   "fuglede-cyclic-groups-pnm-lean4": {
     result: "Spectral ⇔ tile for p<sup>n</sup>m with square-free m coprime to p",
-    prior: "Square-free orders (Tan and Zhang, 2026)",
+    prior: "Square-free orders (<a class='link' href='https://arxiv.org/abs/2610.02218'>Tan–Zhang, arXiv:2610.02218</a>)",
     summary:
       "Extends the equivalence to one arbitrary prime power and constructs a tiling complement from the spectrum. With two repeated primes, every tile is spectral and the converse holds under explicit prime bounds.",
   },
   "covering-systems-minimum-modulus-13224": {
     result: "min modulus m &le; 13,224 (zero Mathlib)",
     prior: "10<sup>16</sup> (Hough, 2015); 615,999 (BBMST, 2022); 13,999 theorem / 13,278 remark (Dai–Li–Li–Yi, Nov. 2026)",
-    summary:
-      "Tightens the minimum-modulus bound for finite distinct covering systems of the integers to m &le; 13,224 in pure core Lean&nbsp;4 without Mathlib (12,392 modules across three compressed release archives; Lean statement and C++ boundary check reproduced on Erdős Problem a Day #2).",
+    summary: "EPAD #2 confirmed the exported Lean statement and reproduced the C++ boundary check. They did not rerun the 12,392-module Lean build. Submitted to the Journal of Automated Reasoning.",
     epadUrl: "https://erdosproblemaday.com/problem/2",
     epadLabel: "EPAD #2",
   },
@@ -131,7 +129,7 @@ const leadTableMeta: Record<
     epadLabel: "EPAD #36",
   },
   "rota-basis-conjecture-rank-5": {
-    result: "Five disjoint transversal bases in every rank-five matroid",
+    result: "Reorder any five bases so every column is a basis",
     prior: "Rank four and rank five with girth at least four (Kirchweger, Scheucher and Szeider, 2022)",
     summary:
       "Reorder each of five bases so that every column is also a basis. Lean 4.35.0 checks the full proof for arbitrary matroids, including repeated rows, parallel elements and all 19 main refutations.",
@@ -139,8 +137,7 @@ const leadTableMeta: Record<
   "hadwiger-k7-minor-free-7-colorable": {
     result: "χ(G) &le; 7 for graphs with no K<sub>7</sub> minor",
     prior: "Eight colors (Albar and Gonçalves)",
-    summary:
-      "The seven-color proof depends on the cited results, including Dvořák (arXiv:2609.13818v1). Two exact enumerations check all 471 rational inequalities. An independent AI referee audit returned SOUND. Human peer review is pending. Hadwiger’s six-color question remains open.",
+    summary: "The proof assumes Dvořák’s Theorems 2–4 (arXiv:2609.13818v1). Two exact enumerations check 471 rational inequalities. The six-color question remains open.",
   },
   "edge-folkman-652": {
     result: "F<sub>e</sub>(3,3;4) &le; 652 (zero Mathlib)",
@@ -151,16 +148,22 @@ const leadTableMeta: Record<
     epadLabel: "EPAD #582 ✓",
   },
   "tuza-conjecture-below-27-10": {
-    result: "&tau;(G) &le; 2.6999613 &nu;(G) &lt; 2.70 &nu;(G)",
+    result: "τ(G) ≤ 2.6999613 ν(G)",
     prior: "66/23 &approx; 2.8696 (Haxell, 1999); 81/29 &approx; 2.7931 (Hughes, Nov. 2026)",
   },
   "vizing-conjecture-domination-product": {
-    result: "&gamma;(G &#9633; H) &ge; 1397/2000 = 0.6985 &gamma;(G)&gamma;(H)",
+    result: "γ(G □ H) ≥ (1397/2000) γ(G)γ(H) = 0.6985 γ(G)γ(H)",
     prior: "1/2 (Clark & Suen, 2000); 2/3 (Aliabadi & Krop, 2026)",
   },
   "dudeney-no-three-in-line-156308": {
     result: "C<sub>98</sub> &ge; 276992615/177209344 = 1.5630813&hellip;",
-    prior: "3/2 (Hall–Jackson–Sudbery–Wild, 1975); 1.551630 unrefereed (FYS2026, Tao 98a, Dec. 8, 2026)",
+    prior: "Hall–Jackson–Sudbery–Wild (1975) gave 3/2. FYS2026 reported 1.551630 and Prellberg obtained 1.56010135.",
+    summary: "A sweep by nested ellipses gives the lower bound. On 12 December 2026, teorth/optimizationproblems merged <a class='link' href='https://github.com/teorth/optimizationproblems/pull/708'>PR #708</a>. The independent replay excluded the risk-enclosure and lifting proofs. Prellberg later proposed 1.56400215 in <a class='link' href='https://github.com/teorth/optimizationproblems/pull/747'>PR #747</a>.",
+  },
+  "spencer-discrepancy-2833771": {
+    result: "‖Ae‖∞ ≤ 2.833771√n for every n ≥ 1",
+    prior: "<a class='link' href='https://arxiv.org/abs/2609.34471'>Reis–Song (arXiv:2609.34471)</a> gave 2.9992√n + 4 and Iqbal gave 2.899√n uniformly. <a class='link' href='https://airr.science/papers/ARR-2026-7D8DD5VHJA9ZHR9F/'>Eriksson</a> (10 December 2026) reported 2.846√n uniformly and 2.7936√n asymptotically.",
+    summary: "For every square matrix with entries in [−1, 1], signs can be chosen for the columns so each row sum has magnitude at most 2.833771√n. Lean 4.34.0 checks this uniform bound in every positive dimension.",
   },
   "ambidextrous-moving-sofa-1652": {
     result: "C<sub>41b</sub> &le; 413/250 = 1.652 (Lean 4)",
@@ -209,19 +212,19 @@ const jsonLd = {
   <header class="wrap page-head">
     <h1 class="h1">Mathematics</h1>
     <p class="lede">
-      {flagshipOriginals.length} flagship results in Lean&nbsp;4, alongside further bounds, formalizations of published theorems, and
-      exact certificates. Every original paper ships a PDF, Zenodo DOI, and verification boundary.
+      Six theorems checked in Lean&nbsp;4.34.0 and 4.35.0 lead this collection of original papers and
+      formalizations of published work. Each entry describes what was checked.
     </p>
     <dl class="proof-strip" aria-label="Verification summary">
       <div>
-        <dt class="small muted">Flagship Lean 4 proofs</dt>
+        <dt class="small muted">Flagship theorems</dt>
         <dd class="strong num">{flagshipOriginals.length} in Lean 4</dd>
-        <p class="small muted">Standard axioms · leanchecker exit 0</p>
+        <p class="small muted">Lean 4.34.0 and 4.35.0</p>
       </div>
       <div>
-        <dt class="small muted">Zero-Mathlib core</dt>
-        <dd class="strong num">2 pure-core proofs</dd>
-        <p class="small muted">Covering m ≤ 13,224 &amp; Folkman ≤ 652</p>
+        <dt class="small muted">Selected results</dt>
+        <dd class="strong num">{secondaryLeadOriginals.length} papers</dd>
+        <p class="small muted">Lean proofs, written arguments and exact checks</p>
       </div>
       <div>
         <dt class="small muted">Published theorems</dt>
@@ -250,8 +253,7 @@ const jsonLd = {
     <div class="group-head">
       <h2 class="h2" id="results-h">{flagshipOriginals.length} flagship results</h2>
       <p class="muted">
-        Checked end-to-end in Lean&nbsp;4.34.0 or 4.35.0 with Lean's external kernel checker (<code>leanchecker</code> exit&nbsp;0;
-        axioms strictly <code>[propext, Classical.choice, Quot.sound]</code>, no <code>sorry</code>).{" "}
+        Lean checks each of these six theorems end to end. Separate numerical refinements are labeled below.{" "}
         <a class="link" href="#method">Method &amp; trust boundary</a>
       </p>
     </div>
@@ -311,32 +313,22 @@ const jsonLd = {
         <div>
           <dt class="muted">Provenance</dt>
           <dd>
-            Proofs and search certificates are constructed with AI-assisted optimization and formalization pipelines
-            designed and directed by the author, using the Lean kernel as a deterministic verifier. All original
-            preprints await independent journal peer review; public external checks on Erdős Problem a Day are linked
-            directly on #2, #36, and #582.
+            These original preprints are AI-assisted. Independent human peer review is pending.
           </dd>
         </div>
         <div>
-          <dt class="muted">Inside the kernel</dt>
-          <dd>
-            For Lean&nbsp;4 results, verification relies on the pinned Lean version, its external kernel checker
-            (<code>leanchecker</code>), the three standard axioms, and checking that each formal statement matches the
-            mathematical problem in the literature.
-          </dd>
+          <dt class="muted">Lean kernel</dt>
+          <dd>Lean checks a proof against its formal statement. Readers can compare that statement with the mathematical claim.</dd>
         </div>
         <div>
-          <dt class="muted">Outside the kernel</dt>
-          <dd>
-            Companion numerical tightenings (such as the Python/C++17/GMP enclosure on K<sub>G</sub><sup>ℂ</sup>) and
-            Farkas-certificate bounds are checked by standalone exact-arithmetic scripts, labeled explicitly per entry.
-          </dd>
+          <dt class="muted">Outside Lean</dt>
+          <dd>Standalone programs check the specified calculations using exact arithmetic. Written arguments, including reductions to those calculations, require separate review.</dd>
         </div>
       </dl>
     </aside>
 
     <div class="subhead" id="more-lead">
-      <h3 class="h3">Additional selected results</h3>
+      <h3 class="h3">Selected results</h3>
       <p class="small muted">Written proofs, Lean 4 proofs and exact certificates</p>
     </div>
 
@@ -538,6 +530,7 @@ const jsonLd = {
             <h3 class="row-title"><a href={`/math/${p.slug}/`}>{p.title}</a></h3>
             <p class="row-metric mono small">{p.metric}</p>
             <p>{briefSummary(p, 210)}</p>
+            {leadTableMeta[p.slug] && <p class="small muted" set:html={leadTableMeta[p.slug].prior} />}
           </div>
           <div class="row-meta small">
             <p class="row-links">

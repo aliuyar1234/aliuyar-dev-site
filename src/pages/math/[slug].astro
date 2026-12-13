@@ -235,6 +235,9 @@ const jsonLd = isOriginal
         {isHadamard23 && (
           <a class="link" href="https://github.com/aliuyar1234/verified-math-bounds/releases/tag/hadamard-23-v1">Candidate archive</a>
         )}
+        {paper.slug === "fuglede-cyclic-groups-pnm-lean4" && (
+          <a class="link" href="https://github.com/aliuyar1234/fuglede-cyclic-pnm-lean4">Standalone Lean 4.35.0 proof</a>
+        )}
         {epadReview && (
           <a class="link" href={epadReview.url} target="_blank" rel="noreferrer">{epadReview.label}</a>
         )}
@@ -242,17 +245,12 @@ const jsonLd = isOriginal
       </div>
 
       <p class={`status-line small ${status}`}>
-        {hasLean && paper.leanChecked !== false && !isThreeSpace ? (
-          <span class="badge">{isOriginal ? `${paper.verificationBadge} ✓` : "Machine-checked in Lean 4 ✓"}</span>
-        ) : isOriginal ? (
-          <span class="badge">{paper.verificationBadge}</span>
-        ) : null}
+        <span class="badge">{paper.verificationBadge}</span>
         <span class="muted">
           {status === "merged" && " Accepted and merged on Left to Solve."}
           {status === "partial" && " Partly merged on Left to Solve; the open pull requests are awaiting its checker."}
           {status === "submitted" && " Submitted to Left to Solve, awaiting its checker."}
           {(status === "partial" || status === "submitted") && ` Synced daily (${prStatus.asOf.slice(0, 10)}).`}
-          {status === "local" && paper.statusNote && ` ${paper.statusNote}`}
         </span>
       </p>
     </header>
@@ -481,32 +479,23 @@ theorem Track175.coloring_bound : 9 ≤ Track175.χₘ`}</code></pre>
           <p>{paper.setup}</p>
         </div>
         <div class="sheet-block">
-          <h2 class="label">{isThreeSpace ? "Lean 4 audit of Theorem A" : hasLean ? "Lean 4 audit" : isLargeDegreeColoring ? "Numerical and finite checks" : "Certificate audit"}</h2>
+          <h2 class="label">{isThreeSpace ? "Lean 4 audit of Theorem A" : paper.leanChecked === true ? "Lean 4 audit" : "Scope of checks"}</h2>
           <ul class="chips mono">
             {hasLean && <li>{paper.leanLines.toLocaleString("en-US")} lines</li>}
             {hasLean && paper.leanFiles ? <li>{paper.leanFiles.toLocaleString("en-US")} {paper.leanFiles === 1 ? "file" : "files"}</li> : null}
             {paper.prs && paper.prs.length > 0 ? <li>{paper.prs.length} PR{paper.prs.length === 1 ? "" : "s"}</li> : null}
-            {hasLean ? <li>no sorry</li> : <li>exact arithmetic</li>}
-            {hasLean ? <li>propext / choice / quot</li> : <li>standalone verifier</li>}
-            {hasLean && paper.leanChecked === false && <li>{isHadamard23 ? "four lemmas" : "hybrid / reduction"}</li>}
+            <li>{paper.verificationScope ?? paper.verificationBadge}</li>
           </ul>
-          <p class="muted">
-            {isThreeSpace
-              ? <>The <a class="link" href={sourceFiles + "/LEAN_STATUS.md"}>audit</a> covers 4,222 declarations. The external kernel checker replayed all 426 modules successfully.</>
-              : isHadamard23
-              ? "Lean 4.34.0 and leanchecker verified four algebraic implications. The enumeration and sign-column checks run separately in C++ and Python."
-              : hasLean && paper.leanChecked === false
-              ? "Lean 4 modules checked locally (zero sorry, standard axioms only); paired with exact external arithmetic certificates."
-              : hasLean
-                ? (status === "local"
-                    ? "Machine-checked in Lean 4 (zero sorry, standard axioms only)."
-                    : status === "merged"
-                      ? "Machine-checked in Lean 4 and merged on Left to Solve."
-                      : "Machine-checked in Lean 4; submitted to Left to Solve for CI verification.")
-                : isLargeDegreeColoring
-                  ? "The verifier checks selected inequalities and finite examples. The existence proof is analytical."
-                  : "Exact rational/integer certificates and standalone verifiers checked locally."}
-          </p>
+          {paper.statusNote && <p class="muted">{paper.statusNote}</p>}
+          {isThreeSpace && (
+            <p class="muted">The <a class="link" href={sourceFiles + "/LEAN_STATUS.md"}>audit</a> covers 4,222 declarations. The external checker replayed all 426 modules of Theorem A.</p>
+          )}
+          {isHadamard23 && (
+            <p class="muted">Lean 4.34.0 and leanchecker verified four algebraic implications. The enumeration and sign-column checks run separately in C++ and Python.</p>
+          )}
+          {isLargeDegreeColoring && (
+            <p class="muted">The verifier checks selected inequalities and finite examples. The existence proof is analytical.</p>
+          )}
         </div>
         {paper.methods?.length ? (
           <div class="sheet-block">
