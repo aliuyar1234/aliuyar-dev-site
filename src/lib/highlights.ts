@@ -1,5 +1,21 @@
 // Plain-language introductions. The full statements and scope stay on the paper pages.
 export const highlights: Record<string, {title:string; intro:string}> = {
+  "dyck-transpositions-cutoff": {
+    title: "Cutoff for random transpositions on Dyck paths",
+    intro: "Both total variation and relative entropy cut off at ½ n log n with window O(n log log n), proved end to end in Lean 4.",
+  },
+  "dyck-transpositions-exact-spectral-gap": {
+    title: "Exact spectral gap on Dyck paths",
+    intro: "The unit-rate transposition Laplacian on 2n-step Dyck paths has smallest positive eigenvalue exactly n for every n ≥ 2.",
+  },
+  "rooted-binary-tree-ordinary-decks": {
+    title: "Reconstructing rooted binary trees from decks",
+    intro: "An exact five-step formula determines the minimum deck size R(n) for every leaf count n, with limit points filling [2/3, 5/6].",
+  },
+  "wilf-inequality-beyond-three-multiplicities": {
+    title: "Wilf’s inequality beyond 3m",
+    intro: "Extends Eliahou’s c ≤ 3m theorem strictly into depth four: 3600 eL > 10801 m whenever the conductor exceeds 3m.",
+  },
   "erdos-szekeres-es7-72": {
     title: "Erdős–Szekeres for convex heptagons",
     intro: "Any 72 points in general position in the plane contain a convex heptagon.",

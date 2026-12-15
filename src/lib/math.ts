@@ -175,6 +175,10 @@ export const FLAGSHIP_LEAN_SLUGS = [
 
 export const LEAD_ORIGINAL_SLUGS = [
   ...FLAGSHIP_LEAN_SLUGS,
+  "dyck-transpositions-cutoff",
+  "dyck-transpositions-exact-spectral-gap",
+  "rooted-binary-tree-ordinary-decks",
+  "wilf-inequality-beyond-three-multiplicities",
   "erdos-szekeres-es7-72",
   "spencer-discrepancy-2833771",
   "chromatic-number-r3-at-least-10",
