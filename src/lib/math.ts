@@ -175,6 +175,8 @@ export const FLAGSHIP_LEAN_SLUGS = [
 
 export const LEAD_ORIGINAL_SLUGS = [
   ...FLAGSHIP_LEAN_SLUGS,
+  "erdos-617-balanced-colouring-cutoff-3200",
+  "erdos-szemeredi-three-sunflower-free-capacity",
   "dyck-transpositions-cutoff",
   "dyck-transpositions-exact-spectral-gap",
   "rooted-binary-tree-ordinary-decks",

@@ -1,5 +1,13 @@
 // Plain-language introductions. The full statements and scope stay on the paper pages.
 export const highlights: Record<string, {title:string; intro:string}> = {
+  "erdos-617-balanced-colouring-cutoff-3200": {
+    title: "Erdős–Gyárfás balanced colourings",
+    intro: "For every r ≥ 3,200, every r-colouring of the edges of a complete graph on r² + 1 vertices has r + 1 vertices missing a colour, proved end to end in Lean 4.",
+  },
+  "erdos-szemeredi-three-sunflower-free-capacity": {
+    title: "Three-sunflower-free capacity",
+    intro: "Weighted erasure patterns on a double chain raise the Erdős–Szemerédi capacity lower bound strictly above 1.57073277, proved self-contained in Lean 4.",
+  },
   "dyck-transpositions-cutoff": {
     title: "Cutoff for random transpositions on Dyck paths",
     intro: "Both total variation and relative entropy cut off at ½ n log n with window O(n log log n), proved end to end in Lean 4.",
