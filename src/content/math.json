@@ -3,7 +3,7 @@
     "totalPapers": 113,
     "originalPapers": 57,
     "formalizationPapers": 33,
-    "totalPrs": 217,
+    "totalPrs": 216,
     "mergedPrs": 207,
     "ltsLeanLines": 394050,
     "originalLeanLines": 5881185,
@@ -14,7 +14,7 @@
     "formalizationsRepoUrl": "https://github.com/aliuyar1234/lean4-landmark-formalizations",
     "openProblemPapers": 21,
     "notesPapers": 2,
-    "openPrs": 10,
+    "openPrs": 9,
     "compendiumDoi": "10.5281/zenodo.24765189",
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds"
   },
@@ -5963,14 +5963,7 @@
       "rootIds": [
         "arxiv-2103.08881"
       ],
-      "prs": [
-        {
-          "number": 184578,
-          "id": "[batch] 3 files: arxiv-1803.11168, arxiv-2510.24490, arxiv-2103.08881",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/184578",
-          "status": "open"
-        }
-      ],
+      "prs": [],
       "cluster": "52-dirac-rectangles",
       "pdfUrl": "/papers/math/dirac-rectangles-square-minimizer-lean4.pdf",
       "codeUrl": "https://github.com/lefttosolve2/open-math-agents/pull/184578",
@@ -5984,9 +5977,9 @@
       ],
       "credits": "Conjecture, variational formulation and one-dimensional eigenvalue equation: P. Briet and D. Krejčiřík (J. Math. Phys. 63 (2022) 013502, arXiv:2103.08881). Lean statement OMA.S_arxiv_2103_08881.main: formalized by GitHub user romechenko in Open Math Agents PR #128112 (PR body: 'Agent: codex', 'Model: gpt-6'). The proof and Lean file were produced with AI coding agents operated by the author; the agent and model were not recorded. No adapted third-party Lean code is credited in the file.",
       "statusNote": "",
-      "prCount": 1,
+      "prCount": 0,
       "mergedCount": 0,
-      "openCount": 1
+      "openCount": 0
     },
     {
       "slug": "double-schubert-support-lean4",
@@ -6191,14 +6184,7 @@
       "rootIds": [
         "arxiv-2510.24490"
       ],
-      "prs": [
-        {
-          "number": 184578,
-          "id": "[batch] 3 files: arxiv-1803.11168, arxiv-2510.24490, arxiv-2103.08881",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/184578",
-          "status": "open"
-        }
-      ],
+      "prs": [],
       "cluster": "47-kr-dual-equivalence-graphs",
       "pdfUrl": "/papers/math/kr-dual-equivalence-conjecture-lean4.pdf",
       "codeUrl": "https://github.com/lefttosolve2/open-math-agents/pull/184578",
@@ -6213,9 +6199,9 @@
       ],
       "credits": "Conjecture, KR dual equivalence graphs, semicharge and the component theorem (Theorem 4.1, Lemma 4.5): Joseph McDonough, Pavlo Pylyavskyy and Shiyun Wang (arXiv:2510.24490). Lean statement: Left to Solve participant romechenko (PR #126940, merged 2026-12-02; PR body: 'This formalizes Conjecture 5.2 using the semicharge for grouped rectangles (Lemma 4.5) and the cyclic projection of Section 2.4.'). Lean proof produced with AI coding agents operated by the author (Codex, model gpt-6.2-astra, as recorded in the PR body). The Lean file contains no notices of adapted code, and the PR body records no other contributors. PR #184578 also contains proofs for arxiv-1803.11168 and arxiv-2103.08881, which are not part of this entry.",
       "statusNote": "",
-      "prCount": 1,
+      "prCount": 0,
       "mergedCount": 0,
-      "openCount": 1
+      "openCount": 0
     },
     {
       "slug": "luschny-polygon-diagonal-cells-lean4",
@@ -6632,14 +6618,7 @@
       "rootIds": [
         "arxiv-1803.11168"
       ],
-      "prs": [
-        {
-          "number": 184578,
-          "id": "[batch] 3 files: arxiv-1803.11168, arxiv-2510.24490, arxiv-2103.08881",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/184578",
-          "status": "open"
-        }
-      ],
+      "prs": [],
       "cluster": "46-gaetz-dual-towers",
       "pdfUrl": "/papers/math/gaetz-dual-towers-lean4.pdf",
       "codeUrl": "https://github.com/lefttosolve2/open-math-agents/pull/184578",
@@ -6654,9 +6633,9 @@
       ],
       "credits": "Conjecture and the case r = 1 or r prime: Christian Gaetz (Electron. J. Combin. 2019, arXiv:1803.11168). Branching rule of H wr S_n: Okada (1990), as cited by Gaetz; dual graded graphs: Fomin (1994). Lean statement: Left to Solve / formal-conjectures statement file, which credits @romechenko. Lean proof produced with AI coding agents operated by the author; the PR body records 'Agent: codex' and 'Model: gpt-6.2-astra'. The proof file has no headers crediting adapted code, and the PR body names no third-party contributions.",
       "statusNote": "",
-      "prCount": 1,
+      "prCount": 0,
       "mergedCount": 0,
-      "openCount": 1
+      "openCount": 0
     },
     {
       "slug": "robinson-psi-character-counterexample-lean4",

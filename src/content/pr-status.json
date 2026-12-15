@@ -1,10 +1,10 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-13T21:29:10Z",
-  "totalPrs": 217,
+  "asOf": "2026-12-15T01:34:53Z",
+  "totalPrs": 216,
   "mergedPrs": 207,
-  "openPrs": 10,
+  "openPrs": 9,
   "prs": [
     {
       "number": 27595,
@@ -2777,21 +2777,6 @@
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/184370"
     },
     {
-      "number": 184578,
-      "id": "[batch] 3 files: arxiv-1803.11168, arxiv-2510.24490, arxiv-2103.08881",
-      "rootId": "arxiv-1803.11168",
-      "rootIds": [
-        "arxiv-1803.11168",
-        "arxiv-2510.24490",
-        "arxiv-2103.08881"
-      ],
-      "state": "open",
-      "headSha": "f8f9b1999cda7afdac18c72cb1bc86382e5a703f",
-      "mergedAt": null,
-      "createdAt": "2026-12-02T16:25:44Z",
-      "url": "https://github.com/lefttosolve2/open-math-agents/pull/184578"
-    },
-    {
       "number": 184693,
       "id": "arxiv-2410.08038",
       "rootId": "arxiv-2410.08038",
@@ -2959,7 +2944,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 92,
-      "stepsSolved": 55
+      "stepsSolved": 64
     },
     {
       "id": "AlspachConjecture.alspach_conjecture.variants.long_cycles",
@@ -3140,7 +3125,7 @@
       "userIsSolver": false,
       "userIsContributor": true,
       "stepsTotal": 403,
-      "stepsSolved": 328
+      "stepsSolved": 329
     },
     {
       "id": "Erdos100.erdos_100.variants.guth_katz",
@@ -3689,7 +3674,7 @@
       "id": "arxiv-2505.00241",
       "found": true,
       "title": "Enumeration Algorithm for Genus-4 Superspecial Hyperelliptic Curves with Automorphism Group $Q_8$",
-      "kind": "open",
+      "kind": "known",
       "solved": true,
       "solvedBy": "aliuyar1234",
       "contributors": [],
