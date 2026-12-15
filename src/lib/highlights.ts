@@ -1,5 +1,9 @@
 // Plain-language introductions. The full statements and scope stay on the paper pages.
 export const highlights: Record<string, {title:string; intro:string}> = {
+  "isaacs-equal-partition-nonabelian-component": {
+    title: "Isaacs’s partition problem · Kourovka 17.1",
+    intro: "The smallest possible group has 19,683 elements, partitioned into 757 subgroups of order 27 with exactly one nonabelian component. Lean 4 also verifies the complete classification for extraspecial 3-groups.",
+  },
   "erdos-617-balanced-colouring-cutoff-3200": {
     title: "Erdős–Gyárfás balanced colourings",
     intro: "For every r ≥ 3,200, every r-colouring of the edges of a complete graph on r² + 1 vertices has r + 1 vertices missing a colour, proved end to end in Lean 4.",
