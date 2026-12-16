@@ -1,8 +1,8 @@
 // Plain-language introductions. The full statements and scope stay on the paper pages.
 export const highlights: Record<string, {title:string; intro:string}> = {
   "hartley-complete-locally-finite-groups": {
-    title: "Hartley’s complete locally finite groups · Kourovka 8.79",
-    intro: "Continuum many pairwise nonembeddable countably infinite complete locally finite groups of exponent 6 and index 108, answering Hartley’s 1982 question end to end in Lean 4.",
+    title: "Hartley’s 1982 question on complete groups",
+    intro: "There exist countably infinite locally finite groups with trivial centre and only inner automorphisms. A binary tree of finite complete groups yields continuum many pairwise nonembeddable examples.",
   },
   "isaacs-equal-partition-nonabelian-component": {
     title: "Isaacs’s partition problem · Kourovka 17.1",

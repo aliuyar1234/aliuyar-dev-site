@@ -27,6 +27,28 @@ const project = (v:number) => {
   }
   return point(x,y);
 };
+// Binary prefix tree of finite complete groups with one highlighted branch union.
+const treeBits = [1, 0, 1, 0];
+const branchIdx = (d: number) => treeBits.slice(0, d).reduce((acc, b) => acc * 2 + b, 0);
+const treeNode = (d: number, k: number) => ({
+  x: +(60 + ((k + 0.5) / (2 ** d) - 0.5) * 102).toFixed(2),
+  y: +(105 - d * 21).toFixed(2),
+});
+const treeEdges = range(4).flatMap(d => range(2 ** d).flatMap(k => {
+  const p = treeNode(d, k);
+  return [0, 1].map(b => {
+    const c = treeNode(d + 1, k * 2 + b);
+    const ym = +((p.y + c.y) / 2).toFixed(2);
+    const onBranch = k === branchIdx(d) && b === treeBits[d];
+    return { d: `M${p.x},${p.y}C${p.x},${ym} ${c.x},${ym} ${c.x},${c.y}`, onBranch };
+  });
+}));
+const treeNodes = range(5).flatMap(d => range(2 ** d).map(k => ({
+  ...treeNode(d, k),
+  depth: d,
+  onBranch: k === branchIdx(d),
+})));
+const branchTop = treeNode(4, branchIdx(4));
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
   {slug==="haagerup-complex-grothendieck-disproof" && (
@@ -39,6 +61,29 @@ const project = (v:number) => {
           <path d={a.map((p,j) => j%2===0 ? "M"+p+"L"+b[j] : "").join("")} opacity=".53"/>
         </g>;
       })}
+    </g>
+  )}
+  {slug==="hartley-complete-locally-finite-groups" && (
+    <g>
+      {range(4).map(i => {
+        const y = 84 - i * 21;
+        return <path d={`M10,${y}H110`} stroke={ink(16)} stroke-width=".65" stroke-dasharray="1.5 2.5" />;
+      })}
+      {treeEdges.filter(e => !e.onBranch).map(e => (
+        <path d={e.d} stroke={ink(36)} stroke-width=".84" />
+      ))}
+      {treeEdges.filter(e => e.onBranch).map(e => (
+        <path d={e.d} stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+      ))}
+      {treeNodes.filter(n => !n.onBranch).map(n => (
+        <circle cx={n.x} cy={n.y} r={n.depth < 3 ? 2.15 : 1.55} fill="var(--bg)" stroke={ink(50)} stroke-width=".88" />
+      ))}
+      {treeNodes.filter(n => n.onBranch).map(n => (
+        <circle cx={n.x} cy={n.y} r={n.depth === 0 ? 3.1 : 2.55} fill="currentColor" stroke="var(--bg)" stroke-width="1.15" />
+      ))}
+      {[14.5, 10.5, 7].map((cy, i) => (
+        <circle cx={branchTop.x} cy={cy} r={1.2 - i * 0.25} fill="currentColor" stroke="none" opacity={0.85 - i * 0.25} />
+      ))}
     </g>
   )}
   {slug==="total-coloring-delta-plus-four-lean4" && (
