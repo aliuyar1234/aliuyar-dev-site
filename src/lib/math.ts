@@ -175,6 +175,7 @@ export const FLAGSHIP_LEAN_SLUGS = [
 
 export const LEAD_ORIGINAL_SLUGS = [
   ...FLAGSHIP_LEAN_SLUGS,
+  "hartley-complete-locally-finite-groups",
   "isaacs-equal-partition-nonabelian-component",
   "erdos-617-balanced-colouring-cutoff-3200",
   "erdos-szemeredi-three-sunflower-free-capacity",

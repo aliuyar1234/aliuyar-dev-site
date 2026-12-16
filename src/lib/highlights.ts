@@ -1,5 +1,9 @@
 // Plain-language introductions. The full statements and scope stay on the paper pages.
 export const highlights: Record<string, {title:string; intro:string}> = {
+  "hartley-complete-locally-finite-groups": {
+    title: "Hartley’s complete locally finite groups · Kourovka 8.79",
+    intro: "Continuum many pairwise nonembeddable countably infinite complete locally finite groups of exponent 6 and index 108, answering Hartley’s 1982 question end to end in Lean 4.",
+  },
   "isaacs-equal-partition-nonabelian-component": {
     title: "Isaacs’s partition problem · Kourovka 17.1",
     intro: "The smallest possible group has 19,683 elements, partitioned into 757 subgroups of order 27 with exactly one nonabelian component. Lean 4 also verifies the complete classification for extraspecial 3-groups.",
