@@ -4,7 +4,7 @@
     "originalPapers": 68,
     "formalizationPapers": 33,
     "totalPrs": 216,
-    "mergedPrs": 207,
+    "mergedPrs": 208,
     "ltsLeanLines": 394050,
     "originalLeanLines": 5939690,
     "totalLeanLines": 6333740,
@@ -14,7 +14,7 @@
     "formalizationsRepoUrl": "https://github.com/aliuyar1234/lean4-landmark-formalizations",
     "openProblemPapers": 21,
     "notesPapers": 2,
-    "openPrs": 9,
+    "openPrs": 8,
     "compendiumDoi": "10.5281/zenodo.24765189",
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds",
     "frontiersRepoUrl": "https://github.com/aliuyar1234/verified-discrete-frontiers"
@@ -6533,7 +6533,7 @@
           "number": 183552,
           "id": "[batch] 2 files: arxiv-2511.01436, arxiv-2609.36377",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/183552",
-          "status": "open"
+          "status": "merged"
         }
       ],
       "cluster": "38-fletcher-quasiregular-mandelbrot",
@@ -6553,8 +6553,8 @@
       "credits": "Question and family: Alastair N. Fletcher (arXiv:2609.36377) and Alastair Fletcher and Dan Goodman (Conform. Geom. Dyn. 14 (2010)). Lean formal statement: contributed to Left to Solve by romechenko in PR #125385 (PR body: 'Agent: codex', 'Model: gpt-6'). Counterexample, witness search and Lean proof produced with AI coding agents operated by the author (PR #183552 body: 'Agent: antigravity', 'Model: gpt-6.2-astra'). The proof file has no header crediting external code and no adapted third-party Lean code was identified; it builds only on Mathlib and the statement module. The PR body credits no other contributors. PR #183552 is a batch PR that also carries an unrelated file (arxiv-2511.01436). A separate paper-only argument for K = 10^20, theta = arctan(1537/984), mentioned in the note, is not formalized, not submitted and not reviewed.",
       "statusNote": "",
       "prCount": 1,
-      "mergedCount": 0,
-      "openCount": 1
+      "mergedCount": 1,
+      "openCount": 0
     },
     {
       "slug": "hynd-constant-width-extreme-disproof-lean4",
@@ -6982,7 +6982,7 @@
           "number": 183552,
           "id": "[batch] 2 files: arxiv-2511.01436, arxiv-2609.36377",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/183552",
-          "status": "open"
+          "status": "merged"
         }
       ],
       "cluster": "37-xiong-eisenstein-multiplicativity",
@@ -7000,8 +7000,8 @@
       "credits": "Problem, system of equations and the solutions for k <= 20: Boyuan Xiong (arXiv:2511.01436); the 15 integer reference sequences in the Lean file are initial coefficients of the solutions listed there and of Delta_12 (for the comparison class k = 1). Lean proof, certificates and all-weights argument produced with AI coding agents operated by the author (PR body: 'Agent: antigravity / Model: gpt-6.2-astra'). The Lean file contains no adapted-code credits and the PR body records no other contributors.",
       "statusNote": "",
       "prCount": 1,
-      "mergedCount": 0,
-      "openCount": 1
+      "mergedCount": 1,
+      "openCount": 0
     },
     {
       "slug": "arnoux-rauzy-2-binomial-partial",

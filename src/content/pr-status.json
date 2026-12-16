@@ -1,10 +1,10 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-15T01:34:53Z",
+  "asOf": "2026-12-16T02:19:42Z",
   "totalPrs": 216,
-  "mergedPrs": 207,
-  "openPrs": 9,
+  "mergedPrs": 208,
+  "openPrs": 8,
   "prs": [
     {
       "number": 27595,
@@ -2718,9 +2718,9 @@
         "arxiv-2511.01436",
         "arxiv-2609.36377"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "d0664930b31b905ac7457e187baedc6da1d55b8b",
-      "mergedAt": null,
+      "mergedAt": "2026-12-15T19:27:59Z",
       "createdAt": "2026-12-02T12:05:28Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/183552"
     },
@@ -3124,8 +3124,8 @@
       ],
       "userIsSolver": false,
       "userIsContributor": true,
-      "stepsTotal": 403,
-      "stepsSolved": 329
+      "stepsTotal": 415,
+      "stepsSolved": 331
     },
     {
       "id": "Erdos100.erdos_100.variants.guth_katz",
@@ -3727,10 +3727,10 @@
       "found": true,
       "title": "Product of Eisenstein series with multiplicative power series",
       "kind": "open",
-      "solved": false,
-      "solvedBy": null,
+      "solved": true,
+      "solvedBy": "aliuyar1234",
       "contributors": [],
-      "userIsSolver": false,
+      "userIsSolver": true,
       "userIsContributor": false,
       "stepsTotal": 0,
       "stepsSolved": 0
