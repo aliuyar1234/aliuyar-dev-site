@@ -54,6 +54,7 @@ export const theoremLinks: Record<string, string> = {
   "fuglede-cyclic-groups-pnm-lean4": "https://github.com/aliuyar1234/fuglede-cyclic-pnm-lean4/blob/f37d1a414b28823c9a151c5403edd9ced82377ba/Solution.lean#L16-L19",
   "herzog-schonheim-five-primes": bounds + "192-herzog-schonheim-conjecture/lean/Solution.lean#L192-L200",
   "marton-pfr-exponent-below-5": bounds + "131-marton-pfr-exponent/lean/MartonPFR/Record.lean#L28-L42",
+  "vovsi-irreducible-nil-representations": "https://github.com/aliuyar1234/kourovka-13-17-nil-representations-lean4/blob/d7a808874754069bd700acdd4244384392aeeb28/Vovsi.lean#L69-L75",
 };
 
 export function relatedMath(paper: MathPaper) {

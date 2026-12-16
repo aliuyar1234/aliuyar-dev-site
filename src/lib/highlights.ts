@@ -4,6 +4,10 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "Hartley’s 1982 question on complete groups",
     intro: "There exist countably infinite locally finite groups with trivial centre and only inner automorphisms. A binary tree of finite complete groups yields continuum many pairwise nonembeddable examples.",
   },
+  "vovsi-irreducible-nil-representations": {
+    title: "Vovsi’s nil-representation question · Kourovka 13.17",
+    intro: "Over every field of characteristic zero, the free group on two generators admits nontrivial irreducible unipotent representations realizing every nonzero eigenvalue under a single uniform exponent function.",
+  },
   "isaacs-equal-partition-nonabelian-component": {
     title: "Isaacs’s partition problem · Kourovka 17.1",
     intro: "The smallest possible group has 19,683 elements, partitioned into 757 subgroups of order 27 with exactly one nonabelian component. Lean 4 also verifies the complete classification for extraspecial 3-groups.",
