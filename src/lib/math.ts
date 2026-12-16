@@ -165,6 +165,7 @@ export const formalizationPapers = mathPapers.filter(
 export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug === slug);
 
 export const FLAGSHIP_LEAN_SLUGS = [
+  "shunkov-locally-finite-products",
   "haagerup-complex-grothendieck-disproof",
   "hartley-complete-locally-finite-groups",
   "total-coloring-delta-plus-four-lean4",

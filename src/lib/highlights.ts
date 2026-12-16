@@ -1,5 +1,9 @@
 // Plain-language introductions. The full statements and scope stay on the paper pages.
 export const highlights: Record<string, {title:string; intro:string}> = {
+  "shunkov-locally-finite-products": {
+    title: "Shunkov’s problem on locally finite products",
+    intro: "A locally finite group that factors as a product of two locally nilpotent subgroups need not be locally soluble. For every prime, one exact product of two p-groups contains every countable locally finite group.",
+  },
   "hartley-complete-locally-finite-groups": {
     title: "Hartley’s 1982 question on complete groups",
     intro: "There exist countably infinite locally finite groups with trivial centre and only inner automorphisms. A binary tree of finite complete groups yields continuum many pairwise nonembeddable examples.",

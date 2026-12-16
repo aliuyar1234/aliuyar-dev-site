@@ -49,8 +49,44 @@ const treeNodes = range(5).flatMap(d => range(2 ** d).map(k => ({
   onBranch: k === branchIdx(d),
 })));
 const branchTop = treeNode(4, branchIdx(4));
+// Opposite unitriangular factors meeting trivially along the identity diagonal (G = AB, A ∩ B = 1).
+const factN = 6;
+const factStep = 8.4;
+const factPt = (i: number, j: number) => ({
+  x: +(60 + (i + j - factN) * factStep).toFixed(2),
+  y: +(60 + (i - j) * factStep).toFixed(2),
+});
+const factPoly = (i: number, j: number) =>
+  [factPt(i, j), factPt(i, j + 1), factPt(i + 1, j + 1), factPt(i + 1, j)]
+    .map(p => `${p.x},${p.y}`).join(" ");
+const factCells = range(factN).flatMap(i => range(factN).map(j => ({
+  i, j, pts: factPoly(i, j),
+  m1: factPt(i + 0.5, j), m2: factPt(i + 0.5, j + 1),
+})));
+const factLeft = factPt(0, 0), factTop = factPt(0, factN), factRight = factPt(factN, factN), factBot = factPt(factN, 0);
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
+  {slug==="shunkov-locally-finite-products" && (
+    <g>
+      {factCells.map(c => c.i < c.j ? (
+        <polygon points={c.pts} fill={ink(10 + (c.j - c.i) * 7)} stroke={ink(48)} stroke-width=".72" />
+      ) : c.i > c.j ? (
+        <g>
+          <polygon points={c.pts} fill={ink(4 + (c.i - c.j) * 3)} stroke={ink(38)} stroke-width=".68" />
+          <path d={`M${c.m1.x},${c.m1.y}L${c.m2.x},${c.m2.y}`} stroke={ink(32)} stroke-width=".62" />
+        </g>
+      ) : (
+        <polygon points={c.pts} fill="var(--bg)" stroke={ink(72)} stroke-width=".85" />
+      ))}
+      <path d={`M${factLeft.x},${factLeft.y}L${factTop.x},${factTop.y}L${factRight.x},${factRight.y}`} stroke="currentColor" stroke-width="1.35" />
+      <path d={`M${factLeft.x},${factLeft.y}L${factBot.x},${factBot.y}L${factRight.x},${factRight.y}`} stroke={ink(65)} stroke-width="1.05" />
+      <path d={`M${factLeft.x},${factLeft.y}L${factRight.x},${factRight.y}`} stroke="currentColor" stroke-width="1.45" />
+      {range(factN + 1).map(k => {
+        const p = factPt(k, k);
+        return <circle cx={p.x} cy={p.y} r={k === 0 || k === factN ? 2.6 : 2.25} fill="currentColor" stroke="var(--bg)" stroke-width="1.15" />;
+      })}
+    </g>
+  )}
   {slug==="haagerup-complex-grothendieck-disproof" && (
     <g stroke-width=".82">
       {range(24).map(i => {
