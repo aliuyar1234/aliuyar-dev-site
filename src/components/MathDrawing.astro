@@ -64,6 +64,9 @@ const factCells = range(factN).flatMap(i => range(factN).map(j => ({
   m1: factPt(i + 0.5, j), m2: factPt(i + 0.5, j + 1),
 })));
 const factLeft = factPt(0, 0), factTop = factPt(0, factN), factRight = factPt(factN, factN), factBot = factPt(factN, 0);
+// Nested ω + 1 ascent levels framing a marked finite torus with two crossing rank-1 geodesics.
+const plotkinRadii = [44.5, 41.5, 37.5, 32, 25];
+const plotkinGrid = [1, 2, 3, 4, 5].map(k => +(15.5 + (89 * k) / 6).toFixed(2));
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
   {slug==="shunkov-locally-finite-products" && (
@@ -85,6 +88,31 @@ const factLeft = factPt(0, 0), factTop = factPt(0, factN), factRight = factPt(fa
         const p = factPt(k, k);
         return <circle cx={p.x} cy={p.y} r={k === 0 || k === factN ? 2.6 : 2.25} fill="currentColor" stroke="var(--bg)" stroke-width="1.15" />;
       })}
+    </g>
+  )}
+  {slug==="plotkin-ascendant-soluble" && (
+    <g>
+      <rect x="8" y="8" width="104" height="104" rx="2" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      {plotkinRadii.map((r, idx) => (
+        <rect
+          x={60 - r} y={60 - r} width={2 * r} height={2 * r}
+          stroke={idx === 0 ? ink(68) : ink(44 - (idx - 1) * 8)}
+          stroke-width={idx === 0 ? "1.05" : ".78"}
+          stroke-dasharray={idx === 0 ? "2.4 2" : undefined}
+        />
+      ))}
+      {plotkinGrid.map(c => (
+        <path d={`M15.5,${c}H104.5 M${c},15.5V104.5`} stroke={ink(16)} stroke-width=".6" />
+      ))}
+      <path d="M15.5,30.33L60,15.5 M60,104.5L104.5,89.67 M89.67,15.5L104.5,60 M15.5,60L30.33,104.5" stroke={ink(42)} stroke-width=".95" />
+      <path d="M15.5,74.83L104.5,45.17" stroke="currentColor" stroke-width="1.5" />
+      <path d="M45.17,15.5L74.83,104.5" stroke={ink(78)} stroke-width="1.35" />
+      <circle cx="15.5" cy="74.83" r="2.6" fill="currentColor" stroke="var(--bg)" stroke-width="1.15" />
+      <circle cx="104.5" cy="45.17" r="2.6" fill="currentColor" stroke="var(--bg)" stroke-width="1.15" />
+      <circle cx="45.17" cy="15.5" r="2.5" fill="var(--bg)" stroke="currentColor" stroke-width="1.2" />
+      <circle cx="74.83" cy="104.5" r="2.5" fill="var(--bg)" stroke="currentColor" stroke-width="1.2" />
+      <circle cx="60" cy="60" r="4.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.15" />
+      <circle cx="60" cy="60" r="2.2" fill="currentColor" stroke="none" />
     </g>
   )}
   {slug==="haagerup-complex-grothendieck-disproof" && (

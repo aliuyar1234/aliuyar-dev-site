@@ -166,6 +166,7 @@ export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug =
 
 export const FLAGSHIP_LEAN_SLUGS = [
   "shunkov-locally-finite-products",
+  "plotkin-ascendant-soluble",
   "haagerup-complex-grothendieck-disproof",
   "hartley-complete-locally-finite-groups",
   "total-coloring-delta-plus-four-lean4",

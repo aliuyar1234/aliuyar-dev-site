@@ -48,6 +48,7 @@ export function archiveUrl(p: MathPaper) {
 const bounds = "https://github.com/aliuyar1234/verified-math-bounds/blob/446dcfe64dc98fa6cf2015844a116bbc12b0162e/";
 export const theoremLinks: Record<string, string> = {
   "shunkov-locally-finite-products": "https://github.com/aliuyar1234/kourovka-2-84-shunkov-factorizations-lean4/blob/156a9fc8fc8ff930c7d1690512411a6d51302ef5/Shunkov.lean#L92-L101",
+  "plotkin-ascendant-soluble": "https://github.com/aliuyar1234/kourovka-3-44-plotkin-ascendant-lean4/blob/21f43f4295d5fc5aa65d69dee75fb32428d02314/Plotkin/Problem.lean#L30-L40",
   "haagerup-complex-grothendieck-disproof": bounds + "142-complex-grothendieck/lean/Grothendieck/Disproof.lean#L10-L16",
   "hartley-complete-locally-finite-groups": "https://github.com/aliuyar1234/kourovka-8-79-complete-locally-finite-lean4/blob/edcdcd177b734e257ebf598523b9dac9c8613ade/Hartley.lean#L31-L38",
   "total-coloring-delta-plus-four-lean4": bounds + "164-total-coloring-delta-plus-four/lean/Solution.lean#L55-L69",
