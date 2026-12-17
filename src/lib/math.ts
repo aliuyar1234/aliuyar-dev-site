@@ -165,6 +165,7 @@ export const formalizationPapers = mathPapers.filter(
 export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug === slug);
 
 export const FLAGSHIP_LEAN_SLUGS = [
+  "diestel-grothendieck-bidual",
   "malcev-multiplication-division-rings",
   "hart-van-mill-stone-cech-closures",
   "shunkov-locally-finite-products",
@@ -180,6 +181,7 @@ export const FLAGSHIP_LEAN_SLUGS = [
 
 export const LEAD_ORIGINAL_SLUGS = [
   ...FLAGSHIP_LEAN_SLUGS,
+  "binary-abelian-cubes",
   "vovsi-irreducible-nil-representations",
   "isaacs-equal-partition-nonabelian-component",
   "erdos-617-balanced-colouring-cutoff-3200",

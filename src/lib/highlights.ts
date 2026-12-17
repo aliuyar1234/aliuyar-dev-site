@@ -1,5 +1,13 @@
 // Plain-language introductions. The full statements and scope stay on the paper pages.
 export const highlights: Record<string, {title:string; intro:string}> = {
+  "diestel-grothendieck-bidual": {
+    title: "Diestel’s 1973 problem on biduals of Grothendieck spaces",
+    intro: "A Grothendieck Banach space need not have a Grothendieck bidual, unconditionally in ZFC over both ℝ and ℂ. An array of shifted ℓ∞ rows with exponentially weighted ultrafilter diagonals yields a norm-one complemented copy of ℓ₁ in both X** and X**/X.",
+  },
+  "binary-abelian-cubes": {
+    title: "Binary abelian cubes · Rao–Rosenfeld Question 3",
+    intro: "A computable infinite binary word has only finitely many distinct abelian cube factors, all of period below 10,000. A mod-2 parity orbit rules out ordinary binary morphisms of the CCSS word, and a two-bit prefix-parity transducer certified in zero-Mathlib Lean 4 resolves the question.",
+  },
   "malcev-multiplication-division-rings": {
     title: "Mal’cev’s question on ring multiplication and division rings",
     intro: "Two finitely generated domains can share the exact same multiplication—and even x ↦ x + 1—while only one embeds in a division ring. The free algebra 𝔽₂⟨X, Y⟩ has a non-embeddable twin whose 4 × 4 diagonal factors through three columns.",

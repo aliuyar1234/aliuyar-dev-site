@@ -47,6 +47,8 @@ export function archiveUrl(p: MathPaper) {
 // separate so that readers can also get the latest build instructions.
 const bounds = "https://github.com/aliuyar1234/verified-math-bounds/blob/446dcfe64dc98fa6cf2015844a116bbc12b0162e/";
 export const theoremLinks: Record<string, string> = {
+  "diestel-grothendieck-bidual": "https://github.com/aliuyar1234/diestel-1973-grothendieck-bidual-lean4/blob/650e0f4ec02ae78897b3b9f3616d8a6ef580881d/lean/Bidual.lean#L11-L35",
+  "binary-abelian-cubes": "https://github.com/aliuyar1234/binary-abelian-cubes-lean4/blob/e3ee03d70b8a670625e9d71e439b65fe27cc7d99/lean/Solution.lean#L17-L31",
   "malcev-multiplication-division-rings": "https://github.com/aliuyar1234/dniester-1-104-malcev-multiplication-lean4/blob/f405c134969de00bd8749dcd74545cdee5768041/Malcev.lean#L20-L26",
   "hart-van-mill-stone-cech-closures": "https://github.com/aliuyar1234/hart-van-mill-249-stone-cech-continua-lean4/blob/4a9883d77b6ba9e69052988f0c76bc4491730754/HartVanMill.lean#L68-L75",
   "shunkov-locally-finite-products": "https://github.com/aliuyar1234/kourovka-2-84-shunkov-factorizations-lean4/blob/156a9fc8fc8ff930c7d1690512411a6d51302ef5/Shunkov.lean#L92-L101",
