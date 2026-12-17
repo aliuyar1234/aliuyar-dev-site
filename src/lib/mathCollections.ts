@@ -30,7 +30,7 @@ export const fields = [
   { id: "graphs", name: "Graph theory", domains: ["Graph Theory", "Graph Theory & Ramsey", "Hypergraphs & Extremal"] },
   { id: "combinatorics", name: "Combinatorics", domains: ["Combinatorics", "Combinatorics on Words", "Additive Combinatorics", "Combinatorics & Graph Theory", "Combinatorial Design", "Matroid Theory"] },
   { id: "analysis", name: "Analysis", domains: ["Analysis & PDEs", "Functional Analysis", "Harmonic Analysis & Number Theory", "Spectral Theory"] },
-  { id: "geometry", name: "Geometry", domains: ["Discrete Geometry", "Convex & Discrete Geometry"] },
+  { id: "geometry", name: "Geometry and topology", domains: ["Discrete Geometry", "Convex & Discrete Geometry", "General Topology"] },
   { id: "algebra", name: "Algebra and number theory", domains: ["Ring Theory", "Group Theory", "Number Theory", "Number Theory & Ramsey"] },
 ];
 export const fieldFor = (p: MathPaper) => fields.find(field => field.domains.includes(p.domain));
@@ -48,6 +48,7 @@ export function archiveUrl(p: MathPaper) {
 const bounds = "https://github.com/aliuyar1234/verified-math-bounds/blob/446dcfe64dc98fa6cf2015844a116bbc12b0162e/";
 export const theoremLinks: Record<string, string> = {
   "malcev-multiplication-division-rings": "https://github.com/aliuyar1234/dniester-1-104-malcev-multiplication-lean4/blob/f405c134969de00bd8749dcd74545cdee5768041/Malcev.lean#L20-L26",
+  "hart-van-mill-stone-cech-closures": "https://github.com/aliuyar1234/hart-van-mill-249-stone-cech-continua-lean4/blob/4a9883d77b6ba9e69052988f0c76bc4491730754/HartVanMill.lean#L68-L75",
   "shunkov-locally-finite-products": "https://github.com/aliuyar1234/kourovka-2-84-shunkov-factorizations-lean4/blob/156a9fc8fc8ff930c7d1690512411a6d51302ef5/Shunkov.lean#L92-L101",
   "plotkin-ascendant-soluble": "https://github.com/aliuyar1234/kourovka-3-44-plotkin-ascendant-lean4/blob/21f43f4295d5fc5aa65d69dee75fb32428d02314/Plotkin/Problem.lean#L30-L40",
   "haagerup-complex-grothendieck-disproof": bounds + "142-complex-grothendieck/lean/Grothendieck/Disproof.lean#L10-L16",

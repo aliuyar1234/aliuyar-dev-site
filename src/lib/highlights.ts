@@ -4,6 +4,10 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "Mal’cev’s question on ring multiplication and division rings",
     intro: "Two finitely generated domains can share the exact same multiplication—and even x ↦ x + 1—while only one embeds in a division ring. The free algebra 𝔽₂⟨X, Y⟩ has a non-embeddable twin whose 4 × 4 diagonal factors through three columns.",
   },
+  "hart-van-mill-stone-cech-closures": {
+    title: "Hart and van Mill’s 1990 continuum question in ZFC",
+    intro: "An explicit closed subspace of [0, 1]^ℝ gives a locally connected continuum in ZFC without the Continuum Hypothesis. Every separable subspace is C*-embedded with Stone–Čech closure, and every infinite compact subset contains βℕ.",
+  },
   "shunkov-locally-finite-products": {
     title: "Shunkov’s problem on locally finite products",
     intro: "A locally finite group that factors as a product of two locally nilpotent subgroups need not be locally soluble. For every prime, one exact product of two p-groups contains every countable locally finite group.",

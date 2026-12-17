@@ -86,6 +86,31 @@ const malcevRightCurves = malcevY3.flatMap(y2 => malcevY4.map(y1 => {
     width: dist < 24 ? "1.15" : dist < 48 ? ".84" : ".64",
   };
 }));
+// Lower-semicontinuous compact convex fibers inside a Stone–Čech horizon with separated countable lifts.
+const hvmFiber = (x: number) => {
+  const t = (x - 60) / 38;
+  return {
+    cy: +(60 - 9.5 * Math.tanh(1.5 * t)).toFixed(2),
+    ry: +(34 * Math.exp(-1.25 * t * t) + 5.5).toFixed(2),
+    uy: +(60 - 21.5 * Math.tanh(2.1 * t)).toFixed(2),
+  };
+};
+const hvmTicks = range(24).map(i => {
+  const a = (tau * i) / 24;
+  return {
+    d: `M${(60 + 47.4 * Math.cos(a)).toFixed(2)},${(60 + 47.4 * Math.sin(a)).toFixed(2)}L${(60 + 51 * Math.cos(a)).toFixed(2)},${(60 + 51 * Math.sin(a)).toFixed(2)}`,
+    major: i % 3 === 0,
+  };
+});
+const hvmXs = [24, 36, 48, 60, 72, 84, 96];
+const hvmEnvSamples = range(37).map(k => {
+  const x = +(20 + (80 * k) / 36).toFixed(2);
+  const f = hvmFiber(x);
+  return { x, up: +(f.cy - f.ry).toFixed(2), lo: +(f.cy + f.ry).toFixed(2), uy: f.uy };
+});
+const hvmUpPts = hvmEnvSamples.map(p => `${p.x},${p.up}`).join(" ");
+const hvmLoPts = hvmEnvSamples.map(p => `${p.x},${p.lo}`).join(" ");
+const hvmMidPts = hvmEnvSamples.map(p => `${p.x},${p.uy}`).join(" ");
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
   {slug==="malcev-multiplication-division-rings" && (
@@ -114,6 +139,37 @@ const malcevRightCurves = malcevY3.flatMap(y2 => malcevY4.map(y1 => {
       {malcevY4.map(y => (
         <circle cx="105" cy={y} r="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
       ))}
+    </g>
+  )}
+  {slug==="hart-van-mill-stone-cech-closures" && (
+    <g>
+      <circle cx="60" cy="60" r="51" stroke={ink(50)} stroke-width=".95" stroke-dasharray="2.4 2.2" />
+      {hvmTicks.map(t => (
+        <path d={t.d} stroke={t.major ? ink(44) : ink(20)} stroke-width=".7" />
+      ))}
+      <path d="M12,60H108 M60,12V108" stroke={ink(20)} stroke-width=".65" />
+      {hvmXs.map(x => {
+        const f = hvmFiber(x);
+        return (
+          <ellipse
+            cx={x} cy={f.cy} rx={x === 60 ? 5.4 : 3.1} ry={f.ry}
+            fill={x === 60 ? ink(8) : ink(4)}
+            stroke={x === 60 ? "currentColor" : ink(44)}
+            stroke-width={x === 60 ? "1.25" : ".8"}
+          />
+        );
+      })}
+      <polyline points={hvmUpPts} stroke={ink(64)} stroke-width=".92" />
+      <polyline points={hvmLoPts} stroke={ink(64)} stroke-width=".92" />
+      <polyline points={hvmMidPts} stroke="currentColor" stroke-width="1.5" />
+      {[24, 36, 48].map(x => (
+        <circle cx={x} cy={hvmFiber(x).uy} r="2.7" fill="var(--bg)" stroke="currentColor" stroke-width="1.25" />
+      ))}
+      {[72, 84, 96].map(x => (
+        <circle cx={x} cy={hvmFiber(x).uy} r="2.8" fill="currentColor" stroke="var(--bg)" stroke-width="1.15" />
+      ))}
+      <circle cx="60" cy="60" r="4.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.25" />
+      <circle cx="60" cy="60" r="2" fill="currentColor" stroke="none" />
     </g>
   )}
   {slug==="shunkov-locally-finite-products" && (

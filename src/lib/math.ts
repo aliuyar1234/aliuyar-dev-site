@@ -166,6 +166,7 @@ export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug =
 
 export const FLAGSHIP_LEAN_SLUGS = [
   "malcev-multiplication-division-rings",
+  "hart-van-mill-stone-cech-closures",
   "shunkov-locally-finite-products",
   "haagerup-complex-grothendieck-disproof",
   "plotkin-ascendant-soluble",
