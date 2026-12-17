@@ -1,5 +1,9 @@
 // Plain-language introductions. The full statements and scope stay on the paper pages.
 export const highlights: Record<string, {title:string; intro:string}> = {
+  "malcev-multiplication-division-rings": {
+    title: "Mal’cev’s question on ring multiplication and division rings",
+    intro: "Two finitely generated domains can share the exact same multiplication—and even x ↦ x + 1—while only one embeds in a division ring. The free algebra 𝔽₂⟨X, Y⟩ has a non-embeddable twin whose 4 × 4 diagonal factors through three columns.",
+  },
   "shunkov-locally-finite-products": {
     title: "Shunkov’s problem on locally finite products",
     intro: "A locally finite group that factors as a product of two locally nilpotent subgroups need not be locally soluble. For every prime, one exact product of two p-groups contains every countable locally finite group.",

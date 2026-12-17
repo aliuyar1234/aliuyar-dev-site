@@ -67,8 +67,55 @@ const factLeft = factPt(0, 0), factTop = factPt(0, factN), factRight = factPt(fa
 // Nested ω + 1 ascent levels framing a marked finite torus with two crossing rank-1 geodesics.
 const plotkinRadii = [44.5, 41.5, 37.5, 32, 25];
 const plotkinGrid = [1, 2, 3, 4, 5].map(k => +(15.5 + (89 * k) / 6).toFixed(2));
+// A 4 × 4 diagonal matrix factoring through a 3-column bottleneck (4 → 3 → 4 rank obstruction).
+const malcevY4 = [20, 46.67, 73.33, 100];
+const malcevY3 = [31, 60, 89];
+const malcevLeftCurves = malcevY4.flatMap(y1 => malcevY3.map(y2 => {
+  const dist = Math.abs(y1 - y2);
+  return {
+    d: `M15,${y1}C36,${y1} 42,${y2} 60,${y2}`,
+    stroke: dist < 24 ? "currentColor" : dist < 48 ? ink(54) : ink(24),
+    width: dist < 24 ? "1.22" : dist < 48 ? ".88" : ".66",
+  };
+}));
+const malcevRightCurves = malcevY3.flatMap(y2 => malcevY4.map(y1 => {
+  const dist = Math.abs(y1 - y2);
+  return {
+    d: `M60,${y2}C78,${y2} 84,${y1} 105,${y1}`,
+    stroke: dist < 24 ? ink(82) : dist < 48 ? ink(46) : ink(22),
+    width: dist < 24 ? "1.15" : dist < 48 ? ".84" : ".64",
+  };
+}));
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
+  {slug==="malcev-multiplication-division-rings" && (
+    <g>
+      {malcevY4.map(y => (
+        <path d={`M15,${y}H105`} stroke={ink(16)} stroke-width=".65" stroke-dasharray="2 2.5" />
+      ))}
+      <rect x="46" y="16" width="28" height="88" rx="14" fill={ink(4)} stroke={ink(42)} stroke-width=".85" stroke-dasharray="2.4 2.2" />
+      <path d={`M60,${malcevY3[0]}V${malcevY3[2]}`} stroke={ink(28)} stroke-width=".8" />
+      {malcevLeftCurves.map(c => (
+        <path d={c.d} stroke={c.stroke} stroke-width={c.width} />
+      ))}
+      {malcevRightCurves.map(c => (
+        <path d={c.d} stroke={c.stroke} stroke-width={c.width} />
+      ))}
+      <path d={`M15,${malcevY4[0]}V${malcevY4[3]} M105,${malcevY4[0]}V${malcevY4[3]}`} stroke={ink(34)} stroke-width=".85" />
+      {malcevY3.map(y => (
+        <g>
+          <circle cx="60" cy={y} r="4.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.25" />
+          <circle cx="60" cy={y} r="1.95" fill="currentColor" stroke="none" />
+        </g>
+      ))}
+      {malcevY4.map(y => (
+        <circle cx="15" cy={y} r="3.1" fill="currentColor" stroke="var(--bg)" stroke-width="1.25" />
+      ))}
+      {malcevY4.map(y => (
+        <circle cx="105" cy={y} r="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      ))}
+    </g>
+  )}
   {slug==="shunkov-locally-finite-products" && (
     <g>
       {factCells.map(c => c.i < c.j ? (

@@ -165,9 +165,10 @@ export const formalizationPapers = mathPapers.filter(
 export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug === slug);
 
 export const FLAGSHIP_LEAN_SLUGS = [
+  "malcev-multiplication-division-rings",
   "shunkov-locally-finite-products",
-  "plotkin-ascendant-soluble",
   "haagerup-complex-grothendieck-disproof",
+  "plotkin-ascendant-soluble",
   "hartley-complete-locally-finite-groups",
   "total-coloring-delta-plus-four-lean4",
   "rota-basis-conjecture-rank-5",
