@@ -166,9 +166,9 @@ export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug =
 
 export const FLAGSHIP_LEAN_SLUGS = [
   "diestel-grothendieck-bidual",
+  "koszmider-ck-finite-powers",
   "malcev-multiplication-division-rings",
   "hart-van-mill-stone-cech-closures",
-  "koszmider-ck-finite-powers",
   "shunkov-locally-finite-products",
   "shevrin-finitely-presented-nilsemigroups",
   "plotkin-ascendant-soluble",
