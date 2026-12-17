@@ -26,7 +26,7 @@ export const highlights: Record<string, {title:string; intro:string}> = {
   },
   "smirnov-hopfian-group-rings": {
     title: "Smirnov’s question on Hopfian groups and integral group rings",
-    intro: "A countable residually finite Hopfian group can have non-Hopfian group rings R[G] simultaneously over every nonzero unital ring R—proved unconditionally without Hertweck’s theorem, alongside the exact abelian equivalence.",
+    intro: "Even a finitely generated Hopfian group (and separately a residually finite one) can have non-Hopfian group rings R[G] over every nonzero unital ring R—proved unconditionally alongside the exact finite-field and Noetherian converses.",
   },
   "hart-van-mill-stone-cech-closures": {
     title: "Hart and van Mill’s 1990 continuum question in ZFC",
