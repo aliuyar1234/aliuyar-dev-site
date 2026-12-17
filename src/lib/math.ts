@@ -168,6 +168,7 @@ export const FLAGSHIP_LEAN_SLUGS = [
   "diestel-grothendieck-bidual",
   "koszmider-ck-finite-powers",
   "malcev-multiplication-division-rings",
+  "smirnov-hopfian-group-rings",
   "hart-van-mill-stone-cech-closures",
   "shunkov-locally-finite-products",
   "shevrin-finitely-presented-nilsemigroups",

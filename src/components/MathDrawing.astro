@@ -169,8 +169,73 @@ const shevRows = [50, 62.5, 75, 87.5, 100].map((y, idx) => {
     nodes: range(k).map(j => ({ x: +(startX + j * 13).toFixed(1), first: j === 0 })),
   };
 });
+// Prime-separated Hopfian group stages (top, blocked backward group surjections) over leftward ring-shift surjections collapsing R[G_0] to the augmentation sink (bottom).
+const smirnovStages = [
+  { x: 19.5, p: 3, sw: ".95", op: 58 },
+  { x: 44.5, p: 5, sw: ".88", op: 58 },
+  { x: 69.5, p: 7, sw: ".78", op: 52 },
+  { x: 94.5, p: 11, sw: ".68", op: 46 },
+].map(s => ({
+  ...s,
+  spokes: range(s.p).map(k => {
+    const a = -Math.PI / 2 + (tau * k) / s.p;
+    const x1 = +(s.x + 2.6 * Math.cos(a)).toFixed(2), y1 = +(34.5 + 2.6 * Math.sin(a)).toFixed(2);
+    const x2 = +(s.x + 9.3 * Math.cos(a)).toFixed(2), y2 = +(34.5 + 9.3 * Math.sin(a)).toFixed(2);
+    return `M${x1},${y1}L${x2},${y2}`;
+  }).join(" "),
+}));
+const smirnovGaps = [32, 57, 82];
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
+  {slug==="smirnov-hopfian-group-rings" && (
+    <g stroke-linecap="round">
+      <path d="M8,55.5H112" stroke={ink(22)} stroke-width=".75" stroke-dasharray="2.4 2.4" />
+      {smirnovGaps.map(mx => (
+        <g>
+          <path d={`M${mx},14V51`} stroke={ink(16)} stroke-width=".7" stroke-dasharray="1.8 2.2" />
+          <path d={`M${mx + 5.2},19.5Q${mx},13.5 ${mx - 5.2},19.5`} stroke={ink(34)} stroke-width=".8" stroke-dasharray="1.6 1.6" />
+          <path d={`M${mx - 1.7},14.5L${mx + 1.7},17.9 M${mx + 1.7},14.5L${mx - 1.7},17.9`} stroke="currentColor" stroke-width="1.05" />
+        </g>
+      ))}
+      {smirnovStages.map(s => (
+        <g>
+          <path d={`M${s.x},44.5V66.5`} stroke={ink(22)} stroke-width=".8" />
+          <circle cx={s.x} cy="34.5" r="9.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.2" />
+          <path d={s.spokes} stroke={ink(s.op)} stroke-width={s.sw} />
+          <circle cx={s.x} cy="34.5" r="2.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.05" />
+          <circle cx={s.x} cy="34.5" r="1.05" fill="currentColor" stroke="none" />
+          <rect x={+(s.x - 8.2).toFixed(1)} y="66.5" width="16.4" height="16.4" rx="2.4" fill={ink(5)} stroke="currentColor" stroke-width="1.2" />
+          <path d={`M${+(s.x - 4.2).toFixed(1)},74.7H${+(s.x + 4.2).toFixed(1)} M${s.x},70.5V78.9`} stroke={ink(34)} stroke-width=".75" />
+        </g>
+      ))}
+      {[0, 1, 2].map(i => {
+        const xf = +(smirnovStages[i + 1].x - 1.5).toFixed(1);
+        const xt = +(smirnovStages[i].x + 3.2).toFixed(1);
+        const xm = +((xf + xt) / 2).toFixed(1);
+        return (
+          <g>
+            <path d={`M${xf},83.2Q${xm},94.5 ${xt},84`} stroke="currentColor" stroke-width="1.4" />
+            <path d={`M${+(xt - 1.1).toFixed(1)},88.1L${+(xt - 0.2).toFixed(1)},83.7L${+(xt + 3.8).toFixed(1)},85.4`} stroke="currentColor" stroke-width="1.2" />
+          </g>
+        );
+      })}
+      {[34.5, 74.7].map(dy => (
+        <g>
+          <circle cx="108.5" cy={dy} r="1.05" fill={ink(55)} stroke="none" />
+          <circle cx="112.2" cy={dy} r="1.05" fill={ink(32)} stroke="none" />
+        </g>
+      ))}
+      <path d="M19.5,83.1V98.5" stroke="currentColor" stroke-width="1.5" />
+      <path d="M16.9,95.6L19.5,98.8L22.1,95.6" stroke="currentColor" stroke-width="1.3" />
+      <circle cx="19.5" cy="105.5" r="6" fill={ink(6)} stroke={ink(38)} stroke-width=".85" stroke-dasharray="2 2" />
+      <circle cx="19.5" cy="105.5" r="3.3" fill="var(--bg)" stroke="currentColor" stroke-width="1.3" />
+      <circle cx="19.5" cy="105.5" r="1.4" fill="currentColor" stroke="none" />
+      <path d="M28,105.5H101.5" stroke={ink(18)} stroke-width=".75" />
+      {[{ x: 44.5, op: 46 }, { x: 69.5, op: 32 }, { x: 94.5, op: 20 }].map(d => (
+        <circle cx={d.x} cy="105.5" r="1.35" fill={ink(d.op)} stroke="none" />
+      ))}
+    </g>
+  )}
   {slug==="shevrin-finitely-presented-nilsemigroups" && (
     <g>
       <rect x="93" y="13" width="14" height="94" rx="7" fill={ink(5)} stroke="currentColor" stroke-width="1.05" />

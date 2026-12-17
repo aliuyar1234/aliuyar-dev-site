@@ -49,6 +49,7 @@ const bounds = "https://github.com/aliuyar1234/verified-math-bounds/blob/446dcfe
 export const theoremLinks: Record<string, string> = {
   "diestel-grothendieck-bidual": "https://github.com/aliuyar1234/diestel-1973-grothendieck-bidual-lean4/blob/650e0f4ec02ae78897b3b9f3616d8a6ef580881d/lean/Bidual.lean#L11-L35",
   "koszmider-ck-finite-powers": "https://github.com/aliuyar1234/koszmider-ck-cube-periods-lean4/blob/700d975660db5e230d040adc82504c02ced35f2d/lean/Cube.lean#L10-L66",
+  "smirnov-hopfian-group-rings": "https://github.com/aliuyar1234/dniester-1-134-smirnov-hopfian-group-rings-lean4/blob/f8e4d4e4e4b1bf2bbc840d0168ac9c2bacf6ac91/Six/Universal.lean#L53-L81",
   "directed-double-ray-non-ubiquity": "https://github.com/aliuyar1234/directed-double-ray-non-ubiquity-lean4/blob/3c1e46c2becd652eb2ab544bb2bfc0a41270c8eb/lean/Main.lean#L5-L65",
   "shevrin-finitely-presented-nilsemigroups": "https://github.com/aliuyar1234/shevrin-finitely-presented-nilsemigroups-lean4/blob/8ed551e79376bf91ac86db4435f4a4d4f453d44c/lean/Proof.lean#L6-L18",
   "binary-abelian-cubes": "https://github.com/aliuyar1234/binary-abelian-cubes-lean4/blob/e3ee03d70b8a670625e9d71e439b65fe27cc7d99/lean/Solution.lean#L17-L31",
