@@ -1,10 +1,10 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-16T17:11:59Z",
-  "totalPrs": 216,
+  "asOf": "2026-12-17T12:58:48Z",
+  "totalPrs": 218,
   "mergedPrs": 208,
-  "openPrs": 8,
+  "openPrs": 10,
   "prs": [
     {
       "number": 27595,
@@ -2814,6 +2814,32 @@
       "mergedAt": "2026-12-07T21:58:13Z",
       "createdAt": "2026-12-02T20:18:45Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/185210"
+    },
+    {
+      "number": 307059,
+      "id": "mo-149326",
+      "rootId": "mo-149326",
+      "rootIds": [
+        "mo-149326"
+      ],
+      "state": "open",
+      "headSha": "1bd8f7fc18dbca3d0e22b903b88bc70e2fe649a4",
+      "mergedAt": null,
+      "createdAt": "2026-12-17T10:28:51Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/307059"
+    },
+    {
+      "number": 307069,
+      "id": "arxiv-2310.09857",
+      "rootId": "arxiv-2310.09857",
+      "rootIds": [
+        "arxiv-2310.09857"
+      ],
+      "state": "open",
+      "headSha": "7b5b825792052fe2cad13460b07a8fe0ada01721",
+      "mergedAt": null,
+      "createdAt": "2026-12-17T10:32:45Z",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/307069"
     }
   ],
   "rejections": [
@@ -2943,8 +2969,8 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 96,
-      "stepsSolved": 64
+      "stepsTotal": 104,
+      "stepsSolved": 73
     },
     {
       "id": "AlspachConjecture.alspach_conjecture.variants.long_cycles",
@@ -3125,7 +3151,7 @@
       "userIsSolver": false,
       "userIsContributor": true,
       "stepsTotal": 415,
-      "stepsSolved": 346
+      "stepsSolved": 351
     },
     {
       "id": "Erdos100.erdos_100.variants.guth_katz",
@@ -3849,7 +3875,7 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 12,
+      "stepsTotal": 16,
       "stepsSolved": 4
     }
   ]
