@@ -48,6 +48,8 @@ export function archiveUrl(p: MathPaper) {
 const bounds = "https://github.com/aliuyar1234/verified-math-bounds/blob/446dcfe64dc98fa6cf2015844a116bbc12b0162e/";
 export const theoremLinks: Record<string, string> = {
   "diestel-grothendieck-bidual": "https://github.com/aliuyar1234/diestel-1973-grothendieck-bidual-lean4/blob/650e0f4ec02ae78897b3b9f3616d8a6ef580881d/lean/Bidual.lean#L11-L35",
+  "koszmider-ck-finite-powers": "https://github.com/aliuyar1234/koszmider-ck-cube-periods-lean4/blob/700d975660db5e230d040adc82504c02ced35f2d/lean/Cube.lean#L10-L66",
+  "directed-double-ray-non-ubiquity": "https://github.com/aliuyar1234/directed-double-ray-non-ubiquity-lean4/blob/3c1e46c2becd652eb2ab544bb2bfc0a41270c8eb/lean/Main.lean#L5-L65",
   "binary-abelian-cubes": "https://github.com/aliuyar1234/binary-abelian-cubes-lean4/blob/e3ee03d70b8a670625e9d71e439b65fe27cc7d99/lean/Solution.lean#L17-L31",
   "malcev-multiplication-division-rings": "https://github.com/aliuyar1234/dniester-1-104-malcev-multiplication-lean4/blob/f405c134969de00bd8749dcd74545cdee5768041/Malcev.lean#L20-L26",
   "hart-van-mill-stone-cech-closures": "https://github.com/aliuyar1234/hart-van-mill-249-stone-cech-continua-lean4/blob/4a9883d77b6ba9e69052988f0c76bc4491730754/HartVanMill.lean#L68-L75",
