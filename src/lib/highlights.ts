@@ -12,6 +12,10 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "Non-ubiquity of the consistently oriented double ray",
     intro: "A countable, locally finite, one-ended digraph built from alternatingly oriented cyclic grid strips contains arbitrarily many disjoint directed double rays but no infinite family, completing the ubiquity classification of all oriented double rays in zero-Mathlib Lean 4.",
   },
+  "shevrin-finitely-presented-nilsemigroups": {
+    title: "Shevrin’s questions on finitely presented nilsemigroups",
+    intro: "There exists an infinite ordinarily finitely presented semigroup in which every square equals zero (x² = 0), and another nilsemigroup whose elements vanish at arbitrarily high powers with no common finite exponent—both checked in zero-Mathlib Lean 4 across six proof checkers.",
+  },
   "binary-abelian-cubes": {
     title: "Binary abelian cubes · Rao–Rosenfeld Question 3",
     intro: "A computable infinite binary word has only finitely many distinct abelian cube factors, all of period below 10,000. A mod-2 parity orbit rules out ordinary binary morphisms of the CCSS word, and a two-bit prefix-parity transducer certified in zero-Mathlib Lean 4 resolves the question.",

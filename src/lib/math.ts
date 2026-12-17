@@ -170,6 +170,7 @@ export const FLAGSHIP_LEAN_SLUGS = [
   "hart-van-mill-stone-cech-closures",
   "koszmider-ck-finite-powers",
   "shunkov-locally-finite-products",
+  "shevrin-finitely-presented-nilsemigroups",
   "plotkin-ascendant-soluble",
   "directed-double-ray-non-ubiquity",
   "haagerup-complex-grothendieck-disproof",

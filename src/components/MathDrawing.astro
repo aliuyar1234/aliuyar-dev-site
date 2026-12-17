@@ -160,8 +160,47 @@ const ddrStrips = [{ y: 32.5, dir: 1 }, { y: 51.5, dir: -1 }, { y: 70.5, dir: 1 
     return `M${x1},${y1}L${ax},${ay.toFixed(2)}L${x2},${y2}`;
   }),
 }));
+// Square-zero collapse (w·w -> 0) over an unbounded staircase of finite unary nil-chains into an absorbing zero rail.
+const shevRows = [50, 62.5, 75, 87.5, 100].map((y, idx) => {
+  const k = idx + 2;
+  const startX = +(87 - (k - 1) * 13).toFixed(1);
+  return {
+    y, idx, startX,
+    nodes: range(k).map(j => ({ x: +(startX + j * 13).toFixed(1), first: j === 0 })),
+  };
+});
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
+  {slug==="shevrin-finitely-presented-nilsemigroups" && (
+    <g>
+      <rect x="93" y="13" width="14" height="94" rx="7" fill={ink(5)} stroke="currentColor" stroke-width="1.05" />
+      <path d="M100,20V100" stroke="currentColor" stroke-width="1.25" />
+      <rect x="14" y="16" width="29" height="15" rx="2.5" fill={ink(9)} stroke="currentColor" stroke-width="1.15" />
+      <rect x="47" y="16" width="29" height="15" rx="2.5" fill={ink(9)} stroke="currentColor" stroke-width="1.15" />
+      {[14, 47].map(bx => (
+        <path d={`M${bx + 8},20.5V26.5 M${bx + 14.5},19.5V27.5 M${bx + 21},21.5V25.5`} stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+      ))}
+      <circle cx="45" cy="23.5" r="1.25" fill="currentColor" stroke="none" />
+      <path d="M76,23.5H93" stroke="currentColor" stroke-width="1.3" />
+      <path d="M88.5,20.3L92.6,23.5L88.5,26.7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+      <circle cx="100" cy="23.5" r="3.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      <circle cx="100" cy="23.5" r="1.45" fill="currentColor" stroke="none" />
+      <path d="M14,39H89" stroke={ink(24)} stroke-width=".75" stroke-dasharray="2.4 2.4" />
+      <path d="M74,50L22,100" stroke={ink(46)} stroke-width=".95" stroke-dasharray="2.2 2.2" />
+      <path d="M22,100L14.5,107.2" stroke="currentColor" stroke-width="1.15" />
+      <path d="M18.8,107.2L14.2,107.4L15.1,102.9" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" />
+      {shevRows.map(r => (
+        <g>
+          <path d={`M${r.startX},${r.y}H93`} stroke={ink(38 + r.idx * 11)} stroke-width={+(0.9 + r.idx * 0.09).toFixed(2)} />
+          {r.nodes.map(n => (
+            <circle cx={n.x} cy={r.y} r={n.first ? "2.6" : "2"} fill={n.first ? "currentColor" : "var(--bg)"} stroke="currentColor" stroke-width="1.05" />
+          ))}
+          <circle cx="100" cy={r.y} r="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="100" cy={r.y} r="1.15" fill="currentColor" stroke="none" />
+        </g>
+      ))}
+    </g>
+  )}
   {slug==="koszmider-ck-finite-powers" && (
     <g>
       <circle cx="60" cy="60" r="51" stroke={ink(30)} stroke-width=".85" stroke-dasharray="6.5 3.5" />
