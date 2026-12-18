@@ -3,7 +3,7 @@
     "totalPapers": 136,
     "originalPapers": 80,
     "formalizationPapers": 33,
-    "totalPrs": 218,
+    "totalPrs": 217,
     "mergedPrs": 208,
     "ltsLeanLines": 394050,
     "originalLeanLines": 5996232,
@@ -14,7 +14,7 @@
     "formalizationsRepoUrl": "https://github.com/aliuyar1234/lean4-landmark-formalizations",
     "openProblemPapers": 21,
     "notesPapers": 2,
-    "openPrs": 10,
+    "openPrs": 9,
     "compendiumDoi": "10.5281/zenodo.24765189",
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds",
     "frontiersRepoUrl": "https://github.com/aliuyar1234/verified-discrete-frontiers"
@@ -7136,14 +7136,7 @@
       "rootIds": [
         "arxiv-2501.16940"
       ],
-      "prs": [
-        {
-          "number": 184006,
-          "id": "[batch] 1 files: arxiv-2501.16940",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/184006",
-          "status": "open"
-        }
-      ],
+      "prs": [],
       "cluster": "42-hynd-constant-width-extreme",
       "pdfUrl": "/papers/math/hynd-constant-width-extreme-disproof-lean4.pdf",
       "codeUrl": "https://github.com/lefttosolve2/open-math-agents/pull/184006",
@@ -7159,9 +7152,9 @@
       ],
       "credits": "Conjecture: Ryan Hynd (arXiv:2501.16940, Section 6), modelled on M. Kallay's planar characterization (1974). Lean statement on Left to Solve: retiredrats (Open Math Agents PR #123747). Lean proof and construction produced with AI coding agents operated by the author (PR body: 'Agent: antigravity / Model: gpt-6.2-astra'). The proof file contains no code-credit headers and states no adapted third-party code. It builds on Mathlib and the Left to Solve statement file only. The PR body names no other contributors.",
       "statusNote": "",
-      "prCount": 1,
+      "prCount": 0,
       "mergedCount": 0,
-      "openCount": 1
+      "openCount": 0
     },
     {
       "slug": "kr-dual-equivalence-conjecture-lean4",
