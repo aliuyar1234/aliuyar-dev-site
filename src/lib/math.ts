@@ -170,6 +170,7 @@ export const FLAGSHIP_LEAN_SLUGS = [
   "malcev-multiplication-division-rings",
   "smirnov-hopfian-group-rings",
   "hart-van-mill-stone-cech-closures",
+  "arhangelskii-collins-connected-submaximal",
   "shunkov-locally-finite-products",
   "shevrin-finitely-presented-nilsemigroups",
   "plotkin-ascendant-soluble",

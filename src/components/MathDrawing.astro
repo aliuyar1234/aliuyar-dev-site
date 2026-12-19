@@ -185,8 +185,61 @@ const smirnovStages = [
   }).join(" "),
 }));
 const smirnovGaps = [32, 57, 82];
+// Dense connected Tychonoff ribbon in [0,1]^{2^c} with a marked-coordinate spike isolating a dense open neighborhood while bypassing < c punctures.
+const acSamples = range(49).map(k => {
+  const t = k / 48;
+  const x = +(14 + 92 * t).toFixed(2);
+  const yUp = +(72 - 14 * Math.sin(Math.PI * t) - 6.5 * Math.cos(4 * Math.PI * t)).toFixed(2);
+  const yLo = +(76 - 10 * Math.sin(Math.PI * t + 0.6) + 5.5 * Math.sin(3 * Math.PI * t)).toFixed(2);
+  let ySpike = 98;
+  if (x > 42 && x < 78) {
+    const u = (x - 60) / 18;
+    ySpike = +(98 - 77 * (1 - u * u) ** 2).toFixed(2);
+  }
+  return { x, yUp, yLo, ySpike };
+});
+const acUpPts = acSamples.map(p => `${p.x},${p.yUp}`).join(" ");
+const acLoPts = acSamples.map(p => `${p.x},${p.yLo}`).join(" ");
+const acSpikePts = acSamples.map(p => `${p.x},${p.ySpike}`).join(" ");
+const acRibbonNodes = [0.1, 0.24, 0.38, 0.62, 0.78, 0.91].map(t => {
+  const x = +(14 + 92 * t).toFixed(2);
+  const y = +(72 - 14 * Math.sin(Math.PI * t) - 6.5 * Math.cos(4 * Math.PI * t)).toFixed(2);
+  return { x, y, inside: x >= 42 && x <= 78 };
+});
+const acPunctures = [{ x: 27, y: 49 }, { x: 86, y: 59 }, { x: 96, y: 75 }];
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
+  {slug==="arhangelskii-collins-connected-submaximal" && (
+    <g stroke-linecap="round">
+      <rect x="12" y="18" width="96" height="80" rx="3" stroke={ink(28)} stroke-width=".85" stroke-dasharray="3.2 2.4" />
+      {[24, 36, 48, 60, 72, 84, 96].map(x => (
+        <path d={`M${x},18V98`} stroke={x === 60 ? ink(24) : ink(12)} stroke-width=".65" />
+      ))}
+      <path d="M12,98H108" stroke={ink(52)} stroke-width="1.05" />
+      <path d="M12,18H108" stroke={ink(34)} stroke-width=".8" />
+      <rect x="42" y="18" width="36" height="80" fill={ink(5)} stroke={ink(34)} stroke-width=".75" stroke-dasharray="2 2" />
+      <polyline points={acLoPts} stroke={ink(34)} stroke-width=".9" />
+      <polyline points={acUpPts} stroke={ink(72)} stroke-width="1.2" />
+      <polyline points={acSpikePts} stroke="currentColor" stroke-width="1.55" />
+      <path d="M60,21V98" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" />
+      <circle cx="60" cy="21" r="5.4" fill="var(--bg)" stroke="currentColor" stroke-width="1.3" />
+      <circle cx="60" cy="21" r="2.2" fill="currentColor" stroke="none" />
+      <circle cx="60" cy="51.5" r="3.4" fill="var(--bg)" stroke="currentColor" stroke-width="1.25" />
+      <circle cx="60" cy="51.5" r="1.4" fill="currentColor" stroke="none" />
+      <path d="M42,104.5V108H78V104.5" stroke="currentColor" stroke-width="1.2" />
+      <circle cx="42" cy="98" r="2.1" fill="var(--bg)" stroke="currentColor" stroke-width="1.1" />
+      <circle cx="78" cy="98" r="2.1" fill="var(--bg)" stroke="currentColor" stroke-width="1.1" />
+      {acPunctures.map(p => (
+        <g>
+          <circle cx={p.x} cy={p.y} r="3" fill="var(--bg)" stroke={ink(68)} stroke-width=".95" />
+          <path d={`M${+(p.x - 2.2).toFixed(1)},${+(p.y - 2.2).toFixed(1)}L${+(p.x + 2.2).toFixed(1)},${+(p.y + 2.2).toFixed(1)} M${+(p.x + 2.2).toFixed(1)},${+(p.y - 2.2).toFixed(1)}L${+(p.x - 2.2).toFixed(1)},${+(p.y + 2.2).toFixed(1)}`} stroke="currentColor" stroke-width=".9" />
+        </g>
+      ))}
+      {acRibbonNodes.map(n => (
+        <circle cx={n.x} cy={n.y} r="2" fill={n.inside ? "currentColor" : "var(--bg)"} stroke="currentColor" stroke-width="1" />
+      ))}
+    </g>
+  )}
   {slug==="smirnov-hopfian-group-rings" && (
     <g stroke-linecap="round">
       <path d="M8,55.5H112" stroke={ink(22)} stroke-width=".75" stroke-dasharray="2.4 2.4" />

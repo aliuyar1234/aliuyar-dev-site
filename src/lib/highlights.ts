@@ -32,6 +32,10 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "Hart and van Mill’s 1990 continuum question in ZFC",
     intro: "An explicit closed subspace of [0, 1]^ℝ gives a locally connected continuum in ZFC without the Continuum Hypothesis. Every separable subspace is C*-embedded with Stone–Čech closure, and every infinite compact subset contains βℕ.",
   },
+  "arhangelskii-collins-connected-submaximal": {
+    title: "Arhangel’skiĭ and Collins’s 1995 question on connected MI-spaces",
+    intro: "A connected Tychonoff space of cardinality 𝔠 embeds densely in [0, 1]^(2^𝔠) with every dense subset open—settling Pavlov’s Question 3 (TBE-OP-1372) unconditionally in ZFC while remaining dense and connected after any deletion of fewer than 𝔠 points.",
+  },
   "shunkov-locally-finite-products": {
     title: "Shunkov’s problem on locally finite products",
     intro: "A locally finite group that factors as a product of two locally nilpotent subgroups need not be locally soluble. For every prime, one exact product of two p-groups contains every countable locally finite group.",

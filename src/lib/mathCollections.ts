@@ -55,6 +55,7 @@ export const theoremLinks: Record<string, string> = {
   "binary-abelian-cubes": "https://github.com/aliuyar1234/binary-abelian-cubes-lean4/blob/e3ee03d70b8a670625e9d71e439b65fe27cc7d99/lean/Solution.lean#L17-L31",
   "malcev-multiplication-division-rings": "https://github.com/aliuyar1234/dniester-1-104-malcev-multiplication-lean4/blob/f405c134969de00bd8749dcd74545cdee5768041/Malcev.lean#L20-L26",
   "hart-van-mill-stone-cech-closures": "https://github.com/aliuyar1234/hart-van-mill-249-stone-cech-continua-lean4/blob/4a9883d77b6ba9e69052988f0c76bc4491730754/HartVanMill.lean#L68-L75",
+  "arhangelskii-collins-connected-submaximal": "https://github.com/aliuyar1234/arhangelskii-collins-1995-connected-submaximal-lean4/blob/76db420d36a858e797cd24ac1cd82a4ce7292846/ConnectedMI.lean#L21-L80",
   "shunkov-locally-finite-products": "https://github.com/aliuyar1234/kourovka-2-84-shunkov-factorizations-lean4/blob/156a9fc8fc8ff930c7d1690512411a6d51302ef5/Shunkov.lean#L92-L101",
   "plotkin-ascendant-soluble": "https://github.com/aliuyar1234/kourovka-3-44-plotkin-ascendant-lean4/blob/21f43f4295d5fc5aa65d69dee75fb32428d02314/Plotkin/Problem.lean#L30-L40",
   "haagerup-complex-grothendieck-disproof": bounds + "142-complex-grothendieck/lean/Grothendieck/Disproof.lean#L10-L16",
