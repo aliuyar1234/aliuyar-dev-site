@@ -166,13 +166,16 @@ export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug =
 
 export const FLAGSHIP_LEAN_SLUGS = [
   "diestel-grothendieck-bidual",
+  "jiang-su-single-commutator",
   "massey-ravichandran-multivariable-carpenter",
   "koszmider-ck-finite-powers",
   "malcev-multiplication-division-rings",
   "eremenko-subharmonic-horizontal-sections",
   "smirnov-hopfian-group-rings",
+  "steklov-isospectral-different-boundary-laplace-spectra",
   "bellamy-single-composant",
   "coconvex-approximation-critical-index",
+  "kim-kusner-torus-knot-instability",
   "fixed-point-property-direct-two-sums",
   "clamped-quotient-ellipsoid",
   "nevo-petersen-clique-vectors",

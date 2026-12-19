@@ -4,6 +4,18 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "Diestel’s 1973 problem on biduals of Grothendieck spaces",
     intro: "A Grothendieck Banach space need not have a Grothendieck bidual, unconditionally in ZFC over both ℝ and ℂ. An array of shifted ℓ∞ rows with exponentially weighted ultrafilter diagonals yields a norm-one complemented copy of ℓ₁ in both X** and X**/X.",
   },
+  "jiang-su-single-commutator": {
+    title: "Single commutators in the Jiang–Su algebra 𝒵",
+    intro: "Every element of trace zero in the Jiang–Su algebra 𝒵 is a single additive commutator [a, b] = ab − ba, without self-adjointness or normality. An open norm neighborhood around a small-support square-zero element turns orbit approximation into exact equality.",
+  },
+  "steklov-isospectral-different-boundary-laplace-spectra": {
+    title: "Steklov isospectral manifolds with different boundary Laplace spectra",
+    intro: "The ordinary Steklov spectrum on the entire boundary does not determine the intrinsic boundary Laplace spectrum—answering Girouard–Parnovski–Polterovich–Sher Question 1.11 in dimension ≥ 4 (verified on smooth Riemannian 4-manifolds in Lean 4) and with connected boundaries in dimension ≥ 7.",
+  },
+  "kim-kusner-torus-knot-instability": {
+    title: "Instability of the Kim–Kusner torus knots for Möbius energy",
+    intro: "For every coprime pair 3 ≤ p < q, the minimizing Kim–Kusner (p, q)-torus knot in S³ has a unique critical radius and strictly negative second variation in every C² neighborhood—proving local and global nonminimality via Lean 4 and an independent C++20 interval certificate.",
+  },
   "massey-ravichandran-multivariable-carpenter": {
     title: "The multivariable Carpenter theorem in type II₁ factors",
     intro: "For any masa A in any type II₁ factor M—without separability or finite-spectrum hypotheses—every finite tuple of positive contractions in A is the exact diagonal of a pairwise commuting tuple of projections in M, proving Massey–Ravichandran Conjecture 9.",

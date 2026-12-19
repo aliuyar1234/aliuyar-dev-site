@@ -296,8 +296,110 @@ const fppSteps = [0, 1, 2].map(i => {
 const fppArcs = [26, 44, 62, 78].map(r =>
   `M${+(28 + r * 0.25).toFixed(1)},${+(92 - r * 0.97).toFixed(1)}A${r},${r} 0 0,1 ${+(28 + r * 0.97).toFixed(1)},${+(92 - r * 0.25).toFixed(1)}`
 );
+// Jiang-Su single commutator: dimension-drop bundle framing an open commutator neighborhood around a square-zero nilpotent block, entered by a similarity orbit arc.
+const jsOrbitPts = range(36).map(k => {
+  const t = k / 35;
+  const ang = -2.35 + 2.75 * t;
+  const rad = 52 * (1 - 0.62 * t);
+  return { x: +(62 + rad * Math.cos(ang)).toFixed(2), y: +(60 + rad * Math.sin(ang)).toFixed(2) };
+});
+const jsOrbitStr = jsOrbitPts.map(p => `${p.x},${p.y}`).join(" ");
+// Kim-Kusner (3,4)-torus knot with seamless depth-cued over/under crossings and an unstable outward perturbation arc at top.
+const kkN = 240;
+const kkPts = range(kkN + 1).map(i => {
+  const t = (tau * i) / kkN;
+  const r = 31 + 14.5 * Math.cos(4 * t);
+  const ang = 3 * t - Math.PI / 2;
+  return { x: +(60 + r * Math.cos(ang)).toFixed(2), y: +(60 + r * Math.sin(ang)).toFixed(2), front: Math.sin(4 * t) >= 0 };
+});
+const kkFullStr = kkPts.map(p => `${p.x},${p.y}`).join(" ");
+const kkFrontSegs: { halo: string; main: string }[] = [];
+{
+  let cur: string[] = [];
+  for (const p of kkPts) {
+    if (p.front) cur.push(`${p.x},${p.y}`);
+    else if (cur.length >= 2) {
+      kkFrontSegs.push({ halo: cur.slice(2, -2).join(" "), main: cur.join(" ") });
+      cur = [];
+    } else cur = [];
+  }
+  if (cur.length >= 2) kkFrontSegs.push({ halo: cur.slice(2, -2).join(" "), main: cur.join(" ") });
+}
+const kkPerturbStr = range(29).map(k => {
+  const i = k - 14;
+  const t = (tau * i) / kkN;
+  const bump = 6.2 * Math.cos((Math.PI * i) / 28) ** 2;
+  const r = 31 + 14.5 * Math.cos(4 * t) + bump;
+  const ang = 3 * t - Math.PI / 2;
+  return `${+(60 + r * Math.cos(ang)).toFixed(2)},${+(60 + r * Math.sin(ang)).toFixed(2)}`;
+}).join(" ");
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
+  {slug==="jiang-su-single-commutator" && (
+    <g stroke-linecap="round">
+      <path d="M16,22V98 M104,22V98" stroke={ink(42)} stroke-width="1.2" />
+      {[[34, 28], [34, 60], [86, 60], [86, 92]].map(([ly, ry]) => (
+        <path d={`M16,${ly}C44,${ly} 76,${ry} 104,${ry}`} stroke={ink(16)} stroke-width=".8" />
+      ))}
+      {[34, 86].map(y => (
+        <circle cx="16" cy={y} r="2.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.15" />
+      ))}
+      {[28, 60, 92].map(y => (
+        <circle cx="104" cy={y} r="2.4" fill="currentColor" stroke="var(--bg)" stroke-width="1" />
+      ))}
+      <circle cx="62" cy="60" r="28" fill={ink(5)} stroke="currentColor" stroke-width="1.15" stroke-dasharray="3.2 2.4" />
+      <rect x="52" y="50" width="20" height="20" rx="2" fill="var(--bg)" stroke={ink(52)} stroke-width=".9" />
+      <path d="M62,50V70 M52,60H72" stroke={ink(22)} stroke-width=".7" />
+      <rect x="63.5" y="51.5" width="7" height="7" rx="1" fill="currentColor" stroke="none" />
+      <circle cx="57" cy="55" r="1.2" fill={ink(32)} stroke="none" />
+      <circle cx="67" cy="65" r="1.2" fill={ink(32)} stroke="none" />
+      <polyline points={jsOrbitStr} stroke="currentColor" stroke-width="1.65" />
+      <circle cx={jsOrbitPts[0].x} cy={jsOrbitPts[0].y} r="3.4" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      <circle cx={jsOrbitPts[35].x} cy={jsOrbitPts[35].y} r="3.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      <circle cx={jsOrbitPts[35].x} cy={jsOrbitPts[35].y} r="1.6" fill="currentColor" stroke="none" />
+    </g>
+  )}
+  {slug==="steklov-isospectral-different-boundary-laplace-spectra" && (
+    <g stroke-linecap="round">
+      {[33, 87].map(cx => (
+        <g>
+          <path d={`M${cx - 18},28Q${cx - 13},60 ${cx - 18},92 M${cx + 18},28Q${cx + 13},60 ${cx + 18},92`} stroke="currentColor" stroke-width="1.3" />
+          {[{ y: 44, rx: 15.8 }, { y: 60, rx: 15 }, { y: 76, rx: 15.8 }].map(s => (
+            <path d={`M${+(cx - s.rx).toFixed(1)},${s.y}Q${cx},${s.y + 4.5} ${+(cx + s.rx).toFixed(1)},${s.y}`} stroke={ink(28)} stroke-width=".8" />
+          ))}
+          <ellipse cx={cx} cy="92" rx="18" ry="6.2" fill={ink(5)} stroke={ink(68)} stroke-width="1.05" />
+          <ellipse cx={cx} cy="28" rx="18" ry="6.2" fill={ink(8)} stroke="currentColor" stroke-width="1.45" />
+          {[-10, 0, 10].map(dx => (
+            <path d={`M${cx + dx},21V14.5 M${cx + dx},99V105.5`} stroke={ink(52)} stroke-width=".9" />
+          ))}
+        </g>
+      ))}
+      <path d="M48,57.5H72 M48,62.5H72" stroke="currentColor" stroke-width="1.2" />
+      <circle cx="33" cy="28" r="3.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      <circle cx="33" cy="28" r="1.6" fill="currentColor" stroke="none" />
+      {[21, 45, 75, 99].map(x => (
+        <circle cx={x} cy="28" r="2.1" fill="currentColor" stroke="var(--bg)" stroke-width=".9" />
+      ))}
+      <circle cx="87" cy="28" r="3.4" fill="var(--bg)" stroke={ink(45)} stroke-width="1" stroke-dasharray="1.8 1.6" />
+    </g>
+  )}
+  {slug==="kim-kusner-torus-knot-instability" && (
+    <g stroke-linecap="round">
+      <circle cx="60" cy="60" r="46" stroke={ink(16)} stroke-width=".8" stroke-dasharray="2.6 2.4" />
+      <circle cx="60" cy="60" r="16" stroke={ink(16)} stroke-width=".8" stroke-dasharray="2.4 2.4" />
+      <polyline points={kkFullStr} stroke={ink(42)} stroke-width="1.15" />
+      {kkFrontSegs.map(s => (
+        <g>
+          {s.halo && <polyline points={s.halo} stroke="var(--bg)" stroke-width="3.6" />}
+          <polyline points={s.main} stroke="currentColor" stroke-width="1.55" />
+        </g>
+      ))}
+      <polyline points={kkPerturbStr} stroke="currentColor" stroke-width="1.25" stroke-dasharray="2.2 2" />
+      <circle cx="60" cy="14.5" r="2.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.25" />
+      <circle cx="60" cy="14.5" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="60" cy="8.3" r="2.3" fill="currentColor" stroke="var(--bg)" stroke-width=".9" />
+    </g>
+  )}
   {slug==="massey-ravichandran-multivariable-carpenter" && (
     <g stroke-linecap="round">
       <rect x="14" y="14" width="92" height="92" rx="3" stroke={ink(38)} stroke-width=".9" />
