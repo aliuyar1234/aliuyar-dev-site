@@ -169,6 +169,8 @@ export const FLAGSHIP_LEAN_SLUGS = [
   "koszmider-ck-finite-powers",
   "malcev-multiplication-division-rings",
   "smirnov-hopfian-group-rings",
+  "bellamy-single-composant",
+  "nevo-petersen-clique-vectors",
   "hart-van-mill-stone-cech-closures",
   "arhangelskii-collins-connected-submaximal",
   "shunkov-locally-finite-products",

@@ -50,6 +50,8 @@ export const theoremLinks: Record<string, string> = {
   "diestel-grothendieck-bidual": "https://github.com/aliuyar1234/diestel-1973-grothendieck-bidual-lean4/blob/650e0f4ec02ae78897b3b9f3616d8a6ef580881d/lean/Bidual.lean#L11-L35",
   "koszmider-ck-finite-powers": "https://github.com/aliuyar1234/koszmider-ck-cube-periods-lean4/blob/700d975660db5e230d040adc82504c02ced35f2d/lean/Cube.lean#L10-L66",
   "smirnov-hopfian-group-rings": "https://github.com/aliuyar1234/dniester-1-134-smirnov-hopfian-group-rings-lean4/blob/efae90429832e9d3f6c0fc0037a137e06a3382fa/Layer/Answer.lean#L63-L81",
+  "bellamy-single-composant": "https://github.com/aliuyar1234/bellamy-1984-single-composant-continuum-lean4/blob/50301867ee047c362f2c7b7555b5286364d754d9/Bellamy.lean#L14-L69",
+  "nevo-petersen-clique-vectors": "https://github.com/aliuyar1234/nevo-petersen-problem-6-4-flag-sphere-lean4/blob/902b2c5e303966a57da51831d114c127458db4fd/NP.lean#L81-L121",
   "directed-double-ray-non-ubiquity": "https://github.com/aliuyar1234/directed-double-ray-non-ubiquity-lean4/blob/3c1e46c2becd652eb2ab544bb2bfc0a41270c8eb/lean/Main.lean#L5-L65",
   "shevrin-finitely-presented-nilsemigroups": "https://github.com/aliuyar1234/shevrin-finitely-presented-nilsemigroups-lean4/blob/8ed551e79376bf91ac86db4435f4a4d4f453d44c/lean/Proof.lean#L6-L18",
   "binary-abelian-cubes": "https://github.com/aliuyar1234/binary-abelian-cubes-lean4/blob/e3ee03d70b8a670625e9d71e439b65fe27cc7d99/lean/Solution.lean#L17-L31",

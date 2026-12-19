@@ -207,8 +207,88 @@ const acRibbonNodes = [0.1, 0.24, 0.38, 0.62, 0.78, 0.91].map(t => {
   return { x, y, inside: x >= 42 && x <= 78 };
 });
 const acPunctures = [{ x: 27, y: 49 }, { x: 86, y: 59 }, { x: 96, y: 75 }];
+// Nested ω_1 subcontinuum tower with a single composant spiral and avoided limit-stage threads (Bellamy Problem 171).
+const bellamyPolys = [
+  { pts: "60.00,43.70 63.32,47.61 67.92,46.27 69.52,50.48 73.34,52.30 73.01,56.51 75.85,60.00 72.39,63.32 74.12,68.15 69.07,69.07 67.92,73.73 63.49,73.01 60.00,75.40 56.51,73.01 52.08,73.73 50.93,69.07 45.88,68.15 47.61,63.32 44.15,60.00 46.99,56.51 46.66,52.30 50.48,50.48 52.07,46.27 56.68,47.61", fill: true, op: 90, sw: "1.3" },
+  { pts: "71.68,35.82 73.71,40.98 78.85,41.66 79.71,46.60 83.87,49.26 82.94,54.19 86.53,58.04 82.99,62.33 86.12,67.38 80.45,69.88 82.13,75.95 75.96,76.40 75.10,82.20 69.62,81.38 66.46,85.50 61.75,83.77 57.36,86.04 53.56,82.77 48.43,83.95 46.49,78.74 40.54,78.93 41.22,72.77 35.13,71.19 37.82,65.62 33.22,61.97 36.67,57.64 34.69,52.85 38.54,49.63 38.76,44.69 43.50,43.04 45.04,38.00 50.52,38.93 53.33,33.68 58.33,37.35 62.75,32.86 66.22,37.98", fill: false, op: 68, sw: "1.15" },
+  { pts: "88.92,37.05 89.29,42.45 93.85,45.33 92.67,50.67 96.83,54.54 93.50,59.45 97.50,64.32 92.03,68.03 95.47,74.02 88.67,75.94 90.65,82.73 83.69,82.93 83.51,89.62 77.19,88.69 74.83,94.22 69.31,92.62 65.41,96.52 60.56,94.14 55.78,96.65 51.74,92.96 46.31,94.63 43.72,89.29 37.51,90.32 37.03,83.73 30.13,83.71 31.86,76.86 24.99,75.18 28.29,69.05 22.60,65.55 26.56,60.55 22.95,55.73 27.09,51.75 25.67,46.43 30.15,43.41 30.37,38.02 35.59,36.37 36.85,30.83 42.78,31.26 44.99,25.36 50.93,28.25 54.41,22.28 59.47,27.20 64.36,22.09 68.01,28.01 73.90,24.83 76.25,30.77 82.22,30.04 83.60,35.62", fill: false, op: 50, sw: "1" },
+  { pts: "106.02,49.67 103.35,54.95 107.57,59.46 103.02,64.03 107.05,69.44 100.90,72.78 104.31,79.13 97.22,80.93 99.37,87.93 92.14,88.29 92.54,95.33 85.76,94.63 84.28,100.97 78.18,99.62 75.10,104.73 69.63,102.88 65.44,106.63 60.50,104.10 55.63,106.72 51.35,103.12 45.93,105.02 42.70,100.07 36.68,101.47 35.00,95.24 28.29,96.03 28.49,89.03 21.28,88.81 23.27,81.77 16.13,80.13 19.43,73.69 13.14,70.52 17.13,65.00 12.38,60.54 16.60,55.94 13.72,50.71 18.05,46.89 16.90,41.40 21.56,38.39 21.72,32.85 26.98,30.94 28.04,25.31 33.95,24.99 35.75,19.07 41.98,20.73 44.65,14.53 50.62,18.19 54.41,12.07 59.52,17.30 64.50,11.94 68.43,18.02 74.32,14.15 77.11,20.37 83.34,18.49 85.22,24.44 91.19,24.56 92.33,30.22 97.66,31.98 97.94,37.52 102.65,40.43 101.67,45.94", fill: false, op: 34, sw: ".85" },
+];
+const bellamySpiral = "60.00,55.50 60.53,54.90 61.17,54.36 61.94,53.90 62.80,53.56 63.76,53.33 64.79,53.23 65.87,53.28 66.99,53.48 68.12,53.85 69.25,54.39 70.35,55.09 71.39,55.97 72.36,57.00 73.23,58.20 73.97,59.54 74.58,61.02 75.02,62.61 75.28,64.31 75.35,66.08 75.20,67.91 74.84,69.78 74.25,71.64 73.43,73.49 72.38,75.28 71.09,77.00 69.58,78.61 67.86,80.08 65.93,81.39 63.82,82.51 61.53,83.41 59.11,84.07 56.56,84.48 53.92,84.61 51.22,84.46 48.49,84.00 45.76,83.23 43.07,82.16 40.46,80.77 37.96,79.07 35.61,77.08 33.44,74.80 31.48,72.25 29.77,69.46 28.34,66.44 27.22,63.23 26.43,59.85 25.99,56.35 25.93,52.76 26.25,49.11 26.96,45.46 28.07,41.84 29.58,38.30 31.49,34.89 33.78,31.64 36.44,28.60 39.46,25.81 42.80,23.31 46.43,21.15 50.33,19.35 54.46,17.95 58.78,16.97 63.24,16.44 67.79,16.38 72.39,16.80 76.98,17.71 81.52,19.11 85.94,21.00 90.20,23.37 94.24,26.21 98.01,29.49 101.46,33.20 104.55,37.30";
+const bellamyNodes = [
+  { x: 60, y: 55.5, r: 3.2, ir: 1.41 },
+  { x: 74.49, y: 60.77, r: 2.4, ir: 1.06 },
+  { x: 55.51, y: 84.57, r: 2.4, ir: 1.06 },
+  { x: 26.23, y: 49.26, r: 2.4, ir: 1.06 },
+  { x: 76.07, y: 17.48, r: 2.4, ir: 1.06 },
+];
+const bellamyAvoided = [{ x: 85.4, y: 77.8 }, { x: 20.4, y: 70.6 }, { x: 65.2, y: 40.7 }];
+// Unique triangle plus Mantel K_{4,5} bipartite complement (3 + 9 + 20 = 32 edges) with forbidden 33rd edge (Nevo-Petersen Problem 6.4).
+const npTri = [{ x: 60, y: 21 }, { x: 47, y: 42 }, { x: 73, y: 42 }];
+const npLeft = [{ x: 18, y: 40 }, { x: 14.5, y: 62 }, { x: 22, y: 83 }, { x: 39, y: 99 }];
+const npRight = [{ x: 102, y: 40 }, { x: 105.5, y: 60 }, { x: 100, y: 79 }, { x: 85, y: 95 }, { x: 63, y: 104 }];
+const npBipEdges = npLeft.flatMap(l => npRight.map(r => `M${l.x},${l.y}L${r.x},${r.y}`));
+const npAttachEdges = [
+  `M${npLeft[0].x},${npLeft[0].y}L${npTri[0].x},${npTri[0].y}`,
+  `M${npLeft[1].x},${npLeft[1].y}L${npTri[1].x},${npTri[1].y}`,
+  `M${npLeft[2].x},${npLeft[2].y}L${npTri[1].x},${npTri[1].y}`,
+  `M${npLeft[3].x},${npLeft[3].y}L${npTri[1].x},${npTri[1].y}`,
+  `M${npRight[0].x},${npRight[0].y}L${npTri[0].x},${npTri[0].y}`,
+  `M${npRight[1].x},${npRight[1].y}L${npTri[2].x},${npTri[2].y}`,
+  `M${npRight[2].x},${npRight[2].y}L${npTri[2].x},${npTri[2].y}`,
+  `M${npRight[3].x},${npRight[3].y}L${npTri[2].x},${npTri[2].y}`,
+  `M${npRight[4].x},${npRight[4].y}L${npTri[2].x},${npTri[2].y}`,
+];
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
+  {slug==="bellamy-single-composant" && (
+    <g stroke-linecap="round">
+      <circle cx="60" cy="60" r="52" stroke={ink(30)} stroke-width=".85" stroke-dasharray="3 2.5" />
+      {bellamyPolys.map(p => (
+        <polygon points={p.pts} fill={p.fill ? ink(5) : "none"} stroke={ink(p.op)} stroke-width={p.sw} />
+      ))}
+      <polyline points={bellamySpiral} stroke="currentColor" stroke-width="1.45" />
+      {bellamyNodes.map(n => (
+        <g>
+          <circle cx={n.x} cy={n.y} r={n.r} fill="var(--bg)" stroke="currentColor" stroke-width="1.2" />
+          <circle cx={n.x} cy={n.y} r={n.ir} fill="currentColor" stroke="none" />
+        </g>
+      ))}
+      {bellamyAvoided.map(a => (
+        <g>
+          <circle cx={a.x} cy={a.y} r="2.8" fill="var(--bg)" stroke={ink(55)} stroke-width=".85" />
+          <path d={`M${+(a.x - 1.9).toFixed(1)},${+(a.y - 1.9).toFixed(1)}L${+(a.x + 1.9).toFixed(1)},${+(a.y + 1.9).toFixed(1)} M${+(a.x + 1.9).toFixed(1)},${+(a.y - 1.9).toFixed(1)}L${+(a.x - 1.9).toFixed(1)},${+(a.y + 1.9).toFixed(1)}`} stroke="currentColor" stroke-width=".9" />
+        </g>
+      ))}
+    </g>
+  )}
+  {slug==="nevo-petersen-clique-vectors" && (
+    <g stroke-linecap="round">
+      <circle cx="60" cy="60" r="50" stroke={ink(16)} stroke-width=".75" stroke-dasharray="2.4 2.4" />
+      {npBipEdges.map(d => (
+        <path d={d} stroke={ink(20)} stroke-width=".72" />
+      ))}
+      {npAttachEdges.map(d => (
+        <path d={d} stroke={ink(48)} stroke-width=".92" />
+      ))}
+      <path d="M22,83Q26.5,95.5 39,99" stroke="currentColor" stroke-width="1.35" stroke-dasharray="2.3 2.1" />
+      <circle cx="28.5" cy="93.25" r="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.05" />
+      <path d="M26.5,91.25L30.5,95.25 M30.5,91.25L26.5,95.25" stroke="currentColor" stroke-width="1.15" />
+      <polygon points="60,21 47,42 73,42" fill={ink(12)} stroke="currentColor" stroke-width="1.75" />
+      {npTri.map(v => (
+        <g>
+          <circle cx={v.x} cy={v.y} r="3.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+          <circle cx={v.x} cy={v.y} r="1.55" fill="currentColor" stroke="none" />
+        </g>
+      ))}
+      {npLeft.map(v => (
+        <circle cx={v.x} cy={v.y} r="3" fill="currentColor" stroke="var(--bg)" stroke-width="1.15" />
+      ))}
+      {npRight.map(v => (
+        <circle cx={v.x} cy={v.y} r="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.25" />
+      ))}
+    </g>
+  )}
   {slug==="arhangelskii-collins-connected-submaximal" && (
     <g stroke-linecap="round">
       <rect x="12" y="18" width="96" height="80" rx="3" stroke={ink(28)} stroke-width=".85" stroke-dasharray="3.2 2.4" />

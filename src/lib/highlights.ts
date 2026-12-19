@@ -28,6 +28,14 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "Smirnov’s question on Hopfian groups and integral group rings",
     intro: "Even a finitely generated Hopfian group (and separately a residually finite one) can have non-Hopfian group rings R[G] over every nonzero unital ring R—proved unconditionally alongside the exact finite-field and Noetherian converses.",
   },
+  "bellamy-single-composant": {
+    title: "Bellamy’s 1984 problem on single-composant HI continua",
+    intro: "A nonmetrizable, hereditarily indecomposable continuum in ZFC is the strictly increasing union of ω₁ proper metrizable subcontinua—giving exactly one composant (Bellamy Problem 171 / TBE-OP-3989) and, as an immediate corollary, no non-block points.",
+  },
+  "nevo-petersen-clique-vectors": {
+    title: "Nevo–Petersen Problem 6.4 on γ-vectors of flag spheres",
+    intro: "An explicit 24-vertex flag boundary of a simplicial 6-polytope has γ = (1, 12, 33, 1), whereas any 12-vertex graph with a unique triangle has at most 32 edges by Mantel’s theorem—refuting Nevo–Petersen Problem 6.4 in zero-Mathlib Lean 4.",
+  },
   "hart-van-mill-stone-cech-closures": {
     title: "Hart and van Mill’s 1990 continuum question in ZFC",
     intro: "An explicit closed subspace of [0, 1]^ℝ gives a locally connected continuum in ZFC without the Continuum Hypothesis. Every separable subspace is C*-embedded with Stone–Čech closure, and every infinite compact subset contains βℕ.",
