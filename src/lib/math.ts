@@ -166,10 +166,15 @@ export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug =
 
 export const FLAGSHIP_LEAN_SLUGS = [
   "diestel-grothendieck-bidual",
+  "massey-ravichandran-multivariable-carpenter",
   "koszmider-ck-finite-powers",
   "malcev-multiplication-division-rings",
+  "eremenko-subharmonic-horizontal-sections",
   "smirnov-hopfian-group-rings",
   "bellamy-single-composant",
+  "coconvex-approximation-critical-index",
+  "fixed-point-property-direct-two-sums",
+  "clamped-quotient-ellipsoid",
   "nevo-petersen-clique-vectors",
   "hart-van-mill-stone-cech-closures",
   "arhangelskii-collins-connected-submaximal",
@@ -188,6 +193,9 @@ export const FLAGSHIP_LEAN_SLUGS = [
 
 export const LEAD_ORIGINAL_SLUGS = [
   ...FLAGSHIP_LEAN_SLUGS,
+  "bernoulli-fourier-frames",
+  "cyclic-tight-triangulations-20m-9",
+  "bagchi-tight-complex-mixed-links",
   "binary-abelian-cubes",
   "vovsi-irreducible-nil-representations",
   "isaacs-equal-partition-nonabelian-component",

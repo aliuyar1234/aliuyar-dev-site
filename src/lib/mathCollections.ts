@@ -29,8 +29,8 @@ export const collections = [
 export const fields = [
   { id: "graphs", name: "Graph theory", domains: ["Graph Theory", "Graph Theory & Ramsey", "Hypergraphs & Extremal"] },
   { id: "combinatorics", name: "Combinatorics", domains: ["Combinatorics", "Combinatorics on Words", "Additive Combinatorics", "Combinatorics & Graph Theory", "Combinatorial Design", "Matroid Theory"] },
-  { id: "analysis", name: "Analysis", domains: ["Analysis & PDEs", "Functional Analysis", "Harmonic Analysis & Number Theory", "Spectral Theory"] },
-  { id: "geometry", name: "Geometry and topology", domains: ["Discrete Geometry", "Convex & Discrete Geometry", "General Topology"] },
+  { id: "analysis", name: "Analysis", domains: ["Analysis & PDEs", "Functional Analysis", "Operator Algebras", "Potential Theory", "Approximation Theory", "Shape Optimization", "Harmonic Analysis & Number Theory", "Spectral Theory"] },
+  { id: "geometry", name: "Geometry and topology", domains: ["Discrete Geometry", "Convex & Discrete Geometry", "General Topology", "Combinatorial Topology"] },
   { id: "algebra", name: "Algebra and number theory", domains: ["Ring Theory", "Group Theory", "Semigroup Theory", "Number Theory", "Number Theory & Ramsey"] },
 ];
 export const fieldFor = (p: MathPaper) => fields.find(field => field.domains.includes(p.domain));
@@ -48,6 +48,14 @@ export function archiveUrl(p: MathPaper) {
 const bounds = "https://github.com/aliuyar1234/verified-math-bounds/blob/446dcfe64dc98fa6cf2015844a116bbc12b0162e/";
 export const theoremLinks: Record<string, string> = {
   "diestel-grothendieck-bidual": "https://github.com/aliuyar1234/diestel-1973-grothendieck-bidual-lean4/blob/650e0f4ec02ae78897b3b9f3616d8a6ef580881d/lean/Bidual.lean#L11-L35",
+  "massey-ravichandran-multivariable-carpenter": "https://github.com/aliuyar1234/massey-ravichandran-multivariable-carpenter-lean4/blob/9cd8fa280dcb2479c4aa88333cf49534ce97ffcd/Carpenter.lean#L119-L133",
+  "eremenko-subharmonic-horizontal-sections": "https://github.com/aliuyar1234/eremenko-2008-subharmonic-square-lean4/blob/c9b015743bd8795c5cc29a5f33681282539a8ec2/EremenkoSquare.lean#L96-L130",
+  "coconvex-approximation-critical-index": "https://github.com/aliuyar1234/kopotun-leviatan-shevchuk-coconvex-lean4/blob/61d675c60e4fba880eab649415c74a757ad084c1/Coconvex.lean#L50-L81",
+  "fixed-point-property-direct-two-sums": "https://github.com/aliuyar1234/fixed-point-property-direct-two-sums-lean4/blob/c11075813ef1de16f4eb65af6347fa19de5364dd/Audit.lean#L6-L13",
+  "clamped-quotient-ellipsoid": "https://github.com/aliuyar1234/bucur-laugesen-clamped-quotient-lean4/blob/89c3dba1100e72e1fe67cf51d54d203be60a0549/Check.lean#L14-L43",
+  "bernoulli-fourier-frames": "https://github.com/aliuyar1234/bernoulli-convolutions-fourier-frames-lean4/blob/fc90e97dfa9b21477acc355d662885223e63f3c3/Interface.lean#L20-L48",
+  "cyclic-tight-triangulations-20m-9": "https://github.com/aliuyar1234/bagchi-datta-spreer-cyclic-tight-3-manifolds-lean4/blob/dd7cacb807d91af1c853cea04056b623c611901b/Tight3.lean#L14-L65",
+  "bagchi-tight-complex-mixed-links": "https://github.com/aliuyar1234/bagchi-datta-spreer-mixed-links-lean4/blob/3f7faba7ce81844463c89e79480db01153dff0d6/Bagchi.lean#L14-L35",
   "koszmider-ck-finite-powers": "https://github.com/aliuyar1234/koszmider-ck-cube-periods-lean4/blob/700d975660db5e230d040adc82504c02ced35f2d/lean/Cube.lean#L10-L66",
   "smirnov-hopfian-group-rings": "https://github.com/aliuyar1234/dniester-1-134-smirnov-hopfian-group-rings-lean4/blob/efae90429832e9d3f6c0fc0037a137e06a3382fa/Layer/Answer.lean#L63-L81",
   "bellamy-single-composant": "https://github.com/aliuyar1234/bellamy-1984-single-composant-continuum-lean4/blob/50301867ee047c362f2c7b7555b5286364d754d9/Bellamy.lean#L14-L69",

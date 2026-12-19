@@ -239,8 +239,180 @@ const npAttachEdges = [
   `M${npRight[3].x},${npRight[3].y}L${npTri[2].x},${npTri[2].y}`,
   `M${npRight[4].x},${npRight[4].y}L${npTri[2].x},${npTri[2].y}`,
 ];
+// Multivariable Carpenter theorem: 4x4 Walsh corners in a II_1 factor projecting via conditional expectation onto prescribed interior diagonal targets in a masa.
+const mrOffBlocks = [
+  { x: 14, y: 37, f: 8, s: 34 }, { x: 37, y: 14, f: 8, s: 34 },
+  { x: 60, y: 83, f: 10, s: 42 }, { x: 83, y: 60, f: 10, s: 42 },
+  { x: 14, y: 60, f: 5, s: 21 }, { x: 60, y: 14, f: 5, s: 21 },
+  { x: 37, y: 83, f: 5, s: 21 }, { x: 83, y: 37, f: 5, s: 21 },
+];
+const mrDiagBlocks = [0.28, 0.56, 0.72, 0.42].map((v, idx) => {
+  const x0 = 14 + idx * 23;
+  return { x0, s: +(4.5 + v * 9).toFixed(1), cx: +(x0 + 11.5).toFixed(1) };
+});
+// Eremenko square problem: subharmonic negative set bounded on the right by a 1-Lipschitz graph, with two thin excluded height bands.
+const erSamples = range(37).map(k => {
+  const t = k / 36;
+  const y = +(14 + 92 * t).toFixed(2);
+  const x = +(60 + 5.8 * Math.sin(2.5 * Math.PI * t + 0.3) - 3.2 * Math.cos(5 * Math.PI * t)).toFixed(2);
+  return { x, y };
+});
+const erGraphPts = erSamples.map(p => `${p.x},${p.y}`).join(" ");
+const erFillPoly = `14,14 ${erGraphPts} 14,106`;
+const erScans = [23, 50, 60, 69, 93].map(y => {
+  const t = (y - 14) / 92;
+  const xg = +(60 + 5.8 * Math.sin(2.5 * Math.PI * t + 0.3) - 3.2 * Math.cos(5 * Math.PI * t)).toFixed(2);
+  return { y, xg };
+});
+// Coconvex approximation: 3 inflection nodes with alternating curvature brackets, unconstrained dashed oscillation, and localized Chebyshev window bumps.
+const ccCurve = range(65).map(k => {
+  const u = -1 + (2 * k) / 64;
+  const x = +(60 + 48 * u).toFixed(2);
+  const y = +(60 - 24 * Math.sin(2 * Math.PI * u) + 6 * u).toFixed(2);
+  const yu = +(y + 5.8 * Math.sin(7 * Math.PI * u) * Math.exp(-1.2 * u * u)).toFixed(2);
+  return { x, y, yu };
+});
+const ccMainPts = ccCurve.map(p => `${p.x},${p.y}`).join(" ");
+const ccUnconPts = ccCurve.map(p => `${p.x},${p.yu}`).join(" ");
+const ccWindows = [36, 60, 84].map(nx => {
+  const pts = range(25).map(k => {
+    const dx = -11 + (22 * k) / 24;
+    const dy = 15 * ((1 - (dx / 11) ** 2) ** 2);
+    return `${+(nx + dx).toFixed(2)},${+(90 - dy).toFixed(2)}`;
+  }).join(" ");
+  return `${nx - 11},90 ${pts} ${nx + 11},90`;
+});
+const ccNodes = [-0.5, 0, 0.5].map(u => ({
+  x: +(60 + 48 * u).toFixed(1),
+  y: +(60 - 24 * Math.sin(2 * Math.PI * u) + 6 * u).toFixed(1),
+}));
+// Fixed point property in direct l_2-sums: nested balls contracting to a fixed point on X, while a curved convex graph in X \oplus_2 Y shifts endlessly toward a missing corner.
+const fppOrbit = [{ x: 41, y: 81.5, r: 2.9 }, { x: 53, y: 64.5, r: 2.7 }, { x: 66.5, y: 50, r: 2.5 }, { x: 80.5, y: 38.5, r: 2.3 }];
+const fppSteps = [0, 1, 2].map(i => {
+  const a = fppOrbit[i], b = fppOrbit[i + 1];
+  const mx = +((a.x + b.x) / 2 - 2.5).toFixed(1), my = +((a.y + b.y) / 2 - 3.5).toFixed(1);
+  return `M${a.x},${a.y}Q${mx},${my} ${b.x},${b.y}`;
+});
+const fppArcs = [26, 44, 62, 78].map(r =>
+  `M${+(28 + r * 0.25).toFixed(1)},${+(92 - r * 0.97).toFixed(1)}A${r},${r} 0 0,1 ${+(28 + r * 0.97).toFixed(1)},${+(92 - r * 0.25).toFixed(1)}`
+);
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
+  {slug==="massey-ravichandran-multivariable-carpenter" && (
+    <g stroke-linecap="round">
+      <rect x="14" y="14" width="92" height="92" rx="3" stroke={ink(38)} stroke-width=".9" />
+      {[37, 60, 83].map(c => (
+        <path d={`M${c},14V106 M14,${c}H106`} stroke={ink(14)} stroke-width=".65" />
+      ))}
+      {mrOffBlocks.map(b => (
+        <rect x={+(b.x + 3.5).toFixed(1)} y={+(b.y + 3.5).toFixed(1)} width="16" height="16" rx="1.8" fill={ink(b.f)} stroke={ink(b.s)} stroke-width=".75" />
+      ))}
+      {["M48.5,25.5L36.5,36.5", "M25.5,48.5L36.5,36.5", "M94.5,71.5L83.5,83.5", "M71.5,94.5L83.5,83.5"].map(d => (
+        <path d={d} stroke={ink(45)} stroke-width=".85" stroke-dasharray="1.8 1.8" />
+      ))}
+      <path d="M14,14L106,106" stroke="currentColor" stroke-width="1.55" />
+      {mrDiagBlocks.map(b => (
+        <g>
+          <rect x={+(b.x0 + 2.5).toFixed(1)} y={+(b.x0 + 2.5).toFixed(1)} width="18" height="18" rx="2" fill="var(--bg)" stroke="currentColor" stroke-width="1.15" />
+          <rect x={+(b.x0 + 4.5).toFixed(1)} y={+(b.x0 + 4.5).toFixed(1)} width={b.s} height={b.s} rx="1" fill={ink(16)} stroke="none" />
+          <circle cx={b.cx} cy={b.cx} r="3.1" fill="var(--bg)" stroke="currentColor" stroke-width="1.25" />
+          <circle cx={b.cx} cy={b.cx} r="1.35" fill="currentColor" stroke="none" />
+        </g>
+      ))}
+    </g>
+  )}
+  {slug==="eremenko-subharmonic-horizontal-sections" && (
+    <g stroke-linecap="round">
+      <rect x="14" y="14" width="92" height="92" rx="2.5" stroke={ink(42)} stroke-width=".95" />
+      <path d="M60,14V106" stroke={ink(22)} stroke-width=".75" stroke-dasharray="2.4 2.4" />
+      <polygon points={erFillPoly} fill={ink(8)} stroke="none" />
+      {[34.5, 76.5].map(y => (
+        <rect x="14" y={y} width="92" height="6" fill={ink(5)} stroke={ink(26)} stroke-width=".65" stroke-dasharray="2 2" />
+      ))}
+      {erScans.map(s => (
+        <g>
+          <path d={`M14,${s.y}H${s.xg}`} stroke={ink(34)} stroke-width=".85" />
+          <path d={`M${s.xg},${s.y}H106`} stroke={ink(12)} stroke-width=".65" />
+        </g>
+      ))}
+      <polyline points={erGraphPts} stroke="currentColor" stroke-width="1.65" />
+      {[{ x: 71.5, y: 37.5 }, { x: 74.5, y: 79.5 }].map(d => (
+        <g>
+          <ellipse cx={d.x} cy={d.y} rx="4.2" ry="2.1" fill="var(--bg)" stroke="currentColor" stroke-width="1.1" />
+          <circle cx={d.x} cy={d.y} r="1" fill="currentColor" stroke="none" />
+        </g>
+      ))}
+      <path d="M37,14V106" stroke={ink(28)} stroke-width=".8" stroke-dasharray="1.8 2.2" />
+      <circle cx="37" cy="60" r="4.4" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      <circle cx="37" cy="60" r="1.85" fill="currentColor" stroke="none" />
+    </g>
+  )}
+  {slug==="coconvex-approximation-critical-index" && (
+    <g stroke-linecap="round">
+      <path d="M12,60H108" stroke={ink(22)} stroke-width=".75" />
+      {[36, 60, 84].map(nx => (
+        <path d={`M${nx},16V104`} stroke={ink(26)} stroke-width=".8" stroke-dasharray="2.4 2.2" />
+      ))}
+      {["M15,22Q24,17 33,22", "M39,98Q48,103 57,98", "M63,22Q72,17 81,22", "M87,98Q96,103 105,98"].map(d => (
+        <path d={d} stroke={ink(42)} stroke-width=".95" />
+      ))}
+      {ccWindows.map(pts => (
+        <polygon points={pts} fill={ink(8)} stroke={ink(34)} stroke-width=".75" />
+      ))}
+      <polyline points={ccUnconPts} stroke={ink(42)} stroke-width="1" stroke-dasharray="2.4 2.2" />
+      <polyline points={ccMainPts} stroke="currentColor" stroke-width="1.65" />
+      {ccNodes.map(n => (
+        <g>
+          <circle cx={n.x} cy={n.y} r="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+          <circle cx={n.x} cy={n.y} r="1.65" fill="currentColor" stroke="none" />
+        </g>
+      ))}
+    </g>
+  )}
+  {slug==="fixed-point-property-direct-two-sums" && (
+    <g stroke-linecap="round">
+      <circle cx="60" cy="60" r="50" stroke={ink(18)} stroke-width=".85" stroke-dasharray="3 2.5" />
+      <path d="M12,92H106 M28,14V106" stroke={ink(28)} stroke-width=".85" />
+      <circle cx="28" cy="92" r="11" fill={ink(3)} stroke={ink(25)} stroke-width=".85" />
+      <circle cx="28" cy="92" r="7.5" fill={ink(3)} stroke={ink(48)} stroke-width=".85" />
+      <circle cx="28" cy="92" r="3.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.3" />
+      <circle cx="28" cy="92" r="1.55" fill="currentColor" stroke="none" />
+      <path d="M34,82Q58,42 93,28L96,35Q64,54 41,87Z" fill={ink(7)} stroke={ink(48)} stroke-width=".95" />
+      {fppArcs.map(d => (
+        <path d={d} stroke={ink(16)} stroke-width=".7" />
+      ))}
+      {fppSteps.map(d => (
+        <path d={d} stroke="currentColor" stroke-width="1.4" />
+      ))}
+      {fppOrbit.map(o => (
+        <circle cx={o.x} cy={o.y} r={o.r} fill="currentColor" stroke="var(--bg)" stroke-width="1.05" />
+      ))}
+      <path d="M80.5,38.5Q87.5,31.5 94.5,27.5" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.2 2" />
+      <circle cx="95.5" cy="26.5" r="4.4" fill="var(--bg)" stroke="currentColor" stroke-width="1.2" />
+      <path d="M93.3,24.3L97.7,28.7 M97.7,24.3L93.3,28.7" stroke="currentColor" stroke-width="1.15" />
+    </g>
+  )}
+  {slug==="clamped-quotient-ellipsoid" && (
+    <g stroke-linecap="round">
+      <path d="M10,60H110 M60,12V108" stroke={ink(16)} stroke-width=".7" />
+      <circle cx="60" cy="60" r="39" fill="none" stroke={ink(44)} stroke-width="1.05" stroke-dasharray="3.2 2.4" />
+      <ellipse cx="60" cy="60" rx="50" ry="27" fill={ink(6)} stroke="currentColor" stroke-width="1.6" />
+      <ellipse cx="60" cy="60" rx="41" ry="21.5" fill="none" stroke={ink(28)} stroke-width=".8" stroke-dasharray="2 2" />
+      {[{ rx: 13, op: 55, sw: "1" }, { rx: 24, op: 36, sw: ".85" }, { rx: 34, op: 22, sw: ".72" }].map(l => (
+        <g>
+          <path d={`M60,46C${60 + l.rx},42 ${60 + l.rx},78 60,74`} stroke={ink(l.op)} stroke-width={l.sw} />
+          <path d={`M60,46C${60 - l.rx},42 ${60 - l.rx},78 60,74`} stroke={ink(l.op)} stroke-width={l.sw} />
+        </g>
+      ))}
+      <path d="M60,46V74" stroke="currentColor" stroke-width="1.35" />
+      <circle cx="60" cy="46" r="4" fill="currentColor" stroke="var(--bg)" stroke-width="1.25" />
+      <circle cx="60" cy="74" r="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.45" />
+      <circle cx="10" cy="60" r="2.2" fill="currentColor" stroke="none" />
+      <circle cx="110" cy="60" r="2.2" fill="currentColor" stroke="none" />
+      <circle cx="60" cy="33" r="2" fill="var(--bg)" stroke="currentColor" stroke-width="1.1" />
+      <circle cx="60" cy="87" r="2" fill="var(--bg)" stroke="currentColor" stroke-width="1.1" />
+    </g>
+  )}
   {slug==="bellamy-single-composant" && (
     <g stroke-linecap="round">
       <circle cx="60" cy="60" r="52" stroke={ink(30)} stroke-width=".85" stroke-dasharray="3 2.5" />

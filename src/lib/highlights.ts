@@ -4,6 +4,38 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "Diestel’s 1973 problem on biduals of Grothendieck spaces",
     intro: "A Grothendieck Banach space need not have a Grothendieck bidual, unconditionally in ZFC over both ℝ and ℂ. An array of shifted ℓ∞ rows with exponentially weighted ultrafilter diagonals yields a norm-one complemented copy of ℓ₁ in both X** and X**/X.",
   },
+  "massey-ravichandran-multivariable-carpenter": {
+    title: "The multivariable Carpenter theorem in type II₁ factors",
+    intro: "For any masa A in any type II₁ factor M—without separability or finite-spectrum hypotheses—every finite tuple of positive contractions in A is the exact diagonal of a pairwise commuting tuple of projections in M, proving Massey–Ravichandran Conjecture 9.",
+  },
+  "eremenko-subharmonic-horizontal-sections": {
+    title: "Eremenko’s 2008 square problem on subharmonic level sets",
+    intro: "Subharmonic functions converging uniformly to Re(z) on the unit square cannot force secondary negative components across every horizontal line: their vertical projection shrinks at rate O(ε log(1/ε)), bounded off a tiny exception by one 1-Lipschitz graph.",
+  },
+  "coconvex-approximation-critical-index": {
+    title: "Coconvex polynomial approximation at the critical index s + 3",
+    intro: "Localized Chebyshev curvature corrections and positive polynomial windows settle Kopotun–Leviatan–Shevchuk Open Problem 3 at exponent 4 and starting index s + 3, together with the three-point case of Open Problem 4 with absolute constants.",
+  },
+  "fixed-point-property-direct-two-sums": {
+    title: "Failure of the fixed point property in direct 2-sums",
+    intro: "An equivalent renorming X of real c₀ has the full fixed point property on every bounded closed convex subset—independently formalized in Lean—yet X ⊕₂ Y loses it for every infinite-dimensional Banach space Y.",
+  },
+  "clamped-quotient-ellipsoid": {
+    title: "An oblate ellipsoid beating the ball on the clamped quotient",
+    intro: "In ℝ³, an explicit equal-volume oblate ellipsoid strictly lowers the clamped quotient Γ_{p,q} below the unit ball near (p, q) = (3, 1), refuting Bucur and Laugesen’s Conjecture 3 even for strictly interior exponents 1 < p, q < ∞.",
+  },
+  "bernoulli-fourier-frames": {
+    title: "Fourier frames for non-spectral Bernoulli convolutions",
+    intro: "For a full-measure dense G_δ set of parameters r ∈ (0, 1/3), the fair Bernoulli convolution admits an unweighted integer-scaled Fourier frame despite having no three pairwise orthogonal exponentials—refuting Fu–Song–Wang Conjecture 5.1.",
+  },
+  "cyclic-tight-triangulations-20m-9": {
+    title: "Cyclic tight triangulated 3-manifolds on 20m + 9 vertices",
+    intro: "A uniform family of 4m + 1 cyclic facet generators proves Bagchi–Datta–Spreer Conjecture 1.11 for every integer m ≥ 0, with explicit barycentric ℝ³-charts and 𝔽₂-tightness checked end to end in Lean 4.",
+  },
+  "bagchi-tight-complex-mixed-links": {
+    title: "A tight 3-pseudomanifold with spherical and toroidal links",
+    intro: "One 13-vertex complex is tight over every field and has five stacked 2-sphere links alongside eight toroidal links—refuting Bagchi’s recognition question (Problem 1.13) in dimension three over every field.",
+  },
   "koszmider-ck-finite-powers": {
     title: "Koszmider’s C(K) cube problem and prescribed finite-power periods",
     intro: "For every positive integer d, one zero-dimensional compactification K of ℕ in ZFC satisfies C(K, 𝔽)^m ≅ C(K, 𝔽)^n iff m ≡ n (mod d) simultaneously over ℝ and ℂ. Taking d = 2 realizes the Gowers–Maurey cube phenomenon inside classical C(K) spaces.",
