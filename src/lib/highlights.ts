@@ -4,9 +4,17 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "Diestel’s 1973 problem on biduals of Grothendieck spaces",
     intro: "A Grothendieck Banach space need not have a Grothendieck bidual, unconditionally in ZFC over both ℝ and ℂ. An array of shifted ℓ∞ rows with exponentially weighted ultrafilter diagonals yields a norm-one complemented copy of ℓ₁ in both X** and X**/X.",
   },
+  "steklov-rigidity-euclidean-triangles": {
+    title: "The Steklov spectrum determines every Euclidean triangle",
+    intro: "Any two nondegenerate Euclidean triangles with the same unweighted Steklov spectrum are congruent. A perimeter-normalized relative inverse Steklov trace, evaluated via Schwarz–Christoffel mapping and a Selberg integral, strictly separates every collision left open by the characteristic polynomial.",
+  },
   "jiang-su-single-commutator": {
     title: "Single commutators in the Jiang–Su algebra 𝒵",
     intro: "Every element of trace zero in the Jiang–Su algebra 𝒵 is a single additive commutator [a, b] = ab − ba, without self-adjointness or normality. An open norm neighborhood around a small-support square-zero element turns orbit approximation into exact equality.",
+  },
+  "escaping-fast-escaping-components": {
+    title: "Global components of the escaping and fast escaping sets",
+    intro: "Rippon–Stallard Question 10.1 splits: a disconnected escaping set I(f) always has 2^ℵ₀ global components meeting every neighborhood of J(f), whereas a Laurent-glued entire function gives the fast escaping set A(f) exactly ℵ₀ components—verified unconditionally in Lean 4.",
   },
   "steklov-isospectral-different-boundary-laplace-spectra": {
     title: "Steklov isospectral manifolds with different boundary Laplace spectra",

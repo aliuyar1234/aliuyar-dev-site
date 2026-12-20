@@ -166,7 +166,9 @@ export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug =
 
 export const FLAGSHIP_LEAN_SLUGS = [
   "diestel-grothendieck-bidual",
+  "steklov-rigidity-euclidean-triangles",
   "jiang-su-single-commutator",
+  "escaping-fast-escaping-components",
   "massey-ravichandran-multivariable-carpenter",
   "koszmider-ck-finite-powers",
   "malcev-multiplication-division-rings",

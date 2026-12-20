@@ -333,8 +333,95 @@ const kkPerturbStr = range(29).map(k => {
   const ang = 3 * t - Math.PI / 2;
   return `${+(60 + r * Math.cos(ang)).toFixed(2)},${+(60 + r * Math.sin(ang)).toFixed(2)}`;
 }).join(" ");
+// Steklov triangle rigidity: perimeter-one reference disk with Dryden et al. (n=5) colliding pair (36°,36°,108°) dashed vs (60°,12°,108°) solid, plus boundary Steklov wave.
+function triFromAngles(a: number, b: number, c: number, perim: number, baseY: number) {
+  const sa = Math.sin(Math.PI * a), sb = Math.sin(Math.PI * b), sc = Math.sin(Math.PI * c);
+  const H = sa + sb + sc;
+  const lc = (perim * sc) / H, lb = (perim * sb) / H;
+  const A = { x: 0, y: 0 };
+  const B = { x: lc, y: 0 };
+  const C = { x: lb * Math.cos(Math.PI * a), y: -lb * Math.sin(Math.PI * a) };
+  const cx = lc / 2;
+  return [A, B, C].map(v => ({ x: +(60 + v.x - cx).toFixed(2), y: +(baseY + v.y).toFixed(2) }));
+}
+const stIso = triFromAngles(1 / 5, 1 / 5, 3 / 5, 152, 74);
+const stSca = triFromAngles(1 / 3, 1 / 15, 3 / 5, 152, 74);
+const stEdgeWave = (p0: {x:number;y:number}, p1: {x:number;y:number}, cycles: number, amp: number) => {
+  const dx = p1.x - p0.x, dy = p1.y - p0.y;
+  const len = Math.hypot(dx, dy);
+  const nx = dy / len, ny = -dx / len;
+  return range(49).map(i => {
+    const t = i / 48;
+    const env = Math.sin(Math.PI * t);
+    const w = amp * env * Math.sin(cycles * Math.PI * t);
+    return `${+(p0.x + t * dx + w * nx).toFixed(2)},${+(p0.y + t * dy + w * ny).toFixed(2)}`;
+  }).join(" ");
+};
+const stWaves = [
+  stEdgeWave(stSca[0], stSca[1], 8, 2.8),
+  stEdgeWave(stSca[1], stSca[2], 6, 2.4),
+  stEdgeWave(stSca[2], stSca[0], 3, 2.2),
+];
+// Escaping & fast escaping components: Laurent-glued right half-plane connected core (bridged at critical points) vs countably infinite disjoint pulled-back fast components on the left.
+const escYs = [22, 41, 60, 79, 98];
+const escBridges = [
+  { y1: 22, y2: 41, cx: 76, mx: 64 },
+  { y1: 41, y2: 60, cx: 90, mx: 76 },
+  { y1: 60, y2: 79, cx: 78, mx: 66 },
+  { y1: 79, y2: 98, cx: 92, mx: 78 },
+];
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
+  {slug==="steklov-rigidity-euclidean-triangles" && (
+    <g stroke-linecap="round">
+      <circle cx="60" cy="60" r="47" fill={ink(3)} stroke={ink(26)} stroke-width=".95" stroke-dasharray="3.2 2.4" />
+      {range(12).map(k => {
+        const ang = (tau * k) / 12;
+        const x1 = +(60 + 44.5 * Math.cos(ang)).toFixed(2), y1 = +(60 + 44.5 * Math.sin(ang)).toFixed(2);
+        const x2 = +(60 + 49.5 * Math.cos(ang)).toFixed(2), y2 = +(60 + 49.5 * Math.sin(ang)).toFixed(2);
+        return <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink(22)} stroke-width=".75" />;
+      })}
+      <polygon points={stIso.map(v => `${v.x},${v.y}`).join(" ")} fill={ink(4)} stroke={ink(40)} stroke-width="1.05" stroke-dasharray="3.4 2.4" />
+      <path d={`M${stIso[2].x},${stIso[2].y}Q${+((stIso[2].x + stSca[2].x) / 2 - 4).toFixed(2)},${+((stIso[2].y + stSca[2].y) / 2 - 2).toFixed(2)} ${stSca[2].x},${stSca[2].y}`} stroke={ink(56)} stroke-width="1.05" stroke-dasharray="2 2" />
+      {stWaves.map(pts => (
+        <polyline points={pts} stroke={ink(46)} stroke-width=".85" />
+      ))}
+      <polygon points={stSca.map(v => `${v.x},${v.y}`).join(" ")} fill={ink(6)} stroke="currentColor" stroke-width="1.5" />
+      {stIso.map(v => (
+        <circle cx={v.x} cy={v.y} r="2.1" fill="var(--bg)" stroke={ink(46)} stroke-width="1" />
+      ))}
+      {stSca.map(v => (
+        <circle cx={v.x} cy={v.y} r="2.6" fill="currentColor" stroke="var(--bg)" stroke-width="1" />
+      ))}
+    </g>
+  )}
+  {slug==="escaping-fast-escaping-components" && (
+    <g stroke-linecap="round">
+      <line x1="56" y1="12" x2="56" y2="108" stroke={ink(34)} stroke-width="1" stroke-dasharray="3.2 2.4" />
+      {escYs.map((y, idx) => (
+        <g>
+          <path d={`M10,${y}C26,${y + (idx % 2 === 0 ? -3.5 : 3.5)} 38,${y} 49,${y}`} stroke="currentColor" stroke-width="1.3" />
+          <path d={`M16,${y - 4.5}Q30,${y - 3} 42,${y - 4.2} M16,${y + 4.5}Q30,${y + 3} 42,${y + 4.2}`} stroke={ink(20)} stroke-width=".7" />
+          <circle cx="49" cy={y} r="2.1" fill="var(--bg)" stroke="currentColor" stroke-width="1.15" />
+          <path d={`M61,${y}C76,${y} 92,${y + (idx - 2) * 1.1} 110,${y}`} stroke="currentColor" stroke-width="1.35" />
+        </g>
+      ))}
+      {escBridges.map(b => (
+        <g>
+          <path d={`M${b.cx},${b.y1}Q${b.mx},${(b.y1 + b.y2) / 2} ${b.cx},${b.y2}`} stroke="currentColor" stroke-width="1.2" />
+          <path d={`M${b.cx + 10},${b.y1}Q${b.cx + 16},${(b.y1 + b.y2) / 2} ${b.cx + 10},${b.y2}`} stroke={ink(28)} stroke-width=".85" />
+          <circle cx={(b.cx + b.mx) / 2} cy={(b.y1 + b.y2) / 2} r="2.4" fill="currentColor" stroke="var(--bg)" stroke-width=".95" />
+        </g>
+      ))}
+      {[12, 108].map(y => (
+        <g>
+          <circle cx="24" cy={y} r="1.1" fill={ink(42)} stroke="none" />
+          <circle cx="31" cy={y} r="1.1" fill={ink(42)} stroke="none" />
+          <circle cx="38" cy={y} r="1.1" fill={ink(42)} stroke="none" />
+        </g>
+      ))}
+    </g>
+  )}
   {slug==="jiang-su-single-commutator" && (
     <g stroke-linecap="round">
       <path d="M16,22V98 M104,22V98" stroke={ink(42)} stroke-width="1.2" />
