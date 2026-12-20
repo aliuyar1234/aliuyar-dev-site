@@ -4,7 +4,7 @@
     "originalPapers": 100,
     "formalizationPapers": 33,
     "totalPrs": 217,
-    "mergedPrs": 208,
+    "mergedPrs": 210,
     "ltsLeanLines": 394050,
     "originalLeanLines": 6101324,
     "totalLeanLines": 6495374,
@@ -14,7 +14,7 @@
     "formalizationsRepoUrl": "https://github.com/aliuyar1234/lean4-landmark-formalizations",
     "openProblemPapers": 21,
     "notesPapers": 2,
-    "openPrs": 9,
+    "openPrs": 7,
     "compendiumDoi": "10.5281/zenodo.24765189",
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds",
     "frontiersRepoUrl": "https://github.com/aliuyar1234/verified-discrete-frontiers"

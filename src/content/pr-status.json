@@ -1,10 +1,10 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-19T11:59:41Z",
+  "asOf": "2026-12-20T12:09:20Z",
   "totalPrs": 217,
-  "mergedPrs": 208,
-  "openPrs": 9,
+  "mergedPrs": 210,
+  "openPrs": 7,
   "prs": [
     {
       "number": 27595,
@@ -2809,9 +2809,9 @@
       "rootIds": [
         "mo-149326"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "1bd8f7fc18dbca3d0e22b903b88bc70e2fe649a4",
-      "mergedAt": null,
+      "mergedAt": "2026-12-19T17:26:43Z",
       "createdAt": "2026-12-17T10:28:51Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/307059"
     },
@@ -2822,9 +2822,9 @@
       "rootIds": [
         "arxiv-2310.09857"
       ],
-      "state": "open",
+      "state": "merged",
       "headSha": "7b5b825792052fe2cad13460b07a8fe0ada01721",
-      "mergedAt": null,
+      "mergedAt": "2026-12-19T18:04:38Z",
       "createdAt": "2026-12-17T10:32:45Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/307069"
     }
@@ -3863,7 +3863,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 16,
-      "stepsSolved": 7
+      "stepsSolved": 8
     }
   ]
 }
