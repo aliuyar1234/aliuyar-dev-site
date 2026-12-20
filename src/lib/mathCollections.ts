@@ -47,7 +47,7 @@ export function archiveUrl(p: MathPaper) {
 // separate so that readers can also get the latest build instructions.
 const bounds = "https://github.com/aliuyar1234/verified-math-bounds/blob/446dcfe64dc98fa6cf2015844a116bbc12b0162e/";
 export const theoremLinks: Record<string, string> = {
-  "baker-conjecture-order-quarter": "https://github.com/aliuyar1234/baker-conjecture-order-quarter-lean4/blob/f224302d4469eaf92b52e043fe3e32977c67a41a/Statement.lean#L10-L23",
+  "baker-conjecture-order-quarter": "https://github.com/aliuyar1234/baker-conjecture-order-quarter-lean4/blob/cfb32252ffc05c61b843074f390dfeeb5bf0e9be/Review.lean#L13-L31",
   "diestel-grothendieck-bidual": "https://github.com/aliuyar1234/diestel-1973-grothendieck-bidual-lean4/blob/650e0f4ec02ae78897b3b9f3616d8a6ef580881d/lean/Bidual.lean#L11-L35",
   "proper-geodesic-ptolemy-cat0": "https://github.com/aliuyar1234/proper-geodesic-ptolemy-cat0-lean4/blob/2a0538322a08f0cf4856a700708bcaffb6afb597/Audit.lean#L47-L62",
   "steklov-rigidity-euclidean-triangles": "https://github.com/aliuyar1234/steklov-rigidity-euclidean-triangles-lean4/blob/d0c760b78f92acb8360dc8020dcfdaf3a3680b6c/TriangleTrace.lean#L127-L133",

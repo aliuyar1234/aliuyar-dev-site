@@ -2,7 +2,7 @@
 export const highlights: Record<string, {title:string; intro:string}> = {
   "baker-conjecture-order-quarter": {
     title: "Counterexample to Baker’s 1981 conjecture at order 1/4",
-    intro: "A transcendental entire function of exact order 1/4 (< 1/2) and lower order 0 admits a spatially unbounded escaping Fatou component—refuting the strict form of I. N. Baker’s conjecture unconditionally in Lean 4 across 88 files and six proof checkers.",
+    intro: "A transcendental entire function of exact order 1/4 (< 1/2) and lower order 0 admits a spatially unbounded escaping Fatou component—refuting the strict form of I. N. Baker’s conjecture unconditionally in Lean 4 under textbook spherical normality across 90 files and six proof checkers.",
   },
   "proper-geodesic-ptolemy-cat0": {
     title: "Proper geodesic Ptolemy spaces are CAT(0)",
