@@ -165,6 +165,7 @@ export const formalizationPapers = mathPapers.filter(
 export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug === slug);
 
 export const FLAGSHIP_LEAN_SLUGS = [
+  "baker-conjecture-order-quarter",
   "diestel-grothendieck-bidual",
   "steklov-rigidity-euclidean-triangles",
   "jiang-su-single-commutator",

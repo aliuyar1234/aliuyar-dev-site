@@ -1,5 +1,9 @@
 // Plain-language introductions. The full statements and scope stay on the paper pages.
 export const highlights: Record<string, {title:string; intro:string}> = {
+  "baker-conjecture-order-quarter": {
+    title: "Counterexample to Baker’s 1981 conjecture at order 1/4",
+    intro: "A transcendental entire function of exact order 1/4 (< 1/2) and lower order 0 admits a spatially unbounded escaping Fatou component—refuting the strict form of I. N. Baker’s conjecture unconditionally in Lean 4 across 88 files and six proof checkers.",
+  },
   "diestel-grothendieck-bidual": {
     title: "Diestel’s 1973 problem on biduals of Grothendieck spaces",
     intro: "A Grothendieck Banach space need not have a Grothendieck bidual, unconditionally in ZFC over both ℝ and ℂ. An array of shifted ℓ∞ rows with exponentially weighted ultrafilter diagonals yields a norm-one complemented copy of ℓ₁ in both X** and X**/X.",

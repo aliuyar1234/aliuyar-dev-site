@@ -370,8 +370,48 @@ const escBridges = [
   { y1: 60, y2: 79, cx: 78, mx: 66 },
   { y1: 79, y2: 98, cx: 92, mx: 78 },
 ];
+// Baker's conjecture at order 1/4: concentric log-radius shells pierced by an unbounded escaping Fatou component chain of disks and ramified inverse-branch lifts around aligned critical points.
+const bakerArc = (cx: number, cy: number, r: number, a0: number, a1: number) =>
+  range(49).map(i => {
+    const a = a0 + ((a1 - a0) * i) / 48;
+    return `${+(cx + r * Math.cos(a)).toFixed(2)},${+(cy + r * Math.sin(a)).toFixed(2)}`;
+  }).join(" ");
+const bakerDisks = [
+  { x: 48, y: 74, r: 3.6 },
+  { x: 63, y: 63, r: 4.5 },
+  { x: 80, y: 50, r: 5.5 },
+  { x: 99, y: 35, r: 6.4 },
+];
+const bakerShells = [
+  { r: 19, a0: -2.55, a1: 0.95 },
+  { r: 35, a0: -2.25, a1: 0.72 },
+  { r: 52, a0: -1.88, a1: 0.48 },
+  { r: 69, a0: -1.48, a1: 0.24 },
+];
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
+  {slug==="baker-conjecture-order-quarter" && (
+    <g stroke-linecap="round">
+      {bakerShells.map((s, idx) => (
+        <polyline points={bakerArc(34, 84, s.r, s.a0, s.a1)} stroke={ink(30 - idx * 4)} stroke-width=".9" stroke-dasharray="3.2 2.4" />
+      ))}
+      <path d="M34,84L94,14 M34,84L114,50" stroke={ink(18)} stroke-width=".8" />
+      <path d="M34,84C42,78 44,76 48,74C54,70 57,59 63,63C70,68 74,47 80,50C88,54 91,31 99,35C105,38 109,30 114,24" stroke="currentColor" stroke-width="1.5" />
+      <path d="M48,74C52,61 60,55 63,63 M63,63C67,75 76,63 80,50 M80,50C85,35 95,28 99,35" stroke={ink(34)} stroke-width=".95" />
+      <circle cx="57" cy="49" r="3.4" fill="var(--bg)" stroke={ink(46)} stroke-width="1" />
+      <circle cx="57" cy="49" r="1.2" fill={ink(58)} stroke="none" />
+      <circle cx="88" cy="66" r="3.4" fill="var(--bg)" stroke={ink(46)} stroke-width="1" />
+      <circle cx="88" cy="66" r="1.2" fill={ink(58)} stroke="none" />
+      <path d="M57,49Q61,55 63,63 M88,66Q83,59 80,50" stroke={ink(38)} stroke-width=".85" stroke-dasharray="1.8 1.8" />
+      <circle cx="34" cy="84" r="2.2" fill={ink(50)} stroke="none" />
+      {bakerDisks.map(d => (
+        <g>
+          <circle cx={d.x} cy={d.y} r={d.r} fill={ink(6)} stroke="currentColor" stroke-width="1.25" />
+          <circle cx={d.x} cy={d.y} r="1.5" fill="currentColor" stroke="none" />
+        </g>
+      ))}
+    </g>
+  )}
   {slug==="steklov-rigidity-euclidean-triangles" && (
     <g stroke-linecap="round">
       <circle cx="60" cy="60" r="47" fill={ink(3)} stroke={ink(26)} stroke-width=".95" stroke-dasharray="3.2 2.4" />

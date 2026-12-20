@@ -1,13 +1,13 @@
 {
   "summary": {
-    "totalPapers": 152,
-    "originalPapers": 96,
+    "totalPapers": 153,
+    "originalPapers": 97,
     "formalizationPapers": 33,
     "totalPrs": 217,
     "mergedPrs": 208,
     "ltsLeanLines": 394050,
-    "originalLeanLines": 6057185,
-    "totalLeanLines": 6451235,
+    "originalLeanLines": 6068429,
+    "totalLeanLines": 6462479,
     "compendiumPdfUrl": "/papers/math/lean4-landmark-compendium.pdf",
     "leftToSolveUrl": "https://lefttosolve.com/a/aliuyar1234",
     "originalRepoUrl": "https://github.com/aliuyar1234/verified-combinatorics",
@@ -20,6 +20,50 @@
     "frontiersRepoUrl": "https://github.com/aliuyar1234/verified-discrete-frontiers"
   },
   "papers": [
+    {
+      "slug": "baker-conjecture-order-quarter",
+      "kind": "original",
+      "scope": "original",
+      "rankTier": "lead",
+      "domain": "Complex Dynamics",
+      "featured": true,
+      "title": "An unbounded Fatou component at order one quarter",
+      "short": "Counterexample to I. N. Baker’s 1981 conjecture below order 1/2 (exact order 1/4, lower order 0)",
+      "date": "2026-12-20",
+      "metric": "DISPROVED · order 1/4 < 1/2 · unbounded escaping Fatou component",
+      "verificationBadge": "Lean 4.37.0 · 88 files · 11,244 lines · 6 checkers",
+      "verificationScope": "Lean 4.37.0 (unconditional, Mathlib-only StandardWitness, 0 project constants, 6 checkers)",
+      "leanChecked": true,
+      "finding": "Disproves the strict form of I. N. Baker’s 1981 conjecture below order 1/2: there exists a transcendental entire function f of exact order 1/4 and lower order 0 possessing a spatially unbounded Fatou component on which the iterates f^n tend locally uniformly to infinity.",
+      "contribution": "Builds f via a genus-zero infinite product for f′ whose factors flatten the map over bounded log-radius ratios, combining finitely many gains per excursion by lifting intermediate paths through distinct complex inverse branches and aligning a critical value on a reference lift via one real angle parameter. Verified unconditionally in Lean 4.37.0 (88 files, 11,244 lines, zero input hypotheses, Mathlib-only Statement.lean verified directly by Review.lean, byte-identical clean-rebuild export accepted by all six independent proof checkers).",
+      "abstract": "We construct a transcendental entire function f of exact order ρ(f) = 1/4 (< 1/2) and lower order 0 that has a spatially unbounded escaping Fatou component, refuting the strict form of I. N. Baker’s 1981 conjecture (J. Austral. Math. Soc. Ser. A 30, 1981, p. 484; Nicks, Rippon, and Stallard, Proc. LMS 117, 2018; explicitly recorded as open in Bergweiler and Cui, arXiv:2612.04909, §3.4). Because order less than 1/2 rules out unbounded periodic and preperiodic Fatou components, the unbounded escaping component is a wandering domain. The derivative f′ is given by a genus-zero infinite product in which each factor (1 − z/h)^p with p ∼ |h|^{1/4} flattens the map over a bounded ratio of log radii. Combining finitely many such gains per prescribed excursion, we lift intermediate paths through distinct complex inverse branches and align a critical value onto a reference lift with one real angle parameter so ramification forces every perturbed lift to reach the required modulus; an unreachable-endpoint restart argument rules out every proposed bound on the component. Verified completely unconditionally in Lean 4.37.0 (88 files, 11,244 lines, standard axioms propext, Classical.choice, and Quot.sound only), with Statement.lean stating StandardWitness purely in Mathlib vocabulary and Review.lean verifying Baker.witness directly; a byte-identical clean-rebuild export (416,257,041 bytes) passed leanchecker, leanchecker-paranoid, nanoda_bin, lean4lean, con-ron --verified, and con-leche --verified.",
+      "whyItMatters": "Open for 45 years since Baker (1981), Baker’s conjecture is one of the central open problems in transcendental complex dynamics. While Seamons (9 December 2026) gave an endpoint construction at order 1/2 and minimal type, whether unbounded Fatou components can exist strictly below order 1/2 remained open. Reaching exact order 1/4 settles the strict conjecture unconditionally.",
+      "setup": "Run lake build && lake env lean Baker.lean && lake env lean Review.lean under Lean 4.37.0 (88 files, 11,244 lines); byte-identical 416 MB proof export verified on Linux across leanchecker, leanchecker-paranoid, nanoda_bin, lean4lean, con-ron --verified, and con-leche --verified.",
+      "methods": [
+        "Genus-zero derivative infinite products",
+        "Multi-step complex inverse branch lifting",
+        "Critical-value angle alignment & ramification",
+        "Logarithmic cone estimates",
+        "Unreachable-endpoint restart argument",
+        "Lean 4 formal verification (6 checkers)"
+      ],
+      "leanFiles": 88,
+      "leanLines": 11244,
+      "originalTheorem": "I. N. Baker (J. Austral. Math. Soc. Ser. A 30, 1981, p. 484); strict formulation in D. A. Nicks, P. J. Rippon, and G. M. Stallard (Proc. LMS 117, 2018, 100–124) and W. Bergweiler and W. Cui (arXiv:2612.04909, 2026, §3.4) — does every transcendental entire function of order < 1/2 have only bounded Fatou components?",
+      "pdfUrl": "/papers/math/baker-conjecture-order-quarter.pdf",
+      "codeUrl": "https://github.com/aliuyar1234/baker-conjecture-order-quarter-lean4",
+      "doi": "10.5281/zenodo.25439349",
+      "tags": [
+        "complex-dynamics",
+        "transcendental-dynamics",
+        "bakers-conjecture",
+        "fatou-components",
+        "wandering-domains",
+        "lean-4"
+      ],
+      "credits": "An AI coding agent operated by Ali Uyar assisted with mathematical development, Lean formalization, testing, and exposition. Conjecture due to I. N. Baker (1981); draws on iterate-reduction ideas of Rippon and Stallard (2013) and the fixed-time unreachable-endpoint test of Seamons (2026).",
+      "statusNote": "Unconditional Lean 4.37.0 proof (88 files, 11,244 lines, standard axioms propext, Classical.choice, and Quot.sound only; Mathlib-only StandardWitness in Statement.lean checked directly by Review.lean). Byte-identical clean-rebuild export accepted by leanchecker, leanchecker-paranoid, nanoda_bin, lean4lean, con-ron --verified, and con-leche --verified. Independent human peer review is pending."
+    },
     {
       "slug": "steklov-rigidity-euclidean-triangles",
       "kind": "original",
