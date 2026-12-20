@@ -1,5 +1,9 @@
 // Plain-language introductions. The full statements and scope stay on the paper pages.
 export const highlights: Record<string, {title:string; intro:string}> = {
+  "diao-linear-ropelength": {
+    title: "A linear upper bound for the ropelength of all knots",
+    intro: "Every nontrivial tame knot in ℝ³ has ropelength Rop(K) ≤ C · cr(K), sharpening the O(n log⁵ n) bound of Diao–Ernst–Pór–Ziegler to true linear scaling—with a uniform-thickness C¹,¹ representative in an O(n)-volume cube, proved unconditionally across 285 Lean 4 files (36,991 lines).",
+  },
   "baker-conjecture-order-quarter": {
     title: "Counterexample to Baker’s 1981 conjecture at order 1/4",
     intro: "A transcendental entire function of exact order 1/4 (< 1/2) and lower order 0 admits a spatially unbounded escaping Fatou component—refuting the strict form of I. N. Baker’s conjecture unconditionally in Lean 4 under textbook spherical normality across 90 files and six proof checkers.",

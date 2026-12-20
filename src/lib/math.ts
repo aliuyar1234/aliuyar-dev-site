@@ -165,6 +165,7 @@ export const formalizationPapers = mathPapers.filter(
 export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug === slug);
 
 export const FLAGSHIP_LEAN_SLUGS = [
+  "diao-linear-ropelength",
   "baker-conjecture-order-quarter",
   "proper-geodesic-ptolemy-cat0",
   "diestel-grothendieck-bidual",
