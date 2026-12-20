@@ -47,7 +47,7 @@ export function archiveUrl(p: MathPaper) {
 // separate so that readers can also get the latest build instructions.
 const bounds = "https://github.com/aliuyar1234/verified-math-bounds/blob/446dcfe64dc98fa6cf2015844a116bbc12b0162e/";
 export const theoremLinks: Record<string, string> = {
-  "diao-linear-ropelength": "https://github.com/aliuyar1234/diao-linear-ropelength-lean4/blob/34f4aa514ae25e32027ab35d0e38eda055150251/Diao.lean#L203-L208",
+  "diao-linear-ropelength": "https://github.com/aliuyar1234/diao-linear-ropelength-lean4/blob/2bbc9b91036341971abd0bdb2fed896346fef444/Diao.lean#L203-L208",
   "baker-conjecture-order-quarter": "https://github.com/aliuyar1234/baker-conjecture-order-quarter-lean4/blob/cfb32252ffc05c61b843074f390dfeeb5bf0e9be/Review.lean#L13-L31",
   "diestel-grothendieck-bidual": "https://github.com/aliuyar1234/diestel-1973-grothendieck-bidual-lean4/blob/650e0f4ec02ae78897b3b9f3616d8a6ef580881d/lean/Bidual.lean#L11-L35",
   "proper-geodesic-ptolemy-cat0": "https://github.com/aliuyar1234/proper-geodesic-ptolemy-cat0-lean4/blob/2a0538322a08f0cf4856a700708bcaffb6afb597/Audit.lean#L47-L62",

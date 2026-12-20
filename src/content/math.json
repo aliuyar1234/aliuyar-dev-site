@@ -31,14 +31,14 @@
       "short": "Diao · Linear ropelength conjecture",
       "date": "2026-12-20",
       "metric": "Rop(K) ≤ C · cr(K) for all nontrivial tame knots in ℝ³",
-      "verificationBadge": "Lean 4.37.0 · 285 files · 36,991 lines · unconditional",
-      "verificationScope": "Diao.ropelength, Diao.no_superlinear, Diao.linear_bound, Diao.thick_representatives, and Diao.packing (Diao.lean) are proved unconditionally in EuclideanSpace ℝ (Fin 3) using literal time-preserving ambient isotopy, TauCeti.SimplePolygon tameness, minimal regular crossing number cr K, open normal-tube thickness, and round unit circles (round d), with Tame.ratios_nonempty proved for every tame knot. Accepted across 285 modules (36,991 lines, zero forbidden tokens, 12,821 build jobs) via `lake --wfail build Diao.Encore Diao` using only propext, Classical.choice, and Quot.sound. Independent clean rebuild and external multi-checker kernel replay of the final export are in progress.",
+      "verificationBadge": "Lean 4.37.0 · 285 files · Clean rebuild · Nanoda (81,925 decls)",
+      "verificationScope": "Diao.ropelength, Diao.no_superlinear, Diao.linear_bound, Diao.thick_representatives, and Diao.packing (Diao.lean) are proved unconditionally in EuclideanSpace ℝ (Fin 3) using literal time-preserving ambient isotopy, TauCeti.SimplePolygon tameness, minimal regular polygonal crossing number cr K, open normal-tube thickness for C¹,¹ curves, and round unit circles (round d), with Tame.ratios_nonempty proved for every tame knot. Verified on 20 December 2026 by a clean rebuild of all 285 modules (36,991 lines, 12,821 Lake jobs, zero warnings, zero forbidden tokens) and an independent fresh-export replay in Nanoda 0.4.31 (Checked 81925 declarations with no errors; export SHA-256 a8f09f8704bb34f4004c20f14a46c29fee5c5aefb2577933295cfc063d4f82c1), using only propext, Classical.choice, and Quot.sound. The unused file Diao/Paving.lean is excluded from the export. A separate equivalence to C∞-only definitions is not formalized.",
       "leanChecked": true,
       "finding": "There exists an absolute constant C > 0 such that Rop(K) ≤ C · cr(K) for every nontrivial tame knot K in ℝ³, ruling out any superlinear sequence of knots. More strongly, every regular n-crossing knot diagram (n ≥ 1) admits a regular C¹,¹ representative of uniformly positive normal-tube radius ρ > 0 inside a cube of side B n^{1/3} (volume O(n)) with length/ρ ≤ C n.",
       "contribution": "Replaces the lattice-drawing invariant of Diao–Ernst–Pór–Ziegler (O(n log⁵ n)) with folded disk boundaries on embedded three-balls that pack k strand ends into O(√(k+1)) side squares while preserving cyclic order, coupled with an internally proved weighted simple cycle separator and a rigid-germ invariance-of-domain ambient isotopy argument avoiding 3D Schoenflies assumptions.",
       "abstract": "We give an affirmative answer to the linear upper bound question of Diao for all nontrivial tame knots in ℝ³. From any n-crossing knot diagram (n ≥ 1), the construction produces a regular C¹,¹ representative of uniformly positive normal-tube thickness inside a cube of volume O(n), yielding Rop(K) ≤ C · cr(K) with an absolute constant C > 0. The carrier of the diagram is the boundary of an embedded ball allowing arbitrarily thin folds between uniformly separated strands, so a disk on the boundary presents k strand ends in a square of side O(√(k+1)) while preserving cyclic order throughout changes of layout. A weighted simple cycle separator controls both disk count and end count so joins fit without an accumulating scale factor.",
       "whyItMatters": "Resolves the central universal upper-bound question in geometric knot theory (Diao, Oberwolfach Report 22/2013, pp. 1327–1328), removing the log⁵(cr(K)) factor from the 2009/2019 Diao–Ernst–Pór–Ziegler bound for all tame knots (multi-component links remain separate).",
-      "setup": "With Elan and Git installed, run `export LEAN_NUM_THREADS=1 && lake exe cache get && lake clean diao && lake --wfail build Diao && lake env leanchecker --fresh -v Diao` in the repository root.",
+      "setup": "With Elan and Git installed, run `export LEAN_NUM_THREADS=1 && lake exe cache get && lake clean diao && lake --no-cache --wfail --no-ansi build Diao` and replay the lean4export NDJSON through `nanoda_bin` as documented in VERIFICATION.md.",
       "methods": [
         "Folded disk boundaries",
         "Weighted simple cycle separator",
@@ -61,7 +61,7 @@
         "lean-4"
       ],
       "credits": "An AI coding agent operated by Ali Uyar assisted with the mathematical argument, Lean 4 formalization, testing, and exposition.",
-      "statusNote": "Verified unconditionally in Lean 4.37.0 (285 files, 36,991 lines, zero forbidden tokens, standard axioms only, accepted by lake --wfail build Diao.Encore Diao). Independent clean rebuild, external kernel replay of the final export, and human peer review are pending."
+      "statusNote": "Verified unconditionally in Lean 4.37.0 (285 files, 36,991 lines, clean rebuild of 12,821 Lake jobs) and independently replayed by external kernel verifier Nanoda 0.4.31 (81,925 declarations, 0 errors, standard axioms only). Independent human peer review is pending."
     },
     {
       "slug": "cassese-isotropic-morrey-dim14",
