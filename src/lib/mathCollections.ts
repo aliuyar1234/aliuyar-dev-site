@@ -30,7 +30,7 @@ export const fields = [
   { id: "graphs", name: "Graph theory", domains: ["Graph Theory", "Graph Theory & Ramsey", "Hypergraphs & Extremal"] },
   { id: "combinatorics", name: "Combinatorics", domains: ["Combinatorics", "Combinatorics on Words", "Additive Combinatorics", "Combinatorics & Graph Theory", "Combinatorial Design", "Matroid Theory"] },
   { id: "analysis", name: "Analysis", domains: ["Analysis & PDEs", "Functional Analysis", "Operator Algebras", "Potential Theory", "Approximation Theory", "Shape Optimization", "Spectral Geometry", "Complex Dynamics", "Harmonic Analysis & Number Theory", "Spectral Theory"] },
-  { id: "geometry", name: "Geometry and topology", domains: ["Discrete Geometry", "Convex & Discrete Geometry", "General Topology", "Combinatorial Topology", "Geometric Analysis"] },
+  { id: "geometry", name: "Geometry and topology", domains: ["Metric Geometry", "Discrete Geometry", "Convex & Discrete Geometry", "General Topology", "Combinatorial Topology", "Geometric Analysis"] },
   { id: "algebra", name: "Algebra and number theory", domains: ["Ring Theory", "Group Theory", "Semigroup Theory", "Number Theory", "Number Theory & Ramsey"] },
 ];
 export const fieldFor = (p: MathPaper) => fields.find(field => field.domains.includes(p.domain));
@@ -49,9 +49,11 @@ const bounds = "https://github.com/aliuyar1234/verified-math-bounds/blob/446dcfe
 export const theoremLinks: Record<string, string> = {
   "baker-conjecture-order-quarter": "https://github.com/aliuyar1234/baker-conjecture-order-quarter-lean4/blob/f224302d4469eaf92b52e043fe3e32977c67a41a/Statement.lean#L10-L23",
   "diestel-grothendieck-bidual": "https://github.com/aliuyar1234/diestel-1973-grothendieck-bidual-lean4/blob/650e0f4ec02ae78897b3b9f3616d8a6ef580881d/lean/Bidual.lean#L11-L35",
-  "steklov-rigidity-euclidean-triangles": "https://github.com/aliuyar1234/steklov-rigidity-euclidean-triangles-lean4/blob/0d6107446b74cbeb54406a16f75ddbd322aed6a8/TriangleTrace.lean#L117-L125",
+  "proper-geodesic-ptolemy-cat0": "https://github.com/aliuyar1234/proper-geodesic-ptolemy-cat0-lean4/blob/2a0538322a08f0cf4856a700708bcaffb6afb597/Audit.lean#L47-L62",
+  "steklov-rigidity-euclidean-triangles": "https://github.com/aliuyar1234/steklov-rigidity-euclidean-triangles-lean4/blob/d0c760b78f92acb8360dc8020dcfdaf3a3680b6c/TriangleTrace.lean#L127-L133",
+  "steklov-polygons-vs-smooth-domains": "https://github.com/aliuyar1234/steklov-polygons-vs-smooth-domains-lean4/blob/9e7df8743341256e85cb3fd2a7b591202c742d15/Audit.lean#L35-L78",
   "jiang-su-single-commutator": "https://github.com/aliuyar1234/jiang-su-single-commutator-lean4/blob/bb4493c9456bbbc58239a488ebe034b9b4e26473/SingleCommutator.lean#L45-L83",
-  "escaping-fast-escaping-components": "https://github.com/aliuyar1234/escaping-fast-escaping-components-lean4/blob/56b26871a6db3c038fe384b8cf9d50b89859308a/lean/R208A.lean#L19-L76",
+  "escaping-fast-escaping-components": "https://github.com/aliuyar1234/escaping-fast-escaping-components-lean4/blob/38e26359a408ed95e754304b35bb88b7f2ba9481/lean/R208A.lean#L19-L76",
   "steklov-isospectral-different-boundary-laplace-spectra": "https://github.com/aliuyar1234/steklov-isospectral-boundary-laplace-lean4/blob/ac00e0b4b4b2e6d967962c6ff85ae00295abd96c/Steklov.lean#L110-L174",
   "kim-kusner-torus-knot-instability": "https://github.com/aliuyar1234/kim-kusner-torus-knot-instability-lean4/blob/65ca35200e1689e3db14f0e46e76ac52a10f79f8/Audit.lean#L11-L55",
   "massey-ravichandran-multivariable-carpenter": "https://github.com/aliuyar1234/massey-ravichandran-multivariable-carpenter-lean4/blob/9cd8fa280dcb2479c4aa88333cf49534ce97ffcd/Carpenter.lean#L119-L133",

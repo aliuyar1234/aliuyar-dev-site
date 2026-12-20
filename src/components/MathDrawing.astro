@@ -388,8 +388,57 @@ const bakerShells = [
   { r: 52, a0: -1.88, a1: 0.48 },
   { r: 69, a0: -1.48, a1: 0.24 },
 ];
+// Proper geodesic Ptolemy spaces are CAT(0): cyclic quadrilateral with crossing diagonals overlaid with an inward-curved CAT(0) geodesic triangle and Bruhat-Tits midpoint median.
+const ptQuad = [
+  { x: 24, y: 84 },
+  { x: 96, y: 84 },
+  { x: 92, y: 31 },
+  { x: 38, y: 22 },
+];
+// Steklov products distinguish all convex polygons from smooth domains: smooth reference oval vs convex pentagon with two exterior rational poles probing a single vertex.
+const polyPts = [
+  { x: 22, y: 78 },
+  { x: 76, y: 92 },
+  { x: 96, y: 58 },
+  { x: 74, y: 26 },
+  { x: 26, y: 40 },
+];
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
+  {slug==="proper-geodesic-ptolemy-cat0" && (
+    <g stroke-linecap="round">
+      <circle cx="60" cy="60" r="44" fill={ink(3)} stroke={ink(24)} stroke-width=".9" stroke-dasharray="3.2 2.4" />
+      <polygon points={ptQuad.map(p => `${p.x},${p.y}`).join(" ")} stroke={ink(30)} stroke-width=".9" stroke-dasharray="2.8 2.2" />
+      <line x1={ptQuad[0].x} y1={ptQuad[0].y} x2={ptQuad[2].x} y2={ptQuad[2].y} stroke={ink(38)} stroke-width=".95" />
+      <line x1={ptQuad[1].x} y1={ptQuad[1].y} x2={ptQuad[3].x} y2={ptQuad[3].y} stroke={ink(38)} stroke-width=".95" />
+      <path d="M24,84Q60,79 96,84 Q74,58 60,16 Q46,58 24,84Z" fill={ink(5)} stroke="currentColor" stroke-width="1.5" />
+      <path d="M24,84L60,16L96,84" stroke={ink(24)} stroke-width=".85" stroke-dasharray="2.4 2.2" />
+      <path d="M60,16L60,81.5" stroke="currentColor" stroke-width="1.15" stroke-dasharray="2.4 2" />
+      <circle cx="60" cy="81.5" r="2.8" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      <circle cx="60" cy="81.5" r="1.1" fill="currentColor" stroke="none" />
+      {[ptQuad[2], ptQuad[3]].map(p => (
+        <circle cx={p.x} cy={p.y} r="2.2" fill="var(--bg)" stroke={ink(46)} stroke-width="1" />
+      ))}
+      {[{ x: 24, y: 84 }, { x: 96, y: 84 }, { x: 60, y: 16 }].map(p => (
+        <circle cx={p.x} cy={p.y} r="2.6" fill="currentColor" stroke="var(--bg)" stroke-width="1" />
+      ))}
+    </g>
+  )}
+  {slug==="steklov-polygons-vs-smooth-domains" && (
+    <g stroke-linecap="round">
+      <ellipse cx="58" cy="60" rx="44" ry="38" fill={ink(3)} stroke={ink(30)} stroke-width="1" stroke-dasharray="3.4 2.4" />
+      <polygon points={polyPts.map(p => `${p.x},${p.y}`).join(" ")} fill={ink(5)} stroke="currentColor" stroke-width="1.45" />
+      {[12, 20, 28].map((rad, i) => (
+        <path d={`M${+(74 + rad * 0.6).toFixed(1)},${+(26 + rad * 0.8).toFixed(1)}A${rad},${rad} 0 0,1 ${+(74 - rad * 0.94).toFixed(1)},${+(26 + rad * 0.34).toFixed(1)}`} stroke={ink(44 - i * 10)} stroke-width=".85" />
+      ))}
+      <path d="M84,15Q79,20 74,26 M96,21Q85,23 74,26" stroke={ink(52)} stroke-width="1" stroke-dasharray="1.8 1.8" />
+      <circle cx="84" cy="15" r="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.25" />
+      <circle cx="96" cy="21" r="2.4" fill="var(--bg)" stroke="currentColor" stroke-width="1.15" />
+      {polyPts.map((p, idx) => (
+        <circle cx={p.x} cy={p.y} r={idx === 3 ? 3.2 : 2.3} fill={idx === 3 ? "currentColor" : "var(--bg)"} stroke={idx === 3 ? "var(--bg)" : "currentColor"} stroke-width="1.1" />
+      ))}
+    </g>
+  )}
   {slug==="baker-conjecture-order-quarter" && (
     <g stroke-linecap="round">
       {bakerShells.map((s, idx) => (

@@ -166,10 +166,12 @@ export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug =
 
 export const FLAGSHIP_LEAN_SLUGS = [
   "baker-conjecture-order-quarter",
+  "proper-geodesic-ptolemy-cat0",
   "diestel-grothendieck-bidual",
   "steklov-rigidity-euclidean-triangles",
-  "jiang-su-single-commutator",
+  "steklov-polygons-vs-smooth-domains",
   "escaping-fast-escaping-components",
+  "jiang-su-single-commutator",
   "massey-ravichandran-multivariable-carpenter",
   "koszmider-ck-finite-powers",
   "malcev-multiplication-division-rings",

@@ -4,13 +4,21 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "Counterexample to Baker’s 1981 conjecture at order 1/4",
     intro: "A transcendental entire function of exact order 1/4 (< 1/2) and lower order 0 admits a spatially unbounded escaping Fatou component—refuting the strict form of I. N. Baker’s conjecture unconditionally in Lean 4 across 88 files and six proof checkers.",
   },
+  "proper-geodesic-ptolemy-cat0": {
+    title: "Proper geodesic Ptolemy spaces are CAT(0)",
+    intro: "Every proper geodesic metric space satisfying Ptolemy’s four-point inequality satisfies both Bruhat–Tits midpoint comparison and full Euclidean triangle comparison—settling Miao–Schroeder Question Q unconditionally in Lean 4 across six proof checkers.",
+  },
+  "steklov-polygons-vs-smooth-domains": {
+    title: "Steklov products distinguish all convex polygons from smooth domains",
+    intro: "You can hear corners for every convex q-gon (q ≥ 3): normalized Steklov eigenvalue products tend to 1 on smooth simply connected domains yet stay bounded below 1 infinitely often on every convex polygon—proving Dryden et al. Conjecture 6.18 unconditionally in Lean 4.",
+  },
   "diestel-grothendieck-bidual": {
     title: "Diestel’s 1973 problem on biduals of Grothendieck spaces",
     intro: "A Grothendieck Banach space need not have a Grothendieck bidual, unconditionally in ZFC over both ℝ and ℂ. An array of shifted ℓ∞ rows with exponentially weighted ultrafilter diagonals yields a norm-one complemented copy of ℓ₁ in both X** and X**/X.",
   },
   "steklov-rigidity-euclidean-triangles": {
     title: "The Steklov spectrum determines every Euclidean triangle",
-    intro: "Any two nondegenerate Euclidean triangles with the same unweighted Steklov spectrum are congruent. A perimeter-normalized relative inverse Steklov trace, evaluated via Schwarz–Christoffel mapping and a Selberg integral, strictly separates every collision left open by the characteristic polynomial.",
+    intro: "Any two nondegenerate Euclidean triangles with the same H¹ Steklov eigenspace dimensions are congruent. A perimeter-normalized relative inverse Steklov trace separates every collision of the characteristic polynomial, proved unconditionally from Sobolev H¹ in 88 Lean 4 files.",
   },
   "jiang-su-single-commutator": {
     title: "Single commutators in the Jiang–Su algebra 𝒵",
@@ -18,7 +26,7 @@ export const highlights: Record<string, {title:string; intro:string}> = {
   },
   "escaping-fast-escaping-components": {
     title: "Global components of the escaping and fast escaping sets",
-    intro: "Rippon–Stallard Question 10.1 splits: a disconnected escaping set I(f) always has 2^ℵ₀ global components meeting every neighborhood of J(f), whereas a Laurent-glued entire function gives the fast escaping set A(f) exactly ℵ₀ components—verified unconditionally in Lean 4.",
+    intro: "Rippon–Stallard Question 10.1 splits: a disconnected escaping set I(f) always has 2^ℵ₀ global components meeting every neighborhood of ∂I(f), whereas a Laurent-glued entire function gives A(f) exactly ℵ₀ components—both halves proved unconditionally in Lean 4 across six checkers.",
   },
   "steklov-isospectral-different-boundary-laplace-spectra": {
     title: "Steklov isospectral manifolds with different boundary Laplace spectra",
