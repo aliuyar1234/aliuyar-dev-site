@@ -52,7 +52,7 @@ export const theoremLinks: Record<string, string> = {
   "jiang-su-single-commutator": "https://github.com/aliuyar1234/jiang-su-single-commutator-lean4/blob/bb4493c9456bbbc58239a488ebe034b9b4e26473/SingleCommutator.lean#L45-L83",
   "escaping-fast-escaping-components": "https://github.com/aliuyar1234/escaping-fast-escaping-components-lean4/blob/56b26871a6db3c038fe384b8cf9d50b89859308a/lean/R208A.lean#L19-L76",
   "steklov-isospectral-different-boundary-laplace-spectra": "https://github.com/aliuyar1234/steklov-isospectral-boundary-laplace-lean4/blob/ac00e0b4b4b2e6d967962c6ff85ae00295abd96c/Steklov.lean#L110-L174",
-  "kim-kusner-torus-knot-instability": "https://github.com/aliuyar1234/kim-kusner-torus-knot-instability-lean4/blob/a2890e9112c6e8bb57718a0014b29669c9b6f8b2/Native.lean#L9-L16",
+  "kim-kusner-torus-knot-instability": "https://github.com/aliuyar1234/kim-kusner-torus-knot-instability-lean4/blob/65ca35200e1689e3db14f0e46e76ac52a10f79f8/Audit.lean#L11-L55",
   "massey-ravichandran-multivariable-carpenter": "https://github.com/aliuyar1234/massey-ravichandran-multivariable-carpenter-lean4/blob/9cd8fa280dcb2479c4aa88333cf49534ce97ffcd/Carpenter.lean#L119-L133",
   "eremenko-subharmonic-horizontal-sections": "https://github.com/aliuyar1234/eremenko-2008-subharmonic-square-lean4/blob/c9b015743bd8795c5cc29a5f33681282539a8ec2/EremenkoSquare.lean#L96-L130",
   "coconvex-approximation-critical-index": "https://github.com/aliuyar1234/kopotun-leviatan-shevchuk-coconvex-lean4/blob/61d675c60e4fba880eab649415c74a757ad084c1/Coconvex.lean#L50-L81",

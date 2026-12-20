@@ -22,7 +22,7 @@ export const highlights: Record<string, {title:string; intro:string}> = {
   },
   "kim-kusner-torus-knot-instability": {
     title: "Instability of the Kim–Kusner torus knots for Möbius energy",
-    intro: "For every coprime pair 3 ≤ p < q, the minimizing Kim–Kusner (p, q)-torus knot in S³ has a unique critical radius and strictly negative second variation in every C² neighborhood—proving local and global nonminimality via Lean 4 and an independent C++20 interval certificate.",
+    intro: "For every coprime pair 3 ≤ p < q, the minimizing Kim–Kusner (p, q)-torus knot has a unique critical radius and strictly negative second variation via smooth ambient isotopies in both S³ and ℝ³—checked purely inside the Lean 4 kernel across 48 files (zero native_decide).",
   },
   "massey-ravichandran-multivariable-carpenter": {
     title: "The multivariable Carpenter theorem in type II₁ factors",
