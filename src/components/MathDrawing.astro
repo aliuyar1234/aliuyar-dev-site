@@ -403,8 +403,41 @@ const polyPts = [
   { x: 74, y: 26 },
   { x: 26, y: 40 },
 ];
+// Cassese Conjecture 1 in dimension 14: zero-boundary cube [0,1]^{14}, concentric SO(14) x SO(14) rotational rings with 14 singular-value ticks, and 3-fold Cartan cubic depression dipping below zero at the origin.
+const casTicks = range(14).map(k => {
+  const a = (tau * k) / 14 - Math.PI / 2;
+  const r1 = 36.2, r2 = 40.4;
+  return `M${+(60 + r1 * Math.cos(a)).toFixed(2)},${+(60 + r1 * Math.sin(a)).toFixed(2)}L${+(60 + r2 * Math.cos(a)).toFixed(2)},${+(60 + r2 * Math.sin(a)).toFixed(2)}`;
+});
+const casCartan = (r0: number, amp: number) =>
+  range(73).map(i => {
+    const a = (tau * i) / 72;
+    const r = r0 + amp * Math.cos(3 * a + Math.PI / 2);
+    return `${+(60 + r * Math.cos(a)).toFixed(2)},${+(60 + r * Math.sin(a)).toFixed(2)}`;
+  }).join(" ");
+const casOuterPts = casCartan(24.5, 8.8);
+const casInnerPts = casCartan(13.8, 4.8);
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
+  {slug==="cassese-isotropic-morrey-dim14" && (
+    <g stroke-linecap="round">
+      <rect x="17" y="17" width="86" height="86" rx="2.5" stroke={ink(24)} stroke-width=".85" stroke-dasharray="3.2 2.4" />
+      <circle cx="60" cy="60" r="46" stroke={ink(28)} stroke-width=".9" stroke-dasharray="3 2.4" />
+      <circle cx="60" cy="60" r="36.2" fill={ink(3)} stroke={ink(36)} stroke-width=".9" />
+      {casTicks.map(d => (
+        <path d={d} stroke={ink(38)} stroke-width=".8" />
+      ))}
+      <path d="M17,60H103 M60,17V103" stroke={ink(18)} stroke-width=".75" />
+      <polygon points={casOuterPts} fill={ink(7)} stroke="currentColor" stroke-width="1.5" />
+      <polygon points={casInnerPts} fill={ink(11)} stroke={ink(58)} stroke-width=".95" stroke-dasharray="2.4 2" />
+      <path d="M22,46Q60,74 98,46" stroke="currentColor" stroke-width="1.2" />
+      {[{ x: 17, y: 17 }, { x: 103, y: 17 }, { x: 103, y: 103 }, { x: 17, y: 103 }].map(c => (
+        <circle cx={c.x} cy={c.y} r="2.3" fill="var(--bg)" stroke={ink(50)} stroke-width="1.05" />
+      ))}
+      <circle cx="60" cy="60" r="3.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      <circle cx="60" cy="60" r="1.5" fill="currentColor" stroke="none" />
+    </g>
+  )}
   {slug==="proper-geodesic-ptolemy-cat0" && (
     <g stroke-linecap="round">
       <circle cx="60" cy="60" r="44" fill={ink(3)} stroke={ink(24)} stroke-width=".9" stroke-dasharray="3.2 2.4" />

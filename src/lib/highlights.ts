@@ -10,7 +10,11 @@ export const highlights: Record<string, {title:string; intro:string}> = {
   },
   "steklov-polygons-vs-smooth-domains": {
     title: "Steklov products distinguish all convex polygons from smooth domains",
-    intro: "You can hear corners for every convex q-gon (q ≥ 3): normalized Steklov eigenvalue products tend to 1 on smooth simply connected domains yet stay bounded below 1 infinitely often on every convex polygon—proving Dryden et al. Conjecture 6.18 unconditionally in Lean 4.",
+    intro: "You can hear corners for every convex q-gon (q ≥ 3): normalized Steklov eigenvalue products tend to 1 on smooth simply connected domains yet stay bounded below 1 infinitely often on every convex polygon—proved unconditionally in 86 Lean 4 files for both the Dirichlet-to-Neumann operator and distributional H¹.",
+  },
+  "cassese-isotropic-morrey-dim14": {
+    title: "Disproving Cassese’s Conjecture 1 on isotropic Morrey integrands",
+    intro: "In dimension 14, for every exponent 7 < p < 7 + ε, a p-homogeneous rank-one convex integrand invariant under independent left and right SO(14) rotations fails quasiconvexity at zero—proved alongside the sharp p ≤ d/2 threshold in 89 Lean 4 files with zero project constants in the matrix statement.",
   },
   "diestel-grothendieck-bidual": {
     title: "Diestel’s 1973 problem on biduals of Grothendieck spaces",
@@ -38,7 +42,7 @@ export const highlights: Record<string, {title:string; intro:string}> = {
   },
   "massey-ravichandran-multivariable-carpenter": {
     title: "The multivariable Carpenter theorem in type II₁ factors",
-    intro: "For any masa A in any type II₁ factor M—without separability or finite-spectrum hypotheses—every finite tuple of positive contractions in A is the exact diagonal of a pairwise commuting tuple of projections in M, proving Massey–Ravichandran Conjecture 9.",
+    intro: "For any masa A in any type II₁ factor M—derived directly from textbook tracial factor definitions without separability or finite-spectrum hypotheses—every finite tuple of positive contractions in A is the exact diagonal of a commuting tuple of projections in M, checked across six Lean 4 verifiers.",
   },
   "eremenko-subharmonic-horizontal-sections": {
     title: "Eremenko’s 2008 square problem on subharmonic level sets",

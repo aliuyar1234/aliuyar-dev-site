@@ -170,6 +170,7 @@ export const FLAGSHIP_LEAN_SLUGS = [
   "diestel-grothendieck-bidual",
   "steklov-rigidity-euclidean-triangles",
   "steklov-polygons-vs-smooth-domains",
+  "cassese-isotropic-morrey-dim14",
   "escaping-fast-escaping-components",
   "jiang-su-single-commutator",
   "massey-ravichandran-multivariable-carpenter",
