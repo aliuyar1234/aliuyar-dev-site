@@ -1,7 +1,7 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-21T15:09:02Z",
+  "asOf": "2026-12-23T13:43:37Z",
   "totalPrs": 217,
   "mergedPrs": 210,
   "openPrs": 7,
@@ -2510,7 +2510,7 @@
         "AlspachConjecture.alspach_conjecture"
       ],
       "state": "open",
-      "headSha": "1ea465fa9277e27dc6e48c58ffdf4b8b659af564",
+      "headSha": "68bfabe4039cd17d8bf2079ccb404018f04e4702",
       "mergedAt": null,
       "createdAt": "2026-11-29T18:21:57Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/111263"
@@ -2588,7 +2588,7 @@
         "AlspachConjecture.alspach_conjecture"
       ],
       "state": "open",
-      "headSha": "3c43320213d268e455d4cda6ab0101193b06179c",
+      "headSha": "c97d588fca197739b53f3cb6f80e0eecb8143d74",
       "mergedAt": null,
       "createdAt": "2026-11-29T19:14:36Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/113113"
@@ -2601,7 +2601,7 @@
         "AlspachConjecture.alspach_conjecture"
       ],
       "state": "open",
-      "headSha": "1530970c516e5ad47ce9c130c5eb4e453be962ef",
+      "headSha": "36589539bff9b287dacf987ec5065bc8907aaeda",
       "mergedAt": null,
       "createdAt": "2026-11-29T19:14:45Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/113120"
@@ -2784,7 +2784,7 @@
         "arxiv-2608.17378"
       ],
       "state": "open",
-      "headSha": "272942e62a33216c17fad8ae834f6ac1cdf2f21f",
+      "headSha": "e1101a1c325c8863a0f80fb3a5b3c5a9936e0986",
       "mergedAt": null,
       "createdAt": "2026-12-02T17:18:36Z",
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/184801"
@@ -2951,11 +2951,14 @@
       "found": true,
       "title": "The even case (Bryant–Horsley–Pettersson 2014).",
       "kind": "known",
-      "solved": false,
-      "solvedBy": null,
-      "contributors": [],
+      "solved": true,
+      "solvedBy": "sturdy4days",
+      "contributors": [
+        "aliuyar1234",
+        "linche89"
+      ],
       "userIsSolver": false,
-      "userIsContributor": false,
+      "userIsContributor": true,
       "stepsTotal": 104,
       "stepsSolved": 77
     },
@@ -3192,7 +3195,7 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 26,
+      "stepsTotal": 28,
       "stepsSolved": 11
     },
     {
@@ -3862,7 +3865,7 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 18,
+      "stepsTotal": 21,
       "stepsSolved": 8
     }
   ]
