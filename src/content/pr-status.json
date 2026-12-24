@@ -1,7 +1,7 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-23T13:43:37Z",
+  "asOf": "2026-12-24T13:49:48Z",
   "totalPrs": 217,
   "mergedPrs": 210,
   "openPrs": 7,
@@ -3077,8 +3077,8 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 6,
-      "stepsSolved": 3
+      "stepsTotal": 73,
+      "stepsSolved": 42
     },
     {
       "id": "ChebyshevBias.knapowski_turan_natural_density_false",
