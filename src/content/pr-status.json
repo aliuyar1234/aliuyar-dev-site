@@ -1,7 +1,7 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-24T13:49:48Z",
+  "asOf": "2026-12-25T13:41:34Z",
   "totalPrs": 217,
   "mergedPrs": 210,
   "openPrs": 7,
@@ -3078,7 +3078,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 73,
-      "stepsSolved": 42
+      "stepsSolved": 45
     },
     {
       "id": "ChebyshevBias.knapowski_turan_natural_density_false",
@@ -3141,7 +3141,7 @@
       "userIsSolver": false,
       "userIsContributor": true,
       "stepsTotal": 415,
-      "stepsSolved": 355
+      "stepsSolved": 361
     },
     {
       "id": "Erdos100.erdos_100.variants.guth_katz",
@@ -3195,8 +3195,8 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 28,
-      "stepsSolved": 11
+      "stepsTotal": 49,
+      "stepsSolved": 13
     },
     {
       "id": "Erdos118.erdos_118",
