@@ -1,7 +1,7 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-25T13:41:34Z",
+  "asOf": "2026-12-26T12:57:51Z",
   "totalPrs": 217,
   "mergedPrs": 210,
   "openPrs": 7,
@@ -3195,8 +3195,8 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 49,
-      "stepsSolved": 13
+      "stepsTotal": 104,
+      "stepsSolved": 41
     },
     {
       "id": "Erdos118.erdos_118",
@@ -3865,7 +3865,7 @@
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 21,
+      "stepsTotal": 29,
       "stepsSolved": 8
     }
   ]
