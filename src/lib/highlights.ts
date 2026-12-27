@@ -4,6 +4,10 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "A linear upper bound for the ropelength of all knots",
     intro: "Every nontrivial tame knot in ℝ³ has ropelength Rop(K) ≤ C · cr(K), sharpening the O(n log⁵ n) bound of Diao–Ernst–Pór–Ziegler to true linear scaling—with a uniform-thickness C¹,¹ representative in an O(n)-volume cube, proved unconditionally across 285 Lean 4 files (36,991 lines).",
   },
+  "eckhardt-wu-conjecture-ii": {
+    title: "Finite decomposition rank without polynomial growth",
+    intro: "Disproves Eckhardt–Wu Conjecture II (and STW Problem LXXXVI): a finitely generated elementary amenable semidirect product H ⋊_α ℤ of Hall’s universal locally finite group has exponential growth yet satisfies dr C*(G) = 1 via finite-dimensional Rohlin two-towers—proved unconditionally for both C*_λ(G) and every full realization C*(G) across 107 Lean 4 files.",
+  },
   "schafhauser-conjecture-4-8": {
     title: "Faithful maps of Cuntz semigroups (Schafhauser’s Conjecture 4.8)",
     intro: "Every separable stably finite complex C*-algebra A—including nonunital and traceless algebras—admits a faithful Cu-morphism Cu(A) → Cu(𝒬ω) into the norm ultrapower of the universal UHF algebra (and into a separable unital AF target), proved unconditionally alongside the unital converse across 76 Lean 4 modules.",

@@ -1295,6 +1295,30 @@ const webRings = [22, 34, 46];
       {range(12).map(i => <circle transform={`translate(${polar(i,12,52)})`} r="2" fill="currentColor" />)}
     </g>
   )}
+  {slug==="eckhardt-wu-conjecture-ii" && (
+    <g>
+      {/* Two concentric Rohlin projection towers of consecutive heights k=6 and k+1=7 */}
+      <circle cx="60" cy="60" r="46" fill="none" stroke={ink(24)} stroke-width=".85" stroke-dasharray="2 2.4" />
+      <circle cx="60" cy="60" r="33" fill="none" stroke={ink(34)} stroke-width=".85" />
+      {range(7).map(i => (
+        <g>
+          <path d={`M${polar(i,7,38.5)}L${polar(i,7,48.5)}`} stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+          <circle transform={`translate(${polar(i,7,46)})`} r="2.7" fill="currentColor" stroke="var(--bg)" stroke-width="1.05" />
+        </g>
+      ))}
+      {range(6).map(i => (
+        <g>
+          <path d={`M${polar(i+0.5,6,27.5)}L${polar(i+0.5,6,36.5)}`} stroke={ink(70)} stroke-width="1.15" stroke-linecap="round" />
+          <circle transform={`translate(${polar(i+0.5,6,33)})`} r="2.4" fill="var(--bg)" stroke="currentColor" stroke-width="1.15" />
+        </g>
+      ))}
+      {/* Exponential 2^n branching core inside the inner ring */}
+      <path d="M60,79V67 M60,67L48,57 M60,67L72,57 M48,57L41,47 M48,57L54,47 M72,57L66,47 M72,57L79,47" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" fill="none" />
+      {[[60,79],[60,67],[48,57],[72,57],[41,47],[54,47],[66,47],[79,47]].map(([cx,cy]) => (
+        <circle cx={cx} cy={cy} r="2.1" fill="currentColor" stroke="var(--bg)" stroke-width=".9" />
+      ))}
+    </g>
+  )}
   {slug==="nuclear-dimension-o-infinity-stability" && (
     <g>
       {/* 2x2 matrix frame with off-image corner projection e_11 and antipodal circle embedding */}

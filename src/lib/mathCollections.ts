@@ -48,6 +48,7 @@ export function archiveUrl(p: MathPaper) {
 const bounds = "https://github.com/aliuyar1234/verified-math-bounds/blob/446dcfe64dc98fa6cf2015844a116bbc12b0162e/";
 export const theoremLinks: Record<string, string> = {
   "diao-linear-ropelength": "https://github.com/aliuyar1234/diao-linear-ropelength-lean4/blob/2bbc9b91036341971abd0bdb2fed896346fef444/Diao.lean#L203-L208",
+  "eckhardt-wu-conjecture-ii": "https://github.com/aliuyar1234/eckhardt-wu-conjecture-ii-lean4/blob/ac7b85ff3b59bf5ce78ef59485b618465585c62d/Audit.lean#L12-L73",
   "schafhauser-conjecture-4-8": "https://github.com/aliuyar1234/schafhauser-conjecture-4-8-lean4/blob/c323b143140dae61da730257151be1c39586a49b/Audit.lean#L23-L34",
   "nuclear-dimension-o-infinity-stability": "https://github.com/aliuyar1234/nuclear-dimension-o-infinity-stability-lean4/blob/cb568d66c45b5433ecf0de757ee64e6b9e6ab0d4/Audit.lean#L25-L72",
   "car-embedding-simple-infinite": "https://github.com/aliuyar1234/car-embedding-simple-infinite-lean4/blob/581d47d5a82c236ddfaca920cea69b5bd502c803/Audit.lean#L9-L30",
