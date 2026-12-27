@@ -1295,6 +1295,31 @@ const webRings = [22, 34, 46];
       {range(12).map(i => <circle transform={`translate(${polar(i,12,52)})`} r="2" fill="currentColor" />)}
     </g>
   )}
+  {slug==="eremenko-conjecture-class-b" && (
+    <g>
+      {/* Bounded singular-value disk S(f) at bottom-left */}
+      <circle cx="28" cy="90" r="14" fill={ink(10)} stroke={ink(42)} stroke-width=".9" stroke-dasharray="2.4 2" />
+      <circle cx="24" cy="87" r="1.8" fill={ink(70)} />
+      <circle cx="32" cy="93" r="1.8" fill={ink(70)} />
+      <circle cx="28" cy="84" r="1.5" fill={ink(50)} />
+      {/* Stacked horizontal strips S_{H_j} climbing upward */}
+      {[18, 42, 66].map((y, idx) => (
+        <g>
+          <rect x="20" y={y} width="88" height="12" rx="1.5" fill={idx === 2 ? ink(12) : ink(7)} stroke={ink(idx === 2 ? 52 : 34)} stroke-width=".85" />
+          {/* Fold marker d_j */}
+          <path d={`M${86 - idx * 8},${y}V${y + 12}`} stroke={ink(38)} stroke-width=".8" stroke-dasharray="1.8 1.8" />
+        </g>
+      ))}
+      {/* Trapped 120x4 box confining entire connected component of z_* in I(f) */}
+      <rect x="44" y="68" width="32" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <circle cx="58" cy="72" r="2.6" fill="currentColor" stroke="var(--bg)" stroke-width="1.05" />
+      {/* Escaping itinerary jumping upward through the folded strips */}
+      <path d="M58,72 C66,58 70,54 78,48 C84,42 90,32 94,24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.4 2" />
+      <circle cx="78" cy="48" r="2.1" fill="var(--bg)" stroke="currentColor" stroke-width="1.15" />
+      <circle cx="94" cy="24" r="2.1" fill="var(--bg)" stroke="currentColor" stroke-width="1.15" />
+      <path d="M97,21 L104,14 M99,14 H104 V19" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  )}
   {slug==="connected-escaping-set-unbounded-complement" && (
     <g>
       {/* Left half-plane dense connected escaping basin V flowing left */}

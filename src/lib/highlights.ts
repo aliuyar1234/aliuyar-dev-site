@@ -4,6 +4,10 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "A linear upper bound for the ropelength of all knots",
     intro: "Every nontrivial tame knot in ℝ³ has ropelength Rop(K) ≤ C · cr(K), sharpening the O(n log⁵ n) bound of Diao–Ernst–Pór–Ziegler to true linear scaling—with a uniform-thickness C¹,¹ representative in an O(n)-volume cube, proved unconditionally across 285 Lean 4 files (36,991 lines).",
   },
+  "eremenko-conjecture-class-b": {
+    title: "A bounded escaping component in the Eremenko–Lyubich class",
+    intro: "Disproves Eremenko’s conjecture in class ℬ (Bergweiler–Rempe Question 7.67; answers Martí-Pete–Rempe–Waterman Question 1.15(a) affirmatively): a transcendental entire function with bounded critical and finite asymptotic values has an escaping point whose entire connected component in I(f) fits inside a 120 × 4 rectangle—verified unconditionally across 35 Lean 4 files and six proof checkers.",
+  },
   "eckhardt-wu-conjecture-ii": {
     title: "Finite decomposition rank without polynomial growth",
     intro: "Disproves Eckhardt–Wu Conjecture II (and STW Problem LXXXVI): a finitely generated elementary amenable semidirect product H ⋊_α ℤ of Hall’s universal locally finite group has exponential growth yet satisfies dr C*(G) = 1 via finite-dimensional Rohlin two-towers—proved unconditionally for both C*_λ(G) and every full realization C*(G) across 107 Lean 4 files.",
