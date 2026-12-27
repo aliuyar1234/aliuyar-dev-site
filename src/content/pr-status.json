@@ -1,7 +1,7 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-26T12:57:51Z",
+  "asOf": "2026-12-27T13:10:47Z",
   "totalPrs": 217,
   "mergedPrs": 210,
   "openPrs": 7,
@@ -2959,7 +2959,7 @@
       ],
       "userIsSolver": false,
       "userIsContributor": true,
-      "stepsTotal": 104,
+      "stepsTotal": 112,
       "stepsSolved": 77
     },
     {
@@ -3140,8 +3140,8 @@
       ],
       "userIsSolver": false,
       "userIsContributor": true,
-      "stepsTotal": 415,
-      "stepsSolved": 361
+      "stepsTotal": 423,
+      "stepsSolved": 362
     },
     {
       "id": "Erdos100.erdos_100.variants.guth_katz",
@@ -3196,7 +3196,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 104,
-      "stepsSolved": 41
+      "stepsSolved": 46
     },
     {
       "id": "Erdos118.erdos_118",
@@ -3782,12 +3782,12 @@
       "found": true,
       "title": "Non-vanishing of Single, Double, and Triple Schubert Structure Constants",
       "kind": "open",
-      "solved": false,
-      "solvedBy": null,
+      "solved": true,
+      "solvedBy": "kent234535",
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 0,
+      "stepsTotal": 2,
       "stepsSolved": 0
     },
     {
@@ -3860,13 +3860,16 @@
       "found": true,
       "title": "What is the largest graph of positive curvature?",
       "kind": "known",
-      "solved": false,
-      "solvedBy": null,
-      "contributors": [],
+      "solved": true,
+      "solvedBy": "wispiANt",
+      "contributors": [
+        "Kay0k1",
+        "ordinarybob"
+      ],
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 29,
-      "stepsSolved": 8
+      "stepsSolved": 13
     }
   ]
 }
