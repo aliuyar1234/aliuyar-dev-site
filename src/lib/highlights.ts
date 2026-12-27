@@ -24,6 +24,10 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "A unital CAR embedding with a finite projection in a simple infinite C*-algebra",
     intro: "Answers Problem LXVI of Schafhauser–Tikuisis–White affirmatively: a separable unital simple infinite C*-algebra contains a unital copy of the CAR algebra M_{2^∞} whose minimal M₁₆ projection (and all further dyadic subprojections) remains finite—proved via a mod-2 cohomological sign obstruction on products of spheres across 40 Lean 4 files.",
   },
+  "order-quarter-disconnected-escaping-set": {
+    title: "A disconnected escaping set at order one quarter",
+    intro: "Answers Bergweiler–Rempe Question 7.42(a) negatively: a transcendental entire function of exact order 1/4 (< 1/2) admits a closed barrier of nonescaping points with escaping points on both sides, separated by an explicit continuous real function—verified unconditionally across 173 Lean 4 modules (20,860 lines).",
+  },
   "order-quarter-escaping-spider-web": {
     title: "An escaping set without a spider’s web at order one quarter",
     intro: "A single transcendental entire function of exact order 1/4 (< 1/2) admits an unbounded connected open set whose orbits return infinitely often to the disk of radius 3—answering Bergweiler–Rempe Question 7.42(b) and (c) negatively and disproving Nicks–Rippon–Stallard Conjecture 3.3 unconditionally across 102 Lean 4 modules.",

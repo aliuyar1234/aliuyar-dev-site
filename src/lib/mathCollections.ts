@@ -53,6 +53,7 @@ export const theoremLinks: Record<string, string> = {
   "schafhauser-conjecture-4-8": "https://github.com/aliuyar1234/schafhauser-conjecture-4-8-lean4/blob/c323b143140dae61da730257151be1c39586a49b/Audit.lean#L23-L34",
   "nuclear-dimension-o-infinity-stability": "https://github.com/aliuyar1234/nuclear-dimension-o-infinity-stability-lean4/blob/cb568d66c45b5433ecf0de757ee64e6b9e6ab0d4/Audit.lean#L25-L72",
   "car-embedding-simple-infinite": "https://github.com/aliuyar1234/car-embedding-simple-infinite-lean4/blob/581d47d5a82c236ddfaca920cea69b5bd502c803/Audit.lean#L9-L30",
+  "order-quarter-disconnected-escaping-set": "https://github.com/aliuyar1234/order-quarter-disconnected-escaping-set-lean4/blob/4d93a717e0c8f7455577dc3cf83d07f09527166e/Audit.lean#L16-L52",
   "order-quarter-escaping-spider-web": "https://github.com/aliuyar1234/order-quarter-escaping-spider-web-lean4/blob/5efc8edae9c1e3754553d6f06282b081ee445dde/Audit.lean#L16-L32",
   "connected-escaping-set-unbounded-complement": "https://github.com/aliuyar1234/connected-escaping-set-unbounded-complement-lean4/blob/077e6359125ed3ecd9ffc61a843705599fedfb60/Audit.lean#L5553-L5575",
   "optical-fibers-noncongruent-ends": "https://github.com/aliuyar1234/optical-fibers-noncongruent-ends-lean4/blob/6fabf36c3f21e4fd7d1fad9595776126d5a804ac/Audit.lean#L32-L160",
