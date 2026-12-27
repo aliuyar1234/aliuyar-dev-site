@@ -1295,6 +1295,27 @@ const webRings = [22, 34, 46];
       {range(12).map(i => <circle transform={`translate(${polar(i,12,52)})`} r="2" fill="currentColor" />)}
     </g>
   )}
+  {slug==="connected-escaping-set-unbounded-complement" && (
+    <g>
+      {/* Left half-plane dense connected escaping basin V flowing left */}
+      <rect x="12" y="14" width="30" height="92" fill={ink(9)} stroke="none" />
+      <path d="M42,14V106" stroke={ink(30)} stroke-width=".85" stroke-dasharray="2.2 2.2" />
+      {[28, 48, 68, 88].map(y => (
+        <path d={`M36,${y}H18 M22,${y-3.5}L18,${y}L22,${y+3.5}`} stroke={ink(52)} stroke-width=".95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      ))}
+      {/* Horizontal return/climb strips S_j, T_j */}
+      {[22, 42, 62, 82].map((y, idx) => (
+        <rect x="46" y={y} width="62" height="10" rx="1.5" fill={idx % 2 === 0 ? ink(11) : "none"} stroke={ink(idx % 2 === 0 ? 48 : 34)} stroke-width=".85" />
+      ))}
+      {/* Closed oscillating ray K ⊂ C \ I(f) extending horizontally inside strip T_0 with return arcs */}
+      <path d="M52,67H108" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      <circle cx="52" cy="67" r="2.8" fill="currentColor" stroke="var(--bg)" stroke-width="1.1" />
+      <path d="M64,67C70,48 76,30 82,27C88,24 91,56 76,87" stroke={ink(72)} stroke-width="1.05" stroke-dasharray="2.4 2" fill="none" />
+      <circle cx="82" cy="27" r="2.3" fill="var(--bg)" stroke="currentColor" stroke-width="1.2" />
+      <circle cx="76" cy="87" r="2.3" fill="currentColor" stroke="var(--bg)" stroke-width="1.0" />
+      <circle cx="96" cy="67" r="2.1" fill="currentColor" stroke="var(--bg)" stroke-width=".9" />
+    </g>
+  )}
   {slug==="eckhardt-wu-conjecture-ii" && (
     <g>
       {/* Two concentric Rohlin projection towers of consecutive heights k=6 and k+1=7 */}

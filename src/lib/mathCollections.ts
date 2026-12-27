@@ -53,6 +53,7 @@ export const theoremLinks: Record<string, string> = {
   "nuclear-dimension-o-infinity-stability": "https://github.com/aliuyar1234/nuclear-dimension-o-infinity-stability-lean4/blob/cb568d66c45b5433ecf0de757ee64e6b9e6ab0d4/Audit.lean#L25-L72",
   "car-embedding-simple-infinite": "https://github.com/aliuyar1234/car-embedding-simple-infinite-lean4/blob/581d47d5a82c236ddfaca920cea69b5bd502c803/Audit.lean#L9-L30",
   "order-quarter-escaping-spider-web": "https://github.com/aliuyar1234/order-quarter-escaping-spider-web-lean4/blob/5efc8edae9c1e3754553d6f06282b081ee445dde/Audit.lean#L16-L32",
+  "connected-escaping-set-unbounded-complement": "https://github.com/aliuyar1234/connected-escaping-set-unbounded-complement-lean4/blob/077e6359125ed3ecd9ffc61a843705599fedfb60/Audit.lean#L5553-L5575",
   "optical-fibers-noncongruent-ends": "https://github.com/aliuyar1234/optical-fibers-noncongruent-ends-lean4/blob/6fabf36c3f21e4fd7d1fad9595776126d5a804ac/Audit.lean#L32-L160",
   "baker-conjecture-order-quarter": "https://github.com/aliuyar1234/baker-conjecture-order-quarter-lean4/blob/cfb32252ffc05c61b843074f390dfeeb5bf0e9be/Review.lean#L13-L31",
   "diestel-grothendieck-bidual": "https://github.com/aliuyar1234/diestel-1973-grothendieck-bidual-lean4/blob/650e0f4ec02ae78897b3b9f3616d8a6ef580881d/lean/Bidual.lean#L11-L35",

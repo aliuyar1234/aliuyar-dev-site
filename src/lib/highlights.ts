@@ -24,6 +24,10 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "An escaping set without a spider’s web at order one quarter",
     intro: "A single transcendental entire function of exact order 1/4 (< 1/2) admits an unbounded connected open set whose orbits return infinitely often to the disk of radius 3—answering Bergweiler–Rempe Question 7.42(b) and (c) negatively and disproving Nicks–Rippon–Stallard Conjecture 3.3 unconditionally across 102 Lean 4 modules.",
   },
+  "connected-escaping-set-unbounded-complement": {
+    title: "A connected escaping set with a closed ray of oscillating points",
+    intro: "Answers Rippon–Stallard Question 10.2 and Bergweiler–Rempe Question 7.55 affirmatively: a transcendental entire function has a connected escaping set I(f) while ℂ \\ I(f) contains a closed embedded ray [0, ∞) of points whose orbits visit arbitrarily large distances and return in one step infinitely often—verified unconditionally in Lean 4 across 55 files and six proof checkers.",
+  },
   "optical-fibers-noncongruent-ends": {
     title: "Optical fibers with noncongruent ends",
     intro: "Two offset smooth half-tori form a body with noncongruent equal-area (15π) annular ends and two disjoint smooth reflecting walls: almost every entering ray exits at the opposite end and almost every interior ray escapes, proved unconditionally from raw Euclidean Lebesgue and spherical measures across 28 Lean 4 files.",

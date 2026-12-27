@@ -177,6 +177,7 @@ export const FLAGSHIP_LEAN_SLUGS = [
   "steklov-polygons-vs-smooth-domains",
   "cassese-isotropic-morrey-dim14",
   "order-quarter-escaping-spider-web",
+  "connected-escaping-set-unbounded-complement",
   "escaping-fast-escaping-components",
   "jiang-su-single-commutator",
   "massey-ravichandran-multivariable-carpenter",
