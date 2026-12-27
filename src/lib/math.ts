@@ -167,6 +167,7 @@ export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug =
 export const FLAGSHIP_LEAN_SLUGS = [
   "diao-linear-ropelength",
   "schafhauser-conjecture-4-8",
+  "nuclear-dimension-o-infinity-stability",
   "car-embedding-simple-infinite",
   "baker-conjecture-order-quarter",
   "proper-geodesic-ptolemy-cat0",

@@ -8,6 +8,10 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "Faithful maps of Cuntz semigroups (Schafhauser’s Conjecture 4.8)",
     intro: "Every separable stably finite complex C*-algebra A—including nonunital and traceless algebras—admits a faithful Cu-morphism Cu(A) → Cu(𝒬ω) into the norm ultrapower of the universal UHF algebra (and into a separable unital AF target), proved unconditionally alongside the unital converse across 76 Lean 4 modules.",
   },
+  "nuclear-dimension-o-infinity-stability": {
+    title: "Nuclear dimension and O∞-stability of homomorphisms",
+    intro: "Answers Problem LXXVII of Schafhauser–Tikuisis–White negatively: a unital embedding of C(𝕋) into a separable unital C*-algebra has nuclear dimension one and every nonzero positive image is properly infinite, yet the circle coordinate alone forces any approximate orthogonal isometries into a corner that admits none—verified unconditionally in Lean 4 across 32 files.",
+  },
   "car-embedding-simple-infinite": {
     title: "A unital CAR embedding with a finite projection in a simple infinite C*-algebra",
     intro: "Answers Problem LXVI of Schafhauser–Tikuisis–White affirmatively: a separable unital simple infinite C*-algebra contains a unital copy of the CAR algebra M_{2^∞} whose minimal M₁₆ projection (and all further dyadic subprojections) remains finite—proved via a mod-2 cohomological sign obstruction on products of spheres across 40 Lean 4 files.",

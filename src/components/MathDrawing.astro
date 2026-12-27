@@ -1295,6 +1295,26 @@ const webRings = [22, 34, 46];
       {range(12).map(i => <circle transform={`translate(${polar(i,12,52)})`} r="2" fill="currentColor" />)}
     </g>
   )}
+  {slug==="nuclear-dimension-o-infinity-stability" && (
+    <g>
+      {/* 2x2 matrix frame with off-image corner projection e_11 and antipodal circle embedding */}
+      <rect x="14" y="14" width="92" height="92" rx="2" fill="none" stroke={ink(36)} stroke-width=".95" />
+      <path d="M60,14V106 M14,60H106" stroke={ink(28)} stroke-width=".8" stroke-dasharray="2.2 2.2" />
+      {/* Shaded (1,1) corner e_11 obstructing orthogonal isometries */}
+      <rect x="16" y="16" width="42" height="42" fill={ink(10)} stroke="currentColor" stroke-width="1.2" />
+      {/* Two-colour piecewise-linear hat functions along the two diagonal blocks */}
+      <path d="M19,53L26,24L33,53L40,24L47,53L54,24" stroke="currentColor" stroke-width="1.05" fill="none" />
+      <path d="M22.5,53L29.5,31L36.5,53L43.5,31L50.5,53" stroke={ink(46)} stroke-width=".9" stroke-dasharray="2 1.8" fill="none" />
+      <path d="M65,98L72,69L79,98L86,69L93,98L100,69" stroke={ink(74)} stroke-width="1.05" fill="none" />
+      <path d="M68.5,98L75.5,76L82.5,98L89.5,76L96.5,98" stroke={ink(38)} stroke-width=".9" stroke-dasharray="2 1.8" fill="none" />
+      {/* Circle T centered with antipodal points z(t) and -z(t) */}
+      <circle cx="60" cy="60" r="24" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      <path d="M43,43L77,77" stroke={ink(60)} stroke-width=".95" stroke-dasharray="2 2" />
+      <circle cx="43" cy="43" r="3.4" fill="currentColor" stroke="var(--bg)" stroke-width="1.2" />
+      <circle cx="77" cy="77" r="3.4" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      <circle cx="60" cy="60" r="1.8" fill="currentColor" stroke="none" />
+    </g>
+  )}
   {slug==="marton-pfr-exponent-below-5" && (
     <g>
       {range(32).map(v => range(5).map(j => !(v & (2 ** j)) &&
