@@ -4,6 +4,18 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "A linear upper bound for the ropelength of all knots",
     intro: "Every nontrivial tame knot in ℝ³ has ropelength Rop(K) ≤ C · cr(K), sharpening the O(n log⁵ n) bound of Diao–Ernst–Pór–Ziegler to true linear scaling—with a uniform-thickness C¹,¹ representative in an O(n)-volume cube, proved unconditionally across 285 Lean 4 files (36,991 lines).",
   },
+  "car-embedding-simple-infinite": {
+    title: "A unital CAR embedding with a finite projection in a simple infinite C*-algebra",
+    intro: "Answers Problem LXVI of Schafhauser–Tikuisis–White affirmatively: a separable unital simple infinite C*-algebra contains a unital copy of the CAR algebra M_{2^∞} whose minimal M₁₆ projection (and all further dyadic subprojections) remains finite—proved via a mod-2 cohomological sign obstruction on products of spheres across 40 Lean 4 files.",
+  },
+  "order-quarter-escaping-spider-web": {
+    title: "An escaping set without a spider’s web at order one quarter",
+    intro: "A single transcendental entire function of exact order 1/4 (< 1/2) admits an unbounded connected open set whose orbits return infinitely often to the disk of radius 3—answering Bergweiler–Rempe Question 7.42(b) and (c) negatively and disproving Nicks–Rippon–Stallard Conjecture 3.3 unconditionally across 102 Lean 4 modules.",
+  },
+  "optical-fibers-noncongruent-ends": {
+    title: "Optical fibers with noncongruent ends",
+    intro: "Two offset smooth half-tori form a body with noncongruent equal-area (15π) annular ends and two disjoint smooth reflecting walls: almost every entering ray exits at the opposite end and almost every interior ray escapes, proved unconditionally from raw Euclidean Lebesgue and spherical measures across 28 Lean 4 files.",
+  },
   "baker-conjecture-order-quarter": {
     title: "Counterexample to Baker’s 1981 conjecture at order 1/4",
     intro: "A transcendental entire function of exact order 1/4 (< 1/2) and lower order 0 admits a spatially unbounded escaping Fatou component—refuting the strict form of I. N. Baker’s conjecture unconditionally in Lean 4 under textbook spherical normality across 90 files and six proof checkers.",

@@ -444,8 +444,60 @@ const diaoHex = range(6).map(k => {
 const diaoHexStr = diaoHex.map(p => `${p.x},${p.y}`).join(" ");
 const diaoBackEdges = [1, 3, 5].map(k => `M60,60L${diaoHex[k].x},${diaoHex[k].y}`);
 const diaoFrontEdges = [0, 2, 4].map(k => `M60,60L${diaoHex[k].x},${diaoHex[k].y}`);
+// CAR embedding into a simple infinite C*-algebra: 4x4 M_16 grid with dyadic subdivisions inside the top-left finite projection e and an antipodal sign-flip ring.
+const carGridLines = [0, 1, 2, 3, 4].map(k => +(26 + k * 17).toFixed(2));
+// Order 1/4 escaping set without a spider's web: concentric cover circles pierced by an unbounded connected channel returning repeatedly to the central disk |z| <= 3.
+const webRings = [22, 34, 46];
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
+  {slug==="car-embedding-simple-infinite" && (
+    <g stroke-linecap="round">
+      <circle cx="60" cy="60" r="49" stroke={ink(24)} stroke-width=".85" stroke-dasharray="3 2.4" />
+      <rect x="26" y="26" width="68" height="68" rx="1.5" fill={ink(3)} stroke={ink(42)} stroke-width="1" />
+      {carGridLines.slice(1, 4).map(v => (
+        <path d={`M${v},26V94 M26,${v}H94`} stroke={ink(24)} stroke-width=".75" />
+      ))}
+      <rect x="26" y="26" width="17" height="17" fill={ink(14)} stroke="currentColor" stroke-width="1.35" />
+      <path d="M34.5,26V43 M26,34.5H43 M30.25,26V34.5 M26,30.25H34.5" stroke={ink(68)} stroke-width=".7" />
+      <path d="M43,60H89 M84,55.5L89,60L84,64.5" stroke="currentColor" stroke-width="1.15" />
+      <circle cx="11" cy="60" r="2.3" fill="var(--bg)" stroke="currentColor" stroke-width="1.05" />
+      <circle cx="109" cy="60" r="2.3" fill="currentColor" stroke="currentColor" stroke-width="1.05" />
+      <circle cx="60" cy="11" r="2" fill="var(--bg)" stroke={ink(48)} stroke-width=".9" />
+      <circle cx="60" cy="109" r="2" fill="var(--bg)" stroke={ink(48)} stroke-width=".9" />
+    </g>
+  )}
+  {slug==="order-quarter-escaping-spider-web" && (
+    <g stroke-linecap="round">
+      {webRings.map(r => (
+        <circle cx="60" cy="60" r={r} stroke={ink(28)} stroke-width=".85" stroke-dasharray="3.2 2.4" />
+      ))}
+      <path d="M60,60 C72,49 85,43 108,30" stroke={ink(18)} stroke-width="11" />
+      <path d="M60,60 C72,49 85,43 108,30" stroke="currentColor" stroke-width="1.45" />
+      <path d="M97,36 C86,58 76,72 60,60" stroke={ink(58)} stroke-width="1" stroke-dasharray="2.4 2" />
+      <path d="M77,50 C70,69 51,73 60,60" stroke={ink(46)} stroke-width=".95" stroke-dasharray="2.2 2" />
+      <circle cx="60" cy="60" r="10.5" fill={ink(10)} stroke="currentColor" stroke-width="1.35" />
+      <circle cx="60" cy="60" r="2.1" fill="currentColor" stroke="none" />
+      <circle cx="77" cy="50" r="2.1" fill="var(--bg)" stroke="currentColor" stroke-width="1.05" />
+      <circle cx="97" cy="36" r="2.1" fill="var(--bg)" stroke="currentColor" stroke-width="1.05" />
+    </g>
+  )}
+  {slug==="optical-fibers-noncongruent-ends" && (
+    <g stroke-linecap="round">
+      <path d="M16,60 A44,36 0 0 1 104,60" stroke={ink(30)} stroke-width=".95" />
+      <path d="M40,60 A20,16 0 0 1 80,60" stroke={ink(24)} stroke-width=".85" />
+      <path d="M35,60 A27,21 0 0 0 89,60" stroke={ink(36)} stroke-width=".95" stroke-dasharray="2.8 2.2" />
+      <path d="M29,60 A33,26 0 0 0 95,60" stroke={ink(22)} stroke-width=".8" stroke-dasharray="2.8 2.2" />
+      <line x1="11" y1="60" x2="109" y2="60" stroke={ink(20)} stroke-width=".75" />
+      <circle cx="28" cy="60" r="12" fill={ink(10)} stroke="currentColor" stroke-width="1.3" />
+      <circle cx="32.2" cy="60" r="3.5" fill="var(--bg)" stroke="currentColor" stroke-width="1.1" />
+      <circle cx="28" cy="60" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="92" cy="60" r="12" fill={ink(10)} stroke="currentColor" stroke-width="1.3" />
+      <circle cx="92" cy="60" r="3.5" fill="var(--bg)" stroke="currentColor" stroke-width="1.1" />
+      <circle cx="92" cy="60" r="1.3" fill={ink(42)} stroke="none" />
+      <path d="M84,56 Q60,30 33,57" stroke="currentColor" stroke-width="1.15" />
+      <path d="M38,54.5 L33,57 L36.5,51.5" stroke="currentColor" stroke-width="1.05" />
+    </g>
+  )}
   {slug==="diao-linear-ropelength" && (
     <g stroke-linecap="round">
       <polygon points={diaoHexStr} fill={ink(3)} stroke={ink(34)} stroke-width=".95" />
