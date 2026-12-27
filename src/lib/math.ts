@@ -180,6 +180,7 @@ export const FLAGSHIP_LEAN_SLUGS = [
   "order-quarter-disconnected-escaping-set",
   "order-quarter-escaping-spider-web",
   "connected-escaping-set-unbounded-complement",
+  "connected-fast-escaping-level-no-web",
   "escaping-fast-escaping-components",
   "jiang-su-single-commutator",
   "massey-ravichandran-multivariable-carpenter",

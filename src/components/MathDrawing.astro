@@ -1295,6 +1295,24 @@ const webRings = [22, 34, 46];
       {range(12).map(i => <circle transform={`translate(${polar(i,12,52)})`} r="2" fill="currentColor" />)}
     </g>
   )}
+  {slug==="connected-fast-escaping-level-no-web" && (
+    <g>
+      {/* Almost-closed fast-escaping loops a_i in A_1(f) with tiny gaps preventing enclosure of 0 */}
+      <path d="M55,20 A40,40 0 1,0 65,20" fill="none" stroke={ink(36)} stroke-width="1.15" stroke-linecap="round" />
+      <path d="M56.5,31 A29,29 0 1,0 63.5,31" fill="none" stroke={ink(54)} stroke-width="1.25" stroke-linecap="round" />
+      <path d="M57.5,42 A18,18 0 1,0 62.5,42" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+      {/* Tiny dashed closing chords inside the bounded disk showing winding */}
+      <path d="M55,20 H65 M56.5,31 H63.5 M57.5,42 H62.5" stroke={ink(42)} stroke-width=".75" stroke-dasharray="1.5 1.5" />
+      {/* Slow continuum snaking outward from 0 through every gap to infinity */}
+      <path d="M60,60 C60,50 60,44 60,36 C60,28 60,22 60,11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M56.5,15 L60,11 L63.5,15" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="60" cy="60" r="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.4" />
+      {/* Endpoints of the almost-closed fast paths */}
+      {[[55,20],[65,20],[56.5,31],[63.5,31],[57.5,42],[62.5,42]].map(([x,y]) => (
+        <circle cx={x} cy={y} r="1.6" fill="currentColor" />
+      ))}
+    </g>
+  )}
   {slug==="order-quarter-disconnected-escaping-set" && (
     <g>
       {/* Concentric large minimum-modulus circles */}

@@ -36,6 +36,10 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "A connected escaping set with a closed ray of oscillating points",
     intro: "Answers Rippon–Stallard Question 10.2 and Bergweiler–Rempe Question 7.55 affirmatively: a transcendental entire function has a connected escaping set I(f) while ℂ \\ I(f) contains a closed embedded ray [0, ∞) of points whose orbits visit arbitrarily large distances and return in one step infinitely often—verified unconditionally in Lean 4 across 55 files and six proof checkers.",
   },
+  "connected-fast-escaping-level-no-web": {
+    title: "A connected fast escaping level without a spider’s web",
+    intro: "Answers Rippon–Stallard Question 10.3(c) and Bergweiler–Rempe Question 7.63 affirmatively: a Baire-category transcendental entire function has a connected fast escaping level A₁(f), yet no bounded open set around zero has its boundary in A₁(f)—verified unconditionally in one self-contained Lean 4 proof file (4,891 lines).",
+  },
   "optical-fibers-noncongruent-ends": {
     title: "Optical fibers with noncongruent ends",
     intro: "Two offset smooth half-tori form a body with noncongruent equal-area (15π) annular ends and two disjoint smooth reflecting walls: almost every entering ray exits at the opposite end and almost every interior ray escapes, proved unconditionally from raw Euclidean Lebesgue and spherical measures across 28 Lean 4 files.",

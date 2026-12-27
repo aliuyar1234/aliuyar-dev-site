@@ -56,6 +56,7 @@ export const theoremLinks: Record<string, string> = {
   "order-quarter-disconnected-escaping-set": "https://github.com/aliuyar1234/order-quarter-disconnected-escaping-set-lean4/blob/4d93a717e0c8f7455577dc3cf83d07f09527166e/Audit.lean#L16-L52",
   "order-quarter-escaping-spider-web": "https://github.com/aliuyar1234/order-quarter-escaping-spider-web-lean4/blob/5efc8edae9c1e3754553d6f06282b081ee445dde/Audit.lean#L16-L32",
   "connected-escaping-set-unbounded-complement": "https://github.com/aliuyar1234/connected-escaping-set-unbounded-complement-lean4/blob/077e6359125ed3ecd9ffc61a843705599fedfb60/Audit.lean#L5553-L5575",
+  "connected-fast-escaping-level-no-web": "https://github.com/aliuyar1234/connected-fast-escaping-level-no-web-lean4/blob/d46162fa8da3d386f3d78efe108d185e12d27bcd/Audit.lean#L4875-L4889",
   "optical-fibers-noncongruent-ends": "https://github.com/aliuyar1234/optical-fibers-noncongruent-ends-lean4/blob/6fabf36c3f21e4fd7d1fad9595776126d5a804ac/Audit.lean#L32-L160",
   "baker-conjecture-order-quarter": "https://github.com/aliuyar1234/baker-conjecture-order-quarter-lean4/blob/cfb32252ffc05c61b843074f390dfeeb5bf0e9be/Review.lean#L13-L31",
   "diestel-grothendieck-bidual": "https://github.com/aliuyar1234/diestel-1973-grothendieck-bidual-lean4/blob/650e0f4ec02ae78897b3b9f3616d8a6ef580881d/lean/Bidual.lean#L11-L35",
