@@ -446,10 +446,32 @@ const diaoBackEdges = [1, 3, 5].map(k => `M60,60L${diaoHex[k].x},${diaoHex[k].y}
 const diaoFrontEdges = [0, 2, 4].map(k => `M60,60L${diaoHex[k].x},${diaoHex[k].y}`);
 // CAR embedding into a simple infinite C*-algebra: 4x4 M_16 grid with dyadic subdivisions inside the top-left finite projection e and an antipodal sign-flip ring.
 const carGridLines = [0, 1, 2, 3, 4].map(k => +(26 + k * 17).toFixed(2));
+// Schafhauser Conjecture 4.8: rapid Cu-sequence ascending to supremum on the left, mapping to norm-1 projections in Q_omega whose trace shrinks as 1/n! while height stays 1.
+const schafBars = [
+  { x: 64, w: 18, h: 48 },
+  { x: 84, w: 9, h: 48 },
+  { x: 95, w: 4.5, h: 48 },
+  { x: 101.5, w: 2.2, h: 48 },
+];
 // Order 1/4 escaping set without a spider's web: concentric cover circles pierced by an unbounded connected channel returning repeatedly to the central disk |z| <= 3.
 const webRings = [22, 34, 46];
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
+  {slug==="schafhauser-conjecture-4-8" && (
+    <g stroke-linecap="round">
+      <line x1="15" y1="88" x2="107" y2="88" stroke={ink(32)} stroke-width=".9" />
+      <line x1="60" y1="40" x2="107" y2="40" stroke={ink(36)} stroke-width=".85" stroke-dasharray="2.8 2.2" />
+      <path d="M18,88 L18,76 L27,76 L27,63 L36,63 L36,51 L45,51 L45,40" stroke={ink(52)} stroke-width="1.05" />
+      <path d="M18,88 Q31,56 45,40" stroke="currentColor" stroke-width="1.35" />
+      <circle cx="18" cy="88" r="2.2" fill="var(--bg)" stroke="currentColor" stroke-width="1.05" />
+      <circle cx="45" cy="40" r="2.3" fill="currentColor" stroke="none" />
+      <path d="M49,54 H60 M56.5,50.5 L60,54 L56.5,57.5" stroke="currentColor" stroke-width="1.15" />
+      {schafBars.map((b, i) => (
+        <rect x={b.x} y={88 - b.h} width={b.w} height={b.h} fill={ink(8 + i * 5)} stroke="currentColor" stroke-width={i === 3 ? "1.2" : ".95"} />
+      ))}
+      <path d="M64,95 Q85,95 103,89" stroke={ink(46)} stroke-width=".9" stroke-dasharray="2.2 2" />
+    </g>
+  )}
   {slug==="car-embedding-simple-infinite" && (
     <g stroke-linecap="round">
       <circle cx="60" cy="60" r="49" stroke={ink(24)} stroke-width=".85" stroke-dasharray="3 2.4" />
