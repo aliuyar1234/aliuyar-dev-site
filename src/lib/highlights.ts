@@ -6,99 +6,99 @@ export const highlights: Record<string, {title:string; intro:string}> = {
   },
   "out-f3-linearity": {
     title: "Linearity of Out(F₃)",
-    intro: "Answers Bridson–Vogtmann Question 15 (Problem F36) affirmatively—closing the sole remaining rank since Formanek–Procesi (1992): the index-48 right-Nielsen subgroup embeds into the seven-strand braid group B₇, giving an explicit faithful representation Out(F₃) ↪ B₇⁴⁸ ⋊ S₄₈ ↪ GL₁₀₀₈(ℂ) certified unconditionally across 31 Lean 4 files.",
+    intro: "Answers Bridson–Vogtmann Question 15 (Problem F36) affirmatively—closing the sole remaining rank since Formanek–Procesi (1992): an explicit faithful representation embeds Out(F₃) into GL₁₀₀₈(ℂ) by inducing a transcendental Lawrence–Krammer specialization across the 48 right-Nielsen cosets.",
   },
   "sidon-analyticity-dichotomy": {
     title: "The Sidon–analyticity dichotomy on the integers",
-    intro: "Resolves Ben Green’s Problem 96 and the circle case of Bourgain’s 1986 ICM conjecture: every subset E ⊆ ℤ is either a Fourier Sidon set or a set of analyticity, with no growth, density, or regularity hypotheses—verified in Lean 4 with a direct type-checked match against Google DeepMind’s FormalConjectures entry.",
+    intro: "Resolves Ben Green’s Problem 96 and the circle case of Bourgain’s 1986 ICM conjecture: every subset E ⊆ ℤ is either a Fourier Sidon set or a set of analyticity, with no growth, density, or regularity hypotheses.",
   },
   "eremenko-conjecture-speiser-class": {
     title: "A bounded escaping component for an entire function with four singular values",
-    intro: "Disproves Eremenko’s conjecture in the Speiser class 𝒮 (Bergweiler–Rempe Question 7.68): a transcendental entire function with exactly four critical values, no finite asymptotic values, and one escaping critical value has an escaping point whose entire connected component in I(f) stays inside an explicit rectangle—verified across 237 Lean 4 proof modules.",
+    intro: "Disproves Eremenko’s conjecture in the Speiser class 𝒮 (Bergweiler–Rempe Question 7.68): a transcendental entire function with exactly four critical values, no finite asymptotic values, and one escaping critical value has an escaping point whose entire connected component in I(f) stays inside an explicit rectangle.",
   },
   "eremenko-conjecture-finite-order": {
     title: "A finite-order entire map with a bounded escaping component",
-    intro: "Disproves Eremenko’s conjecture for finite-order entire functions (Bergweiler–Rempe Questions 7.69 and 7.8; answers the finite-order alternative of MRW Question 1.15 affirmatively): an explicit entire function of exact order 8 has a bounded connected component in its escaping set I(f), verified unconditionally across 51 Lean 4 proof modules.",
+    intro: "Disproves Eremenko’s conjecture for finite-order entire functions (Bergweiler–Rempe Questions 7.69 and 7.8; answers the finite-order alternative of MRW Question 1.15 affirmatively): an explicit entire function of exact order 8 has a bounded connected component in its escaping set I(f).",
   },
   "pure-cstar-cu-regular": {
     title: "Purity implies Cuntz semigroup regularity",
-    intro: "Does tensoring with the Jiang–Su algebra change which positive elements can be compared? For every separable pure C*-algebra, the natural inclusion preserves and reflects every comparison and reaches every class. This answers Schafhauser–Tikuisis–White Problem LXXVI affirmatively, with a proof verified in Lean 4.",
+    intro: "Does tensoring with the Jiang–Su algebra change which positive elements can be compared? For every separable pure C*-algebra, the natural inclusion preserves and reflects every comparison and reaches every class, answering Schafhauser–Tikuisis–White Problem LXXVI affirmatively.",
   },
   "graph-cstar-nuclear-dimension-one": {
     title: "Two colours for graph C*-algebras",
-    intro: "Answers Problem LXXXIII of Schafhauser–Tikuisis–White and Question C of Evington–Ng–Sims–White affirmatively: every directed graph C*-algebra C*(E)—of arbitrary cardinality, with sources, sinks, and infinite emitters—has nuclear dimension at most 1 (no graph C*-algebra has dimension 2), verified unconditionally across 159 Lean 4 files.",
+    intro: "Answers Problem LXXXIII of Schafhauser–Tikuisis–White and Question C of Evington–Ng–Sims–White affirmatively: every directed graph C*-algebra C*(E)—of arbitrary cardinality, with sources, sinks, and infinite emitters—has nuclear dimension at most 1.",
   },
   "popa-weak-free-complementation": {
-    title: "Weak free complementation in the free group factor",
-    intro: "Proves Sorin Popa’s Weak Free Complementation Conjecture (Conjecture 3.2.1 in arXiv:2510.17076): every unital amenable von Neumann subalgebra B ⊆ L(𝔽₂)—including every MASA—admits a freely independent Haar unitary u ∈ L(𝔽₂), verified unconditionally across both contractive-projection and AFD formulations in Lean 4.",
+    title: "Weak free complementation in the free group factor L(𝔽₂)",
+    intro: "Proves Sorin Popa’s Weak Free Complementation Conjecture (Conjecture 3.2.1 in arXiv:2510.17076) in rank two: every unital amenable von Neumann subalgebra B ⊆ L(𝔽₂)—including every MASA—admits a freely independent Haar unitary u ∈ L(𝔽₂), without asserting joint generation.",
   },
   "diao-linear-ropelength": {
-    title: "A linear upper bound for the ropelength of all knots",
-    intro: "Every nontrivial tame knot in ℝ³ has ropelength Rop(K) ≤ C · cr(K), sharpening the O(n log⁵ n) bound of Diao–Ernst–Pór–Ziegler to true linear scaling—with a uniform-thickness C¹,¹ representative in an O(n)-volume cube, proved unconditionally across 285 Lean 4 files (36,991 lines).",
+    title: "A linear upper bound for the ropelength of nontrivial tame knots",
+    intro: "Every nontrivial tame knot in ℝ³ has ropelength Rop(K) ≤ C · cr(K), sharpening the O(n log⁵ n) bound of Diao–Ernst–Pór–Ziegler to true linear scaling via a uniform-thickness C¹,¹ representative inside an O(n)-volume cube (multi-component links remain separate).",
   },
   "eremenko-conjecture-class-b": {
     title: "A bounded escaping component in the Eremenko–Lyubich class",
-    intro: "Disproves Eremenko’s conjecture in class ℬ (Bergweiler–Rempe Question 7.67; answers Martí-Pete–Rempe–Waterman Question 1.15(a) affirmatively): a transcendental entire function with bounded critical and finite asymptotic values has an escaping point whose entire connected component in I(f) fits inside a 120 × 4 rectangle—verified unconditionally across 35 Lean 4 files and six proof checkers.",
+    intro: "Disproves Eremenko’s conjecture in class ℬ (Bergweiler–Rempe Question 7.67; later strengthened to four singular values in the Speiser class 𝒮): a transcendental entire function with bounded singular values has an escaping point whose entire connected component in I(f) fits inside a 120 × 4 rectangle.",
   },
   "eckhardt-wu-conjecture-ii": {
     title: "Finite decomposition rank without polynomial growth",
-    intro: "Disproves Eckhardt–Wu Conjecture II (and STW Problem LXXXVI): a finitely generated elementary amenable semidirect product H ⋊_α ℤ of Hall’s universal locally finite group has exponential growth yet satisfies dr C*(G) = 1 via finite-dimensional Rohlin two-towers—proved unconditionally for both C*_λ(G) and every full realization C*(G) across 107 Lean 4 files.",
+    intro: "Disproves Eckhardt–Wu Conjecture II (and STW Problem LXXXVI): a finitely generated elementary amenable semidirect product H ⋊_α ℤ of exponential growth has full and reduced group C*-algebras of decomposition rank at most 1 (equal to 1 in the paper) via finite-dimensional Rohlin two-towers.",
   },
   "schafhauser-conjecture-4-8": {
     title: "Faithful maps of Cuntz semigroups (Schafhauser’s Conjecture 4.8)",
-    intro: "Every separable stably finite complex C*-algebra A—including nonunital and traceless algebras—admits a faithful Cu-morphism Cu(A) → Cu(𝒬ω) into the norm ultrapower of the universal UHF algebra (and into a separable unital AF target), proved unconditionally alongside the unital converse across 76 Lean 4 modules.",
+    intro: "Every separable stably finite complex C*-algebra A—including nonunital and traceless algebras—admits a zero-detecting Cu-morphism Cu(A) → Cu(𝒬ω) into the norm ultrapower of the universal UHF algebra (and into a separable unital AF target), proved alongside the unital converse.",
   },
   "nuclear-dimension-o-infinity-stability": {
     title: "Nuclear dimension and O∞-stability of homomorphisms",
-    intro: "Answers Problem LXXVII of Schafhauser–Tikuisis–White negatively: a unital embedding of C(𝕋) into a separable unital C*-algebra has nuclear dimension one and every nonzero positive image is properly infinite, yet the circle coordinate alone forces any approximate orthogonal isometries into a corner that admits none—verified unconditionally in Lean 4 across 32 files.",
+    intro: "Answers Problem LXXVII of Schafhauser–Tikuisis–White negatively: a unital embedding of C(𝕋) into a unital C*-algebra has nuclear dimension at most 1 (equal to 1 in the paper) and every nonzero positive image is properly infinite, yet the circle coordinate alone obstructs O∞-stability.",
   },
   "car-embedding-simple-infinite": {
     title: "A unital CAR embedding with a finite projection in a simple infinite C*-algebra",
-    intro: "Answers Problem LXVI of Schafhauser–Tikuisis–White affirmatively: a separable unital simple infinite C*-algebra contains a unital copy of the CAR algebra M_{2^∞} whose minimal M₁₆ projection (and all further dyadic subprojections) remains finite—proved via a mod-2 cohomological sign obstruction on products of spheres across 40 Lean 4 files.",
+    intro: "Answers Problem LXVI of Schafhauser–Tikuisis–White affirmatively: a separable unital simple infinite C*-algebra contains a unital copy of the CAR algebra M_{2^∞} with a nonzero finite projection (realized by a minimal M₁₆ projection in the construction) via a mod-2 cohomological sign obstruction.",
   },
   "order-quarter-disconnected-escaping-set": {
     title: "A disconnected escaping set at order one quarter",
-    intro: "Answers Bergweiler–Rempe Question 7.42(a) negatively: a transcendental entire function of exact order 1/4 (< 1/2) admits a closed barrier of nonescaping points with escaping points on both sides, separated by an explicit continuous real function—verified unconditionally across 173 Lean 4 modules (20,860 lines).",
+    intro: "Answers Bergweiler–Rempe Question 7.42(a) negatively: a transcendental entire function of exact order 1/4 (< 1/2) admits a closed barrier of nonescaping points with escaping points on both sides, separated by an explicit continuous real function.",
   },
   "order-quarter-escaping-spider-web": {
     title: "An escaping set without a spider’s web at order one quarter",
-    intro: "A single transcendental entire function of exact order 1/4 (< 1/2) admits an unbounded connected open set whose orbits return infinitely often to the disk of radius 3—answering Bergweiler–Rempe Question 7.42(b) and (c) negatively and disproving Nicks–Rippon–Stallard Conjecture 3.3 unconditionally across 102 Lean 4 modules.",
+    intro: "A single transcendental entire function of exact order 1/4 (< 1/2) admits an unbounded connected open set whose orbits return infinitely often to the disk of radius 3—answering Bergweiler–Rempe Question 7.42(b) and (c) negatively and disproving Nicks–Rippon–Stallard Conjecture 3.3.",
   },
   "connected-escaping-set-unbounded-complement": {
     title: "A connected escaping set with a closed ray of oscillating points",
-    intro: "Answers Rippon–Stallard Question 10.2 and Bergweiler–Rempe Question 7.55 affirmatively: a transcendental entire function has a connected escaping set I(f) while ℂ \\ I(f) contains a closed embedded ray [0, ∞) of points whose orbits visit arbitrarily large distances and return in one step infinitely often—verified unconditionally in Lean 4 across 55 files and six proof checkers.",
+    intro: "Answers Rippon–Stallard Question 10.2 and Bergweiler–Rempe Question 7.55 affirmatively: a transcendental entire function has a connected escaping set I(f) while ℂ \\ I(f) contains a closed embedded ray [0, ∞) of points whose orbits visit arbitrarily large distances and return in one step infinitely often.",
   },
   "connected-fast-escaping-level-no-web": {
     title: "A connected fast escaping level without a spider’s web",
-    intro: "Answers Rippon–Stallard Question 10.3(c) and Bergweiler–Rempe Question 7.63 affirmatively: a Baire-category transcendental entire function has a connected fast escaping level A₁(f), yet no bounded open set around zero has its boundary in A₁(f)—verified unconditionally in one self-contained Lean 4 proof file (4,891 lines).",
+    intro: "Answers Rippon–Stallard Question 10.3(c) and Bergweiler–Rempe Question 7.63 affirmatively: a Baire-category transcendental entire function has a connected fast escaping level A₁(f), yet no bounded open set around zero has its boundary in A₁(f).",
   },
   "optical-fibers-noncongruent-ends": {
     title: "Optical fibers with noncongruent ends",
-    intro: "Two offset smooth half-tori form a body with noncongruent equal-area (15π) annular ends and two disjoint smooth reflecting walls: almost every entering ray exits at the opposite end and almost every interior ray escapes, proved unconditionally from raw Euclidean Lebesgue and spherical measures across 28 Lean 4 files.",
+    intro: "Two offset smooth half-tori form a body with noncongruent equal-area (15π) annular ends and two disjoint smooth reflecting walls: almost every entering ray exits at the opposite end and almost every interior ray escapes, proved from raw Euclidean Lebesgue and spherical measures.",
   },
   "baker-conjecture-order-quarter": {
     title: "Counterexample to Baker’s 1981 conjecture at order 1/4",
-    intro: "A transcendental entire function of exact order 1/4 (< 1/2) and lower order 0 admits a spatially unbounded escaping Fatou component—refuting the strict form of I. N. Baker’s conjecture unconditionally in Lean 4 under textbook spherical normality across 90 files and six proof checkers.",
+    intro: "A transcendental entire function of exact order 1/4 (< 1/2) and lower order 0 admits a spatially unbounded escaping Fatou component—refuting the strict form of I. N. Baker’s 1981 conjecture under textbook spherical normality.",
   },
   "proper-geodesic-ptolemy-cat0": {
     title: "Proper geodesic Ptolemy spaces are CAT(0)",
-    intro: "Every proper geodesic metric space satisfying Ptolemy’s four-point inequality satisfies both Bruhat–Tits midpoint comparison and full Euclidean triangle comparison—settling Miao–Schroeder Question Q unconditionally in Lean 4 across six proof checkers.",
+    intro: "Every proper geodesic metric space satisfying Ptolemy’s four-point inequality satisfies both Bruhat–Tits midpoint comparison and full Euclidean triangle comparison—settling Miao–Schroeder Question Q with no dimension, packing, or geodesic-uniqueness assumptions.",
   },
   "steklov-polygons-vs-smooth-domains": {
     title: "Steklov products distinguish all convex polygons from smooth domains",
-    intro: "You can hear corners for every convex q-gon (q ≥ 3): normalized Steklov eigenvalue products tend to 1 on smooth simply connected domains yet stay bounded below 1 infinitely often on every convex polygon—proved unconditionally in 86 Lean 4 files for both the Dirichlet-to-Neumann operator and distributional H¹.",
+    intro: "You can hear corners for every convex q-gon (q ≥ 3): normalized Steklov eigenvalue products tend to 1 on smooth simply connected domains yet stay bounded below 1 infinitely often on every convex polygon, for both the Dirichlet-to-Neumann operator and distributional H¹.",
   },
   "cassese-isotropic-morrey-dim14": {
     title: "Disproving Cassese’s Conjecture 1 on isotropic Morrey integrands",
-    intro: "In dimension 14, for every exponent 7 < p < 7 + ε, a p-homogeneous rank-one convex integrand invariant under independent left and right SO(14) rotations fails quasiconvexity at zero—proved alongside the sharp p ≤ d/2 threshold in 89 Lean 4 files with zero project constants in the matrix statement.",
+    intro: "In dimension 14, for every exponent 7 < p < 7 + ε, a p-homogeneous rank-one convex integrand invariant under independent left and right SO(14) rotations fails quasiconvexity at zero—proved alongside the sharp p ≤ d/2 threshold.",
   },
   "diestel-grothendieck-bidual": {
     title: "Diestel’s 1973 problem on biduals of Grothendieck spaces",
-    intro: "A Grothendieck Banach space need not have a Grothendieck bidual, unconditionally in ZFC over both ℝ and ℂ. An array of shifted ℓ∞ rows with exponentially weighted ultrafilter diagonals yields a norm-one complemented copy of ℓ₁ in both X** and X**/X.",
+    intro: "A Grothendieck Banach space need not have a Grothendieck bidual, unconditionally in ZFC over both ℝ and ℂ. An array of shifted ℓ∞ rows with exponentially weighted ultrafilter diagonals yields an isometric, norm-one complemented copy of ℓ₁ in X** and a complemented copy of ℓ₁ in X**/X.",
   },
   "steklov-rigidity-euclidean-triangles": {
     title: "The Steklov spectrum determines every Euclidean triangle",
-    intro: "Any two nondegenerate Euclidean triangles with the same H¹ Steklov eigenspace dimensions are congruent. A perimeter-normalized relative inverse Steklov trace separates every collision of the characteristic polynomial, proved unconditionally from Sobolev H¹ in 88 Lean 4 files.",
+    intro: "Any two nondegenerate Euclidean triangles with the same H¹ Steklov eigenspace dimensions are congruent. A perimeter-normalized relative inverse Steklov trace separates every collision of the characteristic polynomial, proved directly from Sobolev H¹.",
   },
   "jiang-su-single-commutator": {
     title: "Single commutators in the Jiang–Su algebra 𝒵",
@@ -106,7 +106,7 @@ export const highlights: Record<string, {title:string; intro:string}> = {
   },
   "escaping-fast-escaping-components": {
     title: "Global components of the escaping and fast escaping sets",
-    intro: "Rippon–Stallard Question 10.1 splits: a disconnected escaping set I(f) always has 2^ℵ₀ global components meeting every neighborhood of ∂I(f), whereas a Laurent-glued entire function gives A(f) exactly ℵ₀ components—both halves proved unconditionally in Lean 4 across six checkers.",
+    intro: "Rippon–Stallard Question 10.1 splits: a disconnected escaping set I(f) always has 2^ℵ₀ global components meeting every neighborhood of ∂I(f), whereas a Laurent-glued entire function gives A(f) exactly ℵ₀ components.",
   },
   "steklov-isospectral-different-boundary-laplace-spectra": {
     title: "Steklov isospectral manifolds with different boundary Laplace spectra",
@@ -114,11 +114,11 @@ export const highlights: Record<string, {title:string; intro:string}> = {
   },
   "kim-kusner-torus-knot-instability": {
     title: "Instability of the Kim–Kusner torus knots for Möbius energy",
-    intro: "For every coprime pair 3 ≤ p < q, the minimizing Kim–Kusner (p, q)-torus knot has a unique critical radius and strictly negative second variation via smooth ambient isotopies in both S³ and ℝ³—checked purely inside the Lean 4 kernel across 48 files (zero native_decide).",
+    intro: "For every coprime pair 3 ≤ p < q, the minimizing Kim–Kusner (p, q)-torus knot has a unique critical radius and strictly negative second variation via smooth ambient isotopies in both S³ and ℝ³.",
   },
   "massey-ravichandran-multivariable-carpenter": {
     title: "The multivariable Carpenter theorem in type II₁ factors",
-    intro: "For any masa A in any type II₁ factor M—derived directly from textbook tracial factor definitions without separability or finite-spectrum hypotheses—every finite tuple of positive contractions in A is the exact diagonal of a commuting tuple of projections in M, checked across six Lean 4 verifiers.",
+    intro: "For any masa A in any type II₁ factor M—derived directly from textbook tracial factor definitions without separability or finite-spectrum hypotheses—every finite tuple of positive contractions in A is the exact diagonal of a commuting tuple of projections in M.",
   },
   "eremenko-subharmonic-horizontal-sections": {
     title: "Eremenko’s 2008 square problem on subharmonic level sets",
