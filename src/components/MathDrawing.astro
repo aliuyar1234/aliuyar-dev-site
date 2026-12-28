@@ -455,8 +455,369 @@ const schafBars = [
 ];
 // Order 1/4 escaping set without a spider's web: concentric cover circles pierced by an unbounded connected channel returning repeatedly to the central disk |z| <= 3.
 const webRings = [22, 34, 46];
+// Huppert's 1984 rho-sigma conjecture (solvable): two overlapping irreducible character-degree orbits pi(a) and pi(b) covering every prime divisor in rho(G) inside a Fitting tower.
+const hupLeftPrimes = [125, 160, 200, 235].map(deg => {
+  const rad = (deg * Math.PI) / 180;
+  return { x: +(44 + 23.5 * Math.cos(rad)).toFixed(2), y: +(60 + 23.5 * Math.sin(rad)).toFixed(2) };
+});
+const hupRightPrimes = [-55, -20, 20, 55].map(deg => {
+  const rad = (deg * Math.PI) / 180;
+  return { x: +(76 + 23.5 * Math.cos(rad)).toFixed(2), y: +(60 + 23.5 * Math.sin(rad)).toFixed(2) };
+});
+const hupSharedPrimes = [{ x: 60, y: 47.5 }, { x: 60, y: 72.5 }];
+// Exact tangent arcs on circle (76,60,r=32) at top crossing (-120 deg) and circle (44,60,r=32) at bottom crossing (+60 deg) for seamless interlocking halos.
+const hupArc = (cx: number, cy: number, r: number, d0: number, d1: number) => {
+  const a0 = (d0 * Math.PI) / 180, a1 = (d1 * Math.PI) / 180;
+  return `M${(cx + r * Math.cos(a0)).toFixed(2)},${(cy + r * Math.sin(a0)).toFixed(2)} A${r},${r} 0 0 1 ${(cx + r * Math.cos(a1)).toFixed(2)},${(cy + r * Math.sin(a1)).toFixed(2)}`;
+};
+const hupTopOver = hupArc(76, 60, 32, -132, -108);
+const hupBotOver = hupArc(44, 60, 32, 48, 72);
+// Linearity of Out(F_3): 7-strand braid in B_7 framed by an index-48 coset ring (Out(F_3) -> B_7^48 \rtimes S_48 -> GL_1008(C)).
+const outF3Ticks = range(48).map(k => {
+  const a = (tau * k) / 48 - Math.PI / 2;
+  const maj = k % 4 === 0;
+  const r1 = maj ? 46.2 : 47.8, r2 = maj ? 51 : 50;
+  return {
+    d: `M${(60 + r1 * Math.cos(a)).toFixed(2)},${(60 + r1 * Math.sin(a)).toFixed(2)}L${(60 + r2 * Math.cos(a)).toFixed(2)},${(60 + r2 * Math.sin(a)).toFixed(2)}`,
+    maj,
+  };
+});
+const outF3X = range(7).map(k => 30 + k * 10);
+const outF3Y = [27, 43.5, 60, 76.5, 93];
+const outF3Layers: { pairs: [number, number][]; straight: number }[] = [
+  { pairs: [[0, 1], [2, 0], [4, 1]], straight: 6 },
+  { pairs: [[1, 1], [3, 0], [5, 1]], straight: 0 },
+  { pairs: [[0, 0], [2, 1], [4, 0]], straight: 6 },
+  { pairs: [[1, 0], [3, 1], [5, 0]], straight: 0 },
+];
+const outF3Segs = outF3Layers.flatMap((layer, li) => {
+  const y0 = outF3Y[li], y1 = outF3Y[li + 1], ym = +((y0 + y1) / 2).toFixed(2);
+  const straight = [{
+    d: `M${outF3X[layer.straight]},${y0}L${outF3X[layer.straight]},${y1}`,
+    over: false,
+    straight: true,
+  }];
+  const crosses = layer.pairs.flatMap(([c, dir]) => {
+    const xL = outF3X[c], xR = outF3X[c + 1];
+    const dLR = `M${xL},${y0}C${xL},${ym} ${xR},${ym} ${xR},${y1}`;
+    const dRL = `M${xR},${y0}C${xR},${ym} ${xL},${ym} ${xL},${y1}`;
+    return dir === 1
+      ? [{ d: dRL, over: false, straight: false }, { d: dLR, over: true, straight: false }]
+      : [{ d: dLR, over: false, straight: false }, { d: dRL, over: true, straight: false }];
+  });
+  return [...straight, ...crosses];
+});
+// Sidon-analyticity dichotomy on Z (Green #96 / Bourgain ICM 1986): lacunary Fourier spikes on the upper integer semicircle vs smooth holomorphic continuation wave inside the lower analyticity collar.
+const sidonSpikes = [-37, -21, -10.5, -4, 4, 10.5, 21, 37].map(dx => {
+  const x = +(60 + dx).toFixed(2);
+  const h = +Math.sqrt(Math.max(16, 44 * 44 - dx * dx)).toFixed(2);
+  return { x, yTop: +(60 - h).toFixed(2), major: Math.abs(dx) >= 10 };
+});
+const sidonWave = (amp: number, rBase: number) =>
+  range(81).map(k => {
+    const t = k / 80;
+    const a = Math.PI * t;
+    const env = Math.sin(a);
+    const r = rBase + amp * env * Math.sin(5 * a);
+    return `${+(60 + r * Math.cos(a)).toFixed(2)},${+(60 + r * Math.sin(a)).toFixed(2)}`;
+  }).join(" ");
+const sidonWaveMain = sidonWave(5.2, 36);
+const sidonWaveOut = sidonWave(2.4, 43.2);
+const sidonWaveIn = sidonWave(2.2, 28.8);
+// Eremenko's conjecture in the finite-order class (order 8): 8-fold polar growth rose with a sealed bounded escaping component in the upper-right tract and an escaping orbit jumping to infinity.
+const finOrdRose = (r0: number, amp: number) =>
+  range(161).map(i => {
+    const a = (tau * i) / 160;
+    const r = r0 + amp * Math.cos(8 * a);
+    return `${+(60 + r * Math.cos(a)).toFixed(2)},${+(60 + r * Math.sin(a)).toFixed(2)}`;
+  }).join(" ");
+const finOrdOuter = finOrdRose(34.5, 10.5);
+const finOrdInner = finOrdRose(19.5, 5.2);
+const finOrdRays = range(8).map(k => {
+  const a = (tau * k) / 8 + Math.PI / 8;
+  return `M${(60 + 11 * Math.cos(a)).toFixed(2)},${(60 + 11 * Math.sin(a)).toFixed(2)}L${(60 + 49 * Math.cos(a)).toFixed(2)},${(60 + 49 * Math.sin(a)).toFixed(2)}`;
+});
+// Popa's Weak Free Complementation in L(F_2): 4-valent Cayley tree of F_2 inside the Poincare disk, shaded vertical amenable spine B, and transverse freely independent Haar unitary circle u.
+const popaTreeEdges: { d: string; depth: number }[] = [];
+const popaTreeNodes: { x: number; y: number; depth: number }[] = [];
+{
+  const branch = (x: number, y: number, ang: number, len: number, depth: number) => {
+    const nx = +(x + len * Math.cos(ang)).toFixed(2);
+    const ny = +(y + len * Math.sin(ang)).toFixed(2);
+    popaTreeEdges.push({ d: `M${x},${y}L${nx},${ny}`, depth });
+    popaTreeNodes.push({ x: nx, y: ny, depth });
+    if (depth < 3) {
+      const spread = depth === 1 ? 0.88 : 0.58;
+      const nextLen = depth === 1 ? 13 : 8.2;
+      for (const da of [-spread, 0, spread]) branch(nx, ny, ang + da, nextLen, depth + 1);
+    }
+  };
+  for (let k = 0; k < 4; k++) branch(60, 60, (k * Math.PI) / 2, 18.5, 1);
+}
+const popaTopHalo = hupArc(60, 60, 22.5, -108, -72);
+const popaBotHalo = hupArc(60, 60, 22.5, 72, 108);
+// Graph C*-algebra nuclear dimension <= 1: directed graph with source, cycle, infinite emitter fan, and sink decomposed into two colours (solid vs dashed).
+const graphCFan = [-0.52, -0.32, -0.14, 0.04, 0.22, 0.42].map((ang, idx) => {
+  const len = 46 - idx * 2;
+  const sx = +(44 + 4.9 * Math.cos(ang)).toFixed(2);
+  const sy = +(82 + 4.9 * Math.sin(ang)).toFixed(2);
+  const ex = +(44 + len * Math.cos(ang)).toFixed(2);
+  const ey = +(82 + len * Math.sin(ang)).toFixed(2);
+  return { sx, sy, ex, ey, idx, solid: idx % 2 === 0 };
+});
+// Purity implies Cu-regularity (STW LXXVI): order-isomorphism Cu(A) <-> Cu(A \otimes Z) carrying compact-containment rungs identically across a Jiang-Su fiber bundle.
+const pureCuYs = [86, 68, 50, 32];
 ---
 <svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".92" stroke-linejoin="round">
+  {slug==="huppert-rho-sigma-solvable" && (
+    <g stroke-linecap="round">
+      <circle cx="60" cy="60" r="48.5" stroke={ink(20)} stroke-width=".8" stroke-dasharray="3 2.4" />
+      <circle cx="44" cy="60" r="23.5" stroke={ink(16)} stroke-width=".7" stroke-dasharray="2.2 2.2" />
+      <circle cx="76" cy="60" r="23.5" stroke={ink(16)} stroke-width=".7" stroke-dasharray="2.2 2.2" />
+      <circle cx="44" cy="60" r="32" fill={ink(6)} stroke="currentColor" stroke-width="1.45" />
+      <circle cx="76" cy="60" r="32" fill={ink(6)} stroke="currentColor" stroke-width="1.45" />
+      {/* Geometrically exact interlocking halos at top and bottom intersections */}
+      <path d={hupTopOver} stroke="var(--bg)" stroke-width="4.2" stroke-linecap="butt" />
+      <path d={hupTopOver} stroke="currentColor" stroke-width="1.45" />
+      <path d={hupBotOver} stroke="var(--bg)" stroke-width="4.2" stroke-linecap="butt" />
+      <path d={hupBotOver} stroke="currentColor" stroke-width="1.45" />
+      {/* Spokes from character degrees a and b covering all primes in rho(G) */}
+      {hupLeftPrimes.map(p => (
+        <line x1="36" y1="60" x2={p.x} y2={p.y} stroke={ink(46)} stroke-width=".85" />
+      ))}
+      {hupRightPrimes.map(p => (
+        <line x1="84" y1="60" x2={p.x} y2={p.y} stroke={ink(46)} stroke-width=".85" />
+      ))}
+      {hupSharedPrimes.map(p => (
+        <g>
+          <line x1="36" y1="60" x2={p.x} y2={p.y} stroke={ink(60)} stroke-width=".95" />
+          <line x1="84" y1="60" x2={p.x} y2={p.y} stroke={ink(60)} stroke-width=".95" />
+        </g>
+      ))}
+      {hupLeftPrimes.map(p => (
+        <circle cx={p.x} cy={p.y} r="2.3" fill="currentColor" stroke="var(--bg)" stroke-width="1" />
+      ))}
+      {hupRightPrimes.map(p => (
+        <circle cx={p.x} cy={p.y} r="2.3" fill="var(--bg)" stroke="currentColor" stroke-width="1.15" />
+      ))}
+      {hupSharedPrimes.map(p => (
+        <g>
+          <circle cx={p.x} cy={p.y} r="2.7" fill="var(--bg)" stroke="currentColor" stroke-width="1.2" />
+          <circle cx={p.x} cy={p.y} r="1.15" fill="currentColor" stroke="none" />
+        </g>
+      ))}
+      {/* Two witness irreducible character degrees a, b in cd(G) */}
+      <circle cx="36" cy="60" r="4.1" fill="var(--bg)" stroke="currentColor" stroke-width="1.45" />
+      <circle cx="36" cy="60" r="1.75" fill="currentColor" stroke="none" />
+      <circle cx="84" cy="60" r="4.1" fill="var(--bg)" stroke="currentColor" stroke-width="1.45" />
+      <circle cx="84" cy="60" r="1.75" fill="currentColor" stroke="none" />
+    </g>
+  )}
+  {slug==="out-f3-linearity" && (
+    <g stroke-linecap="round">
+      <circle cx="60" cy="60" r="47.8" fill={ink(3)} stroke={ink(24)} stroke-width=".85" stroke-dasharray="2.8 2.4" />
+      {outF3Ticks.map(t => (
+        <path d={t.d} stroke={t.maj ? ink(46) : ink(22)} stroke-width={t.maj ? ".9" : ".65"} />
+      ))}
+      <line x1="27" y1="27" x2="93" y2="27" stroke={ink(36)} stroke-width=".85" />
+      <line x1="27" y1="93" x2="93" y2="93" stroke={ink(36)} stroke-width=".85" />
+      {/* Under-strands and vertical straight strands first */}
+      {outF3Segs.filter(s => !s.over).map(s => (
+        <path d={s.d} stroke={s.straight ? ink(56) : ink(64)} stroke-width="1.25" />
+      ))}
+      {/* Over-strands with crisp background crossing halos */}
+      {outF3Segs.filter(s => s.over).map(s => (
+        <g>
+          <path d={s.d} stroke="var(--bg)" stroke-width="4.4" stroke-linecap="butt" />
+          <path d={s.d} stroke="currentColor" stroke-width="1.45" />
+        </g>
+      ))}
+      {/* 7 braid endpoints at top and bottom, 3 bold filled nodes for the F_3 core */}
+      {outF3X.map((x, idx) => {
+        const core = idx === 1 || idx === 3 || idx === 5;
+        return (
+          <g>
+            <circle cx={x} cy="27" r={core ? 2.8 : 2.15} fill={core ? "currentColor" : "var(--bg)"} stroke={core ? "var(--bg)" : "currentColor"} stroke-width="1.1" />
+            <circle cx={x} cy="93" r={core ? 2.8 : 2.15} fill={core ? "currentColor" : "var(--bg)"} stroke={core ? "var(--bg)" : "currentColor"} stroke-width="1.1" />
+          </g>
+        );
+      })}
+    </g>
+  )}
+  {slug==="sidon-analyticity-dichotomy" && (
+    <g stroke-linecap="round">
+      {/* Lower analyticity collar (holomorphic extension strip around the lower semicircle) */}
+      <path d="M14,60 A46,46 0 0 0 106,60 L88,60 A28,28 0 0 1 32,60 Z" fill={ink(7)} stroke="none" />
+      <circle cx="60" cy="60" r="46" stroke={ink(26)} stroke-width=".85" stroke-dasharray="3 2.4" />
+      <circle cx="60" cy="60" r="28" stroke={ink(22)} stroke-width=".8" stroke-dasharray="2.4 2.2" />
+      <path d="M24,60 A36,36 0 0 1 96,60" stroke={ink(36)} stroke-width=".95" />
+      {/* Upper lacunary Sidon spikes rising from Z */}
+      {sidonSpikes.map(s => (
+        <g>
+          <line x1={s.x} y1="60" x2={s.x} y2={s.yTop} stroke={s.major ? "currentColor" : ink(68)} stroke-width={s.major ? "1.45" : "1.15"} />
+          <circle cx={s.x} cy={s.yTop} r={s.major ? 2.4 : 1.9} fill="currentColor" stroke="var(--bg)" stroke-width=".95" />
+        </g>
+      ))}
+      {/* Lower smooth analytic wave with inner/outer continuation contours */}
+      <polyline points={sidonWaveOut} stroke={ink(38)} stroke-width=".85" stroke-dasharray="2.2 2" />
+      <polyline points={sidonWaveIn} stroke={ink(34)} stroke-width=".85" stroke-dasharray="2.2 2" />
+      <polyline points={sidonWaveMain} stroke="currentColor" stroke-width="1.6" />
+      {/* Integer frequency axis Z separating the dichotomy */}
+      <line x1="12" y1="60" x2="108" y2="60" stroke="currentColor" stroke-width="1.15" />
+      {range(11).map(k => {
+        const x = 15 + k * 9;
+        return <line x1={x} y1="58" x2={x} y2="62" stroke={ink(42)} stroke-width=".75" />;
+      })}
+      <circle cx="60" cy="60" r="3.4" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      <circle cx="60" cy="60" r="1.4" fill="currentColor" stroke="none" />
+    </g>
+  )}
+  {slug==="eremenko-conjecture-speiser-class" && (
+    <g stroke-linecap="round">
+      <circle cx="60" cy="60" r="48.5" stroke={ink(20)} stroke-width=".85" stroke-dasharray="3.2 2.4" />
+      <path d="M14,68H106 M49,14V106" stroke={ink(14)} stroke-width=".7" />
+      {/* Nested preimage barrier loops sealing the confinement rectangle */}
+      <rect x="18" y="21" width="62" height="39" rx="14" stroke={ink(26)} stroke-width=".85" stroke-dasharray="2.8 2.2" />
+      <rect x="25" y="27" width="48" height="27" rx="9" fill={ink(4)} stroke={ink(48)} stroke-width="1" />
+      {/* Explicit confinement rectangle trapping the connected component of z_* in I(f) */}
+      <rect x="31" y="32.5" width="36" height="16" rx="1.2" fill={ink(10)} stroke="currentColor" stroke-width="1.5" />
+      {/* Escaping orbit of z_* jumping out of the box toward infinity */}
+      <path d="M49,40.5 C61,30 74,25 86,21 C94,18 99,16 105,14" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2.6 2" />
+      <path d="M99.5,13.5 L105,14 L102,18.8" stroke="currentColor" stroke-width="1.2" />
+      <circle cx="83" cy="22" r="2.2" fill="var(--bg)" stroke="currentColor" stroke-width="1.15" />
+      <circle cx="49" cy="40.5" r="3.3" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      <circle cx="49" cy="40.5" r="1.4" fill="currentColor" stroke="none" />
+      {/* Exactly four singular values (3 bounded critical values + 1 escaping critical value) */}
+      <path d="M26,83 L40,93 L54,83 L74,83" stroke={ink(26)} stroke-width=".8" stroke-dasharray="2 2" />
+      {[{ x: 26, y: 83 }, { x: 40, y: 93 }, { x: 54, y: 83 }].map(v => (
+        <polygon points={`${v.x},${v.y - 3.6} ${v.x + 3.6},${v.y} ${v.x},${v.y + 3.6} ${v.x - 3.6},${v.y}`} fill="var(--bg)" stroke="currentColor" stroke-width="1.2" />
+      ))}
+      {/* Fourth critical value escaping along an upper-right trajectory */}
+      <path d="M74,83 C84,76 93,67 103,53" stroke={ink(82)} stroke-width="1.2" stroke-dasharray="2.4 2" />
+      <path d="M98,54.8 L103,53 L102.8,58.3" stroke={ink(82)} stroke-width="1.15" />
+      <polygon points="74,78.6 78.4,83 74,87.4 69.6,83" fill="currentColor" stroke="var(--bg)" stroke-width=".9" />
+    </g>
+  )}
+  {slug==="eremenko-conjecture-finite-order" && (
+    <g stroke-linecap="round">
+      {finOrdRays.map(d => (
+        <path d={d} stroke={ink(22)} stroke-width=".75" stroke-dasharray="2.4 2.4" />
+      ))}
+      <polygon points={finOrdOuter} fill={ink(5)} stroke={ink(68)} stroke-width="1.25" />
+      <polygon points={finOrdInner} fill={ink(4)} stroke={ink(32)} stroke-width=".85" />
+      <circle cx="60" cy="60" r="2.2" fill={ink(64)} stroke="none" />
+      {/* Sealed bounded escaping component trapped inside a closed non-escaping barrier */}
+      <circle cx="79" cy="41" r="12" fill="var(--bg)" stroke="currentColor" stroke-width="1.5" />
+      <circle cx="79" cy="41" r="6.4" fill={ink(14)} stroke={ink(62)} stroke-width=".85" stroke-dasharray="2 1.8" />
+      {/* Escaping itinerary launching out from the trapped island */}
+      <path d="M79,41 Q92,28 106,14" stroke="currentColor" stroke-width="1.35" stroke-dasharray="2.6 2" />
+      <path d="M100.5,14.5 L106,14 L105.5,19.5" stroke="currentColor" stroke-width="1.2" />
+      <circle cx="94" cy="26" r="2.1" fill="var(--bg)" stroke="currentColor" stroke-width="1.15" />
+      <circle cx="79" cy="41" r="2.7" fill="currentColor" stroke="var(--bg)" stroke-width="1" />
+    </g>
+  )}
+  {slug==="popa-weak-free-complementation" && (
+    <g stroke-linecap="round">
+      <circle cx="60" cy="60" r="49" fill={ink(2)} stroke={ink(24)} stroke-width=".85" stroke-dasharray="3 2.4" />
+      {/* 4-valent Cayley tree of F_2 */}
+      {popaTreeEdges.map(e => (
+        <path d={e.d} stroke={e.depth === 1 ? ink(52) : e.depth === 2 ? ink(36) : ink(24)} stroke-width={e.depth === 1 ? "1.05" : e.depth === 2 ? ".88" : ".72"} />
+      ))}
+      {popaTreeNodes.filter(n => n.depth <= 2).map(n => (
+        <circle cx={n.x} cy={n.y} r={n.depth === 1 ? 1.8 : 1.3} fill={ink(46)} stroke="none" />
+      ))}
+      {/* Amenable subalgebra B along the vertical geodesic spine */}
+      <rect x="54.5" y="13" width="11" height="94" rx="5.5" fill={ink(9)} stroke={ink(50)} stroke-width=".95" />
+      <line x1="60" y1="15" x2="60" y2="105" stroke={ink(78)} stroke-width="1.25" />
+      {[24, 32.5, 87.5, 96].map(y => (
+        <line x1="56.5" y1={y} x2="63.5" y2={y} stroke={ink(58)} stroke-width=".8" />
+      ))}
+      {/* Freely independent Haar unitary orbit u crossing B transversely with localized top/bottom halos */}
+      <circle cx="60" cy="60" r="22.5" stroke="currentColor" stroke-width="1.55" />
+      <path d={popaTopHalo} stroke="var(--bg)" stroke-width="4.2" stroke-linecap="butt" />
+      <path d={popaTopHalo} stroke="currentColor" stroke-width="1.55" />
+      <path d={popaBotHalo} stroke="var(--bg)" stroke-width="4.2" stroke-linecap="butt" />
+      <path d={popaBotHalo} stroke="currentColor" stroke-width="1.55" />
+      <path d="M72.8,41.2 L77.5,45.6 L71.5,46.8" stroke="currentColor" stroke-width="1.15" />
+      <path d="M47.2,78.8 L42.5,74.4 L48.5,73.2" stroke="currentColor" stroke-width="1.15" />
+      {/* Transverse unitary witnesses u, u* and central tracial origin */}
+      <circle cx="37.5" cy="60" r="3.4" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      <circle cx="37.5" cy="60" r="1.45" fill="currentColor" stroke="none" />
+      <circle cx="82.5" cy="60" r="3.4" fill="currentColor" stroke="var(--bg)" stroke-width="1.1" />
+      <circle cx="60" cy="60" r="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.25" />
+    </g>
+  )}
+  {slug==="graph-cstar-nuclear-dimension-one" && (
+    <g stroke-linecap="round">
+      {/* Subtle two-colour decomposition zones covering the entire directed graph */}
+      <ellipse cx="60" cy="40" rx="46" ry="24" fill={ink(3)} stroke={ink(18)} stroke-width=".75" stroke-dasharray="2.8 2.4" />
+      <ellipse cx="60" cy="80" rx="46" ry="22" fill={ink(3)} stroke={ink(18)} stroke-width=".75" stroke-dasharray="2.8 2.4" />
+      {/* Colour 0 (solid) directed edges: source->cycle, return arc, symmetric self-loop, hub->sink */}
+      <path d="M19,55.5 Q27,34 43.2,29.5" stroke="currentColor" stroke-width="1.5" />
+      <path d="M37.8,28.1 L43.2,29.5 L39.5,33.7" stroke="currentColor" stroke-width="1.2" />
+      <path d="M45.5,24.8 C38.5,11.5 57.5,11.5 50.5,24.8" stroke="currentColor" stroke-width="1.35" />
+      <path d="M63.2,51 Q51.5,46.5 48.5,32.8" stroke="currentColor" stroke-width="1.45" />
+      <path d="M45.8,37.8 L48.5,32.8 L51.8,37.2" stroke="currentColor" stroke-width="1.15" />
+      <path d="M71,52.8 Q83.5,52.5 95.2,55.2" stroke="currentColor" stroke-width="1.5" />
+      <path d="M90.3,51.7 L95.2,55.2 L89.7,57.5" stroke="currentColor" stroke-width="1.2" />
+      {/* Colour 1 (dashed) directed edges: source->infinite emitter, forward cycle arc */}
+      <path d="M20.5,62.5 Q27,75.5 38.2,80" stroke={ink(72)} stroke-width="1.35" stroke-dasharray="3.2 2" />
+      <path d="M33.8,75.8 L38.2,80 L32.6,81.4" stroke={ink(72)} stroke-width="1.15" />
+      <path d="M52,29.2 Q63.5,34 66,47.8" stroke={ink(72)} stroke-width="1.35" stroke-dasharray="3.2 2" />
+      <path d="M62.5,43.2 L66,47.8 L68.3,42.4" stroke={ink(72)} stroke-width="1.15" />
+      {/* Infinite emitter fan radiating cleanly from the rim of (44,82) in the same two colours */}
+      {graphCFan.map(f => (
+        <line
+          x1={f.sx} y1={f.sy} x2={f.ex} y2={f.ey}
+          stroke={f.solid ? ink(86 - f.idx * 10) : ink(68 - f.idx * 9)}
+          stroke-width={f.solid ? "1.3" : "1.15"}
+          stroke-dasharray={f.solid ? undefined : "2.8 2"}
+        />
+      ))}
+      {[{ x: 91, y: 88 }, { x: 95, y: 92 }, { x: 99, y: 96 }].map(d => (
+        <circle cx={d.x} cy={d.y} r="1.25" fill={ink(52)} stroke="none" />
+      ))}
+      {/* Vertices: Colour 0 (solid) vs Colour 1 (hollow), with double-ringed infinite emitter */}
+      <circle cx="18" cy="59" r="3.3" fill="currentColor" stroke="var(--bg)" stroke-width="1.1" />
+      <circle cx="67" cy="52.5" r="3.4" fill="currentColor" stroke="var(--bg)" stroke-width="1.1" />
+      <circle cx="48" cy="28" r="3.3" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      <circle cx="100" cy="56" r="3.3" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      <circle cx="44" cy="82" r="4.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.35" />
+      <circle cx="44" cy="82" r="2" fill="currentColor" stroke="none" />
+    </g>
+  )}
+  {slug==="pure-cstar-cu-regular" && (
+    <g stroke-linecap="round">
+      {/* Left tower: Cu(A) */}
+      <rect x="15" y="18" width="32" height="84" rx="4" fill={ink(4)} stroke={ink(44)} stroke-width="1" />
+      <path d="M31,86V32" stroke={ink(36)} stroke-width=".9" stroke-dasharray="2.2 2" />
+      <path d="M22,86Q31,77 40,68Q31,59 22,50Q31,41 40,32" stroke={ink(36)} stroke-width=".9" />
+      <path d="M40,86Q31,77 22,68Q31,59 40,50Q31,41 22,32" stroke="currentColor" stroke-width="1.3" />
+      {/* Right tower: Cu(A \otimes Z) with visible Jiang-Su (2,3) dimension-drop fiber bundle */}
+      <rect x="73" y="18" width="32" height="84" rx="4" fill={ink(5)} stroke="currentColor" stroke-width="1.15" />
+      {[[30, 24], [30, 60], [90, 60], [90, 96]].map(([ly, ry]) => (
+        <path d={`M73,${ly}C85,${ly} 93,${ry} 105,${ry}`} stroke={ink(32)} stroke-width=".85" />
+      ))}
+      {[30, 90].map(y => (
+        <circle cx="73" cy={y} r="1.7" fill="var(--bg)" stroke={ink(64)} stroke-width=".95" />
+      ))}
+      {[24, 60, 96].map(y => (
+        <circle cx="105" cy={y} r="1.6" fill={ink(64)} stroke="var(--bg)" stroke-width=".8" />
+      ))}
+      <path d="M89,86V32" stroke={ink(36)} stroke-width=".9" stroke-dasharray="2.2 2" />
+      <path d="M80,86Q89,77 98,68Q89,59 80,50Q89,41 98,32" stroke={ink(36)} stroke-width=".9" />
+      <path d="M98,86Q89,77 80,68Q89,59 98,50Q89,41 80,32" stroke="currentColor" stroke-width="1.3" />
+      {/* Bi-directional order-isomorphism arrows matching every compact-containment rung */}
+      {pureCuYs.map((y, idx) => (
+        <g>
+          <line x1="49" y1={y} x2="71" y2={y} stroke={idx === 0 ? ink(46) : "currentColor"} stroke-width={idx === 0 ? ".95" : "1.2"} />
+          <path d={`M52.5,${y - 2.6}L49,${y}L52.5,${y + 2.6} M67.5,${y - 2.6}L71,${y}L67.5,${y + 2.6}`} stroke={idx === 0 ? ink(46) : "currentColor"} stroke-width={idx === 0 ? ".9" : "1.15"} />
+          <circle cx="31" cy={y} r={idx === 3 ? 3 : 2.3} fill={idx === 3 ? "currentColor" : "var(--bg)"} stroke={idx === 3 ? "var(--bg)" : "currentColor"} stroke-width="1.15" />
+          <circle cx="89" cy={y} r={idx === 3 ? 3 : 2.3} fill={idx === 3 ? "currentColor" : "var(--bg)"} stroke={idx === 3 ? "var(--bg)" : "currentColor"} stroke-width="1.15" />
+        </g>
+      ))}
+    </g>
+  )}
   {slug==="schafhauser-conjecture-4-8" && (
     <g stroke-linecap="round">
       <line x1="15" y1="88" x2="107" y2="88" stroke={ink(32)} stroke-width=".9" />

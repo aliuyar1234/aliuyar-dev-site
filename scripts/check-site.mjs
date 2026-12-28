@@ -45,6 +45,10 @@ for (const file of readdirSync("dist", {recursive:true}).filter(f => f.endsWith(
     }
     if (attrs.rel === "canonical") canonical = attrs.href;
     if (attrs.name === "description") description = attrs.content;
+    if (attrs.class?.split(" ").includes("drawing")) {
+      const svg = node.childNodes?.find(c => c.tagName === "svg");
+      if (svg && !svg.childNodes?.some(c => c.tagName)) errors.add(path + " has an empty drawing SVG");
+    }
     if (attrs.type === "application/ld+json") JSON.parse(node.childNodes[0].value);
     const target = attrs.href ?? attrs.src ?? (["og:image","citation_pdf_url"].includes(attrs.property ?? attrs.name) ? attrs.content : undefined);
     if (target !== undefined) references.push([path,target]);
