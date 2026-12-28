@@ -16,6 +16,10 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "A finite-order entire map with a bounded escaping component",
     intro: "Disproves Eremenko’s conjecture for finite-order entire functions (Bergweiler–Rempe Questions 7.69 and 7.8; answers the finite-order alternative of MRW Question 1.15 affirmatively): an explicit entire function of exact order 8 has a bounded connected component in its escaping set I(f), verified unconditionally across 51 Lean 4 proof modules.",
   },
+  "pure-cstar-cu-regular": {
+    title: "Purity implies Cuntz semigroup regularity",
+    intro: "Does tensoring with the Jiang–Su algebra change which positive elements can be compared? For every separable pure C*-algebra, the natural inclusion preserves and reflects every comparison and reaches every class. This answers Schafhauser–Tikuisis–White Problem LXXVI affirmatively, with a proof verified in Lean 4.",
+  },
   "graph-cstar-nuclear-dimension-one": {
     title: "Two colours for graph C*-algebras",
     intro: "Answers Problem LXXXIII of Schafhauser–Tikuisis–White and Question C of Evington–Ng–Sims–White affirmatively: every directed graph C*-algebra C*(E)—of arbitrary cardinality, with sources, sinks, and infinite emitters—has nuclear dimension at most 1 (no graph C*-algebra has dimension 2), verified unconditionally across 159 Lean 4 files.",

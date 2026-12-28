@@ -51,6 +51,7 @@ export const theoremLinks: Record<string, string> = {
   "sidon-analyticity-dichotomy": "https://github.com/aliuyar1234/sidon-analyticity-dichotomy-lean4/blob/6ce6a3bcc80add82c4ca305fe9ca9890e3cf2658/Audit.lean#L16-L49",
   "eremenko-conjecture-speiser-class": "https://github.com/aliuyar1234/eremenko-conjecture-speiser-class-lean4/blob/5c3ad8ebbc91dc517a8ba91244b1467d1df21418/Audit.lean#L12-L47",
   "eremenko-conjecture-finite-order": "https://github.com/aliuyar1234/eremenko-conjecture-finite-order-lean4/blob/07a7c3a9c73939fc9ae5476ccb30d5af75b95246/Audit.lean#L8-L16",
+  "pure-cstar-cu-regular": "https://github.com/aliuyar1234/pure-cstar-cu-regular-lean4/blob/9725790e477cb0efea2b0cd28186e08eb79c5f9e/Audit.lean#L19-L184",
   "graph-cstar-nuclear-dimension-one": "https://github.com/aliuyar1234/graph-cstar-nuclear-dimension-one-lean4/blob/16791e242e0e4529f1a5242efc3c37f4582f19c8/Audit.lean#L25-L90",
   "popa-weak-free-complementation": "https://github.com/aliuyar1234/popa-weak-free-complementation-lean4/blob/71a805fd125c87adb1d4c3c00071059eea02468d/Audit.lean#L16-L37",
   "diao-linear-ropelength": "https://github.com/aliuyar1234/diao-linear-ropelength-lean4/blob/2bbc9b91036341971abd0bdb2fed896346fef444/Diao.lean#L203-L208",

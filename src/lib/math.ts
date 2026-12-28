@@ -172,6 +172,7 @@ export const FLAGSHIP_LEAN_SLUGS = [
   "popa-weak-free-complementation",
   "diao-linear-ropelength",
   "graph-cstar-nuclear-dimension-one",
+  "pure-cstar-cu-regular",
   "eremenko-conjecture-class-b",
   "eckhardt-wu-conjecture-ii",
   "schafhauser-conjecture-4-8",
