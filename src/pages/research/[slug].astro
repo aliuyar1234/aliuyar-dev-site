@@ -2,8 +2,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import FigureSlot from "../../components/FigureSlot.astro";
 import CopyButton from "../../components/CopyButton.astro";
+import PaperReference from "../../components/PaperReference.astro";
 import { SITE, formatDate } from "../../lib/site";
 import { bibtex, byTheme, doiUrl, figureFor, papers, themeOf, type Paper } from "../../lib/papers";
+import { researchReferenceFor } from "../../lib/researchReferences";
 
 export function getStaticPaths() {
   return papers.map((paper) => ({ params: { slug: paper.slug }, props: { paper } }));
@@ -13,6 +15,7 @@ const { paper } = Astro.props as { paper: Paper };
 const theme = themeOf(paper.theme);
 const related = byTheme(paper.theme).filter((p) => p.slug !== paper.slug).slice(0, 3);
 const fig = figureFor(paper);
+const reference = researchReferenceFor(paper.slug);
 const url = `${SITE.url}/research/${paper.slug}/`;
 const pdf = new URL(paper.pdfUrl, SITE.url).toString();
 const bib = bibtex(paper);
@@ -64,6 +67,7 @@ const jsonLd = {
         <a class="btn" href={paper.pdfUrl}>Paper PDF</a>
         {fig && <a class="link" href="#figure">Figure</a>}
         {paper.codeUrl && <a class="link" href={paper.codeUrl}>Source</a>}
+        {reference && <a class="link" href="#follow-up">External reference</a>}
         <a class="link" href="#cite">Cite</a>
       </div>
       <dl class="facts small">
@@ -91,6 +95,7 @@ const jsonLd = {
           <h2 class="label">Why it matters</h2>
           <p>{paper.whyItMatters}</p>
         </section>
+        {reference && <PaperReference item={reference} />}
         <section id="cite">
           <div class="cite-head">
             <h2 class="label">Cite</h2>

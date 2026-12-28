@@ -1,6 +1,7 @@
 ---
 import type { MathReference } from "../lib/mathReferences";
-const { item } = Astro.props as {item: MathReference};
+import type { ResearchReference } from "../lib/researchReferences";
+const { item } = Astro.props as {item: MathReference | ResearchReference};
 ---
 <aside class="reference" aria-labelledby="reference-h" id="follow-up">
   <h2 id="reference-h">

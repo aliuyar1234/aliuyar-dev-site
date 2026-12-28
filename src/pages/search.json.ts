@@ -1,6 +1,7 @@
 import { highlights, researchHeadings, researchQuestions } from "../lib/highlights";
 import { papers } from "../lib/papers";
 import { referenceTerms } from "../lib/mathReferences";
+import { researchReferenceTerms } from "../lib/researchReferences";
 import { collections } from "../lib/mathCollections";
 import { mathPapers, paperSubmissions } from "../lib/math";
 import { essays } from "../lib/essays";
@@ -18,7 +19,7 @@ export function GET() {
       ...(prNumbers.length ? {prNumbers} : {}),
       terms:[p.slug, ...p.tags, highlights[p.slug]?.title, researchHeadings[p.slug],
         researchQuestions.find(q => q.slug === p.slug)?.title, ...("finding" in p ? [p.finding] : [p.summary]), ...("short" in p ? [p.short,p.doi] : []),
-        ...("domain" in p ? [p.domain,p.metric,referenceTerms(p.slug),...prNumbers.map(n => "#"+n)] : [])].join(" "),
+        ...("domain" in p ? [p.domain,p.metric,referenceTerms(p.slug),...prNumbers.map(n => "#"+n)] : [researchReferenceTerms(p.slug)])].join(" "),
     };
   }));
   const archives = collections.map(({label,key,description}) => ({

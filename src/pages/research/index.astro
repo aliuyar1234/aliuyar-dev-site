@@ -5,6 +5,7 @@ import ResearchPlates from "../../components/ResearchPlates.astro";
 import PaperLinks from "../../components/PaperLinks.astro";
 import { SITE } from "../../lib/site";
 import { METHODS, THEMES, byTheme, paperBySlug, papers } from "../../lib/papers";
+import { researchReferences } from "../../lib/researchReferences";
 
 const groups = THEMES.map((t) => ({ ...t, items: byTheme(t.key) })).filter((g) => g.items.length);
 
@@ -31,6 +32,7 @@ const jsonLd = {
       {groups.map((g) => (
         <a href={`#${g.key}`}><span>{g.name}</span><span class="muted num">{g.items.length}</span></a>
       ))}
+      <a href="#follow-up"><span>External references</span><span class="muted num">{researchReferences.length}</span></a>
       <a href="#methods"><span>Methods</span><span class="muted num">{METHODS.length}</span></a>
     </nav>
   </header>
@@ -58,6 +60,25 @@ const jsonLd = {
       </ol>
     </section>
   ))}
+
+  <section class="wrap group" id="follow-up" aria-labelledby="external-h">
+    <div class="group-head">
+      <h2 class="h2" id="external-h">External references</h2>
+      <p class="muted">Snapshot · 28 December 2026 · Public benchmark listings and prior-art citations, maintained individually by scope (not peer review).</p>
+    </div>
+    <ul class="ext-rows">
+      {researchReferences.map((item) => (
+        <li class="ext-row">
+          <h3>
+            <a href={`/research/${item.slug}/#follow-up`}>{item.title}</a>
+            <span class="kind small muted">{item.kind}</span>
+          </h3>
+          <p>{item.text}</p>
+          <a class="link small ext-src" href={item.url}>{item.source} ↗</a>
+        </li>
+      ))}
+    </ul>
+  </section>
 
   <section class="wrap group" id="methods" aria-labelledby="methods-h">
     <div class="group-head">
@@ -95,6 +116,16 @@ const jsonLd = {
   .row-title a:hover { opacity: 0.72; }
   .row-meta { display: grid; gap: 4px; align-content: start; }
 
+  .ext-rows { border-bottom: 1px solid var(--line); }
+  .ext-row {
+    display: grid; grid-template-columns: 27% minmax(0, 1fr) 13.5rem; gap: 4%;
+    align-items: baseline; padding-block: 22px; border-top: 1px solid var(--line);
+  }
+  .ext-row h3 { font-size: 1.07rem; font-weight: 560; line-height: 1.35; letter-spacing: -.012em; }
+  .ext-row h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .ext-row .kind { display: block; margin-top: 4px; font-weight: 420; }
+  .ext-row p { font-size: 1rem; text-wrap: pretty; }
+  .ext-src { justify-self: end; text-align: right; }
 
   .methods { border-top: 1px solid var(--line); }
   .method {
@@ -110,6 +141,8 @@ const jsonLd = {
   .method li a:hover { border-color: var(--strong); color: var(--strong); }
 
   @media (max-width: 860px) {
-    .group-head, .row, .method { grid-template-columns: minmax(0, 1fr); }
+    .group-head, .row, .method, .ext-row { grid-template-columns: minmax(0, 1fr); }
+    .ext-row { gap: 8px; }
+    .ext-src { justify-self: start; text-align: left; }
   }
 </style>
