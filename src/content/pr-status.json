@@ -1,7 +1,7 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-27T13:10:47Z",
+  "asOf": "2026-12-28T16:32:01Z",
   "totalPrs": 217,
   "mergedPrs": 210,
   "openPrs": 7,
@@ -3072,8 +3072,8 @@
       "found": true,
       "title": "Adamczewski–Faverjon",
       "kind": "known",
-      "solved": false,
-      "solvedBy": null,
+      "solved": true,
+      "solvedBy": "kent234535",
       "contributors": [],
       "userIsSolver": false,
       "userIsContributor": false,
@@ -3107,7 +3107,7 @@
       ],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 26,
+      "stepsTotal": 30,
       "stepsSolved": 15
     },
     {
