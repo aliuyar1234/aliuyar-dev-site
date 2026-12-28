@@ -169,6 +169,7 @@ export const FLAGSHIP_LEAN_SLUGS = [
   "sidon-analyticity-dichotomy",
   "eremenko-conjecture-speiser-class",
   "eremenko-conjecture-finite-order",
+  "popa-weak-free-complementation",
   "diao-linear-ropelength",
   "graph-cstar-nuclear-dimension-one",
   "eremenko-conjecture-class-b",

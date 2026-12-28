@@ -20,6 +20,10 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "Two colours for graph C*-algebras",
     intro: "Answers Problem LXXXIII of Schafhauser–Tikuisis–White and Question C of Evington–Ng–Sims–White affirmatively: every directed graph C*-algebra C*(E)—of arbitrary cardinality, with sources, sinks, and infinite emitters—has nuclear dimension at most 1 (no graph C*-algebra has dimension 2), verified unconditionally across 159 Lean 4 files.",
   },
+  "popa-weak-free-complementation": {
+    title: "Weak free complementation in the free group factor",
+    intro: "Proves Sorin Popa’s Weak Free Complementation Conjecture (Conjecture 3.2.1 in arXiv:2510.17076): every unital amenable von Neumann subalgebra B ⊆ L(𝔽₂)—including every MASA—admits a freely independent Haar unitary u ∈ L(𝔽₂), verified unconditionally across both contractive-projection and AFD formulations in Lean 4.",
+  },
   "diao-linear-ropelength": {
     title: "A linear upper bound for the ropelength of all knots",
     intro: "Every nontrivial tame knot in ℝ³ has ropelength Rop(K) ≤ C · cr(K), sharpening the O(n log⁵ n) bound of Diao–Ernst–Pór–Ziegler to true linear scaling—with a uniform-thickness C¹,¹ representative in an O(n)-volume cube, proved unconditionally across 285 Lean 4 files (36,991 lines).",
