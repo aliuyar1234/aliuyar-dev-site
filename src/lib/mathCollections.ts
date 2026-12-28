@@ -47,6 +47,11 @@ export function archiveUrl(p: MathPaper) {
 // separate so that readers can also get the latest build instructions.
 const bounds = "https://github.com/aliuyar1234/verified-math-bounds/blob/446dcfe64dc98fa6cf2015844a116bbc12b0162e/";
 export const theoremLinks: Record<string, string> = {
+  "out-f3-linearity": "https://github.com/aliuyar1234/out-f3-linearity-lean4/blob/4134ee203d3943865f596e9f15bce18d499f6afa/Audit.lean#L15-L29",
+  "sidon-analyticity-dichotomy": "https://github.com/aliuyar1234/sidon-analyticity-dichotomy-lean4/blob/6ce6a3bcc80add82c4ca305fe9ca9890e3cf2658/Audit.lean#L16-L49",
+  "eremenko-conjecture-speiser-class": "https://github.com/aliuyar1234/eremenko-conjecture-speiser-class-lean4/blob/5c3ad8ebbc91dc517a8ba91244b1467d1df21418/Audit.lean#L12-L47",
+  "eremenko-conjecture-finite-order": "https://github.com/aliuyar1234/eremenko-conjecture-finite-order-lean4/blob/07a7c3a9c73939fc9ae5476ccb30d5af75b95246/Audit.lean#L8-L16",
+  "graph-cstar-nuclear-dimension-one": "https://github.com/aliuyar1234/graph-cstar-nuclear-dimension-one-lean4/blob/16791e242e0e4529f1a5242efc3c37f4582f19c8/Audit.lean#L25-L90",
   "diao-linear-ropelength": "https://github.com/aliuyar1234/diao-linear-ropelength-lean4/blob/2bbc9b91036341971abd0bdb2fed896346fef444/Diao.lean#L203-L208",
   "eremenko-conjecture-class-b": "https://github.com/aliuyar1234/eremenko-conjecture-class-b-lean4/blob/1862e165cb66d14ca3eb7f9c586955c882b9a103/Audit.lean#L3743-L3763",
   "eckhardt-wu-conjecture-ii": "https://github.com/aliuyar1234/eckhardt-wu-conjecture-ii-lean4/blob/ac7b85ff3b59bf5ce78ef59485b618465585c62d/Audit.lean#L12-L73",

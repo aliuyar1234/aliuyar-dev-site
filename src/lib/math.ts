@@ -165,7 +165,12 @@ export const formalizationPapers = mathPapers.filter(
 export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug === slug);
 
 export const FLAGSHIP_LEAN_SLUGS = [
+  "out-f3-linearity",
+  "sidon-analyticity-dichotomy",
+  "eremenko-conjecture-speiser-class",
+  "eremenko-conjecture-finite-order",
   "diao-linear-ropelength",
+  "graph-cstar-nuclear-dimension-one",
   "eremenko-conjecture-class-b",
   "eckhardt-wu-conjecture-ii",
   "schafhauser-conjecture-4-8",

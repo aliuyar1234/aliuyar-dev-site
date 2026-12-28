@@ -1,5 +1,25 @@
 // Plain-language introductions. The full statements and scope stay on the paper pages.
 export const highlights: Record<string, {title:string; intro:string}> = {
+  "out-f3-linearity": {
+    title: "Linearity of Out(F₃)",
+    intro: "Answers Bridson–Vogtmann Question 15 (Problem F36) affirmatively—closing the sole remaining rank since Formanek–Procesi (1992): the index-48 right-Nielsen subgroup embeds into the seven-strand braid group B₇, giving an explicit faithful representation Out(F₃) ↪ B₇⁴⁸ ⋊ S₄₈ ↪ GL₁₀₀₈(ℂ) certified unconditionally across 31 Lean 4 files.",
+  },
+  "sidon-analyticity-dichotomy": {
+    title: "The Sidon–analyticity dichotomy on the integers",
+    intro: "Resolves Ben Green’s Problem 96 and the circle case of Bourgain’s 1986 ICM conjecture: every subset E ⊆ ℤ is either a Fourier Sidon set or a set of analyticity, with no growth, density, or regularity hypotheses—verified in Lean 4 with a direct type-checked match against Google DeepMind’s FormalConjectures entry.",
+  },
+  "eremenko-conjecture-speiser-class": {
+    title: "A bounded escaping component for an entire function with four singular values",
+    intro: "Disproves Eremenko’s conjecture in the Speiser class 𝒮 (Bergweiler–Rempe Question 7.68): a transcendental entire function with exactly four critical values, no finite asymptotic values, and one escaping critical value has an escaping point whose entire connected component in I(f) stays inside an explicit rectangle—verified across 237 Lean 4 proof modules.",
+  },
+  "eremenko-conjecture-finite-order": {
+    title: "A finite-order entire map with a bounded escaping component",
+    intro: "Disproves Eremenko’s conjecture for finite-order entire functions (Bergweiler–Rempe Questions 7.69 and 7.8; answers the finite-order alternative of MRW Question 1.15 affirmatively): an explicit entire function of exact order 8 has a bounded connected component in its escaping set I(f), verified unconditionally across 51 Lean 4 proof modules.",
+  },
+  "graph-cstar-nuclear-dimension-one": {
+    title: "Two colours for graph C*-algebras",
+    intro: "Answers Problem LXXXIII of Schafhauser–Tikuisis–White and Question C of Evington–Ng–Sims–White affirmatively: every directed graph C*-algebra C*(E)—of arbitrary cardinality, with sources, sinks, and infinite emitters—has nuclear dimension at most 1 (no graph C*-algebra has dimension 2), verified unconditionally across 159 Lean 4 files.",
+  },
   "diao-linear-ropelength": {
     title: "A linear upper bound for the ropelength of all knots",
     intro: "Every nontrivial tame knot in ℝ³ has ropelength Rop(K) ≤ C · cr(K), sharpening the O(n log⁵ n) bound of Diao–Ernst–Pór–Ziegler to true linear scaling—with a uniform-thickness C¹,¹ representative in an O(n)-volume cube, proved unconditionally across 285 Lean 4 files (36,991 lines).",
