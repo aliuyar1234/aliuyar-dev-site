@@ -1,13 +1,13 @@
 {
   "summary": {
-    "totalPapers": 174,
-    "originalPapers": 118,
+    "totalPapers": 175,
+    "originalPapers": 119,
     "formalizationPapers": 33,
     "totalPrs": 217,
     "mergedPrs": 210,
     "ltsLeanLines": 394050,
-    "originalLeanLines": 6301234,
-    "totalLeanLines": 6695284,
+    "originalLeanLines": 6316165,
+    "totalLeanLines": 6710215,
     "compendiumPdfUrl": "/papers/math/lean4-landmark-compendium.pdf",
     "leftToSolveUrl": "https://lefttosolve.com/a/aliuyar1234",
     "originalRepoUrl": "https://github.com/aliuyar1234/verified-combinatorics",
@@ -20,6 +20,50 @@
     "frontiersRepoUrl": "https://github.com/aliuyar1234/verified-discrete-frontiers"
   },
   "papers": [
+    {
+      "slug": "huppert-rho-sigma-solvable",
+      "kind": "original",
+      "scope": "original",
+      "rankTier": "lead",
+      "domain": "Group Theory",
+      "featured": true,
+      "title": "Huppert’s ρ–σ conjecture for finite solvable groups",
+      "short": "Bertram Huppert · 1984 · Irreducible character degrees",
+      "date": "2026-12-28",
+      "metric": "|ρ(G)| ≤ 2σ(G) for every finite solvable group G",
+      "verificationBadge": "Lean 4.37.0 · 125 original files · 14,931 lines (+98 OddOrder) · Fresh kernel replay",
+      "verificationScope": "The original proof comprises 125 Lean files (14,931 lines), including 123 files in Huppert/ (14,876 lines), Huppert.lean (11 lines) and Audit.lean (44 lines). The release also includes 98 adapted Apache-2.0 OddOrder files (58,408 lines) from Yawara Ishida and the 37-line Inspect.lean inspector, for a total of 224 files and 73,376 lines. Both public theorems use only Init and Mathlib constants in their statements. The separate nonsolvable conjecture |ρ(G)| ≤ 3σ(G) is outside the proof.",
+      "leanChecked": true,
+      "finding": "For every finite solvable group, some irreducible complex character has degree divisible by at least half the distinct primes occurring across all irreducible character degrees.",
+      "contribution": "The proof changes characters on the Sylow factors of the Fitting subgroup simultaneously. Comparing two products of finite field orders then assigns each prime missing from both degrees a distinct prime dividing both.",
+      "abstract": "Let ρ(G) be the set of primes dividing some ordinary irreducible character degree of G, and let σ(G) be the largest number of distinct prime divisors of one degree. For every finite solvable G we construct two degrees a and b with |ρ(G)| ≤ |π(a)| + |π(b)| ≤ 2σ(G). The degrees may coincide, and a common prime counts twice. The construction combines solvable permutation orbits, primitive linear orbits for normal subgroups, and alternating forms on Frattini quotients. A comparison of affine orbit data bounds the number of omitted primes by the size of the overlap. Both orbit theorems and the character argument are formalized in Lean 4.37.0.",
+      "whyItMatters": "This gives the sharp coefficient two in Huppert’s solvable case. The symmetric group S₄ has irreducible degrees 1, 2 and 3, so two primes occur overall and at most one occurs in any degree. Whether two degrees always cover all primes is a stronger question.",
+      "setup": "With Git, Elan and shasum, check out proof commit e2aea8fa1a5bdf7b52ec82febac13dc90d8f1b5a and run `shasum -a 256 -c SHA256SUMS`, `lake exe cache get`, `lake build`, `lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean`, `lake env lean -DautoImplicit=false -DwarningAsError=true Inspect.lean` and `lake env leanchecker --fresh --verbose Audit`.",
+      "methods": [
+        "Fitting subgroup and Frattini quotients",
+        "Solvable permutation and primitive linear orbits",
+        "Simultaneous character changes via alternating forms",
+        "Affine actions and finite field norm factors",
+        "Multiplicative orders and prime counting",
+        "Lean 4 kernel replay"
+      ],
+      "leanLines": 14931,
+      "leanFiles": 125,
+      "originalTheorem": "Bertram Huppert’s ρ–σ conjecture (1984), solvable case. For a finite solvable group G, is |ρ(G)| ≤ 2σ(G)? See O. Manz and T. R. Wolf, Representations of Solvable Groups (1993), §17, and Z. Akhlaghi, S. Dolfi and E. Pacifici, On Huppert’s rho-sigma conjecture, J. Algebra 586 (2021), 537–560.",
+      "pdfUrl": "/papers/math/huppert-rho-sigma-solvable.pdf",
+      "codeUrl": "https://github.com/aliuyar1234/huppert-rho-sigma-solvable-lean4",
+      "doi": "10.5281/zenodo.25710027",
+      "tags": [
+        "group-theory",
+        "finite-groups",
+        "solvable-groups",
+        "character-theory",
+        "rho-sigma-conjecture",
+        "lean-4"
+      ],
+      "credits": "AI coding agents operated by Ali Uyar assisted with mathematical development, Lean formalization, verification and exposition. Yawara Ishida’s OddOrder character and group theory infrastructure retains its Apache-2.0 license and upstream notices.",
+      "statusNote": "Two independent clean builds (7,859 Lake jobs, autoImplicit=false, warningAsError=true), strict Audit.lean & Inspect.lean checks, and fresh kernel replays (lake env leanchecker --fresh --verbose Audit, 11m 05s in independent coordinator clean-room audit) passed in Lean 4.37.0. Zero forbidden tokens across all 224 Lean files, 45 and 48 Init/Mathlib constants with zero project constants in huppert_two_degrees and huppert_rho_sigma, and standard axioms [propext, Classical.choice, Quot.sound] only. Independent human peer review is pending."
+    },
     {
       "slug": "out-f3-linearity",
       "kind": "original",

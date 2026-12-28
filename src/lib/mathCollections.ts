@@ -47,6 +47,7 @@ export function archiveUrl(p: MathPaper) {
 // separate so that readers can also get the latest build instructions.
 const bounds = "https://github.com/aliuyar1234/verified-math-bounds/blob/446dcfe64dc98fa6cf2015844a116bbc12b0162e/";
 export const theoremLinks: Record<string, string> = {
+  "huppert-rho-sigma-solvable": "https://github.com/aliuyar1234/huppert-rho-sigma-solvable-lean4/blob/e2aea8fa1a5bdf7b52ec82febac13dc90d8f1b5a/Audit.lean#L18-L41",
   "out-f3-linearity": "https://github.com/aliuyar1234/out-f3-linearity-lean4/blob/4134ee203d3943865f596e9f15bce18d499f6afa/Audit.lean#L15-L29",
   "sidon-analyticity-dichotomy": "https://github.com/aliuyar1234/sidon-analyticity-dichotomy-lean4/blob/6ce6a3bcc80add82c4ca305fe9ca9890e3cf2658/Audit.lean#L16-L49",
   "eremenko-conjecture-speiser-class": "https://github.com/aliuyar1234/eremenko-conjecture-speiser-class-lean4/blob/5c3ad8ebbc91dc517a8ba91244b1467d1df21418/Audit.lean#L12-L47",

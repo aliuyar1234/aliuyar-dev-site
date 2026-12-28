@@ -165,6 +165,7 @@ export const formalizationPapers = mathPapers.filter(
 export const mathPaperBySlug = (slug: string) => mathPapers.find((p) => p.slug === slug);
 
 export const FLAGSHIP_LEAN_SLUGS = [
+  "huppert-rho-sigma-solvable",
   "out-f3-linearity",
   "sidon-analyticity-dichotomy",
   "eremenko-conjecture-speiser-class",

@@ -1,5 +1,9 @@
 // Plain-language introductions. The full statements and scope stay on the paper pages.
 export const highlights: Record<string, {title:string; intro:string}> = {
+  "huppert-rho-sigma-solvable": {
+    title: "Huppert’s ρ–σ conjecture for finite solvable groups",
+    intro: "List every prime that divides an irreducible character degree of a finite solvable group. How many of them can you find in a single degree? At least half, and the symmetric group on four letters shows that this guarantee is sharp.",
+  },
   "out-f3-linearity": {
     title: "Linearity of Out(F₃)",
     intro: "Answers Bridson–Vogtmann Question 15 (Problem F36) affirmatively—closing the sole remaining rank since Formanek–Procesi (1992): the index-48 right-Nielsen subgroup embeds into the seven-strand braid group B₇, giving an explicit faithful representation Out(F₃) ↪ B₇⁴⁸ ⋊ S₄₈ ↪ GL₁₀₀₈(ℂ) certified unconditionally across 31 Lean 4 files.",
