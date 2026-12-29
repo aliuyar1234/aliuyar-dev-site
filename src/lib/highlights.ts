@@ -28,6 +28,22 @@ export const highlights: Record<string, {title:string; intro:string}> = {
     title: "Two colours for graph C*-algebras",
     intro: "Answers Problem LXXXIII of Schafhauser–Tikuisis–White and Question C of Evington–Ng–Sims–White affirmatively: every directed graph C*-algebra C*(E)—of arbitrary cardinality, with sources, sinks, and infinite emitters—has nuclear dimension at most 1.",
   },
+  "blackadar-semiprojective-inductive-limit": {
+    title: "A nuclear C*-algebra with no nuclear shape system",
+    intro: "Every separable C*-algebra admits a shape system. If the algebra is nuclear, can all the stages be nuclear too? Marked projections on growing circles give a counterexample to Blackadar’s 1985 Question 4.5.",
+  },
+  "amenable-actions-simple-af-algebras": {
+    title: "Amenable actions on simple AF algebras",
+    intro: "Even a group with no invariant mean can act amenably. Every countable discrete exact nonamenable group has such an action on a unital simple AF algebra, answering Schafhauser–Tikuisis–White Problem XL.",
+  },
+  "pure-cstar-k1-bijective": {
+    title: "K₁-bijectivity for pure C*-algebras",
+    intro: "How large do matrices have to be to see all of K₁? For a pure C*-algebra, size one suffices. Every class has a size-one representative, and two such representatives give the same class exactly when a path joins them at size one.",
+  },
+  "two-cartans-relative-gamma": {
+    title: "Two Cartan subalgebras, only one with relative uniform property Γ",
+    intro: "In the same simple nuclear C*-algebra, one Cartan subalgebra splits traces uniformly into any number of equal parts. The other cannot even halve the trace of one fixed element simultaneously for all limit traces.",
+  },
   "popa-weak-free-complementation": {
     title: "Weak free complementation in the free group factor L(𝔽₂)",
     intro: "Proves Sorin Popa’s Weak Free Complementation Conjecture (Conjecture 3.2.1 in arXiv:2510.17076) in rank two: every unital amenable von Neumann subalgebra B ⊆ L(𝔽₂)—including every MASA—admits a freely independent Haar unitary u ∈ L(𝔽₂), without asserting joint generation.",

@@ -57,6 +57,7 @@ body{font-family:Mona,sans-serif;color:#a6a6a6;display:grid;grid-template-column
 .mark{color:#ededed;font-size:28px;font-weight:680;font-stretch:118%}
 .kicker{font-size:24px;margin-bottom:22px}
 h1{color:#ededed;font-size:${size}px;line-height:1.04;font-weight:620;font-stretch:110%;letter-spacing:-0.025em}
+${out === "math/pure-cstar-k1-bijective.png" ? "h1{line-height:1.16;text-wrap:balance}" : ""}
 .foot{font-size:24px}
 .fig{display:grid;place-items:center;margin:-40px -48px -40px 0}
 .fig .plate{width:520px}.fig .plate>svg{width:100%;height:auto}
