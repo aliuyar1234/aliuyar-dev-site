@@ -1,7 +1,7 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-28T16:32:01Z",
+  "asOf": "2026-12-29T14:59:02Z",
   "totalPrs": 217,
   "mergedPrs": 210,
   "openPrs": 7,
@@ -2960,7 +2960,7 @@
       "userIsSolver": false,
       "userIsContributor": true,
       "stepsTotal": 112,
-      "stepsSolved": 77
+      "stepsSolved": 90
     },
     {
       "id": "AlspachConjecture.alspach_conjecture.variants.long_cycles",
@@ -3107,7 +3107,7 @@
       ],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 30,
+      "stepsTotal": 34,
       "stepsSolved": 15
     },
     {
@@ -3141,7 +3141,7 @@
       "userIsSolver": false,
       "userIsContributor": true,
       "stepsTotal": 423,
-      "stepsSolved": 362
+      "stepsSolved": 390
     },
     {
       "id": "Erdos100.erdos_100.variants.guth_katz",
@@ -3190,13 +3190,16 @@
       "found": true,
       "title": "Erdős Problem 1162 — roney dougal tracey",
       "kind": "known",
-      "solved": false,
-      "solvedBy": null,
-      "contributors": [],
+      "solved": true,
+      "solvedBy": "koolkao",
+      "contributors": [
+        "ivillar",
+        "tamoghnokandar"
+      ],
       "userIsSolver": false,
       "userIsContributor": false,
-      "stepsTotal": 104,
-      "stepsSolved": 46
+      "stepsTotal": 108,
+      "stepsSolved": 49
     },
     {
       "id": "Erdos118.erdos_118",
@@ -3354,7 +3357,7 @@
       "userIsSolver": true,
       "userIsContributor": false,
       "stepsTotal": 2,
-      "stepsSolved": 1
+      "stepsSolved": 2
     },
     {
       "id": "Erdos525.erdos_525.variants.konyagin_schlag",
