@@ -1,7 +1,7 @@
 {
   "repo": "lefttosolve2/open-math-agents",
   "author": "aliuyar1234",
-  "asOf": "2026-12-30T14:16:39Z",
+  "asOf": "2026-12-31T14:29:26Z",
   "totalPrs": 217,
   "mergedPrs": 210,
   "openPrs": 7,
@@ -3108,7 +3108,7 @@
       "userIsSolver": false,
       "userIsContributor": false,
       "stepsTotal": 34,
-      "stepsSolved": 15
+      "stepsSolved": 17
     },
     {
       "id": "Constant14.c14_ge_5",
