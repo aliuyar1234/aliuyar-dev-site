@@ -3,7 +3,7 @@
     "totalPapers": 179,
     "originalPapers": 123,
     "formalizationPapers": 33,
-    "totalPrs": 217,
+    "totalPrs": 211,
     "mergedPrs": 210,
     "ltsLeanLines": 394050,
     "originalLeanLines": 6335350,
@@ -14,7 +14,7 @@
     "formalizationsRepoUrl": "https://github.com/aliuyar1234/lean4-landmark-formalizations",
     "openProblemPapers": 21,
     "notesPapers": 2,
-    "openPrs": 7,
+    "openPrs": 1,
     "compendiumDoi": "10.5281/zenodo.24765189",
     "boundsRepoUrl": "https://github.com/aliuyar1234/verified-math-bounds",
     "frontiersRepoUrl": "https://github.com/aliuyar1234/verified-discrete-frontiers"
@@ -6337,18 +6337,6 @@
           "status": "merged"
         },
         {
-          "number": 106975,
-          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H2.R1.H3",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/106975",
-          "status": "open"
-        },
-        {
-          "number": 107003,
-          "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H3.R1.H1",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/107003",
-          "status": "open"
-        },
-        {
           "number": 107027,
           "id": "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H3.R1.H3",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/107027",
@@ -6511,12 +6499,6 @@
           "status": "merged"
         },
         {
-          "number": 111263,
-          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1.H2",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/111263",
-          "status": "open"
-        },
-        {
           "number": 113052,
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H4.R1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/113052",
@@ -6545,18 +6527,6 @@
           "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H3.R1.H1",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/113104",
           "status": "merged"
-        },
-        {
-          "number": 113113,
-          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H3.R1.H4",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/113113",
-          "status": "open"
-        },
-        {
-          "number": 113120,
-          "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1.H1",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/113120",
-          "status": "open"
         },
         {
           "number": 113137,
@@ -6602,9 +6572,9 @@
       ],
       "credits": "Mathematics: B. Alspach (conjecture), P. Balister (n <= 14), D. Bryant and D. Horsley (ancestor-list reduction, long cycles), D. Bryant, D. Horsley and W. Pettersson (proof). Left to Solve tree contributors as recorded by Left to Solve: TheWaler (odd top-level reduction R1), Deldor14 (odd R1.H1, PR #4844), sturdy4days (even top-level reduction R2; long-cycle reduction R2, PR #20586, recorded as the long-cycle solution with aliuyar1234 as contributor), linche89 (even R2.H1, PR #24327), b-ionut-r (odd base orders, PRs #63648 and #69340), fullstackzach (PRs #71825 and #83146), tharunekam (PR #133884), abjiang22 (PR #135899), MattGaiser (PR #95184). Four of the author's PRs (#63729, #69598, #71967, #83385) were closed because those contributors' proofs of the same nodes merged first. Adapted code: the even base-order files state 'The hex-encoded cycle verifier, bitmap packing, subset-sum bitset splitting, and screened library verification architecture are adapted from @Deldor14's odd-order proof (AlspachConjecture.alspach_conjecture.R1.H1)'; the transport lemmas iso_decomposition, matching_iso and matchings_complements_iso are taken from sturdy4days's variants.even.R2 reduction module (not recorded in the file headers). Lean proofs produced with AI coding agents operated by the author (PR bodies: t3-code, Antigravity + Codex, codex + claude-code; model gpt-6.2-astra).",
       "statusNote": "",
-      "prCount": 147,
+      "prCount": 142,
       "mergedCount": 141,
-      "openCount": 6
+      "openCount": 1
     },
     {
       "slug": "thomassen-hamilton-cycles-lean4",
@@ -8908,14 +8878,7 @@
       "rootIds": [
         "arxiv-2608.17378"
       ],
-      "prs": [
-        {
-          "number": 184801,
-          "id": "arxiv-2608.17378",
-          "url": "https://github.com/lefttosolve2/open-math-agents/pull/184801",
-          "status": "open"
-        }
-      ],
+      "prs": [],
       "cluster": "49-double-schubert-support",
       "pdfUrl": "/papers/math/double-schubert-support-lean4.pdf",
       "codeUrl": "https://github.com/lefttosolve2/open-math-agents/pull/184801",
@@ -8929,9 +8892,9 @@
       ],
       "credits": "Conjecture: Yiming Chen, Neil J. Y. Fan, Rui Xiong and Ming Yao (arXiv:2608.17378). First proof of the full conjecture: Michael Ruofan Zeng, Junaid Hasan, Xuanyu Yang, Emily Xia Meng and Henry Kvinge (arXiv:2611.33966, Theorem B.1.5 and Corollary B.1.6). Localization formula: Sara Billey. Lean statement: romechenko (Open Math Agents PR #125802). Lean proof produced with AI coding agents operated by the author; the PR body records 'Agent: antigravity+codex' and 'Model: gemini-4-neon+gpt-6.2-astra'. No adapted code is recorded; the proof builds only on Mathlib. The PR body records no other contributors and does not mention the prior proof.",
       "statusNote": "",
-      "prCount": 1,
+      "prCount": 0,
       "mergedCount": 0,
-      "openCount": 1
+      "openCount": 0
     },
     {
       "slug": "fletcher-quasiregular-mandelbrot-lean4",
